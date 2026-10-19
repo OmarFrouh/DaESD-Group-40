@@ -2,7 +2,7 @@
 
 Group 40 | Use Case 3: Food Quality Incident and Customer Traceability
 
-**S1-01:** Omar leads stakeholder analysis; Riyad (Allel) leads requirements and business rules. **Status:** combined draft, 19 October 2026; group review pending. Riyad supplied the requirements and business-rule draft; wording and source references have been corrected during consolidation.
+**S1-01:** Omar leads stakeholder analysis; Riyad (Allel) leads requirements and business rules. **Status:** complete; group acceptance confirmed by Omar on 19 October 2026. Riyad supplied the requirements and business-rule draft; wording and source references were corrected during consolidation.
 
 ## Stakeholders
 
@@ -103,7 +103,7 @@ Source-based rules restate the supplied scenario. Interpretations are identified
 
 ## Enterprise processes and responsibilities
 
-**S1-02 owner:** Omar. **Reviewer:** Riyad (Allel). **Status:** inventory prepared; group agreement and peer review pending.
+**S1-02 owner:** Omar. **Reviewer:** Riyad (Allel). **Status:** complete; group acceptance confirmed by Omar on 19 October 2026.
 
 Each row describes a major business activity with a recognisable outcome. Activities can contain several tasks and decisions. Individual forms, database lookups, notifications and retries belong inside these activities when the operational processes are developed. The list describes the whole enterprise; it is not a fixed sequence that every customer follows.
 
@@ -140,9 +140,9 @@ The inventory leaves specific staff ownership unresolved where the sources do. A
 
 ## Review
 
-The combined stakeholder and requirements draft is ready for group review. Riyad should check the consolidated wording; Isam and Hakim should check coverage against both proposed UC3 functionalities. Record actual corrections and review results before closing S1-01.
+Omar confirmed the group's acceptance of the combined stakeholder, requirements and business-rule analysis and the enterprise process inventory on 19 October 2026. S1-01 and S1-02 are complete and form the agreed starting point for the strategic BPMN.
 
-The S1-02 inventory is also ready for review. Riyad should check coverage, responsibility labels and the consistent strategic level; the group should agree the process boundaries. No peer review or group agreement is recorded yet. Tutor agreement on the two detailed functionality boundaries remains pending.
+The clarification questions above remain open, including no-risk closure authority and unassigned operational duties. Tutor agreement on the two detailed functionality boundaries remains pending. Update this analysis when those decisions are recorded.
 
 ## Sources
 
