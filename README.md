@@ -18,6 +18,7 @@ Distributed and Enterprise Software Development, UWE, 2026-27.
 - [Shared task board](https://github.com/users/OmarFrouh/projects/3/views/1)
 - [Team agreement (R-01)](docs/team-agreement.md): complete.
 - [Contribution record (R-04)](docs/contributions.md): started; each member adds their own work and gets it checked.
+- [Business analysis (S1-01)](docs/business-analysis.md): stakeholder draft; business rules and member review pending.
 - Foundation and Sprint 1 tasks are assigned on the board. All four members have edit access.
 - Next: business analysis, strategic BPMN and two functionality scope cards.
 - Tutor agreement on the two functionality boundaries is pending.
