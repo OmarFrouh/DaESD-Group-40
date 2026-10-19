@@ -101,9 +101,48 @@ Source-based rules restate the supplied scenario. Interpretations are identified
 | BR10 | At the final review after required actions, an authorised marketplace representative decides whether to close the incident or request further action. The early no-risk route remains a clarification question. | Source-based; U p3 |
 | BR11 | Maintain links between customers, products, producers and relevant orders to support rapid communication about quality or safety issues. | Source-based; C p2; U p3 |
 
+## Enterprise processes and responsibilities
+
+**S1-02 owner:** Omar. **Reviewer:** Riyad (Allel). **Status:** inventory prepared; group agreement and peer review pending.
+
+Each row describes a major business activity with a recognisable outcome. Activities can contain several tasks and decisions. Individual forms, database lookups, notifications and retries belong inside these activities when the operational processes are developed. The list describes the whole enterprise; it is not a fixed sequence that every customer follows.
+
+Business responsibilities below distinguish named participants from functions performed by the marketplace system. A system function does not imply a new staff department or a separate software service.
+
+| ID | Process and intended outcome | Responsibility | Information and interactions | Requirements and sources |
+| --- | --- | --- | --- | --- |
+| P01 | **Manage product catalogue and availability:** keep valid product information, prices, stock and seasonal availability available for purchasing. | Producers submit and update information; the marketplace validates, publishes and applies availability changes. | Supplies discovery and order checks; receives stock changes after successful purchases and sale restrictions from confirmed incidents. Certification claims involve an external or simulated verification service. | ER2, ER3, ER5, ER9, ER13; C pp1-2; U pp1-2 |
+| P02 | **Support product discovery and selection:** help customers find suitable products and assemble a purchase selection. | Customers browse, search and select; the marketplace presents categories and product information. | Reads the catalogue, including origin, harvest and seasonal details; supplies selections to order processing. All three customer segments use this activity. | ER4, ER5; C p2; U p2 |
+| P03 | **Coordinate orders and fulfilment arrangements:** produce coherent marketplace and producer-specific orders with clear delivery or collection responsibilities. | Customers review, confirm or amend selections. Producers receive orders and prepare products. The marketplace coordinates order records and supplier information. A delivery operator is not specified. | Uses availability and payment outcomes; provides order information with the minimum 48-hour preparation lead time. Retains customer-product-producer purchase links needed for traceability. | ER3, ER6, ER9; C p2; U p2 |
+| P04 | **Process customer payments and allocate amounts:** obtain a payment outcome, calculate each producer's amount and the network's 5% commission. | Customers submit payment and can retry a declined payment; the marketplace calculates allocations and handles payment outcomes. | Uses an external or simulated payment service. Success enables order confirmation, stock updates and producer notifications; transaction and allocation records feed settlement. | ER7, ER14; C p2; U p2 |
+| P05 | **Settle producer payments and maintain financial records:** provide weekly settlements with transparent accounting and tax-reporting audit trails. | Producers receive settlements; the marketplace distributes payments and maintains financial records. Internal staff ownership is unspecified. | Uses transaction, producer-allocation and commission records. A separate payout provider is not prescribed. | ER7, ER8, ER14; C p2 |
+| P06 | **Manage quality incidents and customer traceability:** investigate reported issues, contain confirmed risks where appropriate, communicate with affected customers and resolve incidents. | Customers, producers or administrators can report. The responsible producer supplies information. An authorised representative performs final review. Investigation, suspension and follow-up staff duties remain unresolved. | Uses product, producer and historical order/customer links. May suspend sales; identifies affected customers, records notification outcomes and supports alternative/manual follow-up. The no-risk and further-action paths must remain visible in the later detailed scope. | FR1-FR14, ER9; C p2; U p3 |
+| P07 | **Produce environmental information:** calculate postcode-based food miles to support sustainability reporting. | A marketplace reporting function; human ownership is unspecified. | Uses relevant postcode/location information. The precise calculation inputs and any external distance service are design decisions. | ER10; C p2 |
+| P08 | **Communicate surplus offers:** publicise surplus produce and last-minute discounts to reduce waste. | A marketplace communication function. Who creates or approves offers is not specified; assigning this to producers would be a proposal. | Relates to product availability, pricing and customer discovery. How last-minute offers interact with the preparation lead time needs clarification. | ER11; C p2 |
+| P09 | **Share educational and community content:** make recipes, storage guidance and farm stories available to strengthen community connections. | Producers supply content; the marketplace enables sharing. Moderation responsibility is unspecified. | Shares producer content with the community. Linking content to catalogue products or seasons is a possible design choice. | ER12; C p2 |
+
+### Relationships and enterprise boundaries
+
+- **Purchasing:** P01 supplies product information to P02 and P03. P02 supplies selections to P03. P03 and P04 exchange order/payment information; payment success supports confirmed orders, stock changes and producer notifications.
+- **Financial settlement:** P04 supplies transaction and allocation records to P05. Payment at checkout and weekly settlement have different outcomes and timing, so they remain separate activities.
+- **Quality response:** P06 uses the product/producer information associated with P01 and purchase links retained by P03. Appropriate suspension affects P01's sale availability. Customer communication and authorised review belong to the incident response.
+- **Supporting activities:** P07, P08 and P09 support sustainability, waste reduction and community education. They are not mandatory steps in every purchase. Product links for these activities are analysis relationships, not prescribed interfaces.
+- **External participants:** customers and producers interact with the marketplace. Payment and certification services are external or simulated interactions explicitly named in U pp1-2. A separate notification provider, logistics company or mapping service is not specified by the case.
+- **Cross-cutting requirements:** ER1 defines business context; ER13 applies to producer-facing product management; ER14 applies to financial processing. These are scope or quality constraints, not extra processes.
+
+### UC3 implementation boundary
+
+P06 is the selected area for detailed implementation. The proposed subdivision is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Their handoff, the no-risk closure route and final review responsibilities need agreement; the module team's approval of both functionality boundaries is still pending.
+
+The other processes establish the strategic enterprise context. Their presence in this inventory does not commit the group to implementing all of UC1, UC2 or the whole marketplace for Task 1. Historical order data and simulated notifications remain proposed support for UC3, subject to scope agreement.
+
+The inventory leaves specific staff ownership unresolved where the sources do. Also clarify how last-minute surplus offers interact with the minimum preparation lead time. These gaps can be discussed while the strategic model is developed; they should not be filled with invented departments or rules.
+
 ## Review
 
-The combined stakeholder and requirements draft is ready for group review. Riyad should check the consolidated wording; Isam and Hakim should check coverage against both proposed UC3 functionalities. Record actual corrections and review results before closing S1-01. Tutor agreement on the two detailed functionality boundaries remains pending.
+The combined stakeholder and requirements draft is ready for group review. Riyad should check the consolidated wording; Isam and Hakim should check coverage against both proposed UC3 functionalities. Record actual corrections and review results before closing S1-01.
+
+The S1-02 inventory is also ready for review. Riyad should check coverage, responsibility labels and the consistent strategic level; the group should agree the process boundaries. No peer review or group agreement is recorded yet. Tutor agreement on the two detailed functionality boundaries remains pending.
 
 ## Sources
 
