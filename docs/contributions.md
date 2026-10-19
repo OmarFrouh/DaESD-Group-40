@@ -10,13 +10,14 @@ Each member adds or confirms their own entries. Omar coordinates the shared reco
 | 19 Oct 2026 | Omar | R-01 | Confirmed the group's UC3 choice, roles and working arrangements; coordinated publication of the agreement. | [Agreement](team-agreement.md), [commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/363674af3b7113c1b3074df9265eda328cdcb45b) | Pending |
 | 19 Oct 2026 | Omar | R-02 | Requested and coordinated a simpler repository layout and README. | [Layout update](https://github.com/OmarFrouh/DaESD-Group-40/commit/abd56b56fd1eea2625f39505a7c2d2c8c246f1b7) | Pending |
 | 19 Oct 2026 | Omar | R-03 | Coordinated the shared board, allocation of 14 foundation/Sprint 1 tasks and access for all four members. | [Board](https://github.com/users/OmarFrouh/projects/3/views/1), [completed task](https://github.com/OmarFrouh/DaESD-Group-40/issues/3), [README update](https://github.com/OmarFrouh/DaESD-Group-40/commit/7a7c12f418ada9bbb563e067a21c4be7e36c2def) | Pending |
+| 19 Oct 2026 | Allel (Riyad) | S1-01 | Supplied the UC3 functional requirements, business rules and enterprise requirements draft. The shared version incorporates wording and source-reference corrections. | [Requirements and rules](business-analysis.md#uc3-functional-requirements), [task](https://github.com/OmarFrouh/DaESD-Group-40/issues/5) | Entry recorded from the draft supplied through Omar; member confirmation and peer check pending |
 
 ## First entries and review
 
 | Member | Entry status | Peer review |
 | --- | --- | --- |
 | Omar | Initial setup and coordination entries recorded above | Pending |
-| Allel | Own contribution entry pending | Pending |
+| Allel (Riyad) | Requirements draft recorded above; confirmation pending | Pending |
 | Isam | Own contribution entry pending | Pending |
 | Hakim | Own contribution entry pending | Pending |
 
