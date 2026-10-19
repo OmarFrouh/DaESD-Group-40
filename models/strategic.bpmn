@@ -1,0 +1,928 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Group40_Strategic" targetNamespace="https://github.com/OmarFrouh/DaESD-Group-40/bpmn" name="Bristol Regional Food Network - strategic enterprise model">
+  <bpmn:dataStore id="Catalogue" name="Product catalogue and availability" isUnlimited="true" />
+  <bpmn:dataStore id="Orders" name="Historical customer-product-producer purchases" isUnlimited="true" />
+  <bpmn:dataStore id="Payments" name="Transactions, allocations, commission and settlement audit" isUnlimited="true" />
+  <bpmn:process id="Process_Enterprise" name="Marketplace enterprise activities" isExecutable="false">
+    <bpmn:documentation>Independent triggers are shown in one enterprise participant for strategic responsibility analysis. They are not a prescribed end-to-end customer journey. Repeated data-store symbols reference the same logical records. Generic activities contain the decisions, exceptions and repeated interactions described in their documentation. The payment continuation is the success route, not an implicit success assumption.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_Enterprise">
+      <bpmn:lane id="Lane_Catalogue" name="Catalogue and availability">
+        <bpmn:flowNodeRef>Start_Catalogue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Catalogue</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Purchasing" name="Purchasing and order coordination">
+        <bpmn:flowNodeRef>Start_Browse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Browse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_Checkout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P03_Prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P03_Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Checkout</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Finance" name="Producer settlement and accounting">
+        <bpmn:flowNodeRef>Start_Weekly</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Weekly</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Quality" name="Quality and customer traceability">
+        <bpmn:flowNodeRef>Start_Report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_Admin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Merge_Reports</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Incident</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Community" name="Environment and community">
+        <bpmn:flowNodeRef>Start_Miles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Miles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_Surplus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Surplus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_Content</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Content</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Catalogue" name="Product details or update received">
+      <bpmn:outgoing>F_C1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_Catalogue_Definition" />
+    </bpmn:startEvent>
+    <bpmn:task id="P01" name="P01  Manage catalogue and availability">
+      <bpmn:documentation>ER2, ER3, ER5, ER9, ER13. C pp1-2; U p1. Validate producer details, request corrections, verify certification claims when applicable, handle verification unavailability, publish valid listings and maintain seasonal stock. Validation and service exceptions are contained within this strategic activity.</bpmn:documentation>
+      <bpmn:incoming>F_C1</bpmn:incoming>
+      <bpmn:outgoing>F_C2</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P01">
+        <bpmn:dataOutput id="Data_D_Catalogue_Write" name="Product catalogue and availability" />
+        <bpmn:inputSet id="Inputs_P01" />
+        <bpmn:outputSet id="Outputs_P01">
+          <bpmn:dataOutputRefs>Data_D_Catalogue_Write</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="D_Catalogue_Write">
+        <bpmn:sourceRef>Data_D_Catalogue_Write</bpmn:sourceRef>
+        <bpmn:targetRef>Catalogue_Edit</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Catalogue" name="Catalogue updated">
+      <bpmn:incoming>F_C2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Browse" name="Browse or search requested">
+      <bpmn:outgoing>F_B1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_Browse_Definition" />
+    </bpmn:startEvent>
+    <bpmn:task id="P02" name="P02  Support discovery and selection">
+      <bpmn:documentation>ER4, ER5. C p2; U p2. Present categories, search results and accurate product information. The customer may assemble a selection. Browsing does not imply a purchase; checkout is a separate customer request.</bpmn:documentation>
+      <bpmn:incoming>F_B1</bpmn:incoming>
+      <bpmn:outgoing>F_B2</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P02">
+        <bpmn:dataInput id="Data_D_Discovery_Read" name="Product catalogue and availability" />
+        <bpmn:inputSet id="Inputs_P02">
+          <bpmn:dataInputRefs>Data_D_Discovery_Read</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet id="Outputs_P02" />
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation id="D_Discovery_Read">
+        <bpmn:sourceRef>Catalogue_Read</bpmn:sourceRef>
+        <bpmn:targetRef>Data_D_Discovery_Read</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Browse" name="Information / selection provided">
+      <bpmn:incoming>F_B2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Checkout" name="Checkout requested">
+      <bpmn:outgoing>F_O1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_Checkout_Definition" />
+    </bpmn:startEvent>
+    <bpmn:task id="P03_Prepare" name="P03  Prepare orders and fulfilment arrangements">
+      <bpmn:documentation>ER3, ER6. C p2; U p2. Recheck stock, support amendments, identify producers and delivery/collection responsibilities, and obtain customer review and confirmation before preparing marketplace and producer-specific orders. Minimum 48-hour producer preparation lead time is a constraint, not a wait timer.</bpmn:documentation>
+      <bpmn:incoming>F_O1</bpmn:incoming>
+      <bpmn:outgoing>F_O2</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P03_Prepare">
+        <bpmn:dataInput id="Data_D_Order_Stock_Read" name="Product catalogue and availability" />
+        <bpmn:inputSet id="Inputs_P03_Prepare">
+          <bpmn:dataInputRefs>Data_D_Order_Stock_Read</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet id="Outputs_P03_Prepare" />
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation id="D_Order_Stock_Read">
+        <bpmn:sourceRef>Catalogue_Read</bpmn:sourceRef>
+        <bpmn:targetRef>Data_D_Order_Stock_Read</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:task id="P04" name="P04  Process payment and allocate amounts">
+      <bpmn:documentation>ER7, ER14. C p2; U p2. Use the external or simulated payment service, calculate producer allocations and 5% network commission, and retain transaction records. Includes declined-payment retry opportunities and service-unavailability handling. The outgoing sequence represents successful payment only; unresolved payment does not advance to confirmation. This strategic model does not prescribe retry limits or cancellation policies.</bpmn:documentation>
+      <bpmn:incoming>F_O2</bpmn:incoming>
+      <bpmn:outgoing>F_O3</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P04">
+        <bpmn:dataOutput id="Data_D_Payment_Write" name="Transactions, allocations and commission" />
+        <bpmn:inputSet id="Inputs_P04" />
+        <bpmn:outputSet id="Outputs_P04">
+          <bpmn:dataOutputRefs>Data_D_Payment_Write</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="D_Payment_Write">
+        <bpmn:sourceRef>Data_D_Payment_Write</bpmn:sourceRef>
+        <bpmn:targetRef>Payments_Record</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="P03_Confirm" name="P03  Confirm orders, update stock and inform producers">
+      <bpmn:documentation>ER3, ER6, ER9. C p2; U p2. Following successful payment, confirm orders, reduce available stock and inform the responsible producers in time for the minimum 48-hour preparation lead time. Preserve customer-product-producer order links for future traceability. Order confirmation is not evidence of delivery completion.</bpmn:documentation>
+      <bpmn:incoming>F_O3</bpmn:incoming>
+      <bpmn:outgoing>F_O4</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P03_Confirm">
+        <bpmn:dataOutput id="Data_D_Orders_Write" name="Historical purchases: customers, products, producers" />
+        <bpmn:dataOutput id="Data_D_Stock_Update" name="Product catalogue and availability" />
+        <bpmn:inputSet id="Inputs_P03_Confirm" />
+        <bpmn:outputSet id="Outputs_P03_Confirm">
+          <bpmn:dataOutputRefs>Data_D_Orders_Write</bpmn:dataOutputRefs>
+          <bpmn:dataOutputRefs>Data_D_Stock_Update</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="D_Orders_Write">
+        <bpmn:sourceRef>Data_D_Orders_Write</bpmn:sourceRef>
+        <bpmn:targetRef>Orders_Write</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="D_Stock_Update">
+        <bpmn:sourceRef>Data_D_Stock_Update</bpmn:sourceRef>
+        <bpmn:targetRef>Catalogue_Read</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Checkout" name="Order confirmed">
+      <bpmn:incoming>F_O4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Weekly" name="Weekly settlement due">
+      <bpmn:documentation>C p2: producers receive weekly settlements. Timer duration P7D represents weekly cadence, not a prescribed weekday or payout cut-off.</bpmn:documentation>
+      <bpmn:outgoing>F_S1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Start_Weekly_Definition">
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P7D</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="P05" name="P05  Settle producers and maintain financial records">
+      <bpmn:documentation>ER7, ER8, ER14. C p2. Settle producer amounts weekly using transaction and allocation records, retain transparent accounting and tax-reporting audit trails, and handle outstanding settlement work within this activity. A separate payout provider or exact cut-off is not specified.</bpmn:documentation>
+      <bpmn:incoming>F_S1</bpmn:incoming>
+      <bpmn:outgoing>F_S2</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P05">
+        <bpmn:dataInput id="Data_D_Settlement_Read" name="Transactions, allocations and commission" />
+        <bpmn:dataOutput id="Data_D_Settlement_Write" name="Transactions, allocations and commission" />
+        <bpmn:inputSet id="Inputs_P05">
+          <bpmn:dataInputRefs>Data_D_Settlement_Read</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet id="Outputs_P05">
+          <bpmn:dataOutputRefs>Data_D_Settlement_Write</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation id="D_Settlement_Read">
+        <bpmn:sourceRef>Payments_Record</bpmn:sourceRef>
+        <bpmn:targetRef>Data_D_Settlement_Read</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="D_Settlement_Write">
+        <bpmn:sourceRef>Data_D_Settlement_Write</bpmn:sourceRef>
+        <bpmn:targetRef>Payments_Record</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Weekly" name="Settlements and audit recorded">
+      <bpmn:incoming>F_S2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Report" name="Customer / producer report received">
+      <bpmn:outgoing>F_Q1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_Report_Definition" />
+    </bpmn:startEvent>
+    <bpmn:startEvent id="Start_Admin" name="Administrator reports an issue">
+      <bpmn:outgoing>F_Q2</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Merge_Reports" gatewayDirection="Converging">
+      <bpmn:documentation>Alternative report origins. Each report follows one incoming route; this merge does not synchronise multiple reporters.</bpmn:documentation>
+      <bpmn:incoming>F_Q1</bpmn:incoming>
+      <bpmn:incoming>F_Q2</bpmn:incoming>
+      <bpmn:outgoing>F_Q3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P06" name="P06  Manage quality incidents and customer traceability">
+      <bpmn:documentation>FR1-FR14, ER9. C p2; U p3. Record and identify the incident/product, retrieve producer and historical order links, request producer evidence and investigate. Support no-genuine-risk closure or escalation where customers may be affected. If confirmed, suspend sales where appropriate; identify affected customers, record each notification result and arrange alternative/manual follow-up for failures. After required actions an authorised representative reviews and closes or requests further action. Do not infer early no-risk closure authority or assign investigation/suspension/follow-up to the administrator. These remain clarification questions. Operational A/B are proposed decompositions pending module-team agreement.</bpmn:documentation>
+      <bpmn:incoming>F_Q3</bpmn:incoming>
+      <bpmn:outgoing>F_Q4</bpmn:outgoing>
+      <bpmn:ioSpecification id="IO_P06">
+        <bpmn:dataInput id="Data_D_Traceability_Read" name="Historical purchases: customers, products, producers" />
+        <bpmn:dataOutput id="Data_D_Restriction_Write" name="Product catalogue and availability" />
+        <bpmn:inputSet id="Inputs_P06">
+          <bpmn:dataInputRefs>Data_D_Traceability_Read</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet id="Outputs_P06">
+          <bpmn:dataOutputRefs>Data_D_Restriction_Write</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation id="D_Traceability_Read">
+        <bpmn:sourceRef>Orders_Read</bpmn:sourceRef>
+        <bpmn:targetRef>Data_D_Traceability_Read</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="D_Restriction_Write">
+        <bpmn:sourceRef>Data_D_Restriction_Write</bpmn:sourceRef>
+        <bpmn:targetRef>Catalogue_Restriction</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Incident" name="Incident resolved">
+      <bpmn:incoming>F_Q4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Miles" name="Food-mile information required">
+      <bpmn:documentation>Logical modelling trigger for the environmental function; the case does not specify a schedule or requesting role.</bpmn:documentation>
+      <bpmn:outgoing>F_P07a</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="Start_Miles_Definition">
+        <bpmn:condition xsi:type="bpmn:tFormalExpression">Food-mile information required</bpmn:condition>
+      </bpmn:conditionalEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="P07" name="P07  Calculate postcode-based food miles">
+      <bpmn:documentation>ER10. C p2. Produce environmental information using postcode-based distances. Exact origin/destination choices, request timing and any distance provider are design decisions, not additional source requirements.</bpmn:documentation>
+      <bpmn:incoming>F_P07a</bpmn:incoming>
+      <bpmn:outgoing>F_P07b</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Miles" name="Food-mile information available">
+      <bpmn:incoming>F_P07b</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Surplus" name="Surplus offer available">
+      <bpmn:documentation>Logical trigger for communicating a surplus opportunity. The source does not assign offer creation/approval or reconcile last-minute offers with the preparation lead-time constraint.</bpmn:documentation>
+      <bpmn:outgoing>F_P08a</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="Start_Surplus_Definition">
+        <bpmn:condition xsi:type="bpmn:tFormalExpression">Surplus offer available</bpmn:condition>
+      </bpmn:conditionalEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="P08" name="P08  Communicate surplus offers and discounts">
+      <bpmn:documentation>ER11. C p2. Publicise surplus produce and last-minute discounts. Offer authorship and approval are unassigned. Relationship to catalogue pricing/availability is an analysis relationship; the detailed interface and lead-time policy require agreement.</bpmn:documentation>
+      <bpmn:incoming>F_P08a</bpmn:incoming>
+      <bpmn:outgoing>F_P08b</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Surplus" name="Surplus offer communicated">
+      <bpmn:incoming>F_P08b</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Content" name="Producer content received">
+      <bpmn:outgoing>F_P09a</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_Content_Definition" />
+    </bpmn:startEvent>
+    <bpmn:task id="P09" name="P09  Share educational and community content">
+      <bpmn:documentation>ER12. C p2. Enable producer recipes, storage guidance and farm stories to be shared with the community. Moderation policy and technical publication interfaces are not specified.</bpmn:documentation>
+      <bpmn:incoming>F_P09a</bpmn:incoming>
+      <bpmn:outgoing>F_P09b</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Content" name="Community content available">
+      <bpmn:incoming>F_P09b</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_C1" sourceRef="Start_Catalogue" targetRef="P01" />
+    <bpmn:sequenceFlow id="F_C2" sourceRef="P01" targetRef="End_Catalogue" />
+    <bpmn:sequenceFlow id="F_B1" sourceRef="Start_Browse" targetRef="P02" />
+    <bpmn:sequenceFlow id="F_B2" sourceRef="P02" targetRef="End_Browse" />
+    <bpmn:sequenceFlow id="F_O1" sourceRef="Start_Checkout" targetRef="P03_Prepare" />
+    <bpmn:sequenceFlow id="F_O2" sourceRef="P03_Prepare" targetRef="P04" />
+    <bpmn:sequenceFlow id="F_O3" sourceRef="P04" targetRef="P03_Confirm" />
+    <bpmn:sequenceFlow id="F_O4" sourceRef="P03_Confirm" targetRef="End_Checkout" />
+    <bpmn:sequenceFlow id="F_S1" sourceRef="Start_Weekly" targetRef="P05" />
+    <bpmn:sequenceFlow id="F_S2" sourceRef="P05" targetRef="End_Weekly" />
+    <bpmn:sequenceFlow id="F_Q1" sourceRef="Start_Report" targetRef="Merge_Reports" />
+    <bpmn:sequenceFlow id="F_Q2" sourceRef="Start_Admin" targetRef="Merge_Reports" />
+    <bpmn:sequenceFlow id="F_Q3" sourceRef="Merge_Reports" targetRef="P06" />
+    <bpmn:sequenceFlow id="F_Q4" sourceRef="P06" targetRef="End_Incident" />
+    <bpmn:sequenceFlow id="F_P07a" sourceRef="Start_Miles" targetRef="P07" />
+    <bpmn:sequenceFlow id="F_P07b" sourceRef="P07" targetRef="End_Miles" />
+    <bpmn:sequenceFlow id="F_P08a" sourceRef="Start_Surplus" targetRef="P08" />
+    <bpmn:sequenceFlow id="F_P08b" sourceRef="P08" targetRef="End_Surplus" />
+    <bpmn:sequenceFlow id="F_P09a" sourceRef="Start_Content" targetRef="P09" />
+    <bpmn:sequenceFlow id="F_P09b" sourceRef="P09" targetRef="End_Content" />
+    <bpmn:dataStoreReference id="Catalogue_Edit" dataStoreRef="Catalogue" name="Product catalogue and availability" />
+    <bpmn:dataStoreReference id="Catalogue_Read" dataStoreRef="Catalogue" name="Product catalogue and availability" />
+    <bpmn:dataStoreReference id="Orders_Write" dataStoreRef="Orders" name="Historical purchases: customers, products, producers" />
+    <bpmn:dataStoreReference id="Payments_Record" dataStoreRef="Payments" name="Transactions, allocations and commission" />
+    <bpmn:dataStoreReference id="Orders_Read" dataStoreRef="Orders" name="Historical purchases: customers, products, producers" />
+    <bpmn:dataStoreReference id="Catalogue_Restriction" dataStoreRef="Catalogue" name="Product catalogue and availability" />
+    <bpmn:textAnnotation id="Note_Catalogue">
+      <bpmn:text>Product, producer, price, stock, seasonal availability, origin, harvest date, allergens and best-before. Verify certification only when claimed.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Note_Order">
+      <bpmn:text>Orders retain supplier-specific delivery / collection commitments. Producers need at least 48 hours to prepare. Only successful payment continues; declined-payment retries and service failures remain inside P04.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Note_Finance">
+      <bpmn:text>5% network commission is calculated in P04. Weekly settlement is separate from checkout. Both preserve financial audit records.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Note_Quality">
+      <bpmn:text>UC3 is the selected implementation area. P06 includes no-risk closure, appropriate suspension, notification outcomes and failed-contact follow-up. Authorised final review may require more action; staff duties and early closure authority remain open.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Note_Community">
+      <bpmn:text>These activities have separate triggers. They are not compulsory steps in a purchase. Event timing, surplus-offer authority and detailed distance inputs are not prescribed by the case study.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Note_Scope">
+      <bpmn:text>GROUP 40 | STRATEGIC ENTERPRISE MODEL
+Bristol Regional Food Network serves producers and customer groups within 20 miles of Bristol. Functional lanes group marketplace activities; staff responsibilities are recorded in the business analysis. All three customer segments share the Customers participant.
+C: Case Study v2, pp1-2. U: Task 1 Use Cases, pp1-3. Process IDs match the agreed business analysis. Generic activities hide operational detail. The model is descriptive, not an executable Camunda process.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_Note_Catalogue" sourceRef="P01" targetRef="Note_Catalogue" associationDirection="None" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration_Enterprise" name="Bristol Regional Food Network">
+    <bpmn:participant id="Producers" name="Local food producers" />
+    <bpmn:participant id="Marketplace" name="Bristol Regional Food Network marketplace" processRef="Process_Enterprise" />
+    <bpmn:participant id="Customers" name="Customers" />
+    <bpmn:participant id="Payment" name="Payment service" />
+    <bpmn:participant id="Certification" name="Certification service" />
+    <bpmn:messageFlow id="M_Product" name="Product details / changes" sourceRef="Producers" targetRef="Start_Catalogue" />
+    <bpmn:messageFlow id="M_Listing_Result" name="Validation / publication outcome" sourceRef="P01" targetRef="Producers" />
+    <bpmn:messageFlow id="M_Cert_Request" name="Certification check, if claimed" sourceRef="P01" targetRef="Certification" />
+    <bpmn:messageFlow id="M_Cert_Result" name="Verification result / unavailable" sourceRef="Certification" targetRef="P01" />
+    <bpmn:messageFlow id="M_Browse" name="Browse / search request" sourceRef="Customers" targetRef="Start_Browse" />
+    <bpmn:messageFlow id="M_Information" name="Product information / selection" sourceRef="P02" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Checkout" name="Selection / checkout request" sourceRef="Customers" targetRef="Start_Checkout" />
+    <bpmn:messageFlow id="M_Order_Dialogue" name="Order details for review" sourceRef="P03_Prepare" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Customer_Confirmation" name="Review / confirmation / amendment" sourceRef="Customers" targetRef="P03_Prepare" />
+    <bpmn:messageFlow id="M_Pay_Request" name="Payment request" sourceRef="P04" targetRef="Payment" />
+    <bpmn:messageFlow id="M_Pay_Result" name="Success / decline / unavailable" sourceRef="Payment" targetRef="P04" />
+    <bpmn:messageFlow id="M_Order_Confirmation" name="Order confirmation" sourceRef="P03_Confirm" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Producer_Order" name="Producer orders and preparation details" sourceRef="P03_Confirm" targetRef="Producers" />
+    <bpmn:messageFlow id="M_Settlement" name="Weekly settlement / statement" sourceRef="P05" targetRef="Producers" />
+    <bpmn:messageFlow id="M_Producer_Report" name="Potential issue report" sourceRef="Producers" targetRef="Start_Report" />
+    <bpmn:messageFlow id="M_Customer_Report" name="Potential issue report" sourceRef="Customers" targetRef="Start_Report" />
+    <bpmn:messageFlow id="M_Investigation_Request" name="Request producer information" sourceRef="P06" targetRef="Producers" />
+    <bpmn:messageFlow id="M_Producer_Evidence" name="Producer information / evidence" sourceRef="Producers" targetRef="P06" />
+    <bpmn:messageFlow id="M_Quality_Notice" name="Affected-customer incident notifications" sourceRef="P06" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Surplus" name="Surplus announcements / discounts" sourceRef="P08" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Content_In" name="Recipes / guidance / farm stories" sourceRef="Producers" targetRef="Start_Content" />
+    <bpmn:messageFlow id="M_Content_Out" name="Recipes / guidance / farm stories" sourceRef="P09" targetRef="Customers" />
+    <bpmn:messageFlow id="M_Payment_Details" name="Payment details / retry request" sourceRef="Customers" targetRef="P04" />
+    <bpmn:messageFlow id="M_Payment_Outcome" name="Payment outcome / retry opportunity" sourceRef="P04" targetRef="Customers" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_Strategic" name="Strategic enterprise model">
+    <bpmndi:BPMNPlane id="Plane_Strategic" bpmnElement="Collaboration_Enterprise">
+      <bpmndi:BPMNShape id="Shape_Marketplace" bpmnElement="Marketplace" isHorizontal="true">
+        <dc:Bounds x="180" y="150" width="1600" height="1910" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Catalogue" bpmnElement="Lane_Catalogue" isHorizontal="true">
+        <dc:Bounds x="210" y="150" width="1570" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Purchasing" bpmnElement="Lane_Purchasing" isHorizontal="true">
+        <dc:Bounds x="210" y="410" width="1570" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Finance" bpmnElement="Lane_Finance" isHorizontal="true">
+        <dc:Bounds x="210" y="1010" width="1570" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Quality" bpmnElement="Lane_Quality" isHorizontal="true">
+        <dc:Bounds x="210" y="1270" width="1570" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Community" bpmnElement="Lane_Community" isHorizontal="true">
+        <dc:Bounds x="210" y="1590" width="1570" height="470" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Producers" bpmnElement="Producers" isHorizontal="false">
+        <dc:Bounds x="20" y="150" width="100" height="1910" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Customers" bpmnElement="Customers" isHorizontal="false">
+        <dc:Bounds x="2100" y="150" width="100" height="1910" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Certification" bpmnElement="Certification" isHorizontal="true">
+        <dc:Bounds x="1830" y="200" width="220" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Payment" bpmnElement="Payment" isHorizontal="true">
+        <dc:Bounds x="1830" y="690" width="220" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Catalogue" bpmnElement="Start_Catalogue">
+        <dc:Bounds x="350" y="258" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="298" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P01" bpmnElement="P01">
+        <dc:Bounds x="510" y="230" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Catalogue" bpmnElement="End_Catalogue">
+        <dc:Bounds x="830" y="258" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="298" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Catalogue_Edit" bpmnElement="Catalogue_Edit">
+        <dc:Bounds x="1030" y="250" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="975" y="302" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Catalogue" bpmnElement="Note_Catalogue">
+        <dc:Bounds x="1230" y="220" width="440" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Browse" bpmnElement="Start_Browse">
+        <dc:Bounds x="350" y="488" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="528" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P02" bpmnElement="P02">
+        <dc:Bounds x="510" y="460" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Browse" bpmnElement="End_Browse">
+        <dc:Bounds x="830" y="488" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="528" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Catalogue_Read" bpmnElement="Catalogue_Read">
+        <dc:Bounds x="1030" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="975" y="527" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Checkout" bpmnElement="Start_Checkout">
+        <dc:Bounds x="350" y="698" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="738" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P03_Prepare" bpmnElement="P03_Prepare">
+        <dc:Bounds x="510" y="670" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P04" bpmnElement="P04">
+        <dc:Bounds x="835" y="670" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P03_Confirm" bpmnElement="P03_Confirm">
+        <dc:Bounds x="1245" y="670" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Checkout" bpmnElement="End_Checkout">
+        <dc:Bounds x="1580" y="698" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1536" y="738" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Orders_Write" bpmnElement="Orders_Write">
+        <dc:Bounds x="1630" y="1060" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1575" y="1112" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Order" bpmnElement="Note_Order">
+        <dc:Bounds x="1230" y="460" width="440" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Weekly" bpmnElement="Start_Weekly">
+        <dc:Bounds x="350" y="1108" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="1148" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P05" bpmnElement="P05">
+        <dc:Bounds x="510" y="1080" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Weekly" bpmnElement="End_Weekly">
+        <dc:Bounds x="830" y="1108" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="1148" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Payments_Record" bpmnElement="Payments_Record">
+        <dc:Bounds x="1095" y="1085" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="1137" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Finance" bpmnElement="Note_Finance">
+        <dc:Bounds x="1290" y="1175" width="385" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Report" bpmnElement="Start_Report">
+        <dc:Bounds x="350" y="1358" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="1398" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Admin" bpmnElement="Start_Admin">
+        <dc:Bounds x="350" y="1468" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="1508" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Merge_Reports" bpmnElement="Merge_Reports" isMarkerVisible="true">
+        <dc:Bounds x="535" y="1351" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P06" bpmnElement="P06">
+        <dc:Bounds x="685" y="1330" width="250" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Incident" bpmnElement="End_Incident">
+        <dc:Bounds x="1020" y="1362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="976" y="1402" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Orders_Read" bpmnElement="Orders_Read">
+        <dc:Bounds x="1150" y="1330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1095" y="1382" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Catalogue_Restriction" bpmnElement="Catalogue_Restriction">
+        <dc:Bounds x="1150" y="1490" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1095" y="1542" width="160" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Quality" bpmnElement="Note_Quality">
+        <dc:Bounds x="1340" y="1325" width="370" height="125" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Miles" bpmnElement="Start_Miles">
+        <dc:Bounds x="350" y="1668" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="1708" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P07" bpmnElement="P07">
+        <dc:Bounds x="510" y="1640" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Miles" bpmnElement="End_Miles">
+        <dc:Bounds x="830" y="1668" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="1708" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Surplus" bpmnElement="Start_Surplus">
+        <dc:Bounds x="350" y="1818" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="1858" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P08" bpmnElement="P08">
+        <dc:Bounds x="510" y="1790" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Surplus" bpmnElement="End_Surplus">
+        <dc:Bounds x="830" y="1818" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="1858" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Content" bpmnElement="Start_Content">
+        <dc:Bounds x="350" y="1968" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="306" y="2008" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P09" bpmnElement="P09">
+        <dc:Bounds x="510" y="1940" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Content" bpmnElement="End_Content">
+        <dc:Bounds x="830" y="1968" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="2008" width="124" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Community" bpmnElement="Note_Community">
+        <dc:Bounds x="1220" y="1625" width="460" height="95" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note_Scope" bpmnElement="Note_Scope">
+        <dc:Bounds x="180" y="2095" width="1900" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_C1" bpmnElement="F_C1">
+        <di:waypoint x="386" y="276" />
+        <di:waypoint x="510" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_C2" bpmnElement="F_C2">
+        <di:waypoint x="720" y="276" />
+        <di:waypoint x="830" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_B1" bpmnElement="F_B1">
+        <di:waypoint x="386" y="506" />
+        <di:waypoint x="510" y="506" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_B2" bpmnElement="F_B2">
+        <di:waypoint x="720" y="506" />
+        <di:waypoint x="830" y="506" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_O1" bpmnElement="F_O1">
+        <di:waypoint x="386" y="716" />
+        <di:waypoint x="510" y="716" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_O2" bpmnElement="F_O2">
+        <di:waypoint x="720" y="716" />
+        <di:waypoint x="835" y="716" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_O3" bpmnElement="F_O3">
+        <di:waypoint x="1045" y="716" />
+        <di:waypoint x="1245" y="716" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_O4" bpmnElement="F_O4">
+        <di:waypoint x="1455" y="716" />
+        <di:waypoint x="1580" y="716" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S1" bpmnElement="F_S1">
+        <di:waypoint x="386" y="1126" />
+        <di:waypoint x="510" y="1126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S2" bpmnElement="F_S2">
+        <di:waypoint x="720" y="1126" />
+        <di:waypoint x="830" y="1126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Q1" bpmnElement="F_Q1">
+        <di:waypoint x="386" y="1376" />
+        <di:waypoint x="535" y="1376" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Q2" bpmnElement="F_Q2">
+        <di:waypoint x="386" y="1486" />
+        <di:waypoint x="560" y="1486" />
+        <di:waypoint x="560" y="1401" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Q3" bpmnElement="F_Q3">
+        <di:waypoint x="585" y="1376" />
+        <di:waypoint x="685" y="1376" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Q4" bpmnElement="F_Q4">
+        <di:waypoint x="935" y="1380" />
+        <di:waypoint x="1020" y="1380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P07a" bpmnElement="F_P07a">
+        <di:waypoint x="386" y="1686" />
+        <di:waypoint x="510" y="1686" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P07b" bpmnElement="F_P07b">
+        <di:waypoint x="720" y="1686" />
+        <di:waypoint x="830" y="1686" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P08a" bpmnElement="F_P08a">
+        <di:waypoint x="386" y="1836" />
+        <di:waypoint x="510" y="1836" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P08b" bpmnElement="F_P08b">
+        <di:waypoint x="720" y="1836" />
+        <di:waypoint x="830" y="1836" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P09a" bpmnElement="F_P09a">
+        <di:waypoint x="386" y="1986" />
+        <di:waypoint x="510" y="1986" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P09b" bpmnElement="F_P09b">
+        <di:waypoint x="720" y="1986" />
+        <di:waypoint x="830" y="1986" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Product" bpmnElement="M_Product">
+        <di:waypoint x="120" y="276" />
+        <di:waypoint x="350" y="276" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="250" y="225" width="230" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Listing_Result" bpmnElement="M_Listing_Result">
+        <di:waypoint x="560" y="320" />
+        <di:waypoint x="560" y="373" />
+        <di:waypoint x="120" y="373" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="225" y="340" width="225" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Cert_Request" bpmnElement="M_Cert_Request">
+        <di:waypoint x="635" y="230" />
+        <di:waypoint x="635" y="180" />
+        <di:waypoint x="1788" y="180" />
+        <di:waypoint x="1788" y="220" />
+        <di:waypoint x="1830" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1370" y="155" width="240" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Cert_Result" bpmnElement="M_Cert_Result">
+        <di:waypoint x="1940" y="280" />
+        <di:waypoint x="1940" y="355" />
+        <di:waypoint x="680" y="355" />
+        <di:waypoint x="680" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1365" y="324" width="260" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Browse" bpmnElement="M_Browse">
+        <di:waypoint x="2100" y="430" />
+        <di:waypoint x="368" y="430" />
+        <di:waypoint x="368" y="488" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430" y="410" width="200" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Information" bpmnElement="M_Information">
+        <di:waypoint x="615" y="550" />
+        <di:waypoint x="615" y="580" />
+        <di:waypoint x="2100" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1410" y="552" width="250" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Checkout" bpmnElement="M_Checkout">
+        <di:waypoint x="2100" y="625" />
+        <di:waypoint x="368" y="625" />
+        <di:waypoint x="368" y="698" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1400" y="601" width="260" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Order_Dialogue" bpmnElement="M_Order_Dialogue">
+        <di:waypoint x="660" y="670" />
+        <di:waypoint x="660" y="648" />
+        <di:waypoint x="1745" y="648" />
+        <di:waypoint x="1745" y="657" />
+        <di:waypoint x="2100" y="657" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1435" y="628" width="200" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Customer_Confirmation" bpmnElement="M_Customer_Confirmation">
+        <di:waypoint x="2100" y="824" />
+        <di:waypoint x="580" y="824" />
+        <di:waypoint x="580" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1320" y="802" width="290" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Pay_Request" bpmnElement="M_Pay_Request">
+        <di:waypoint x="1045" y="695" />
+        <di:waypoint x="1150" y="695" />
+        <di:waypoint x="1150" y="655" />
+        <di:waypoint x="1805" y="655" />
+        <di:waypoint x="1805" y="710" />
+        <di:waypoint x="1830" y="710" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1590" y="633" width="150" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Pay_Result" bpmnElement="M_Pay_Result">
+        <di:waypoint x="1940" y="770" />
+        <di:waypoint x="1940" y="795" />
+        <di:waypoint x="970" y="795" />
+        <di:waypoint x="970" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1395" y="768" width="260" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Order_Confirmation" bpmnElement="M_Order_Confirmation">
+        <di:waypoint x="1455" y="690" />
+        <di:waypoint x="1720" y="690" />
+        <di:waypoint x="1720" y="605" />
+        <di:waypoint x="2070" y="605" />
+        <di:waypoint x="2070" y="685" />
+        <di:waypoint x="2100" y="685" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1790" y="580" width="180" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Producer_Order" bpmnElement="M_Producer_Order">
+        <di:waypoint x="1285" y="760" />
+        <di:waypoint x="1285" y="782" />
+        <di:waypoint x="120" y="782" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="758" width="305" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Settlement" bpmnElement="M_Settlement">
+        <di:waypoint x="560" y="1170" />
+        <di:waypoint x="560" y="1220" />
+        <di:waypoint x="120" y="1220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="1188" width="245" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Producer_Report" bpmnElement="M_Producer_Report">
+        <di:waypoint x="120" y="1376" />
+        <di:waypoint x="350" y="1376" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="1345" width="130" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Customer_Report" bpmnElement="M_Customer_Report">
+        <di:waypoint x="2100" y="1295" />
+        <di:waypoint x="368" y="1295" />
+        <di:waypoint x="368" y="1358" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430" y="1275" width="190" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Investigation_Request" bpmnElement="M_Investigation_Request">
+        <di:waypoint x="735" y="1330" />
+        <di:waypoint x="735" y="1318" />
+        <di:waypoint x="160" y="1318" />
+        <di:waypoint x="160" y="1300" />
+        <di:waypoint x="120" y="1300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="180" y="1298" width="245" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Producer_Evidence" bpmnElement="M_Producer_Evidence">
+        <di:waypoint x="120" y="1565" />
+        <di:waypoint x="815" y="1565" />
+        <di:waypoint x="815" y="1430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="460" y="1540" width="290" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Quality_Notice" bpmnElement="M_Quality_Notice">
+        <di:waypoint x="935" y="1410" />
+        <di:waypoint x="985" y="1410" />
+        <di:waypoint x="985" y="1465" />
+        <di:waypoint x="2100" y="1465" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1680" y="1438" width="285" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Surplus" bpmnElement="M_Surplus">
+        <di:waypoint x="615" y="1880" />
+        <di:waypoint x="615" y="1910" />
+        <di:waypoint x="2100" y="1910" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1580" y="1883" width="300" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Content_In" bpmnElement="M_Content_In">
+        <di:waypoint x="120" y="1986" />
+        <di:waypoint x="350" y="1986" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="250" y="1928" width="230" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Content_Out" bpmnElement="M_Content_Out">
+        <di:waypoint x="615" y="2030" />
+        <di:waypoint x="615" y="2040" />
+        <di:waypoint x="2100" y="2040" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1580" y="2015" width="300" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Payment_Details" bpmnElement="M_Payment_Details">
+        <di:waypoint x="2100" y="910" />
+        <di:waypoint x="855" y="910" />
+        <di:waypoint x="855" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1360" y="884" width="260" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M_Payment_Outcome" bpmnElement="M_Payment_Outcome">
+        <di:waypoint x="1020" y="760" />
+        <di:waypoint x="1020" y="950" />
+        <di:waypoint x="2100" y="950" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1340" y="924" width="290" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A_Note_Catalogue" bpmnElement="A_Note_Catalogue">
+        <di:waypoint x="690" y="230" />
+        <di:waypoint x="690" y="210" />
+        <di:waypoint x="1230" y="210" />
+        <di:waypoint x="1230" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Catalogue_Write" bpmnElement="D_Catalogue_Write">
+        <di:waypoint x="720" y="250" />
+        <di:waypoint x="940" y="250" />
+        <di:waypoint x="940" y="275" />
+        <di:waypoint x="1030" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Discovery_Read" bpmnElement="D_Discovery_Read">
+        <di:waypoint x="1030" y="500" />
+        <di:waypoint x="940" y="500" />
+        <di:waypoint x="940" y="440" />
+        <di:waypoint x="615" y="440" />
+        <di:waypoint x="615" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Orders_Write" bpmnElement="D_Orders_Write">
+        <di:waypoint x="1415" y="760" />
+        <di:waypoint x="1415" y="1040" />
+        <di:waypoint x="1655" y="1040" />
+        <di:waypoint x="1655" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Stock_Update" bpmnElement="D_Stock_Update">
+        <di:waypoint x="1400" y="670" />
+        <di:waypoint x="1400" y="590" />
+        <di:waypoint x="1160" y="590" />
+        <di:waypoint x="1160" y="500" />
+        <di:waypoint x="1080" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Payment_Write" bpmnElement="D_Payment_Write">
+        <di:waypoint x="940" y="760" />
+        <di:waypoint x="940" y="1030" />
+        <di:waypoint x="1120" y="1030" />
+        <di:waypoint x="1120" y="1085" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Settlement_Read" bpmnElement="D_Settlement_Read">
+        <di:waypoint x="1095" y="1110" />
+        <di:waypoint x="980" y="1110" />
+        <di:waypoint x="980" y="1200" />
+        <di:waypoint x="645" y="1200" />
+        <di:waypoint x="645" y="1170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Settlement_Write" bpmnElement="D_Settlement_Write">
+        <di:waypoint x="700" y="1170" />
+        <di:waypoint x="700" y="1245" />
+        <di:waypoint x="1190" y="1245" />
+        <di:waypoint x="1190" y="1110" />
+        <di:waypoint x="1145" y="1110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Traceability_Read" bpmnElement="D_Traceability_Read">
+        <di:waypoint x="1150" y="1355" />
+        <di:waypoint x="1100" y="1355" />
+        <di:waypoint x="1100" y="1320" />
+        <di:waypoint x="900" y="1320" />
+        <di:waypoint x="900" y="1330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Restriction_Write" bpmnElement="D_Restriction_Write">
+        <di:waypoint x="900" y="1430" />
+        <di:waypoint x="900" y="1515" />
+        <di:waypoint x="1150" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_D_Order_Stock_Read" bpmnElement="D_Order_Stock_Read">
+        <di:waypoint x="1030" y="510" />
+        <di:waypoint x="995" y="510" />
+        <di:waypoint x="995" y="595" />
+        <di:waypoint x="465" y="595" />
+        <di:waypoint x="465" y="695" />
+        <di:waypoint x="510" y="695" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
