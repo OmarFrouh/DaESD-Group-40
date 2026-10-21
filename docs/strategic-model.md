@@ -9,7 +9,7 @@ Group 40 | S1-03 | Owner: Omar | Reviewer: Riyad (Allel)
 - [Editable BPMN](../models/strategic.bpmn): download the file and import it into the group's Camunda Web Modeler project, or open it in a BPMN desktop modeler.
 - [Diagram preview](../models/strategic.svg): open in a browser and zoom to read each lane.
 
-The BPMN file contains the diagram layout and activity documentation. The SVG is exported from that file. The model describes the enterprise at a strategic level and is deliberately non-executable. Operational A and B will contain the executable UC3 detail.
+The BPMN is the editable model; the SVG is its readable copy. This strategic model describes the enterprise and is non-executable. Operational A and B will contain the executable UC3 detail.
 
 ## How to read it
 
@@ -49,19 +49,15 @@ P04's continuation represents successful payment. Declined-payment retry opportu
 
 The environmental-information and surplus-offer conditions are modelling choices for independent business triggers. Their precise timing, responsibility and inputs remain to be agreed. The case does not prescribe an environmental-report recipient. Also clarify how last-minute surplus offers fit the preparation lead time. No additional notification, logistics or mapping provider is assumed.
 
-## Checks completed
+## Model check
 
-- Official BPMN 2.0 schema validation passed for the source and a parsed/saved copy.
-- BPMN lint's recommended rules passed with no errors or warnings.
-- The file imported into a BPMN viewer with zero warnings and rendered with its saved layout.
-- All P01-P09 activities have source notes. Every flow node belongs to one lane; sequence flows stay within the enterprise; messages cross participant boundaries; each start has a route to an end.
-- The rendered catalogue, purchasing, settlement, quality and community sections were inspected, and the SVG was exported from the same BPMN file.
+The diagram covers P01-P09 and the agreed enterprise boundaries. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start leads to a business outcome.
 
-These checks establish file structure and rendering. They do not establish tutor approval, a completed group review or executable workflow behaviour.
+The file opens with its saved layout. The diagram and readable copy have been checked for legibility. Group walkthrough, peer review and tutor agreement remain pending.
 
 ## Sources
 
 - *Case Study - v2*, Bristol Regional Food Network - Digital Marketplace, pp1-2.
 - *Task 1 - Use Cases*, pp1-3; selected UC3 on p3.
 - *Task 1 assessment brief*, pp3-4 and Sprint 1 marking criteria.
-- [OMG BPMN 2.0.2 specification and schemas](https://www.omg.org/spec/BPMN/2.0.2/About-BPMN) and [bpmn-js](https://bpmn.io/toolkit/bpmn-js/) for file validation and rendering.
+- [BPMN 2.0.2 specification](https://www.omg.org/spec/BPMN/2.0.2/About-BPMN) for notation.
