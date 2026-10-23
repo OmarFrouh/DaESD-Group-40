@@ -8,10 +8,12 @@ Distributed and Enterprise Software Development, UWE, 2026-27.
 
 | Member | Responsibility |
 | --- | --- |
-| Omar | Strategic BPMN, SD and project coordination |
+| Omar | SD, project coordination and publication of the shared strategic BPMN |
 | Allel | SR and shared technical setup |
 | Isam | Operational BPMN A: investigation and product containment |
 | Hakim | Operational BPMN B: customer communication and resolution |
+
+The strategic BPMN was developed jointly by all four members. Omar handled editing and publication as organiser. The [section responsibilities](docs/strategic-model.md#development-responsibilities) record each member's contribution.
 
 ## Sprint 1
 

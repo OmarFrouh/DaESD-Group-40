@@ -1,8 +1,21 @@
 # Strategic enterprise model
 
-Group 40 | S1-03 | Owner: Omar | Reviewer: Riyad (Allel)
+Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
 **Status:** model prepared on 19 October 2026; group walkthrough and peer review pending. The two detailed UC3 functionality boundaries still need tutor agreement.
+
+## Development responsibilities
+
+All four members developed the strategic BPMN together from the agreed enterprise analysis. Omar handled editing and pushed the shared model to GitHub as organiser.
+
+| Member | Strategic BPMN contribution |
+| --- | --- |
+| Omar | Enterprise overview, participants and responsibilities; catalogue management and customer browsing (P01-P02). |
+| Riyad (Allel) | Ordering, payments, commission and producer settlements (P03-P05). |
+| Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
+| Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
+
+Each member explains and maintains their section; all four check the connections across the model. Riyad coordinates the remaining peer review, with each section checked by another member. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B.
 
 ## Open the model
 

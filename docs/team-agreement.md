@@ -1,6 +1,8 @@
 # Group 40 team working agreement
 
 **Date recorded:** 19 October 2026  
+**Responsibilities updated:** 23 October 2026
+
 **Task:** R-01  
 **Coordinator:** Omar Al Frouh
 
@@ -10,12 +12,21 @@ Our group has agreed to follow the Task 1 master plan for Use Case 3, Food Quali
 
 | Member | Models | Other responsibilities |
 |---|---|---|
-| Omar Al Frouh | Strategic BPMN and Strategic Dependency (SD) | Team coordination, business analysis, traceability lookup, model consistency and legal, ethical, social and professional evaluation. |
-| Allel Riad (Riyad) Akhelal | Strategic Rationale (SR) | Stakeholder rationale, notification integration, shared contracts and technical setup. |
-| Isam Sameer Isam Abukhalil | Operational BPMN A | Incident investigation and product containment, including Forms, process logic and supporting code. |
-| Chouaib Hakim | Operational BPMN B | Customer communication and incident resolution, including Forms, process logic and supporting code. |
+| Omar Al Frouh | Strategic Dependency (SD) and shared strategic BPMN | Team coordination, business analysis, traceability lookup, model consistency and legal, ethical, social and professional evaluation; editing and publication of the shared strategic BPMN. |
+| Allel Riad (Riyad) Akhelal | Strategic Rationale (SR) and shared strategic BPMN | Stakeholder rationale, notification integration, shared contracts and technical setup. |
+| Isam Sameer Isam Abukhalil | Operational BPMN A and shared strategic BPMN | Incident investigation and product containment, including Forms, process logic and supporting code. |
+| Chouaib Hakim | Operational BPMN B and shared strategic BPMN | Customer communication and incident resolution, including Forms, process logic and supporting code. |
 
-Allel reviews Omar's strategic BPMN and SD. Omar reviews Allel's SR. Isam and Hakim review and test each other's workflows. Each member keeps their own contribution evidence and contributes to group reviews.
+All four developed the strategic BPMN together. Omar handled editing and pushed the model as organiser. The sections are:
+
+| Member | Strategic BPMN section |
+|---|---|
+| Omar | Enterprise overview, participants and responsibilities; catalogue and browsing (P01-P02). |
+| Allel (Riyad) | Ordering, payments, commission and producer settlements (P03-P05). |
+| Isam | Quality incidents, investigation, containment, traceability, customer communication and resolution (P06). |
+| Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
+
+Allel coordinates the strategic model peer review; each section is checked by another member. Allel reviews Omar's SD and Omar reviews Allel's SR. Isam and Hakim review and test each other's operational workflows. Each member keeps their own contribution evidence and contributes to group reviews.
 
 ## Working arrangements
 
@@ -29,9 +40,9 @@ Allel reviews Omar's strategic BPMN and SD. Omar reviews Allel's SR. Isam and Ha
 
 | Member | Next action |
 |---|---|
-| Omar | Add this agreement to GitHub, set up the task board and develop the business analysis and strategic BPMN. Begin SD alongside this work. |
-| Allel | Develop stakeholder goals and dependencies with Omar, review the strategic BPMN and use the SD draft to develop SR. |
-| Isam | Define the scope and acceptance conditions for investigation and product containment. |
-| Hakim | Define the scope and acceptance conditions for customer communication and incident resolution. Review the boundary between A and B with Isam. |
+| Omar | Maintain the board and shared records; explain and refine the enterprise overview, catalogue and browsing section; publish agreed model updates. Begin SD alongside this work. |
+| Allel | Explain and refine ordering, payment and settlement; coordinate peer review and develop stakeholder rationale with Omar. Use the SD draft to develop SR. |
+| Isam | Explain and refine the strategic quality-incident section; define the scope and acceptance conditions for operational A. |
+| Hakim | Explain and refine food miles, surplus offers and community content; define operational B's scope and acceptance conditions. Review the boundary between A and B with Isam. |
 
 Strategic BPMN is the model priority for Sprint 1. We will seek tutor agreement on the two functionality boundaries and proposed simulations before detailed implementation.
