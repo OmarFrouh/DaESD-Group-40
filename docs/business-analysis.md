@@ -6,7 +6,7 @@ Group 40 | Use Case 3: Food Quality Incident and Customer Traceability
 
 ## Stakeholders
 
-The analysis covers the whole marketplace, with additional roles for UC3. The source column records stated facts. Needs and dependencies express their business implications; they do not allocate unconfirmed operational duties.
+Our analysis covers the whole marketplace, with additional roles for UC3. The source column records stated facts. We have identified the resulting needs and dependencies separately from operational duties that remain unassigned.
 
 | ID | Stakeholder | Source facts | Needs and responsibilities | Depends on |
 | --- | --- | --- | --- | --- |
@@ -23,9 +23,9 @@ The analysis covers the whole marketplace, with additional roles for UC3. The so
 - A **reporter** may be a customer, producer or administrator. It is a role in this process, not a new organisation.
 - An **affected customer** has an order containing the product involved. They may be different from the person who reported the issue. Which order statuses count still needs agreement.
 - The **responsible producer** supplies information about the product and incident.
-- The administrator and authorised representative could be the same person, but the brief does not confirm this. Keep their responsibilities distinct until agreed.
+- The administrator and authorised representative could be the same person, but the brief does not confirm this. We have kept their responsibilities distinct pending agreement.
 
-The three customer segments can share a Customer role in later models while retaining their different needs. These rows do not imply seven separate workflows.
+Our strategic model uses a shared Customer participant for the three customer segments, while this analysis retains their different needs. The stakeholder list does not represent seven separate workflows.
 
 ## External interactions
 
@@ -85,14 +85,14 @@ ER3's minimum lead time, ER7's commission rate and ER8's settlement frequency ar
 
 ## UC3 business rules
 
-Source-based rules restate the supplied scenario. Interpretations are identified below and need group agreement. They do not establish additional staff permissions, automatic retries or response deadlines.
+The rules below distinguish explicit scenario requirements from our interpretations. Staff permissions, automatic retries and response deadlines remain open decisions.
 
 | ID | Rule | Basis/source |
 | --- | --- | --- |
 | BR1 | Identify and link the relevant product as part of initial incident handling. This does not prescribe rejecting a report before identification is complete. | Source-based; U p3 |
 | BR2 | Trace the product to its responsible producer and the customer orders that contained it. | Source-based; U p3 |
 | BR3 | Treat a report as a potential issue until the information gathered supports a risk decision; a report alone does not establish a confirmed risk. | Interpretation of the investigation and confirmation sequence; U p3 |
-| BR4 | An incident may be closed if no genuine risk is identified. Confirm the authority and review needed for this route. | Source-based outcome; authority unresolved; U p3 |
+| BR4 | An incident may be closed if no genuine risk is identified. The authority and review needed for this route remain unresolved. | Source-based outcome; authority unresolved; U p3 |
 | BR5 | Escalate the incident if customers could be affected. | Source-based; U p3 |
 | BR6 | If an issue is confirmed, temporarily suspend the product from further sale where appropriate. | Source-based; U p3 |
 | BR7 | Identify the affected customers for incident notifications rather than assuming every marketplace customer is affected. | Interpretation of targeted traceability; U p3 |
@@ -105,7 +105,7 @@ Source-based rules restate the supplied scenario. Interpretations are identified
 
 **S1-02 owner:** Omar. **Reviewer:** Riyad (Allel). **Status:** complete; group acceptance confirmed by Omar on 19 October 2026.
 
-Each row describes a major business activity with a recognisable outcome. Activities can contain several tasks and decisions. Individual forms, database lookups, notifications and retries belong inside these activities when the operational processes are developed. The list describes the whole enterprise; it is not a fixed sequence that every customer follows.
+We grouped the enterprise into nine major activities, each with a business outcome. Forms, database lookups, notifications and retries will be detailed within the relevant operational processes. The activities cover the whole enterprise and do not form a fixed sequence for every customer.
 
 Business responsibilities below distinguish named participants from functions performed by the marketplace system. A system function does not imply a new staff department or a separate software service.
 
@@ -136,13 +136,13 @@ P06 is the selected area for detailed implementation. The proposed subdivision i
 
 The other processes establish the strategic enterprise context. Their presence in this inventory does not commit the group to implementing all of UC1, UC2 or the whole marketplace for Task 1. Historical order data and simulated notifications remain proposed support for UC3, subject to scope agreement.
 
-The inventory leaves specific staff ownership unresolved where the sources do. Also clarify how last-minute surplus offers interact with the minimum preparation lead time. These gaps can be discussed while the strategic model is developed; they should not be filled with invented departments or rules.
+Specific staff ownership remains unresolved where the sources do not assign it. The relationship between last-minute surplus offers and the minimum preparation lead time is also open. The strategic model keeps these decisions separate from the responsibilities and rules established in the sources.
 
 ## Review
 
 Omar confirmed the group's acceptance of the combined stakeholder, requirements and business-rule analysis and the enterprise process inventory on 19 October 2026. S1-01 and S1-02 are complete and form the agreed starting point for the strategic BPMN.
 
-The clarification questions above remain open, including no-risk closure authority and unassigned operational duties. Tutor agreement on the two detailed functionality boundaries remains pending. Update this analysis when those decisions are recorded.
+The clarification questions above remain open, including no-risk closure authority and unassigned operational duties. Tutor agreement on the two detailed functionality boundaries remains pending. We will record these decisions here once agreed.
 
 ## Sources
 

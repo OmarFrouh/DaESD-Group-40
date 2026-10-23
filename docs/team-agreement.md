@@ -36,13 +36,13 @@ Allel coordinates the strategic model peer review; each section is checked by an
 - We use GitHub to store project files and record decisions. Omar has set up the repository and invited the other members.
 - Omar maintains the shared board and backlog. Each member updates the progress of their own tasks.
 
-## Next actions for Sprint 1
+## Remaining Sprint 1 work
 
 | Member | Next action |
 |---|---|
-| Omar | Maintain the board and shared records; explain and refine the enterprise overview, catalogue and browsing section; publish agreed model updates. Begin SD alongside this work. |
-| Allel | Explain and refine ordering, payment and settlement; coordinate peer review and develop stakeholder rationale with Omar. Use the SD draft to develop SR. |
-| Isam | Explain and refine the strategic quality-incident section; define the scope and acceptance conditions for operational A. |
-| Hakim | Explain and refine food miles, surplus offers and community content; define operational B's scope and acceptance conditions. Review the boundary between A and B with Isam. |
+| Omar | Board and shared records; review of the enterprise overview, catalogue and browsing section; publication of agreed model updates; initial SD work. |
+| Allel | Review of ordering, payment and settlement; peer-review coordination; stakeholder rationale with Omar; SR development from the SD draft. |
+| Isam | Review of the strategic quality-incident section; operational A scope and acceptance conditions. |
+| Hakim | Review of food miles, surplus offers and community content; operational B scope and acceptance conditions; A/B boundary review with Isam. |
 
 Strategic BPMN is the model priority for Sprint 1. We will seek tutor agreement on the two functionality boundaries and proposed simulations before detailed implementation.

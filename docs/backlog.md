@@ -1,0 +1,631 @@
+# Group 40 product backlog
+
+Updated 23 October 2026. Use Case 3: Food Quality Incident and Customer Traceability.
+
+This is our full Task 1 backlog. The [Sprint 1 board](https://github.com/users/OmarFrouh/projects/3/views/1) contains the 14 foundation and Sprint 1 tasks. Later tasks stay here until we plan the relevant sprint. Checkboxes record completed work; unchecked items are still to do.
+
+## Scope and responsibilities
+
+We jointly developed the strategic BPMN. Omar handled editing and publication. The sections are Omar: enterprise overview, catalogue and browsing (P01-P02); Riyad: orders, payments, commission and settlements (P03-P05); Isam: quality incidents and traceability (P06); Hakim: food miles, surplus offers and community content (P07-P09).
+
+Omar leads SD and coordinates the project. Riyad (Allel) leads SR and shared setup. Isam leads operational A; Hakim leads operational B.
+
+Our proposed functionalities are **A: incident investigation and product containment** and **B: affected-customer communication and incident resolution**. We are proposing seeded historical orders and a notification simulator. The scope and simulation boundaries still need tutor agreement before detailed implementation.
+
+## Tracking work
+
+Each task has an owner, reviewer, dependencies and completion criteria. We link files, commits and review results in the corresponding issue. We mark work Done after the completion checks and review. We update priorities after tutor feedback and agree estimates against our available time.
+
+**Priority:** P0 = needed for an assessed deliverable; P1 = supporting quality or risk work. **Provisional size:** S = 15-45 minutes; M = 45-120 minutes; L = several sessions. Owners will revise these estimates during sprint planning.
+
+**Review targets:** Sprint 1 in the week beginning 26 October; Sprint 2 in the week beginning 16 November; Sprint 3 in the week beginning 7 December. Exact appointments and review cut-offs are unconfirmed. The final repository deadline is **before 14:00 UK time on 10 December 2026**, with no 48-hour late window.
+
+The strategic BPMN, SD and SR use the shared business analysis. Operational A and B use the agreed functionality scope and feed changes back into the other models. Strategic BPMN is the Sprint 1 priority; completed SD/SR are assessed in Sprint 2.
+
+Source references: **B** = Task 1 assessment brief (18 pages); **C** = Case Study - v2 (2 pages); **U** = Task 1 - Use Cases (3 pages); **M** = contribution matrix template; **S** = Module Schedule 2026-27. These are the supplied UWE module materials. The master plan contains the delivery schedule and full assessment checklist.
+
+## Selected UC3: requirement coverage and ownership
+
+This table links the UC3 requirements to our planned work. Isam coordinates F-A and Hakim coordinates F-B. Omar's proposed component is the traceability lookup; Riyad's is notification integration. We will agree their interfaces and boundaries in S2-08 after scope approval.
+
+| Source requirement | Proposed responsibility and task links | Acceptance check |
+|---|---|---|
+| A customer, producer or marketplace administrator can report a potential issue; create an incident record and identify the product | Isam: S1-05, S2-05, S2-11-12, S3-02 | Each reporting role can create an incident linked to the correct issue and product. |
+| Retrieve producer information and determine which orders contained the affected product | Omar's traceability component: S2-09/S3-04; Isam integrates in F-A | The lookup returns the correct producer and affected orders, excluding unrelated records. |
+| Contact the responsible producer for further information | Isam: S2-05/S2-11, S3-02 | Producer information is collected, linked to the incident and available to the investigator. |
+| Support no-genuine-risk closure or escalation when customers could be affected | Isam: S1-05/S3-02; both leads agree closure responsibility | Both closure and escalation routes work, with the agreed review and decision recorded. |
+| Temporarily suspend further sale where appropriate for a confirmed issue | Isam: S2-12/S3-02; Allel checks integration | A confirmed issue changes the product sale status when suspension is appropriate; a report alone does not suspend it. |
+| Identify all affected customers and send appropriate notifications | Omar supplies traceability; Hakim S2-13/S3-03; Allel S2-10/S3-05 supports notification integration | Notifications target the affected customers, with traceable links to their orders. |
+| Record the result of each notification | Hakim and Allel: S2-13, S3-03/S3-05 | Individual notification outcomes are available, including mixed successes and failures. |
+| Failed notifications permit alternative communication or manual follow-up | Hakim: S3-03/S3-07; Allel provides controlled failure responses | Failed recipients can be followed up while successful notification results are retained. |
+| After required actions, an authorised representative reviews and closes or requests further action | Hakim: S2-06/S2-13/S3-03; both leads agree return-to-work responsibility | The authorised representative can close the incident or request further action after reviewing the required evidence. |
+| Maintain customer-product-producer traceability links | Omar S2-09/S3-04; Allel S2-08/S3-08; all model leads S3-10 | Product, producer, purchase and affected-customer records remain linked through incident handling. |
+
+**Implementation proposals to agree:** fictional preloaded historical orders; controllable simulated notification responses; a small shared support implementation appropriate to the taught environment. The lookup, individual notification results and follow-up will still execute. Notification results will distinguish provider acceptance from confirmed customer receipt.
+
+**Open design decisions:** exact producer-response timers, retry counts/delays, contact channels, cancelled/refunded-order treatment, and the BPMN mechanism connecting F-A/F-B. We will record the chosen policies and confirm their assessment scope with the tutor.
+
+**Sprint 1 scope:** business analysis, strategic BPMN, two functionality scope cards, backlog, sprint plan and contribution records. Implementation follows in Sprints 2 and 3.
+
+## R - Project foundation
+
+### R-01 - Confirm group working agreement
+
+**Owner:** Omar. **Reviewer:** all four. **Priority/size:** P0/S. **Depends on:** none.
+
+- [x] Record the four members, agreed master-plan responsibilities and availability at every module practical, agreed on 19 October.
+- [x] Record WhatsApp communication, GitHub decisions/artefacts, the next scheduled practical as the next working session, and all four members' commitment to attend.
+- [x] Prepare the dated agreement and each person's next Sprint 1 action from the agreed decisions.
+- [x] Agreement published to GitHub on 19 October; [commit 363674a](https://github.com/OmarFrouh/DaESD-Group-40/commit/363674af3b7113c1b3074df9265eda328cdcb45b).
+
+**Output:** [team working agreement](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/team-agreement.md), published in GitHub. **R-01 complete.** [B pp5,7]
+
+### R-02 - Verify and establish the shared repository
+
+**Setup completed by:** Omar. **Follow-up reviewer:** Allel. **Depends on:** none.
+
+**Completed on 19 October:** Omar set up GitHub and sent invitations to all other group members. Repository creation is complete.
+
+- [x] Set up the group GitHub repository - Omar.
+- [x] Invite all other group members - Omar.
+
+**Verified on 19 October:** all four members have repository access; the README and ignore file are in place. **Still pending:** lecturer access and the repository submission procedure. R-02 remains in progress; Allel coordinates this follow-up. [B pp2,5-7]
+
+### R-03 - Set up the shared task board
+
+**Owner:** Omar. **Reviewer:** Allel. **Status:** Complete. **Depends on:** R-01.
+
+- [x] Create Todo, In Progress and Done columns, with a `blocked` label for issues needing a decision or dependency.
+- [x] Add and assign 14 tasks: R-01 to R-04 and S1-01 to S1-10. Each issue includes a reviewer, dependencies, priority, provisional estimate and completion checks.
+- [x] Verify Omar has admin access and Allel, Isam and Hakim have write access to the private board.
+- [x] Link the board from the repository README and record evidence/review conventions in the README and project description.
+
+**Output:** [Sprint 1 board](https://github.com/users/OmarFrouh/projects/3/views/1) and [completed R-03 issue](https://github.com/OmarFrouh/DaESD-Group-40/issues/3). Files/commits and review results go in the relevant issue; decisions and tutor feedback go in the relevant project document, and personal evidence in `docs/contributions.md` as work is recorded. The board is ready; the remaining records are tracked as separate tasks.
+
+Later S2/S3/F tasks remain in this product backlog and become issues when their sprint is planned. Sprint 1 goal, capacity and priorities still need agreement under S1-08. [B pp5,7]
+
+### R-04 - Record individual contributions
+
+**Owner:** each member; Omar coordinates. **Reviewer:** another member. **Status:** In Progress. **Priority/size:** P0/S per member. **Depends on:** completed work and repository access.
+
+- [x] Publish `docs/contributions.md` with Omar's initial setup and coordination entries.
+- [ ] Each member confirms their recorded contributions and linked work.
+- [ ] Another member checks each entry against the linked analysis, models, code or review.
+- [ ] Resolve missing links or contribution disagreements.
+
+**R-04 is in progress:** the [contribution record](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/contributions.md) contains Omar's setup, analysis and publishing entries, Riyad's requirements-draft entry, and all four members' strategic BPMN contributions. Member confirmation and contribution peer checks remain pending. R-04 remains open for these checks.
+
+**Completion criteria:** each member has a confirmed contribution record checked by a teammate. Ongoing updates are covered by G-04; percentages are agreed in the final matrix. [B pp7,9,11-13]
+
+## S1 - strategic analysis, candidate scope and planning
+
+### S1-01 - Establish the stakeholder and business-rule register
+
+**Owner:** Omar with Allel contributing. **Reviewer:** Isam and Hakim; all contribute. **Status:** Complete. **Priority/size:** P0/M initially, then refine. **Depends on:** none.
+
+- [x] Record source-backed stakeholder needs in `docs/business-analysis.md`.
+- [x] Expand source-backed stakeholders, needed outcomes, quality concerns, responsibilities and dependencies.
+- [x] Record explicit business constraints, sources/pages and unresolved assumptions separately.
+- [x] Discuss the findings with Allel and the scope leads; turn missing information into questions.
+
+**Acceptance:** the group accepted this work on 19 October 2026, confirmed by Omar. The stakeholder analysis, FR1-FR14, ER1-ER14 and BR1-BR11 are accepted. See [business analysis](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/business-analysis.md).
+
+**Completion criteria:** `docs/business-analysis.md` records stakeholders, requirements, sources and open questions. It supports the strategic BPMN and later SD/SR models. [B pp3,5; C pp1-2]
+
+### S1-02 - Identify enterprise processes and responsibilities
+
+**Owner:** Omar. **Reviewer:** Allel. **Status:** Complete. **Priority/size:** P0/M. **Depends on:** first S1-01 findings; iterate together.
+
+- [x] List the enterprise's major business activities from C, their purpose and responsible actor/area.
+- [x] Identify relationships between activities and relevant external services/organisations.
+- [x] Agree a consistent high-level abstraction and distinguish enterprise context from the future detailed implementation scope.
+
+**Acceptance:** the group accepted this work on 19 October 2026, confirmed by Omar. The P01-P09 inventory, responsibilities, relationships and enterprise boundaries are accepted. See [business analysis](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/business-analysis.md).
+
+**Completion criteria:** process/responsibility inventory and short abstraction explanation; all four can use it to check the strategic BPMN for gaps. [B p3]
+
+### S1-03 - Construct the strategic BPMN draft
+
+**Owners:** all four; Omar coordinates editing and publication. **Review:** Allel coordinates; each member checks another section. **Status:** In Progress - model jointly developed; group walkthrough and peer review pending. **Priority/size:** P0/L. **Depends on:** S1-02 and current stakeholder findings.
+
+- [x] Jointly develop the editable strategic BPMN draft; Omar handles editing and publication.
+- [x] Represent P01-P09, enterprise responsibilities, actors and external interactions in the strategic draft.
+- [ ] Walk through its business meaning; resolve obvious notation/readability problems.
+- [x] Save the editable BPMN with its diagram layout and a meaningful description of this version.
+
+**Development responsibilities:** Omar - enterprise overview, participants/responsibilities, catalogue and browsing (P01-P02); Riyad - ordering, payments, commission and settlements (P03-P05); Isam - quality incidents, investigation, containment, traceability, communication and resolution (P06); Hakim - food miles, surplus offers, waste reduction and community content (P07-P09).
+
+**Progress:** all four developed the model; Omar edited and published it as organiser. The [editable BPMN](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/models/strategic.bpmn) and [model notes](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/strategic-model.md) are prepared and published in [commit 287e6c6](https://github.com/OmarFrouh/DaESD-Group-40/commit/287e6c6). The model covers P01-P09 and is non-executable. The business walkthrough and peer review remain pending; no group or tutor approval is recorded.
+
+**Completion criteria:** the model covers the enterprise processes, responsibilities and external interactions. Each member can explain their section and its connections. Review is tracked in S1-07. [B pp3,5,14]
+
+### S1-04 - Record the chosen UC3 and prepare its scope rationale
+
+**Owner:** Isam coordinates; all four decide. **Reviewer:** Omar. **Priority/size:** P0/M. **Depends on:** shared reading of C and U; S1-01/S1-02 initial findings.
+
+- [ ] Read U p3 together and check all required outcomes against the coverage table above.
+- [ ] Add the rationale for our recorded UC3 choice to the business analysis.
+- [ ] Identify what remains uncertain about F-A/F-B, supporting test data/services and workload; prepare those points for tutor agreement.
+
+**Completion criteria:** a recorded choice and source-grounded scope rationale. **Use Case 3 was selected on 19 October and is recorded in the repository; the rationale and tutor scope approval remain pending.** [B pp3-4; U p3]
+
+### S1-05 - Write the candidate F-A scope card
+
+**Owner:** Isam. **Reviewer:** Hakim and Omar. **Priority/size:** P0/M. **Depends on:** S1-04, enterprise context.
+
+- [ ] State outcome, trigger/end, participants, data, business rules and exclusions.
+- [ ] Identify user tasks, automated work, decisions, services and exception paths.
+- [ ] Define observable acceptance conditions and the relationship to F-B.
+- [ ] Label assumptions and questions for the tutor; map the candidate into strategic context.
+- [ ] For UC3 F-A, preserve incident creation, product/producer/affected-order lookup, producer investigation, no-risk and escalation outcomes, and appropriate suspension. Resolve the boundary and closure responsibility with F-B and record unresolved scope decisions for tutor approval.
+
+**Completion criteria:** F-A scope card covering the trigger, outcome, actors, data, rules, exceptions and acceptance criteria. [B pp4-5]
+
+### S1-06 - Write the candidate F-B scope card
+
+**Owner:** Hakim. **Reviewer:** Isam and Omar. **Priority/size:** P0/M. **Depends on:** S1-04; coordinate S1-05.
+
+- [ ] Produce the same scope/acceptance detail for F-B.
+- [ ] Check overlap, omitted business outcomes and shared data/responsibility with F-A.
+- [ ] Explain why the pair together is appropriate for the selected use-case proposal.
+- [ ] For UC3 F-B, preserve affected-customer identification, notification, each result, failed-contact follow-up and authorised closure or further action. Agree the incoming incident data and responsibility when further action is requested.
+
+**Completion criteria:** concrete F-B scope card and a coherent pair; detailed implementation remains pending tutor approval. [B pp4-5]
+
+### S1-07 - Review and improve strategic coherence
+
+**Owner:** Allel coordinates the shared strategic review; each member resolves feedback on their section and Omar coordinates model editing/publication. **Reviewer:** Isam and Hakim also check source fidelity and scope. **Priority/size:** P0/M. **Depends on:** S1-03, S1-05/06 when available.
+
+- [ ] Review whole-enterprise coverage, responsibilities, external interfaces and abstraction.
+- [ ] Check stakeholder/rule alignment and where the candidate functionalities belong.
+- [ ] Record specific corrections, make them and have the reviewer verify the result.
+
+**Completion criteria:** reviewed strategic model, recorded corrections and a list of open questions. [B p14]
+
+### S1-08 - Agree the Sprint 1 plan and backlog priorities
+
+**Owner:** Omar coordinates; all own their items. **Reviewer:** Allel. **Priority/size:** P0/M. **Depends on:** R-03 and current scope/analysis.
+
+- [ ] Agree a Sprint 1 goal, remaining capacity and the work needed before the confirmed cut-off.
+- [ ] Order work by dependencies, rubric significance and risk; allocate review time and blockers.
+- [ ] Link backlog items to the selected use-case requirements and acceptance criteria.
+- [ ] Preserve later modelling, automation, integration, LESP and demonstration work in the product backlog.
+
+**Completion criteria:** feasible current sprint plan and comprehensive ordered backlog with clear owners; estimates reflect remaining time and uncertainty. [B pp5,14]
+
+### S1-09 - Obtain tutor guidance and record decisions
+
+**Owner:** Omar coordinates questions; all attend/contribute where available. **Reviewer:** Allel. **Priority/size:** P0/S preparation plus session. **Depends on:** current evidence, including incomplete drafts and identified blockers.
+
+- [ ] Take the analysis, strategic model, scope proposal and backlog to the practical.
+- [ ] Seek exact scope approval, review/submission appointments, stand-up schedule, notation/runtime clarification and matrix instructions.
+- [ ] Record answers accurately; distinguish approval from a suggestion or unanswered question.
+- [ ] Create owned follow-up issues. If scope is not yet approved, keep the implementation dependency blocked.
+
+**Completion criteria:** dated tutor-feedback/decision record with next actions. S2-01 records the confirmed scope before detailed implementation. [B pp4,7]
+
+### S1-10 - Prepare and perform the Sprint 1 review
+
+**Owner:** all four; Allel coordinates navigation. **Reviewer:** each other. **Priority/size:** P0/M plus assessed session. **Depends on:** S1-01-08, current tutor feedback and repository access.
+
+- [ ] Check the strategic model, business analysis, two scope cards, backlog, sprint plan, repository access and contribution records; resolve gaps or record limitations.
+- [ ] Rehearse the strategic sections: Omar overview/P01-P02, Riyad P03-P05, Isam P06, Hakim P07-P09. Link each to needs, the candidate scope and planned work.
+- [ ] Each member explains their contribution and answers questions from the group.
+- [ ] Record the assessed baseline/access and attend the confirmed review; capture feedback afterwards.
+
+**Completion criteria:** Sprint 1 review attended, files and contributions presented, and feedback added to the backlog. [B pp5-7,14]
+
+## S2 - socio-technical and operational models with initial automation
+
+### S2-01 - Resolve Sprint 1 feedback and secure implementation scope
+
+**Owner:** Omar coordinates; relevant owners fix their artefacts. **Reviewer:** Allel. **Priority/size:** P0/M. **Depends on:** S1-09 and any S1 review feedback received.
+
+- [ ] Confirm the selected use case and exact two substantial functionalities with the module team.
+- [ ] Record the approval, boundaries, outstanding assumptions and relevant feedback.
+- [ ] Update scope cards, backlog and strategic model where needed; prioritise S1 corrections.
+
+**Completion criteria:** explicit agreed scope before detailed implementation. Analysis and review can continue while implementation awaits scope approval. [B p4]
+
+### S2-02 - Construct and review SD
+
+**Owner:** Omar. **Reviewer:** Allel. **Priority/size:** P0/L. **Depends on:** stakeholder register; confirmed notation/tool.
+
+- [ ] Establish consistent actors and dependencies from the group's analysis.
+- [ ] Model who relies on whom and for what using the taught notation and appropriate types.
+- [ ] Explain expectations, responsibilities and consequences; check source/assumption grounding.
+- [ ] Review, correct and save editable models that can be opened and read.
+
+**Completion criteria:** SD shows the agreed actors, dependencies and rationale, with source references and peer review. [B pp3,15]
+
+### S2-03 - Construct and review SR
+
+**Owner:** Allel. **Reviewer:** Omar plus both flow leads. **Priority/size:** P0/L. **Depends on:** SD actor/dependency baseline; stakeholder reasoning.
+
+- [ ] Develop actor rationale using goals, quality concerns, tasks/resources and justified relationships under the taught dialect.
+- [ ] Include relevant tensions, competing goals and expectations from the case study and agreed scope.
+- [ ] Check consistency with SD and implications for process requirements; correct after review.
+
+**Completion criteria:** SR provides coherent reasons for choices and connects to SD/strategic/operational work. [B pp3,15]
+
+### S2-04 - Review socio-technical implications and traceability
+
+**Owner:** Omar with Allel contributing. **Reviewer:** Isam and Hakim. **Priority/size:** P1/M. **Depends on:** current SD/SR and process drafts.
+
+- [ ] Ask each flow owner to identify the stakeholder goals and tensions affecting their process.
+- [ ] Resolve inconsistent names, unsupported rationale or missing concerns.
+- [ ] Add goal/model references to the shared traceability register and record remaining questions.
+
+**Completion criteria:** the traceability record links stakeholder goals to process and implementation decisions. [B pp3,8,15]
+
+### S2-05 - Construct operational BPMN F-A
+
+**Owner:** Isam. **Reviewer:** Hakim; Omar checks requirements. **Priority/size:** P0/L. **Depends on:** agreed F-A scope; strategic/stakeholder baseline.
+
+- [ ] Define complete trigger-to-outcome behaviour.
+- [ ] Construct the operational model with appropriate participants, tasks, decisions, messages, events and subprocess structure.
+- [ ] Cover required alternatives, failures and external interactions; identify data and service needs.
+- [ ] Walk routes, review notation/boundaries and save the editable BPMN file with a legible diagram layout.
+
+**Completion criteria:** complete, substantial and traceable F-A model; relevant routes and outcomes are explainable. [B pp4,15]
+
+### S2-06 - Construct operational BPMN F-B
+
+**Owner:** Hakim. **Reviewer:** Isam; Omar checks requirements. **Priority/size:** P0/L. **Depends on:** agreed F-B scope; strategic/stakeholder baseline.
+
+- [ ] Perform the equivalent modelling, data/service identification and route checks for F-B.
+- [ ] Review shared assumptions/interfaces with F-A and correct mismatched responsibilities or field meanings.
+
+**Completion criteria:** F-B meets the same standard as F-A; the pair is coherent. The handoff follows the agreed business sequence. [B pp4,15]
+
+### S2-07 - Agree the five-model baseline and traceability
+
+**Owner:** Allel coordinates model consistency; all model leads update. **Reviewer:** Omar. **Priority/size:** P0/M. **Depends on:** S2-02-06 drafts.
+
+- [ ] Follow selected requirements across source, SD/SR, strategic and operational views.
+- [ ] Resolve naming, boundary, responsibility and rule conflicts; record why changes were made.
+- [ ] Retain the agreed editable models with legible layouts and source references.
+
+**Completion criteria:** a member can navigate the chain in both directions; five models describe the same business. [B pp4,8,15]
+
+### S2-08 - Establish executable environment and shared contracts
+
+**Owner:** Allel. **Reviewer:** Isam and Hakim. **Priority/size:** P0/M/L depending on access. **Depends on:** scope agreement for project implementation; module runtime guidance.
+
+- [ ] Confirm version, deployment access, supported service integration and safe local configuration.
+- [ ] Define shared data identifiers/types, variable conventions, component ownership and service input/output/error contracts from the approved models.
+- [ ] Identify each member's code/process work, including named components for Omar and Allel.
+- [ ] Verify the taught execution mechanism, document setup and distinguish component checks from complete process execution.
+
+**Completion criteria:** another member can use the environment; contracts are specific enough for flow and service owners to implement independently. Secrets stay out of source history. [B pp4,6-7]
+
+### S2-09 - Implement the traceability component
+
+**Owner:** Omar. **Reviewer:** Allel and consuming flow lead. **Priority/size:** P0/L; refine after selection. **Depends on:** S2-01, S2-08.
+
+- [ ] Confirm the traceability component's responsibility and the tasks that use it.
+- [ ] Agree the product, producer, affected-order and customer lookup contract in S2-08.
+- [ ] Define input/output types, business rules and expected success/rejection/error results.
+- [ ] Implement it using the taught/approved stack and check meaningful valid/invalid cases.
+- [ ] Provide the checked component, interface and setup notes to the workflow owner. Integrated runs are checked in S2-12 or S2-13.
+
+**Completion criteria:** working component with documented inputs, outputs, business rules and passing interface checks. Full workflow integration is checked separately in S2-12/S2-13. [B pp4-6]
+
+### S2-10 - Implement notification integration
+
+**Owner:** Allel. **Reviewer:** Omar and consuming flow lead. **Priority/size:** P0/L; refine after selection. **Depends on:** S2-01, S2-08.
+
+- [ ] Confirm the notification integration responsibility and interface.
+- [ ] Start from the proposed UC3 notification integration/simulator: controllable success/failure responses and recorded per-recipient outcomes. Confirm the permitted simulation boundary with the tutor and agree the contract in S2-08.
+- [ ] Implement the agreed service integration, including data exchange and success/failure responses.
+- [ ] Check the interface and provide the component to the workflow owner. Verify process integration in S2-12/S2-13.
+
+**Completion criteria:** notification integration passes its interface checks and is ready for workflow integration in S2-12/S2-13. [B pp4-6,15]
+
+### S2-11 - Make F-A user interaction and data executable
+
+**Owner:** Isam. **Reviewer:** Omar. **Priority/size:** P0/L. **Depends on:** S2-05, S2-08 and scope approval.
+
+- [ ] Configure executable BPMN, meaningful user tasks and Camunda Forms.
+- [ ] Define field/variable types, required values, inputs/outputs and relevant decision expressions.
+- [ ] Deploy the process, complete user tasks and check data and branching.
+- [ ] Export BPMN/Forms and document how to reproduce this partial execution.
+
+**Completion criteria:** deployed F-A user tasks and Forms pass the data and branching checks. [B pp4-6,15]
+
+### S2-12 - Add F-A initial services and integrated execution
+
+**Owner:** Isam; service owners support. **Reviewer:** Hakim. **Priority/size:** P0/L. **Depends on:** S2-11 and required service contracts/components.
+
+- [ ] Wire appropriate service tasks and remaining initial business logic.
+- [ ] Run a meaningful initial path through user work, automated work, decisions and data.
+- [ ] Record observed output and unfinished S3 behaviour.
+
+**Completion criteria:** substantial initial executable functionality for F-A, including suitable services; configured service tasks are handled by running workers or the agreed integration mechanism. [B pp5-6,15]
+
+### S2-13 - Make F-B initial execution work with Forms and services
+
+**Owner:** Hakim; service owners support. **Reviewer:** Allel and Isam. **Priority/size:** P0/L; split into Forms/data and integration issues. **Depends on:** S2-06, S2-08 and required components.
+
+- [ ] Configure F-B Forms/user tasks, variables, branches and executable BPMN.
+- [ ] Implement/wire suitable initial service tasks and business logic.
+- [ ] Run an integrated scenario and check the data and result.
+- [ ] Export artefacts, record evidence and identify remaining S3 work.
+
+**Completion criteria:** F-B runs an initial integrated scenario with Forms, decisions and services by the Sprint 2 review. [B pp5-6,15]
+
+### S2-14 - Review execution evidence and update the S3 backlog
+
+**Owner:** Omar coordinates the execution-evidence/defect register and backlog; all test/review, including Hakim's technical scenario work. **Reviewer:** Allel. **Priority/size:** P0/M. **Depends on:** current S2 implementations.
+
+- [ ] Check the initial routes and relevant data/service contracts with another member operating them.
+- [ ] Record actual outcomes, unresolved defects and model-to-runtime differences.
+- [ ] Update traceability and prioritise complete alternatives/errors/integration work for S3.
+
+**Completion criteria:** execution evidence, known limitations and prioritised remaining work. [B pp6,15]
+
+### S2-15 - Prepare and perform the Sprint 2 review
+
+**Owner:** all four; Omar coordinates model narrative. **Reviewer:** each other. **Priority/size:** P0/M plus assessed session. **Depends on:** S2 stage gate and accessible baseline.
+
+- [ ] Rehearse the five-model relationship and initial execution of both functionalities.
+- [ ] Check each person can explain choices, variables, service boundaries and their own contribution.
+- [ ] Attend the confirmed review; record baseline, feedback and owned follow-up tasks.
+
+**Completion criteria:** Sprint 2 demonstration covers stakeholder models, operational models, initial execution and team progress. [B pp6-7,15]
+
+## S3 - complete, integrate, evaluate and demonstrate
+
+### S3-01 - Turn Sprint 2 feedback into the final sprint plan
+
+**Owner:** Omar coordinates; all estimate. **Reviewer:** Allel. **Priority/size:** P0/M. **Depends on:** feedback and current scenario/defect register.
+
+- [ ] Classify missing required behaviour, correctness defects, explanation gaps and optional polish.
+- [ ] Prioritise risky interfaces/error paths early; allocate owners, review time and capacity.
+- [ ] Confirm demonstration/submission appointments and the realistic completion sequence.
+
+**Completion criteria:** agreed Sprint 3 plan covering completion of both functionalities. [B pp6,16]
+
+### S3-02 - Complete F-A behaviour
+
+**Owner:** Isam. **Reviewer:** Omar. **Priority/size:** P0/L. **Depends on:** F-A initial execution and approved requirements.
+
+- [ ] Implement the remaining successful-route work and all relevant approved alternatives/exceptions.
+- [ ] Integrate Forms/data/decisions/services across the complete workflow.
+- [ ] Run every F-A requirement scenario; record observed outcomes and resolve blockers.
+- [ ] Update operational BPMN, code, Forms, source links and run instructions consistently.
+
+**Completion criteria:** F-A completes the approved end-to-end functionality and appropriate failures, with repeatable evidence. [B pp4,6,16]
+
+### S3-03 - Complete F-B behaviour
+
+**Owner:** Hakim. **Reviewer:** Allel. **Priority/size:** P0/L. **Depends on:** F-B initial execution and approved requirements.
+
+- [ ] Perform equivalent completion, integration, scenario checking and documentation for F-B.
+- [ ] Resolve shared-data/interface problems with F-A and component owners.
+
+**Completion criteria:** F-B meets the same complete execution standard as F-A. [B pp4,6,16]
+
+### S3-04 - Complete and test traceability
+
+**Owner:** Omar. **Reviewer:** Allel and consumer. **Priority/size:** P0/M/L. **Depends on:** S2-09 and final process requirements.
+
+- [ ] Complete agreed business/error cases and necessary data checks.
+- [ ] Run meaningful component tests and integration scenarios in the consuming workflow.
+- [ ] Document component behaviour, test results, limitations and source acknowledgements.
+
+**Completion criteria:** traceability component passes workflow scenarios, including agreed failure cases. [B pp6,9,16]
+
+### S3-05 - Complete and test notification integration
+
+**Owner:** Allel. **Reviewer:** Omar and consumer. **Priority/size:** P0/M/L. **Depends on:** S2-10 and final process requirements.
+
+- [ ] Complete the remaining integration/error behaviour and shared data exchange.
+- [ ] Test suitable service unavailability/rejection/recovery cases and inspect outcomes.
+- [ ] Document interface assumptions, setup and meaningful limitations.
+
+**Completion criteria:** robust, explainable integration with verified process-state changes. [B pp6,16]
+
+### S3-06 - Check the combined system and failure handling
+
+**Owner:** Allel coordinates; all fix their components. **Reviewer:** Omar. **Priority/size:** P0/L. **Depends on:** S3-02-05.
+
+- [ ] Exercise both workflows with the shared/supporting components and consistent identifiers/data.
+- [ ] Verify component boundaries and agreed interactions; avoid unnecessary coupling.
+- [ ] Check realistic technical failure handling and any consequential duplicate/retry risk in the chosen design.
+- [ ] Correct mismatches and repeat affected integrated scenarios.
+
+**Completion criteria:** coherent service/interface/process integration with observed data and failure results. [B pp6,16]
+
+### S3-07 - Review Forms and user interaction
+
+**Owner:** Isam for F-A, Hakim for F-B. **Reviewer:** the other flow lead plus Omar. **Priority/size:** P1/M each. **Depends on:** working Forms.
+
+- [ ] Try realistic user inputs, missing/invalid values, labels, required fields and role/task assignment.
+- [ ] Check the user sees information needed for the business decision and useful correction feedback.
+- [ ] Verify submitted values actually affect the expected process logic/data; fix issues.
+
+**Completion criteria:** effective usable Forms integrated with the workflow; evaluation reflects the case's stakeholders. [B p16]
+
+### S3-08 - Review contracts, data and setup reproducibility
+
+**Owner:** Allel. **Reviewer:** Hakim on a fresh/independent setup where available. **Priority/size:** P0/M/L. **Depends on:** integrated implementation.
+
+- [ ] Check documented inputs/outputs, types, identifiers, errors, component ownership and configuration against actual code/processes.
+- [ ] Follow the README from a known starting state and run a representative scenario for both workflows.
+- [ ] Fix missing steps, dependencies, unsafe defaults and misleading instructions.
+
+**Completion criteria:** a second member can run the artefacts without undocumented personal knowledge. [B pp7,16]
+
+### S3-09 - Perform independent scenario checks and resolve defects
+
+**Owner:** Hakim cross-tests F-A; Isam cross-tests F-B. Omar checks F-A requirements and Allel F-B integration, with independent checks assigned according to component authorship. **Reviewer:** relevant author fixes and a different member retests. **Priority/size:** P0/L. **Depends on:** runnable flows.
+
+- [ ] Use scenario IDs with source, input, expected output, actual result, version and evidence.
+- [ ] Identify who implemented the behaviour being checked; assign another member to its independent check. Independent checks are assigned to someone who did not implement the behaviour being tested.
+- [ ] Cover success, relevant alternatives/errors, invalid inputs, external failures and case-specific boundaries.
+- [ ] Open reproducible defect items; retest fixes and affected integrated routes.
+
+**Completion criteria:** recorded test results, resolved defects and a list of remaining issues. [B p16]
+
+### S3-10 - Final five-model and implementation consistency audit
+
+**Owner:** Omar. **Reviewer:** Allel; each model lead corrects their own work. **Priority/size:** P0/M. **Depends on:** final behaviour and current models.
+
+- [ ] Follow representative critical requirements from source/goal through all relevant model levels into Forms/services/scenarios.
+- [ ] Inspect implemented behaviour for an untraced requirement or an obsolete model claim.
+- [ ] Resolve inconsistencies, update the saved models and record remaining deliberate limitations.
+
+**Completion criteria:** clear end-to-end traceability and a coherent final baseline. [B pp6,8,16]
+
+### S3-11 - Evaluate relevant LESP implications
+
+**Owner:** Omar coordinates; every member supplies design examples. **Reviewer:** Hakim. **Priority/size:** P0/M/L. **Depends on:** design decisions and relevant source research.
+
+- [ ] Select legal, ethical, social and professional issues relevant to the chosen workflows/data/stakeholders.
+- [ ] Consult current official/primary sources as appropriate; distinguish evidence from assumptions.
+- [ ] Explain the affected goal/process, design response, tradeoff and residual limitation.
+- [ ] Link each major claim to a model/implementation decision and prepare to discuss it; use UWE Harvard where references are included.
+
+**Completion criteria:** LESP evaluation links current sources to design decisions, tradeoffs and remaining limitations. [B pp1,6,16]
+
+### S3-12 - Preserve Task 2 integration readiness
+
+**Owner:** Allel. **Reviewer:** all component owners. **Priority/size:** P0/M. **Depends on:** implementation/contracts and consistency check.
+
+- [ ] Identify retained processes, Forms, services, models and their extension/integration points.
+- [ ] Document current simulated components, dependencies, data contracts and known limitations.
+- [ ] Explain the credible next integration work while detailed Task 2 requirements remain pending.
+
+**Completion criteria:** both functionalities have documented interfaces, setup and remaining work for Task 2. [B pp3-6,16]
+
+### S3-13 - Review evidence and complete the contribution matrix
+
+**Owner:** Omar coordinates; everyone reviews/signs their own agreement. **Reviewer:** all four. **Priority/size:** P0/M. **Depends on:** ongoing G-04 evidence; tutor's matrix guidance.
+
+- [ ] Collect each member's modelling, code, integration, testing, review and project work records.
+- [ ] Agree contribution percentages from the work records; complete required member/component/overall fields as instructed, checking totals and consistency.
+- [ ] Include group/tutor/date; member IDs/names/roles; applicable component and overall totals of 100%; required individual justifications; discussion date/duration/attendance, disagreement/resolution and verification checklist. Confirm handling of unused member and Task 2 rows.
+- [ ] Resolve contribution disagreements and seek tutor guidance where needed before signing.
+- [ ] Each member signs and dates the agreed matrix; save it in the repository.
+
+**Completion criteria:** signed matrix matches the contribution records, agreed percentages and required template fields. [B pp7,11-13; M]
+
+### S3-14 - Prepare the live demonstration runbook and Q&A
+
+**Owner:** Allel coordinates; each member writes their own speaking notes. **Reviewer:** Omar. **Priority/size:** P0/M. **Depends on:** confirmed time allowance and runnable implementation.
+
+- [ ] Plan an enterprise-to-execution explanation with both functionalities and appropriate alternatives/errors.
+- [ ] Specify test data, start/reset steps, expected outcomes, operator/speaker and evidence to inspect.
+- [ ] Include integration, model consistency, LESP and Task 2 readiness; distribute participation meaningfully.
+- [ ] Prepare answers about model choices, data, services, exceptions, integration and each member's contribution.
+
+**Completion criteria:** runbook matches the implemented system and confirmed demonstration format. A slide deck or recording is not a required deliverable. [B p6]
+
+### S3-15 - Rehearse with all four and fix the gaps
+
+**Owner:** all four; Omar records actions. **Reviewer:** each other. **Priority/size:** P0/M. **Depends on:** S3-14 and current execution.
+
+- [ ] Run the demonstration in the allowed time, with running processes and services.
+- [ ] Ask individuals to justify both their own choices and the broader system.
+- [ ] Record failures/confusion, fix them and recheck affected behaviour or explanation.
+
+**Completion criteria:** every member can participate confidently and accurately; known limitations are stated. [B pp6,16]
+
+### S3-16 - Prepare the assessed Sprint 3 baseline and attend its review
+
+**Owner:** all four; Allel coordinates access/version. **Reviewer:** all four. **Priority/size:** P0/M plus assessed session. **Depends on:** Sprint 3 completion checks and confirmed appointment.
+
+- [ ] Check all required artefacts, evidence and access before the confirmed review cut-off.
+- [ ] Record the baseline and demonstrate live at the confirmed appointment; collect feedback.
+- [ ] If the live appointment is after repository submission, preserve the submitted baseline and coordinate the later appointment through F-03.
+
+**Completion criteria:** Sprint 3 review attended and feedback recorded. The repository submission deadline remains separate. [B pp2,6-7]
+
+## F - repository submission and later appointment, if any
+
+### F-01 - Audit the submission package
+
+**Owner:** Omar coordinates. **Reviewer:** Allel and Hakim; all check owned artefacts. **Priority/size:** P0/M. **Depends on:** current S3 artefacts and matrix.
+
+- [ ] Check all five models, executable BPMN, Forms, source code, setup instructions, project records, repository history, references and signed contribution matrix.
+- [ ] Check final claims against the tested version, and remove accidental credentials/private or real financial data.
+- [ ] Verify assessor access using the confirmed procedure and record any remaining blocker.
+
+**Completion criteria:** complete, coherent, accessible repository baseline ready before the final cut-off. [B pp2,6-7]
+
+### F-02 - Complete the formal repository submission
+
+**Owner:** Allel coordinates; all confirm readiness. **Reviewer:** Hakim. **Priority/size:** P0/S. **Depends on:** F-01 and confirmed submission instructions.
+
+- [ ] Complete the module team's specified repository/link/version submission steps well before **14:00 UK time, 10 December 2026**.
+- [ ] Record the submitted baseline commit and any required receipt/confirmation.
+- [ ] Check the submitted destination/version and continued assessor access.
+
+**Completion criteria:** submission receipt or confirmation, submitted commit and assessor access recorded. No 48-hour late window. [B p2]
+
+### F-03 - Preserve the baseline and attend any remaining demonstration
+
+**Owner:** all four; Allel coordinates appointment/access. **Reviewer:** Hakim. **Priority/size:** P0/appointment-dependent. **Depends on:** schedule clarification and submitted baseline.
+
+- [ ] Confirm whether the January final-review entry creates a remaining appointment.
+- [ ] Retain access, runtime instructions and the submitted version; rehearse that version if a later demo is required.
+- [ ] Attend the confirmed appointment and retain feedback; distinguish future Task 2 work from the Task 1 baseline.
+
+**Completion criteria:** all confirmed review appointments attended and the Task 1 version retained for Task 2. [B pp2,6; S]
+
+## G - recurring work throughout every sprint
+
+We track these tasks throughout each sprint, with dated entries on the board or meeting log.
+
+### G-01 - Maintain backlog, capacity and blockers
+
+**Owner:** Omar coordinates; each person updates their items. **Reviewer:** Allel. **Priority:** P0.
+
+- [ ] Before each sprint, agree goal, capacity, priorities, dependencies and review time.
+- [ ] During work, update status using evidence; give every blocker a next action/owner.
+- [ ] After tutor review, turn feedback into issues and revise the plan without losing formal requirements.
+
+**Completion criteria:** board status, artefacts and reported progress agree. [B pp5-7]
+
+### G-02 - Review work and improve collaboration
+
+**Owner:** rotating meeting facilitator; all contribute. **Reviewer:** another member. **Priority:** P0.
+
+- [ ] Review model, code and process changes regularly.
+- [ ] Record decisions, changes requested and resolutions; conduct a short retrospective after reviews.
+- [ ] Raise group-working problems early; keep records of attempts to contact an unresponsive member and contact the module team promptly when needed.
+
+**Completion criteria:** feedback improves the project and responsibility is explicit. [B p7]
+
+### G-03 - Prepare and deliver individual assessed stand-ups
+
+**Owner:** each person. **Reviewer:** optional peer rehearsal. **Priority:** P0.
+
+- [ ] Prepare completed work/evidence, next step, blocker/resolution and connection to the sprint goal.
+- [ ] Attend the scheduled practical and explain their work and answer questions using their own understanding.
+- [ ] Record feedback and required actions; verify missed-session/support arrangements with the tutor.
+
+**Completion criteria:** stand-up attended, work explained and feedback recorded. Nine scheduled stand-ups; best six scores count. [B pp13,18]
+
+### G-04 - Keep traceability, authorship and contributions current
+
+**Owner:** each artefact author; Omar coordinates traceability and evidence. **Reviewer:** relevant peer. **Priority:** P0.
+
+- [ ] Link changes to requirements, decisions or tasks and retain the related files and commits.
+- [ ] Update affected models, contracts, scenarios and setup when a design changes.
+- [ ] Record individual and shared contributions, references and required acknowledgements.
+- [ ] Review workload and adjust future assignments while retaining completed contribution records.
+
+**Completion criteria:** repository history, artefacts, project records and individual explanations tell a consistent story. [B pp7-9,11-13]
+
+## Quick ownership index
+
+| Person | Primary owned tasks; all also share recurring/review/submission responsibilities |
+|---|---|
+| **Omar** | R-01, R-03 and R-04 coordination; R-02 repository setup/invitations completed; S1-01-02, S1-03 shared development and publication, S1-08-09; S2-01-02, S2-04, S2-09, S2-14 coordination; S3-01, S3-04, S3-10-11, S3-13, S3-15 actions; F-01; G-01/G-04 coordination; strategic overview/P01-P02, SD, lookup, traceability, LESP and F-A requirement checks |
+| **Allel** | R-02 follow-up review; S1-01 support, S1-03 strategic P03-P05, S1-07 review; S2-03, S2-04 support, S2-07-08, S2-10; S3-05-06, S3-08, S3-12, S3-14; F-02/F-03 coordination; SR, notification integration, shared setup and handover |
+| **Isam** | S1-03 strategic P06; S1-04-05; S2-05, S2-11-12; S3-02 and F-A Forms/code; F-B cross-review/testing; F-A live explanation |
+| **Hakim** | S1-03 strategic P07-P09; S1-06; S2-06, S2-13; S2-14 technical scenarios/testing; S3-03 and F-B Forms/code; F-A cross-review/testing; own contribution evidence and matrix agreement; F-01 peer review |
+
+We review workload using task complexity, learning time and availability. Each member is responsible for their stand-ups, contribution records and agreement to the final matrix.

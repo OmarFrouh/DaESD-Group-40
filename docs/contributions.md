@@ -1,6 +1,6 @@
 # Contribution record
 
-Each member adds or confirms their own entries. Omar coordinates the shared record. Another member checks the linked evidence and adds their name and review date.
+We record each member's work with links to the relevant files, tasks or commits. Omar maintains the shared record. Entries are confirmed by the contributor and checked by another member, with the reviewer's name and date recorded after the check.
 
 ## Recorded work
 
@@ -28,4 +28,4 @@ The strategic BPMN was developed jointly by all four members. The S1-03 date abo
 | Isam | Strategic BPMN contribution recorded above; confirmation pending | Pending |
 | Hakim | Strategic BPMN contribution recorded above; confirmation pending | Pending |
 
-[R-04](https://github.com/OmarFrouh/DaESD-Group-40/issues/4) stays open until everyone has an evidenced entry checked by another member. Continue adding work throughout the project.
+[R-04](https://github.com/OmarFrouh/DaESD-Group-40/issues/4) stays open until everyone has an evidenced entry checked by another member. This record will cover work throughout the project.

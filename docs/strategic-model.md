@@ -17,19 +17,14 @@ All four members developed the strategic BPMN together from the agreed enterpris
 
 Each member explains and maintains their section; all four check the connections across the model. Riyad coordinates the remaining peer review, with each section checked by another member. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B.
 
-## Open the model
 
-- [Editable BPMN](../models/strategic.bpmn): download the file and import it into the group's Camunda Web Modeler project, or open it in a BPMN desktop modeler.
-
-The BPMN file contains the editable model and its saved diagram layout. This strategic model describes the enterprise and is non-executable. Operational A and B will contain the executable UC3 detail.
-
-## How to read it
+## Model structure
 
 The central pool is the Bristol Regional Food Network marketplace. Its five lanes group business functions; they do not create staff departments. Customers, producers, the payment service and the certification service are separate participants. The three customer segments in the business analysis share the Customers participant.
 
 Solid arrows show work order inside the marketplace. Dashed arrows show messages across participant boundaries. Dotted data arrows show information read or maintained. Repeated catalogue and purchase-store symbols refer to the same logical records, not separate databases. The cylinder symbols describe retained information, not a prescribed implementation architecture.
 
-Read each triggered flow independently. Browsing does not require a purchase, settlement runs weekly, and quality reports can arrive independently of checkout. The two incident starts represent external reporters and an internal administrator; the exclusive merge does not wait for both.
+We modelled the triggered flows independently. Browsing does not require a purchase, settlement runs weekly, and quality reports can arrive independently of checkout. The two incident starts represent external reporters and an internal administrator; the exclusive merge does not wait for both.
 
 The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed.
 
@@ -59,13 +54,12 @@ P06 includes the no-genuine-risk outcome, appropriate suspension, individual not
 
 P04's continuation represents successful payment. Declined-payment retry opportunities and service failures remain within that activity until resolved; the diagram does not imply that a failed or unavailable payment confirms an order. Exact retry, cancellation and response-time policies are not prescribed here.
 
-The environmental-information and surplus-offer conditions are modelling choices for independent business triggers. Their precise timing, responsibility and inputs remain to be agreed. The case does not prescribe an environmental-report recipient. Also clarify how last-minute surplus offers fit the preparation lead time. No additional notification, logistics or mapping provider is assumed.
+The environmental-information and surplus-offer conditions represent independent business triggers. Their precise timing, responsibility and inputs remain to be agreed. The environmental-report recipient and the relationship between last-minute surplus offers and preparation lead time are open questions. Our model does not assume an additional notification, logistics or mapping provider.
 
 ## Model check
 
 The diagram covers P01-P09 and the agreed enterprise boundaries. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start leads to a business outcome.
 
-The file opens with its saved layout, which has been checked for legibility. Group walkthrough, peer review and tutor agreement remain pending.
 
 ## Sources
 
