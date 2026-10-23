@@ -7,9 +7,8 @@ Group 40 | S1-03 | Owner: Omar | Reviewer: Riyad (Allel)
 ## Open the model
 
 - [Editable BPMN](../models/strategic.bpmn): download the file and import it into the group's Camunda Web Modeler project, or open it in a BPMN desktop modeler.
-- [Diagram preview](../models/strategic.svg): open in a browser and zoom to read each lane.
 
-The BPMN is the editable model; the SVG is its readable copy. This strategic model describes the enterprise and is non-executable. Operational A and B will contain the executable UC3 detail.
+The BPMN file contains the editable model and its saved diagram layout. This strategic model describes the enterprise and is non-executable. Operational A and B will contain the executable UC3 detail.
 
 ## How to read it
 
@@ -53,7 +52,7 @@ The environmental-information and surplus-offer conditions are modelling choices
 
 The diagram covers P01-P09 and the agreed enterprise boundaries. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start leads to a business outcome.
 
-The file opens with its saved layout. The diagram and readable copy have been checked for legibility. Group walkthrough, peer review and tutor agreement remain pending.
+The file opens with its saved layout, which has been checked for legibility. Group walkthrough, peer review and tutor agreement remain pending.
 
 ## Sources
 

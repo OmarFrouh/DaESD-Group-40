@@ -21,7 +21,7 @@ Distributed and Enterprise Software Development, UWE, 2026-27.
 - [Business analysis (S1-01)](docs/business-analysis.md): complete; group acceptance confirmed on 19 October.
 - [Enterprise processes (S1-02)](docs/business-analysis.md#enterprise-processes-and-responsibilities): complete; nine activities, responsibilities and relationships agreed on 19 October.
 - Foundation and Sprint 1 tasks are assigned on the board. All four members have edit access.
-- [Strategic BPMN (S1-03)](models/strategic.bpmn): prepared; peer review pending. [View the diagram](models/strategic.svg) or read the [model notes](docs/strategic-model.md).
+- [Strategic BPMN (S1-03)](models/strategic.bpmn): prepared; peer review pending. Open the file in Camunda Web Modeler or a BPMN desktop modeler; see the [model notes](docs/strategic-model.md).
 - Next: review the strategic model and agree the two functionality scope cards.
 - Tutor agreement on the two functionality boundaries is pending.
 
@@ -31,4 +31,4 @@ Keep decisions and tutor feedback in `docs/decisions.md` as they are recorded. A
 
 ## Files
 
-Project records are in `docs/`; editable diagrams and their previews are in `models/`. Add `src/` and `tests/` when implementation begins.
+Project records are in `docs/`; editable diagrams are in `models/`. Add `src/` and `tests/` when implementation begins.
