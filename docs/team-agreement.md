@@ -31,10 +31,11 @@ Allel coordinates the strategic model peer review; each section is checked by an
 ## Working arrangements
 
 - All four members are available for, and commit to attending, every scheduled module practical.
-- Our next working session is the next scheduled practical. We use the university timetable for its time and location.
+- We coordinate the next review through WhatsApp, with reviews due within 24 hours by Sunday 25 October. Omar has confirmed his availability; the call time is still to be arranged. Our next practical, stand-up and assessed Sprint 1 review are Monday 26 October.
 - We use our WhatsApp group to communicate and coordinate work.
 - We use GitHub to store project files and record decisions. Omar has set up the repository and invited the other members.
 - Omar maintains the shared board and backlog. Each member updates the progress of their own tasks.
+- We use task branches and teammate review. Shared files have one editor at a time: Isam prepares rationale/A before Hakim adds B; Omar coordinates model and shared-record edits; Riyad and Omar agree the order for appending review and tutor notes. Branches are updated after relevant merges.
 
 ## Remaining Sprint 1 work
 
@@ -49,4 +50,4 @@ Allocation updated on 24 October. The business analysis and enterprise inventory
 
 All four confirm their own contribution entries, check a teammate's evidence, agree the sprint plan and participate in the walkthrough, stand-ups and Sprint 1 review. Meeting notes record actual discussions and decisions. Isam and Hakim will keep the two functionality definitions in one shared scope document.
 
-Sprint 1 requires the strategic model, analysis, proposed functional scope, backlog, sprint plan and activity/contribution evidence. SD, SR, detailed operational models and initial execution are Sprint 2 work; their agreed ownership remains unchanged. We will seek tutor agreement on the two functionality boundaries and proposed simulations before detailed implementation.
+Sprint 1 requires the strategic model, analysis, proposed functional scope, backlog, sprint plan and activity/contribution evidence. SD, SR, detailed operational models and initial execution are Sprint 2 work; their agreed ownership remains unchanged. Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Proposed simulations and detailed operational policies still need agreement. Sprint 1 submission is Thursday 29 October; exact times, submission method and lecturer access remain outstanding. See [decision notes](meeting-notes.md).
