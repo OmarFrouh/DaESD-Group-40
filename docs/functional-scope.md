@@ -6,8 +6,6 @@ We selected UC3 because it addresses food-quality or safety concerns about produ
 
 ## Functionality A: Incident investigation and appropriate product containment
 
-## Functionality A: incident investigation and appropriate product containment
-
 **Owner:** Isam  
 **Status:** Proposed Sprint 1 scope for group and module-team review. This describes the business work; detailed BPMN and Camunda implementation come later.
 
@@ -103,4 +101,104 @@ No staff permissions, timeouts, retry limits, automatic closure or reinstatement
 
 ## Functionality B: Customer communication and authorised resolution
 
-Hakim adds his section here.
+**Owner:** Hakim  
+**Status:** Proposed Sprint 1 scope for group and module-team review. This describes the business work; detailed BPMN and Camunda implementation come later.
+
+### 1. Purpose and outcomes
+
+B identifies customers who could be affected by a reported food-quality or safety issue, arranges appropriate communication and records the result for each recipient. It makes failed contact and further work visible, then supports an authorised decision about closure or further action.
+
+It produces customer and order links, notification and follow-up records, and the authorised review decision within the existing incident history.
+
+### 2. Trigger
+
+B starts when A identifies that customers could be affected. The issue does not have to be confirmed before B can begin; communication must reflect what is actually known.
+
+B also resumes when further investigation returns findings and the incident still has outstanding work or requires final review. Returning to B does not automatically mean sending every notification again.
+
+### 3. Participants and responsibilities
+
+| Participant | Responsibility |
+| --- | --- |
+| A's investigation and containment work | Supplies findings, relevant order links, sale status and outstanding actions; provides updates after further investigation. |
+| Affected customer | Receives appropriate information about the concern. Receipt or reading must not be assumed without evidence. |
+| Marketplace system | Retrieves customer and order links, supports notification attempts and records individual results and incident history. |
+| Person responsible for communication and follow-up | Arranges appropriate communication and records alternative contact or manual follow-up. The exact role and permissions remain open. |
+| Authorised marketplace representative | Reviews the incident after required actions are complete and decides whether to close it or request further action. |
+
+The supporting notification mechanism will be agreed later. A simulated service is a proposal, not a completed integration.
+
+### 4. Main work
+
+1. **Receive the incident from A:** retrieve the existing reference, concern, product and producer details, relevant order links, findings, uncertainties, sale status and outstanding actions.
+2. **Identify affected customers:** use the relevant purchase links to establish which customers could be affected. Preserve links to their affected orders and exclude unrelated purchases.
+3. **Prepare appropriate communication:** determine the recipients and information to communicate, distinguishing suspected concerns from confirmed findings. Channels and any message-approval responsibilities need agreement.
+4. **Send notifications and record each result:** retain the outcome for each recipient. Record only what the supporting mechanism establishes; acceptance by a service does not prove delivery or reading.
+5. **Handle failed contact:** identify recipients needing alternative communication or manual follow-up. Record the work and its outcome without discarding successful results or automatically repeating all notifications.
+6. **Prepare the review evidence:** bring together investigation updates, containment status, notification outcomes and completed or outstanding actions. Required investigation, containment and communication work must be accounted for before closure.
+7. **Obtain authorised review:** once required actions are complete, the authorised marketplace representative reviews the evidence and either closes the incident or requests further action. Unresolved contact must remain visible; its treatment requires an agreed policy.
+8. **Record and route the decision:** retain the decision and reasoning. Investigation requests return to A; additional communication stays in B. Preserve the same incident, completed results and outstanding actions for the next review.
+
+### 5. Information needed and produced
+
+B uses the existing incident reference, reported concern, product and producer details, relevant orders, customer contact information, findings, uncertainties, any product restriction and remaining work from A.
+
+It maintains affected customer and order links, notification attempts and individual outcomes, evidence of alternative contact or manual follow-up, outstanding actions, review decisions and incident status and history.
+
+These are business information needs, not an agreed database schema or API contract.
+
+### 6. Scope boundaries and handover with A
+
+**B owns** affected-recipient identification, customer communication, notification results, failed-contact follow-up and coordination of authorised final review. The authorised representative makes the closure or further-action decision.
+
+**A owns** investigation, producer evidence gathering and appropriate product containment. B uses the relevant order links from A to establish the notification recipients; the exact division of retrieval work needs agreement.
+
+**Proposed coordination to agree with Isam:** A may continue necessary investigation or containment while B handles communication, with updates shared through the same incident record. This is a proposal, not an agreed simultaneous workflow. The group must agree how updates and outstanding actions are tracked and how required work is checked before closure.
+
+**Return route:** when the reviewer requests further investigation, A updates the same incident and returns its findings for outstanding work and authorised review. Finding no genuine risk during reinvestigation does not bypass a review that is still required. Further customer-contact work stays in B. If both types of work are requested, retain both; their order and coordination remain to be agreed.
+
+Checkout, payment processing, the full product-listing process and automatic product reinstatement are outside B. The authority for early no-risk closure before escalation remains an A/B scope question.
+
+### 7. Alternatives and unresolved cases
+
+- **One customer has several affected orders:** retain all relevant order links. Agree how to avoid accidental duplicate messages without hiding the affected purchases.
+- **Some notifications succeed and others fail:** preserve individual results and identify failed recipients for follow-up.
+- **Contact details are unusable or a service is unavailable:** record the problem and outstanding work. Do not mark contact as successful.
+- **Traceability lookup fails:** retain the failure as unresolved work. A technical failure is different from a successful lookup with no matches.
+- **A valid lookup finds no affected customers:** retain the result and evidence, then follow the agreed review route. No recipients does not prove the underlying concern was false.
+- **A customer remains unreachable:** make attempted contact and unresolved work visible to the authorised representative. The completion and escalation policy needs agreement.
+- **The incident returns after further work:** use its existing history and results to determine what remains; do not automatically resend every alert.
+
+### 8. Acceptance checklist
+
+These are proposed checks for later implementation, not completed tests.
+
+- [ ] B can receive an incident before confirmation when customers could be affected, with communication appropriate to the known concern.
+- [ ] The correct affected customers and order links are identified, excluding unrelated purchases.
+- [ ] Each recipient's notification outcome is retained separately, without claiming delivery or reading beyond the available evidence.
+- [ ] Failed contact is visible for alternative communication or manual follow-up, and successful results are preserved.
+- [ ] Failed lookups, unusable contact details and service failures remain visible and do not create an automatic successful outcome.
+- [ ] A valid result with no affected customers retains its evidence and follows the agreed review route.
+- [ ] Closure requires completed required actions and an authorised review decision; unresolved work is not silently treated as complete.
+- [ ] Further investigation returns to A using the same incident and comes back for outstanding work and review; further communication remains in B without losing completed results.
+
+### 9. Sources, verification and open questions
+
+**Sources used for this draft:**
+
+- *Task 1 - Use Cases*, page 3, UC3: affected-customer identification, appropriate notification, individual outcomes, failed-contact follow-up and authorised review.
+- `Hakim_Sprint_1_Guide.md`: proposed B scope, information needs, alternatives, acceptance conditions and A/B return routes.
+- Isam's revised Functionality A section supplied with this draft: proposed ownership, handover information and coordination with B.
+
+**Checks still pending:** the current repository files and requirement IDs have not been checked for this draft. The strategic BPMN should be reviewed and updated after the A/B scope is agreed. Alignment with the final scope has not yet been verified. Proposed coordination is not a record of agreement by Isam or the module team.
+
+#### Open questions
+
+1. Who prepares, approves and sends notifications, and who performs manual follow-up?
+2. Which order statuses count as affected purchases, and how should several affected orders for one customer be communicated?
+3. Which channels and outcome evidence will be supported, and what follow-up is required for failed or unreachable contact?
+4. How will A's continuing work and B's communication be coordinated, especially when review requests both investigation and contact work?
+5. How will required work and unresolved contact be assessed before authorised closure, and who may close an early no-risk case?
+6. Do Isam and the module team agree the A/B boundary and any proposed seeded records or simulated services?
+
+No staff permissions, deadlines, retry limits, automatic closure or product-reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
