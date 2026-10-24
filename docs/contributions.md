@@ -21,6 +21,8 @@ The strategic BPMN was developed jointly by all four members. The S1-03 date abo
 
 ## First entries and review
 
+On 24 October, Omar coordinated a [strategic BPMN revision](../models/strategic.bpmn), incorporating a supplied UC3 breakdown and correcting escalation, further-action routes and the 20-mile scope. The layout and [model notes](strategic-model.md) were updated. Group review is pending.
+
 | Member | Entry status | Peer review |
 | --- | --- | --- |
 | Omar | Setup, analysis, strategic BPMN contribution and publication recorded above | Pending |

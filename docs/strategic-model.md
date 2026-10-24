@@ -2,7 +2,7 @@
 
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
-**Status:** model prepared on 19 October 2026; group walkthrough and peer review pending. The two detailed UC3 functionality boundaries still need tutor agreement.
+**Status:** original model prepared on 19 October; revised on 24 October 2026. Group walkthrough and peer review are pending. The two detailed UC3 functionality boundaries still need tutor agreement.
 
 ## Development responsibilities
 
@@ -26,7 +26,7 @@ Solid arrows show work order inside the marketplace. Dashed arrows show messages
 
 We modelled the triggered flows independently. Browsing does not require a purchase, settlement runs weekly, and quality reports can arrive independently of checkout. The two incident starts represent external reporters and an internal administrator; the exclusive merge does not wait for both.
 
-The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed.
+The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed. P06 now shows proposed A and B activities, a no-risk closure route and the routes for further investigation or customer follow-up.
 
 ## Coverage
 
@@ -48,9 +48,13 @@ ER1 establishes the 20-mile Bristol business context. ER13 applies to producer-f
 
 ## Boundaries and open decisions
 
-Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their handoff and tutor approval remain pending.
+Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their proposed connection is shown in the diagram; tutor agreement remains pending.
 
-P06 includes the no-genuine-risk outcome, appropriate suspension, individual notification results, failed-contact follow-up and authorised final review with further-action requests. The strategic model leaves early no-risk closure authority and investigation/suspension/follow-up staff assignments unresolved, as recorded in the analysis. An unresolved incident cannot reach the resolved end state.
+Possible customer impact can proceed from A to B before the risk is confirmed. Missing evidence is not a no-risk finding. Suspension still requires a confirmed issue and must be appropriate. B records individual notification results, handles failed contact and obtains authorised final review after the required work.
+
+The reviewer can close the incident, return it to A for further investigation, or return it to B for further communication or follow-up. Returning work keeps the same incident and completed notification results. A case returned for investigation must come back to B for outstanding work and review, even if the new finding is no risk; it cannot bypass review through early closure. New alerts are not sent automatically on every return.
+
+The return categories are our proposed division of further-action work. Early no-risk closure authority and operational staff assignments remain unresolved. The gateway conditions record the intended decisions; this strategic file is not an executable workflow.
 
 P04's continuation represents successful payment. Declined-payment retry opportunities and service failures remain within that activity until resolved; the diagram does not imply that a failed or unavailable payment confirms an order. Exact retry, cancellation and response-time policies are not prescribed here.
 
@@ -58,7 +62,7 @@ The environmental-information and surplus-offer conditions represent independent
 
 ## Model check
 
-The diagram covers P01-P09 and the agreed enterprise boundaries. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start leads to a business outcome.
+The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The revision passed BPMN schema and import checks without warnings; group review remains pending.
 
 
 ## Sources
