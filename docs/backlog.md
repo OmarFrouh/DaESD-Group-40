@@ -1,6 +1,6 @@
 # Group 40 product backlog
 
-Updated 23 October 2026. Use Case 3: Food Quality Incident and Customer Traceability.
+Updated 24 October 2026. Use Case 3: Food Quality Incident and Customer Traceability.
 
 This is our full Task 1 backlog. The [Sprint 1 board](https://github.com/users/OmarFrouh/projects/3/views/1) contains the 14 foundation and Sprint 1 tasks. Later tasks stay here until we plan the relevant sprint. Checkboxes record completed work; unchecked items are still to do.
 
@@ -8,9 +8,61 @@ This is our full Task 1 backlog. The [Sprint 1 board](https://github.com/users/O
 
 We jointly developed the strategic BPMN. Omar handled editing and publication. The sections are Omar: enterprise overview, catalogue and browsing (P01-P02); Riyad: orders, payments, commission and settlements (P03-P05); Isam: quality incidents and traceability (P06); Hakim: food miles, surplus offers and community content (P07-P09).
 
-Omar leads SD and coordinates the project. Riyad (Allel) leads SR and shared setup. Isam leads operational A; Hakim leads operational B.
+For Sprint 1, Omar leads stakeholder and enterprise analysis, backlog, sprint planning and README coordination. Riyad (Allel) leads requirements and business rules, source checks and coordination of the strategic review. Isam leads the UC3 rationale and functionality A scope. Hakim leads functionality B scope and agrees the A/B boundary with Isam. Each member retains their strategic BPMN section above.
+
+Later model ownership remains Omar: SD; Riyad: SR; Isam: operational A; Hakim: operational B. Completed SD/SR, detailed operational BPMNs and executable Camunda workflows are later sprint deliverables, not Sprint 1 completion requirements. [B p5]
 
 Our proposed functionalities are **A: incident investigation and product containment** and **B: affected-customer communication and incident resolution**. We are proposing seeded historical orders and a notification simulator. The scope and simulation boundaries still need tutor agreement before detailed implementation.
+
+## Sprint 1 files and remaining work
+
+The Sprint 1 brief requires strategic BPMN, business analysis, two candidate functionality definitions, a product backlog and sprint plan, effective repository use, and evidence of group activity and contributions. The filenames below are our organisation of that evidence, not filenames prescribed by the brief. Files marked planned have not yet been created. [B pp5,7,14]
+
+| File | Responsibility | Current position and work left |
+|---|---|---|
+| `docs/business-analysis.md` | Omar: stakeholders and enterprise analysis. Riyad: requirements, business rules and source references. | S1-01/S1-02 accepted on 19 October. Retain the accepted work; update it only for agreed review corrections or scope decisions. |
+| `docs/functional-scope.md` | Isam: UC3 rationale and A. Hakim: B. Both agree the boundary. | Planned, not created. Complete both definitions, their connection, acceptance conditions and open questions under S1-04/05/06. |
+| `docs/backlog.md` | Omar coordinates; everyone maintains their tasks. | The 52-task product backlog was published on 23 October in commit c58839d. Agree current priorities and update it after scope/review decisions. No separate `product-backlog.md` is needed. |
+| [docs/sprint-1-plan.md](sprint-1-plan.md) | Omar coordinates; all four agree their capacity and tasks. | Draft on `omar/sprint-1-plan`. Goal, order of work, dependencies and review checks are recorded. Group agreement, available hours and review time remain pending under S1-08. |
+| `README.md` | Omar | Exists. Keep links and opening instructions current as the remaining files are completed; check the review entry points. |
+| `docs/meeting-notes.md` | Everyone supplies actual discussion and decisions. Riyad coordinates review notes; Omar records tutor guidance. | Planned, not created. Record actual dates, attendees, findings, decisions and owned actions under S1-07/09/10. |
+| `models/strategic.bpmn` | All four; Omar coordinates editing and publication. | Revised on 24 October with clearer UC3 routes and layout. Each member explains their section; peer review and agreement remain pending under S1-03/07. |
+| `docs/contributions.md` | Each member confirms their entries; a teammate checks them. Omar coordinates the record. | Entries exist. Member confirmation and peer checks remain pending under R-04. |
+
+R-01, R-03, S1-01 and S1-02 are complete. Preparing a file does not complete its review, and assigning the remaining work does not record it as done.
+
+### Omar: remaining Sprint 1 checklist
+
+- [ ] Agree and record the Sprint 1 goal, selected work, priorities, each person's available hours and review time in `docs/sprint-1-plan.md`; update this backlog accordingly. [S1-08]
+- [ ] Keep the README and shared records linked to completed deliverables; coordinate lecturer access and submission arrangements with Riyad. [R-02, S1-10]
+- [ ] Prepare tutor questions and record actual answers on the A/B scope, proposed simulations, review appointment and submission procedure. Approval remains pending until explicitly obtained. [S1-09]
+- [ ] Explain the enterprise overview and P01-P02, resolve feedback on that section, and update stakeholder/enterprise analysis if the review identifies a correction. [S1-03, S1-07]
+
+### Riyad (Allel): remaining Sprint 1 checklist
+
+- [ ] Check the accepted requirements, business rules and source references against the strategic model and both proposed functionality definitions; record any corrections. [S1-07]
+- [ ] Coordinate the group walkthrough and cross-section review. Record the reviewed version, actual attendees, findings, decisions and action owners in `docs/meeting-notes.md`; verify completed corrections. [S1-03, S1-07]
+- [ ] Check lecturer access and the repository submission procedure with Omar; prepare the file navigation for the review. [R-02, S1-10]
+- [ ] Explain P03-P05 and resolve feedback on ordering, payments, commission and settlement. [S1-03, S1-07]
+
+### Isam: remaining Sprint 1 checklist
+
+- [ ] Write the case-backed UC3 rationale and functionality A definition in `docs/functional-scope.md`: trigger, outcome, participants, information, boundaries, business rules, alternatives and acceptance conditions. Preserve investigation, no-risk and escalation outcomes, and appropriate suspension. [S1-04, S1-05]
+- [ ] Agree with Hakim what A passes to B, who handles no-risk closure and where further-action requests return. Record unanswered questions for tutor agreement. [S1-05, S1-06]
+- [ ] Explain strategic P06, check its source coverage and resolve review findings. [S1-03, S1-07]
+
+### Hakim: remaining Sprint 1 checklist
+
+- [ ] Write functionality B in the same `docs/functional-scope.md`: affected customers, notifications, individual results, failed-contact follow-up, authorised review, closure/further action and acceptance conditions. [S1-06]
+- [ ] Review A with Isam and agree the incoming information, shared responsibilities and further-action route so the pair has no gaps or unnecessary overlap. [S1-05, S1-06]
+- [ ] Explain P07-P09 and resolve findings on food miles, surplus offers and community content. [S1-03, S1-07]
+
+### All four: shared completion checks
+
+- [ ] Confirm our actual available time and assigned work for the remaining sprint; agree the plan together. [S1-08]
+- [ ] Confirm our own contribution entries and have another member check the linked evidence; record the reviewer and date after the check. [R-04]
+- [ ] Review another member's section, understand the whole model and proposed scope, and rehearse our own explanation. [S1-07, S1-10]
+- [ ] Participate in the scheduled stand-ups and confirmed Sprint 1 review; record feedback and owned follow-up work. [G-03, S1-10]
 
 ## Tracking work
 
@@ -45,7 +97,7 @@ This table links the UC3 requirements to our planned work. Isam coordinates F-A 
 
 **Open design decisions:** exact producer-response timers, retry counts/delays, contact channels, cancelled/refunded-order treatment, and the BPMN mechanism connecting F-A/F-B. We will record the chosen policies and confirm their assessment scope with the tutor.
 
-**Sprint 1 scope:** business analysis, strategic BPMN, two functionality scope cards, backlog, sprint plan and contribution records. Implementation follows in Sprints 2 and 3.
+**Sprint 1 scope:** business analysis, strategic BPMN, the two candidate functionalities in one shared scope document, product backlog, sprint plan, README/access information and evidence of group activity and contributions. Implementation follows in Sprints 2 and 3.
 
 ## R - Project foundation
 
@@ -62,12 +114,14 @@ This table links the UC3 requirements to our planned work. Isam coordinates F-A 
 
 ### R-02 - Verify and establish the shared repository
 
-**Setup completed by:** Omar. **Follow-up reviewer:** Allel. **Depends on:** none.
+**Owner:** Omar. **Setup completed by:** Omar. **Access/submission follow-up:** Riyad (Allel). **Status:** In Progress. **Depends on:** none.
 
 **Completed on 19 October:** Omar set up GitHub and sent invitations to all other group members. Repository creation is complete.
 
 - [x] Set up the group GitHub repository - Omar.
 - [x] Invite all other group members - Omar.
+- [ ] Confirm lecturer access to the required repository and review evidence - Riyad with Omar.
+- [ ] Confirm the repository submission procedure - Riyad with Omar.
 
 **Verified on 19 October:** all four members have repository access; the README and ignore file are in place. **Still pending:** lecturer access and the repository submission procedure. R-02 remains in progress; Allel coordinates this follow-up. [B pp2,5-7]
 
@@ -101,7 +155,7 @@ Later S2/S3/F tasks remain in this product backlog and become issues when their 
 
 ### S1-01 - Establish the stakeholder and business-rule register
 
-**Owner:** Omar with Allel contributing. **Reviewer:** Isam and Hakim; all contribute. **Status:** Complete. **Priority/size:** P0/M initially, then refine. **Depends on:** none.
+**Owners:** Omar for stakeholder/enterprise analysis; Riyad (Allel) for requirements, business rules and source references. **Reviewer:** Isam and Hakim; all contribute. **Status:** Complete. **Priority/size:** P0/M initially, then refine. **Depends on:** none.
 
 - [x] Record source-backed stakeholder needs in `docs/business-analysis.md`.
 - [x] Expand source-backed stakeholders, needed outcomes, quality concerns, responsibilities and dependencies.
@@ -144,12 +198,12 @@ Later S2/S3/F tasks remain in this product backlog and become issues when their 
 **Owner:** Isam coordinates; all four decide. **Reviewer:** Omar. **Priority/size:** P0/M. **Depends on:** shared reading of C and U; S1-01/S1-02 initial findings.
 
 - [ ] Read U p3 together and check all required outcomes against the coverage table above.
-- [ ] Add the rationale for our recorded UC3 choice to the business analysis.
+- [ ] Add the rationale for our recorded UC3 choice to the shared `docs/functional-scope.md`, alongside the A/B definitions.
 - [ ] Identify what remains uncertain about F-A/F-B, supporting test data/services and workload; prepare those points for tutor agreement.
 
-**Completion criteria:** a recorded choice and source-grounded scope rationale. **Use Case 3 was selected on 19 October and is recorded in the repository; the rationale and tutor scope approval remain pending.** [B pp3-4; U p3]
+**Completion criteria:** the existing recorded choice is supported by a source-grounded rationale in `docs/functional-scope.md`. **Use Case 3 was selected on 19 October and is recorded in the repository; the rationale and tutor scope approval remain pending.** [B pp3-4; U p3]
 
-### S1-05 - Write the candidate F-A scope card
+### S1-05 - Define candidate functionality A
 
 **Owner:** Isam. **Reviewer:** Hakim and Omar. **Priority/size:** P0/M. **Depends on:** S1-04, enterprise context.
 
@@ -159,9 +213,9 @@ Later S2/S3/F tasks remain in this product backlog and become issues when their 
 - [ ] Label assumptions and questions for the tutor; map the candidate into strategic context.
 - [ ] For UC3 F-A, preserve incident creation, product/producer/affected-order lookup, producer investigation, no-risk and escalation outcomes, and appropriate suspension. Resolve the boundary and closure responsibility with F-B and record unresolved scope decisions for tutor approval.
 
-**Completion criteria:** F-A scope card covering the trigger, outcome, actors, data, rules, exceptions and acceptance criteria. [B pp4-5]
+**Completion criteria:** Isam's A section in the shared `docs/functional-scope.md` covers the trigger, outcome, actors, data, rules, alternatives, exceptions, acceptance conditions and connection to B. This defines scope; it does not require an executable operational model in Sprint 1. [B pp4-5]
 
-### S1-06 - Write the candidate F-B scope card
+### S1-06 - Define candidate functionality B
 
 **Owner:** Hakim. **Reviewer:** Isam and Omar. **Priority/size:** P0/M. **Depends on:** S1-04; coordinate S1-05.
 
@@ -170,28 +224,31 @@ Later S2/S3/F tasks remain in this product backlog and become issues when their 
 - [ ] Explain why the pair together is appropriate for the selected use-case proposal.
 - [ ] For UC3 F-B, preserve affected-customer identification, notification, each result, failed-contact follow-up and authorised closure or further action. Agree the incoming incident data and responsibility when further action is requested.
 
-**Completion criteria:** concrete F-B scope card and a coherent pair; detailed implementation remains pending tutor approval. [B pp4-5]
+**Completion criteria:** Hakim's B section in the same `docs/functional-scope.md` defines its outcome, boundaries, data, alternatives and acceptance conditions, with an agreed A/B connection. Detailed implementation remains pending tutor approval. [B pp4-5]
 
 ### S1-07 - Review and improve strategic coherence
 
-**Owner:** Allel coordinates the shared strategic review; each member resolves feedback on their section and Omar coordinates model editing/publication. **Reviewer:** Isam and Hakim also check source fidelity and scope. **Priority/size:** P0/M. **Depends on:** S1-03, S1-05/06 when available.
+**Owner:** Riyad (Allel) coordinates the shared strategic review and review notes; each member resolves feedback on their section and Omar coordinates model editing/publication. **Reviewer:** Isam and Hakim also check source fidelity and scope. **Priority/size:** P0/M. **Depends on:** S1-03, S1-05/06 when available.
 
 - [ ] Review whole-enterprise coverage, responsibilities, external interfaces and abstraction.
 - [ ] Check stakeholder/rule alignment and where the candidate functionalities belong.
-- [ ] Record specific corrections, make them and have the reviewer verify the result.
+- [ ] Record the reviewed version, actual attendees, findings, decisions and action owners in `docs/meeting-notes.md`.
+- [ ] Make agreed corrections and have the reviewer verify the result.
 
-**Completion criteria:** reviewed strategic model, recorded corrections and a list of open questions. [B p14]
+**Completion criteria:** reviewed strategic model, actual review notes with verified corrections, and a list of open questions. The notes are our chosen evidence format, not a separate report required by the brief. [B p14]
 
 ### S1-08 - Agree the Sprint 1 plan and backlog priorities
 
 **Owner:** Omar coordinates; all own their items. **Reviewer:** Allel. **Priority/size:** P0/M. **Depends on:** R-03 and current scope/analysis.
 
-- [ ] Agree a Sprint 1 goal, remaining capacity and the work needed before the confirmed cut-off.
-- [ ] Order work by dependencies, rubric significance and risk; allocate review time and blockers.
-- [ ] Link backlog items to the selected use-case requirements and acceptance criteria.
-- [ ] Preserve later modelling, automation, integration, LESP and demonstration work in the product backlog.
+- [x] Establish the full 52-task product backlog, including later modelling, automation, integration, LESP, demonstrations and submission; published on 23 October in [commit c58839d](https://github.com/OmarFrouh/DaESD-Group-40/commit/c58839d94d34758e5df43189a9b4cf73e67dd781).
+- [x] Link selected-use-case requirements to planned tasks and acceptance checks in the coverage table.
+- [x] Prepare a draft [Sprint 1 plan](sprint-1-plan.md) with the agreed owners, proposed goal, work order, dependencies and review checks. Group agreement remains pending.
+- [ ] Agree a Sprint 1 goal, each person's remaining available hours and the work needed before the confirmed cut-off.
+- [ ] Order selected work by dependencies, rubric significance and risk; allocate review time and record blockers.
+- [ ] Save the agreed current plan in `docs/sprint-1-plan.md` and reconcile priorities and estimates with this backlog and the board.
 
-**Completion criteria:** feasible current sprint plan and comprehensive ordered backlog with clear owners; estimates reflect remaining time and uncertainty. [B pp5,14]
+**Completion criteria:** the existing product backlog supports a feasible agreed Sprint 1 plan, with clear owners and estimates reflecting actual remaining time. The plan is drafted; group agreement, capacity and review time are still pending. S1-08 remains in progress. [B pp5,14]
 
 ### S1-09 - Obtain tutor guidance and record decisions
 
@@ -199,19 +256,19 @@ Later S2/S3/F tasks remain in this product backlog and become issues when their 
 
 - [ ] Take the analysis, strategic model, scope proposal and backlog to the practical.
 - [ ] Seek exact scope approval, review/submission appointments, stand-up schedule, notation/runtime clarification and matrix instructions.
-- [ ] Record answers accurately; distinguish approval from a suggestion or unanswered question.
+- [ ] Omar records the actual tutor answers, date, attendees and owned actions in `docs/meeting-notes.md`; update the relevant scope/analysis record and distinguish approval from suggestions or unanswered questions.
 - [ ] Create owned follow-up issues. If scope is not yet approved, keep the implementation dependency blocked.
 
-**Completion criteria:** dated tutor-feedback/decision record with next actions. S2-01 records the confirmed scope before detailed implementation. [B pp4,7]
+**Completion criteria:** dated tutor-feedback/decision record with next actions in `docs/meeting-notes.md`, with the resulting scope and access decisions reflected in the relevant project files. S2-01 records confirmed scope before detailed implementation. [B pp4,7]
 
 ### S1-10 - Prepare and perform the Sprint 1 review
 
 **Owner:** all four; Allel coordinates navigation. **Reviewer:** each other. **Priority/size:** P0/M plus assessed session. **Depends on:** S1-01-08, current tutor feedback and repository access.
 
-- [ ] Check the strategic model, business analysis, two scope cards, backlog, sprint plan, repository access and contribution records; resolve gaps or record limitations.
+- [ ] Check the strategic model, business analysis, shared functionality scope, backlog, sprint plan, README/access, meeting/review evidence and contribution records; resolve gaps or record limitations.
 - [ ] Rehearse the strategic sections: Omar overview/P01-P02, Riyad P03-P05, Isam P06, Hakim P07-P09. Link each to needs, the candidate scope and planned work.
 - [ ] Each member explains their contribution and answers questions from the group.
-- [ ] Record the assessed baseline/access and attend the confirmed review; capture feedback afterwards.
+- [ ] Record the assessed baseline/access and attend the confirmed review; capture actual feedback and owned actions in `docs/meeting-notes.md` afterwards.
 
 **Completion criteria:** Sprint 1 review attended, files and contributions presented, and feedback added to the backlog. [B pp5-7,14]
 

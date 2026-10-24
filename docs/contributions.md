@@ -21,6 +21,8 @@ The strategic BPMN was developed jointly by all four members. The S1-03 date abo
 
 ## First entries and review
 
+Omar coordinated the updated Sprint 1 allocation and preparation of the [draft sprint plan](sprint-1-plan.md) on 24 October. The work is on `omar/sprint-1-plan`. Group agreement and Riyad's review are pending.
+
 On 24 October, Omar coordinated a [strategic BPMN revision](../models/strategic.bpmn), incorporating a supplied UC3 breakdown and correcting escalation, further-action routes and the 20-mile scope. The layout and [model notes](strategic-model.md) were updated. Group review is pending.
 
 | Member | Entry status | Peer review |
