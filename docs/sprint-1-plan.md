@@ -1,72 +1,51 @@
 # Sprint 1 plan
 
-24 October 2026. Coordinator: Omar. Plan review: Riyad and the group.
+Updated 25 October 2026. Coordinator: Omar. Review coordinator: Riyad.
 
-**Status:** the goal is agreed. Everyone will review their work within 24 hours, by Sunday 25 October. We still need each person's available hours and the exact call time.
+## Goal and progress
 
-The first draft is in [0a3f140](https://github.com/OmarFrouh/DaESD-Group-40/commit/0a3f14054ab224387f000699fb8cb97f527e4ec1). [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) on `omar/sprint-1-plan` is open for Riyad to review. S1-08 stays In Progress until the review and remaining planning checks are finished.
+Finish strategic analysis, define A/B and prepare reviewed Sprint 1 evidence. Planning [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15), model corrections [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23), rationale/A [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) and B [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25) are approved and merged. Approval records #26/#27 are merged too. Riyad completed the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` with no substantive coverage or routing mismatch.
 
-## Goal
+The [board](https://github.com/users/OmarFrouh/projects/3/views/1) has **7 Done, 7 In Progress, 0 Todo**. S1-04/05/06 are complete. S1-03/07 remain open for the reported walkthrough’s detailed findings and verification of the records/corrections. S1-08 remains open for final planning and records checks.
 
-Finish the strategic BPMN review, define our two UC3 functionalities and prepare the analysis, backlog and contribution evidence for Sprint 1.
+## Remaining work
 
-The business analysis and enterprise process inventory are accepted. The strategic BPMN, repository, board and product backlog already exist. The remaining work is below.
-
-## Dates and decisions
-
-- Reviews are due within 24 hours, by Sunday 25 October. We will coordinate through WhatsApp; Omar has confirmed his availability. The exact call time is still to be arranged.
-- The next stand-up and assessed Sprint 1 review are on Monday 26 October. The session time follows the practical timetable.
-- The Sprint 1 submission deadline is Thursday 29 October, as confirmed by Omar. The exact cut-off time and submission method still need checking. This is separate from the final Task 1 deadline in December.
-- Dr Khoa agreed the A/B functionality split on Monday 19 October: A investigates and contains the issue; B handles affected-customer communication and resolution. Omar reported this on 24 October. Approval of seeded historical orders and simulated notifications is still outstanding.
-- Lecturer repository access has not been arranged. Omar and Riyad will follow this up.
-
-The decisions are in [meeting notes](meeting-notes.md). The group walkthrough, PR review and contribution checks are still to do.
-
-## Work before the review
-
-| Order | Task | Owner | Result needed |
+| Order | Work | Owner | Evidence |
 |---|---|---|---|
-| 1 | S1-04/05: UC3 rationale and functionality A | Isam | A section in `functional-scope.md` covering investigation, no-risk closure or escalation, appropriate containment and acceptance checks. |
-| 1 | S1-06: functionality B | Hakim | B section in the same file covering affected customers, notification results, failed-contact follow-up and authorised resolution. Agree the A/B boundary with Isam. |
-| 1 | S1-08: sprint planning | Omar; all confirm | Review this plan together, confirm available time and priorities, and update the backlog and board. |
-| 2 | S1-03/07: strategic review | Riyad coordinates; all four | Walk through the model against the analysis and scope. Record findings, owners and checked corrections in `meeting-notes.md`. |
-| 2 | R-04: contribution checks | Each member | Confirm personal entries and have a teammate check the linked evidence. Record the reviewer and date. |
-| Alongside | R-02 / S1-09: tutor questions and access | Omar with Riyad | Record the A/B approval; confirm simulations, exact times, lecturer access and submission procedure. |
-| 3 | S1-10: review preparation | All four | Check files and links, rehearse our sections and attend the confirmed review. Record feedback afterwards. |
+| 1 | Check the reconciled review records; complete walkthrough findings and correction verification | Riyad with all four | Actual findings, checked version and verifier on #11 |
+| Alongside | Confirm contribution entries and peer checks; prepare the supplied matrix for agreement | Each member; Omar coordinates | Accurate entries, agreed matrix and actual signatures |
+| Alongside | Agree presentation format and tutor arrangement; confirm remaining availability/rehearsal time | All four | Group decision and tutor arrangement recorded |
+| 2 | Check Blackboard instructions and marker access; prepare links document and submission ZIP | Omar and Riyad | Accessible repository/board and correct package |
+| 3 | Rehearse, present and record feedback | All four | Each member’s evidence, explanation and feedback actions |
 
-Isam and Hakim can draft their sections in parallel, then agree what A passes to B and where further-action requests return. Model review can start now; its final scope check needs both definitions.
+Sections: Omar overview/P01-P02; Riyad P03-P05; Isam P06; Hakim P07-P09. Scope writing is complete; owners address actual findings only. WhatsApp remains the coordination channel. Monday 26 October is the practical and Standup 3; the presentation arrangement must be recorded with the tutors.
 
-Isam prepares the first shared rationale/A version; Hakim adds B to the current reviewed file after coordinating the branches. Omar coordinates shared BPMN, README, backlog and contribution changes. Riyad records model review and Omar records tutor decisions in the same notes file at agreed times. We use one editor per shared file at a time and update branches after relevant merges.
+## Sprint 1 submission instructions
 
-## My remaining work
+The [22 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement) confirms a **single ZIP on Blackboard by Thursday 29 October 2026, 14:00 UK time**. In-class groups submit **before presenting**, even when their presentation is before Thursday.
 
-- Keep the [backlog](backlog.md) and board up to date, and confirm the remaining times and available hours.
-- Check the enterprise overview and P01-P02 against the accepted analysis, explain their connections and resolve review findings.
-- Review Isam and Hakim's scope definitions when ready.
-- Keep the README links current and coordinate contribution checks.
-- Take the outstanding questions below to the tutor and record the answers.
+- In-class: 10 minutes. The group must agree the choice and speak to tutors during the practical in the week beginning 26 October. Without that arrangement, the default is video.
+- Video: maximum 10 minutes, MP4. Standup 3 is still attended and assessed separately.
+- Everyone participates and introduces themselves with full name and student ID. In-class participation must be physical; Standup 3 is marked with that review.
+- The ZIP contains a document with repository and project-board links, plus slides/code snippets if used. Video groups add the MP4. Slides and a written report are not required.
+- Both the repository and board must be public or accessible to the marking team. Access is not yet confirmed.
 
-## Time and priorities
+Presentation choice/tutor arrangement and the full Blackboard submission-point instructions still need checking. The existing project-review handoff ZIP is not the prepared Blackboard submission package.
 
-All four have agreed to attend scheduled practicals. Reviews are due within 24 hours, by Sunday 25 October. We have not agreed individual working hours yet, so the task estimates are still provisional. Remaining work follows the order above.
+## Contribution matrix
 
-We will reserve time for corrections and a group rehearsal before the review. If time is short, we prioritise scope definitions, strategic-model corrections and required evidence. SD/SR, detailed operational BPMNs and implementation remain Sprint 2 work.
+The brief requires a signed Contribution Matrix through the repository. The contribution log supplies evidence; it is not the signed matrix. The [6 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1427725_1&view=announcement) permits adapting the supplied template’s criteria to the project. A working copy of that template is still to be prepared, using actual agreed percentages, justifications, discussion details and member signatures. No separate Sprint 1 matrix deadline is established by these announcements.
 
-## Questions to resolve
+## Readiness checks
 
-- Are seeded historical orders and a simulated notification service acceptable for the later implementation?
-- What are the exact session time on Monday 26 October and the Sprint 1 submission cut-off time on Thursday 29 October?
-- How should we provide lecturer access and submit the repository?
-- Who can authorise early no-risk closure, and what operational permissions and detailed handoff rules are needed?
+- [x] Business analysis and enterprise inventory accepted.
+- [x] Native strategic model and written rationale/A/B reviewed and merged.
+- [x] Riyad’s combined check and reviewed commit recorded on #11.
+- [x] Backlog, sprint plan and review evidence available.
+- [ ] Walkthrough findings and verification of the records/corrections complete.
+- [ ] Contribution entries confirmed and peer-checked; matrix prepared for agreement/signing.
+- [ ] Presentation format/tutor arrangement and marker access confirmed.
+- [ ] All four rehearse, including their name, student ID and own contribution.
+- [ ] Correct Blackboard ZIP submitted before the in-class presentation, or by the video deadline.
 
-Dr Khoa approved A/B. We still need the written definitions, detailed policies and agreement on the proposed simulations.
-
-## Ready for review
-
-- [ ] Both functionality definitions cover UC3 and have a clear boundary.
-- [ ] The strategic model has been reviewed and corrections checked.
-- [ ] The group has agreed this plan, capacity and priorities.
-- [ ] Contribution entries have been confirmed and peer checked.
-- [ ] The README, backlog and board reflect the current work.
-- [ ] Everyone can explain their section and its place in the whole model.
-- [ ] Review arrangements and lecturer access are confirmed.
+Use one editor per shared file. This records batch is for teammate review before publication; it does not record that review as complete. SD/SR, operational BPMN and runtime execution remain Sprint 2 work. [Backlog](backlog.md) | [Meeting notes](meeting-notes.md) | [Contributions](contributions.md)

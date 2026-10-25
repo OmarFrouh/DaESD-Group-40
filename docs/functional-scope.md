@@ -93,7 +93,7 @@ These are proposed checks for later implementation, not completed tests.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review still required:** Hakim reviewed and approved this A revision on 25 October 2026 in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24#pullrequestreview-5644490431). Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn), and the later B revision, remains for the planned cross-check. The mapping above does not record that review as complete.
+**Review:** Hakim approved [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24), with the approval record preserved in [PR #26](https://github.com/OmarFrouh/DaESD-Group-40/pull/26). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. The reported walkthrough’s detailed findings and correction verification remain open under #11. Acceptance checklists describe later implementation checks, not executed tests.
 
 #### Functionality A: Open questions
 
@@ -236,7 +236,7 @@ These are proposed checks for later implementation, not completed tests.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review still required:** Isam reviewed and approved this B revision on 25 October 2026 in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25#pullrequestreview-5644595663). Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn) remains for the planned cross-check. The mapping above does not record that review as complete.
+**Review:** Isam approved [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25), with the approval record preserved in [PR #27](https://github.com/OmarFrouh/DaESD-Group-40/pull/27). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. The reported walkthrough’s detailed findings and correction verification remain open under #11. Acceptance checklists describe later implementation checks, not executed tests.
 
 #### Functionality B: Open questions
 
