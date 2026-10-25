@@ -86,14 +86,39 @@ These are proposed checks for later implementation, not completed tests.
 
 **Checks still pending:** the current `docs/business-analysis.md`, `docs/strategic-model.md` and `models/strategic.bpmn` could not be accessed. Requirement IDs and the actual P06 diagram have therefore not been verified. The source-page checks above do not establish BPMN alignment.
 
-#### Open questions
+#### Functionality A: Open questions
 
 1. Who investigates, assesses risk and authorises suspension, and when is suspension appropriate?
+
+   **Answer:** We propose designated marketplace staff investigate and record their assessment, with an authorised representative approving temporary suspension for a confirmed issue where appropriate. UC3 requires temporary suspension when the issue is confirmed and suspension is appropriate. We propose applying it when continued sale could expose customers to the confirmed issue, recording the decision and reasoning.
+
+   **Still unresolved:** Exact staff roles, permissions and criteria for assessment and approval. Exact confirmation and suspension criteria, approval permissions and the separate reinstatement policy.
+
 2. Who may close an early no-risk incident, and does that route require final review?
+
+   **Answer:** We propose an authorised representative approves early closure in A when no genuine risk is found and no further action or review remains due. If B’s final review is still required, return the incident to B.
+
+   **Still unresolved:** Early-closure authority and whether approval within A satisfies the review requirement or must happen through B.
+
 3. Which order statuses count for affected-order traceability?
+
+   **Answer:** Find orders containing the affected product and check fulfilment information to determine whether customers may have received it. We propose not excluding an order solely because it was cancelled or refunded. Keep pending orders visible for decisions about preventing fulfilment.
+
+   **Still unresolved:** Exact order-status filters and how pending, unfulfilled or uncertain orders affect notification and containment.
+
 4. What follow-up or recovery is required for missing details, failed lookups or an unanswered producer?
+
+   **Answer:** Keep the incident open, retain available evidence and contact attempts, record what is missing and arrange follow-up. Do not treat missing information as “no risk”. Possible customer impact can still trigger B before confirmation.
+
+   **Still unresolved:** Follow-up responsibility, deadlines, retry limits and escalation arrangements.
+
 5. Does Hakim agree the handover, continued A work during communication, shared updates and return routes?
+
 6. Does the module team agree the scope and any proposed seeded orders or simulated services?
+
+   **Answer:** The project documents record that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers customer communication and resolution. Seeded historical orders and simulated services remain proposals.
+
+   **Still unresolved:** Detailed handover arrangements and confirmation that the proposed test data and simulated services are acceptable.
 
 No staff permissions, timeouts, retry limits, automatic closure or reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
 
@@ -192,7 +217,7 @@ These are proposed checks for later implementation, not completed tests.
 
 **Checks still pending:** the current repository files and requirement IDs have not been checked for this draft. The strategic BPMN should be reviewed and updated after the A/B scope is agreed. Alignment with the final scope has not yet been verified. Proposed coordination is not a record of agreement by Isam or the module team.
 
-#### Open questions
+#### Functionality B: Open questions
 
 1. Who prepares, approves and sends notifications, and who performs manual follow-up?
 2. Which order statuses count as affected purchases, and how should several affected orders for one customer be communicated?
@@ -202,41 +227,3 @@ These are proposed checks for later implementation, not completed tests.
 6. Do Isam and the module team agree the A/B boundary and any proposed seeded records or simulated services?
 
 No staff permissions, deadlines, retry limits, automatic closure or product-reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
-
-#### Responses to functional scope questions
-
-1. Who investigates and authorises suspension?
-
-   **Answer:** We propose designated marketplace staff investigate and record their assessment, with an authorised representative approving temporary suspension for a confirmed issue where appropriate.
-
-   **Still unresolved:** Exact staff roles, permissions and criteria for assessment and approval.
-
-2. Who can close an early no-risk incident?
-
-   **Answer:** We propose an authorised representative approves early closure in A when no genuine risk is found and no further action or review remains due. If B’s final review is still required, return the incident to B.
-
-   **Still unresolved:** Early-closure authority and whether approval within A satisfies the review requirement or must happen through B.
-
-3. When is suspension appropriate?
-
-   **Answer:** UC3 requires temporary suspension when the issue is confirmed and suspension is appropriate. We propose applying it when continued sale could expose customers to the confirmed issue, recording the decision and reasoning.
-
-   **Still unresolved:** Exact confirmation and suspension criteria, approval permissions and the separate reinstatement policy.
-
-4. Which orders count as affected?
-
-   **Answer:** Find orders containing the affected product and check fulfilment information to determine whether customers may have received it. We propose not excluding an order solely because it was cancelled or refunded. Keep pending orders visible for decisions about preventing fulfilment.
-
-   **Still unresolved:** Exact order-status filters and how pending, unfulfilled or uncertain orders affect notification and containment.
-
-5. What if evidence is missing or the producer does not reply?
-
-   **Answer:** Keep the incident open, retain available evidence and contact attempts, record what is missing and arrange follow-up. Do not treat missing information as “no risk”. Possible customer impact can still trigger B before confirmation.
-
-   **Still unresolved:** Follow-up responsibility, deadlines, retry limits and escalation arrangements.
-
-6. Has the tutor agreed the scope and supporting test data/services?
-
-   **Answer:** The project documents record that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers customer communication and resolution. Seeded historical orders and simulated services remain proposals.
-
-   **Still unresolved:** Detailed handover arrangements and confirmation that the proposed test data and simulated services are acceptable.
