@@ -17,17 +17,18 @@ The strategic BPMN was developed jointly by all four members. Omar handled editi
 
 ## Sprint 1
 
-- [Sprint 1 task board](https://github.com/users/OmarFrouh/projects/3/views/1)
-- [Sprint 1 plan](docs/sprint-1-plan.md): draft in [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15), awaiting Riyad's review; goal agreed and reviews due within 24 hours. We still need individual hours and exact times. S1-08 is In Progress.
-- [Team agreement (R-01)](docs/team-agreement.md): complete.
-- [Contribution record (R-04)](docs/contributions.md): started; member confirmations and peer checks pending.
-- [Business analysis (S1-01)](docs/business-analysis.md): complete; group acceptance confirmed on 19 October.
-- [Enterprise processes (S1-02)](docs/business-analysis.md#enterprise-processes-and-responsibilities): complete; nine activities, responsibilities and relationships agreed on 19 October.
-- Foundation and Sprint 1 tasks are assigned on the board. All four members have edit access.
-- [Strategic BPMN (S1-03)](models/strategic.bpmn): prepared; peer review pending. The editable file opens in Camunda Web Modeler or a BPMN desktop modeler. Its coverage and decisions are recorded in the [model notes](docs/strategic-model.md).
-- Next: finish the shared A/B scope document, review the strategic model and complete the remaining planning checks.
-- Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Simulated notifications and seeded orders still need agreement.
-- Reviews are due by Sunday 25 October. The stand-up and assessed Sprint 1 review are Monday 26 October; Sprint 1 submission is Thursday 29 October. We still need the exact times and submission method. Lecturer access is not arranged. See the [decision notes](docs/meeting-notes.md).
+Updated 25 October 2026. [Board](https://github.com/users/OmarFrouh/projects/3/views/1): **7 Done, 7 In Progress, 0 Todo**.
+
+- [Business analysis and enterprise inventory](docs/business-analysis.md): accepted; S1-01/S1-02 complete.
+- [Functional scope](docs/functional-scope.md): rationale, A and B reviewed and merged through [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) and [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25); S1-04/05/06 complete.
+- [Strategic BPMN](models/strategic.bpmn): prepared; approval wording corrected through [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). Open in Camunda Web Modeler or a BPMN modeler. [Model notes](docs/strategic-model.md) explain coverage and decisions.
+- [Sprint plan](docs/sprint-1-plan.md): [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) approved and merged. Final planning and availability checks remain.
+- [Team agreement](docs/team-agreement.md): complete. [Contributions](docs/contributions.md): current work recorded; personal confirmations and entry checks remain.
+- Riyad’s [combined review](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. Next: walkthrough findings/verification, contribution checks, presentation arrangements and rehearsal.
+
+Dr Khoa approved the broad A/B split on 19 October. Simulations and detailed policies remain open. Monday 26 October is the practical/Standup 3. The [22 October instructions](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement) require a Blackboard ZIP by **14:00 UK, Thursday 29 October**, or **before presenting** for in-class groups. Agree the in-class option with tutors; otherwise the default is a maximum 10-minute MP4. Format/tutor arrangement and marker access remain to be confirmed. See [meeting notes](docs/meeting-notes.md).
+
+The ZIP needs a document with repository/board links and any slides/code snippets used; video groups add the MP4. All four introduce themselves with full name and student ID. In-class attendance is physical. The signed university contribution matrix remains outstanding; the contribution log supports it. See [submission instructions and matrix](docs/meeting-notes.md#sprint-1-submission-instructions).
 
 ## Working process
 
@@ -39,7 +40,7 @@ We record decisions and tutor feedback in the relevant project document, and com
 
 For new work, each member uses a task branch, such as `omar/sprint-1-plan`, and commits their own changes using their own Git account. We use short commit messages describing the change, then open a pull request for a teammate to review before merging into `main`. The task and contribution record link to the work and review.
 
-Isam prepares the rationale/A scope first; Hakim drafts B alongside him and adds it to the current reviewed shared file. Riyad can start model/source checks now; the final scope alignment needs both definitions. Omar coordinates shared BPMN, README, backlog and contribution edits. Riyad records model review and Omar records tutor decisions in the same meeting-notes file at agreed times. We use one editor per shared file at a time and update task branches after relevant merges.
+A and B are now merged. Riyad’s combined review is on issue #11. Omar consolidates the shared records; Riyad and affected owners check the revision and outstanding findings. Each owner resolves findings on their section. Shared files have one editor at a time, and new branches start from current main.
 
 ## Files
 
