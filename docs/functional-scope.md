@@ -140,7 +140,7 @@ No staff permissions, timeouts, retry limits, automatic closure or reinstatement
 ## Functionality B: Customer communication and authorised resolution
 
 **Owner:** Hakim  
-**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. This B revision awaits Isam’s review.
+**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. Isam reviewed and approved this B revision on 25 October 2026 in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25#pullrequestreview-5644595663).
 
 ### 1. Purpose and outcomes
 
@@ -236,7 +236,7 @@ These are proposed checks for later implementation, not completed tests.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review still required:** Isam checks this B revision. Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn) remains for the planned cross-check. The mapping above does not record that review as complete.
+**Review still required:** Isam reviewed and approved this B revision on 25 October 2026 in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25#pullrequestreview-5644595663). Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn) remains for the planned cross-check. The mapping above does not record that review as complete.
 
 #### Functionality B: Open questions
 
