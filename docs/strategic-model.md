@@ -2,7 +2,7 @@
 
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
-**Status:** original model prepared on 19 October; revised on 24 October 2026. Group walkthrough and peer review are pending. Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Detailed policies and proposed simulations remain open; see [decision notes](meeting-notes.md).
+**Status:** model revised on 24 October 2026; approval wording corrected on 25 October. The model and scope cross-check is complete; the four-person walkthrough and peer verification of these corrections remain pending. Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Detailed policies and proposed simulations remain open; see [decision notes](meeting-notes.md).
 
 ## Development responsibilities
 
@@ -26,7 +26,7 @@ Solid arrows show work order inside the marketplace. Dashed arrows show messages
 
 We modelled the triggered flows independently. Browsing does not require a purchase, settlement runs weekly, and quality reports can arrive independently of checkout. The two incident starts represent external reporters and an internal administrator; the exclusive merge does not wait for both.
 
-The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed. P06 now shows proposed A and B activities, a no-risk closure route and the routes for further investigation or customer follow-up.
+The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed. P06 shows A and B activities, a no-risk closure route and the routes for further investigation or customer follow-up.
 
 ## Coverage
 
@@ -48,21 +48,27 @@ ER1 establishes the 20-mile Bristol business context. ER13 applies to producer-f
 
 ## Boundaries and open decisions
 
-Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their connection is shown in the diagram. The A/B split is approved; exact handoff details, permissions and simulations still need agreement.
+Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their connection is shown in the diagram. Dr Khoa approved the broad A/B split. The current written scope defines sequential handover and return routes; technical handoff details, permissions and proposed simulations remain open.
 
 Possible customer impact can proceed from A to B before the risk is confirmed. Missing evidence is not a no-risk finding. Suspension still requires a confirmed issue and must be appropriate. B records individual notification results, handles failed contact and obtains authorised final review after the required work.
 
 The reviewer can close the incident, return it to A for further investigation, or return it to B for further communication or follow-up. Returning work keeps the same incident and completed notification results. A case returned for investigation must come back to B for outstanding work and review, even if the new finding is no risk; it cannot bypass review through early closure. New alerts are not sent automatically on every return.
 
-The return categories are our proposed division of further-action work. Early no-risk closure authority and operational staff assignments remain unresolved. The gateway conditions record the intended decisions; this strategic file is not an executable workflow.
+The return categories match the current written scope. If both investigation and contact work are requested, A investigates first and B then completes outstanding communication and review. Early no-risk closure authority and operational staff assignments remain unresolved. The gateway conditions record the intended decisions; this strategic file is not an executable workflow.
 
 P04's continuation represents successful payment. Declined-payment retry opportunities and service failures remain within that activity until resolved; the diagram does not imply that a failed or unavailable payment confirms an order. Exact retry, cancellation and response-time policies are not prescribed here.
 
 The environmental-information and surplus-offer conditions represent independent business triggers. Their precise timing, responsibility and inputs remain to be agreed. The environmental-report recipient and the relationship between last-minute surplus offers and preparation lead time are open questions. Our model does not assume an additional notification, logistics or mapping provider.
 
+## Scope check - 25 October
+
+Checked the written scope and business analysis at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) against the strategic BPMN published in [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). A covers FR1-FR8; B covers FR9-FR14; both support ER9. The handover, no-risk route and further-action routes are consistent. Approval wording needed correcting; no routing or layout changes were needed.
+
+Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22). Isam will record his own confirmation there. This cross-check does not record a four-person walkthrough or peer verification of the local corrections.
+
 ## Model check
 
-The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The revision passed BPMN schema and import checks without warnings; group review remains pending.
+The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The current file passes BPMN schema and import checks without warnings. The four-person walkthrough and peer verification of the local corrections remain pending.
 
 
 ## Sources

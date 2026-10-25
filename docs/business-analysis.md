@@ -132,7 +132,7 @@ Business responsibilities below distinguish named participants from functions pe
 
 ### UC3 implementation boundary
 
-P06 is the selected area for detailed implementation. The agreed split is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Dr Khoa agreed the A/B split on 19 October, as reported by Omar on 24 October in [decision notes](meeting-notes.md). Their detailed handoff, no-risk closure authority and operational permissions still need agreement.
+P06 is the selected area for detailed implementation. The agreed split is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Dr Khoa agreed the A/B split on 19 October, as reported by Omar on 24 October in [decision notes](meeting-notes.md). The [written scope](functional-scope.md) sets out sequential A to B coordination and return routes. Technical handoff details, early no-risk closure authority and operational permissions remain open.
 
 The other processes establish the strategic enterprise context. Their presence in this inventory does not commit the group to implementing all of UC1, UC2 or the whole marketplace for Task 1. Historical order data and simulated notifications remain proposed support for UC3, subject to scope agreement.
 
