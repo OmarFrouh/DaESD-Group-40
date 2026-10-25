@@ -9,7 +9,7 @@ Dr Khoa approved the broad A/B split on 19 October, as reported by Omar on 24 Oc
 ## Functionality A: Incident investigation and appropriate product containment
 
 **Owner:** Isam  
-**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. This A revision awaits Hakim’s review.
+**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. Hakim reviewed and approved this A revision on 25 October 2026 in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24#pullrequestreview-5644490431).
 
 ### 1. Purpose and outcomes
 
@@ -93,7 +93,7 @@ These are proposed checks for later implementation, not completed tests.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review still required:** Hakim checks this rationale/A revision. Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn), and the later B revision, remains for the planned cross-check. The mapping above does not record that review as complete.
+**Review still required:** Hakim reviewed and approved this A revision on 25 October 2026 in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24#pullrequestreview-5644490431). Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn), and the later B revision, remains for the planned cross-check. The mapping above does not record that review as complete.
 
 #### Functionality A: Open questions
 
