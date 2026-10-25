@@ -2,12 +2,14 @@
 
 ## Rationale
 
-We selected UC3 because it addresses food-quality or safety concerns about products already sold through the marketplace. Records linking customers, products, producers and purchases allow the marketplace to investigate a reported issue and contact the relevant customers. We divide UC3 into two substantial functionalities: A investigates the concern and handles appropriate product containment, while B manages customer communication, notification outcomes and authorised incident resolution. Each functionality involves information handling, interaction with people, business decisions and alternative outcomes. This keeps the detailed implementation manageable by focusing on UC3, while the strategic BPMN represents the wider marketplace. The business analysis records that Dr Khoa agreed the broad A/B split on 19 October, as reported by Omar on 24 October. Detailed operational arrangements and proposed simulations remain subject to clarification and agreement.
+We selected UC3 because it addresses food-quality or safety concerns about products already sold through the marketplace. Records linking customers, products, producers and purchases support investigation and contact with affected customers. A investigates the concern and handles appropriate product containment; B manages customer communication, notification outcomes and authorised incident resolution. Each functionality involves information handling, interaction with people, business decisions and alternative outcomes. This keeps detailed implementation focused on UC3 within the wider strategic marketplace model.
+
+Dr Khoa approved the broad A/B split on 19 October, as reported by Omar on 24 October in the [decision notes](meeting-notes.md#19-october-2026-tutor-agreement). The group has agreed sequential coordination with return routes, confirmed by Isam on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565); A’s section 6 records the rule. Detailed implementation decisions, operational policies and proposed simulations remain open.
 
 ## Functionality A: Incident investigation and appropriate product containment
 
 **Owner:** Isam  
-**Status:** Proposed Sprint 1 scope for group and module-team review. This describes the business work; detailed BPMN and Camunda implementation come later.
+**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. This A revision awaits Hakim’s review.
 
 ### 1. Purpose and outcomes
 
@@ -33,7 +35,7 @@ A customer, producer or marketplace administrator reports a potential food-quali
 3. **Find linked orders:** retrieve customer orders containing that product, excluding unrelated records.
 4. **Contact the producer:** request further information and save the request and response as evidence.
 5. **Assess the evidence:** record the findings, reasoning, possible customer impact and work still needed.
-6. **Record the outcome and action:** if no genuine risk is found, follow the agreed closure policy. If the issue is confirmed, temporarily suspend further sale where appropriate and record the decision and sale status. Any outstanding final review by B must still occur, including after reinvestigation finds no genuine risk. Use section 6 for the connection to B and section 7 when information is incomplete.
+6. **Record the outcome and action:** record a no-risk finding and apply the closure authority and review policy once agreed. If the issue is confirmed, temporarily suspend further sale where appropriate and record the decision and sale status. Follow section 6 for handover and return routes, and section 7 when information is incomplete.
 
 ### 5. Information needed and produced
 
@@ -43,15 +45,11 @@ It maintains the incident reference, information requests and responses, assessm
 
 ### 6. Scope boundaries and handover to B
 
-**A owns** the investigation and appropriate product containment described above. **B owns** identifying affected notification recipients, sending customer notifications, recording each result and following up failed contact. An authorised marketplace representative performs B's final review and closes the incident or requests further action.
+**A owns** investigation, producer evidence gathering and appropriate product containment. **B owns** affected-recipient identification, customer communication, notification outcomes, failed-contact follow-up and coordination of authorised final review.
 
-**When B starts:** customers could be affected before the issue is confirmed. A passes the incident to B when customer impact is possible; communication must not depend on confirmation.
+**Agreed coordination:** use a sequential A → B flow with return routes, as [confirmed on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). A passes the incident to B when customers could be affected; confirmation is not required. Further investigation returns to A; further communication stays in B. If both are requested, retain both actions, complete the investigation first, then return findings to B for outstanding communication and review. Findings return to B whenever outstanding work or final review remains, including after a no-risk finding. Preserve the same incident history and completed notification results throughout; returning to B does not automatically resend notifications. Closure requires completion of required actions and any required authorised review; early no-risk closure authority remains unresolved.
 
-**What A supplies:** the incident reference, product and producer details, relevant order links, findings and evidence, uncertainties, sale status and remaining work.
-
-**Proposed coordination for review:** We propose a sequential A → B flow with return routes. A passes its current findings, relevant order links, uncertainties, sale status and outstanding actions to B when customers could be affected; confirmation is not required. Further investigation returns to A, while further customer communication stays in B. If both are requested, retain both actions, complete the requested investigation in A, then return to B for outstanding communication and authorised review. Preserve the same incident, history and completed notification results throughout.
-
-**Return route:** if B requests more investigation, A updates the same incident, keeps its history and completed notification results, and sends the findings back to B for outstanding work and any required final review. If the incident still needs final review by B, it returns even when the new investigation finds no genuine risk. Requests for more customer contact stay in B. If both types of work are requested, retain both and follow the proposed coordination order described above. Returning to B does not automatically resend all notifications.
+**What A supplies:** the incident reference, product and producer details, relevant order links, findings and evidence, uncertainties, sale status and outstanding actions. Exact information formats and implementation arrangements remain open.
 
 Checkout, payment processing and the full product-listing process are outside this selected implementation.
 
@@ -70,21 +68,32 @@ These are proposed checks for later implementation, not completed tests.
 - [ ] Each permitted reporter can create an incident linked to the correct product.
 - [ ] The correct producer and relevant orders are found, and producer requests and responses are retained.
 - [ ] Findings and reasoning are saved; no-risk closure follows the agreed authority.
-- [ ] Possible customer impact can start B before confirmation, with A's remaining work visible.
+- [ ] Handover follows section 6, including possible customer impact before confirmation and visible outstanding actions.
 - [ ] Where suspension is appropriate for a confirmed issue, further sale is stopped and the decision and sale status are recorded.
 - [ ] Missing product details, failed lookups and missing evidence remain visible and do not produce an automatic safe outcome.
-- [ ] Further investigation preserves the same incident and completed results, then returns findings for any final review still needed.
+- [ ] Further-action cases follow section 6, including investigation before communication when both are requested.
 
 ### 9. Sources, verification and open questions
 
-**Source pages checked:**
+**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. A covers FR1–FR8 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
 
-- *Task 1 - Use Cases*, page 3: UC3 reporting, investigation, traceability, suspension, communication and review.
-- *Case Study v2*, page 2: product information and records linking customers, products and producers.
-- *Task 1 assessment brief*, pages 4–5: Sprint 1 scoping and module-team agreement before detailed implementation.
-- *Isam Sprint 1 Guide*: proposed A/B responsibilities and return routes.
+| Requirement | Coverage in A |
+| --- | --- |
+| FR1 | Accept a report from a customer, producer or marketplace administrator (sections 2–4). |
+| FR2 | Create and retain the incident record (sections 4–5). |
+| FR3 | Identify the affected product (section 4). |
+| FR4 | Retrieve the responsible producer’s information (section 4). |
+| FR5 | Find orders containing the affected product (sections 4–5). |
+| FR6 | Contact the producer and retain requests and evidence (sections 4–5). |
+| FR7 | Record the risk assessment and support no-risk closure or escalation when customers could be affected, subject to the unresolved early-closure authority (sections 4 and 6). |
+| FR8 | Temporarily suspend further sale for a confirmed issue where appropriate (section 4). |
+| ER9 (supporting) | Retain product, producer and order links for customer traceability and handover (sections 5–6). |
 
-**Checks still pending:** Requirement IDs and alignment of the actual P06 diagram with the A/B scope have not yet been verified. The strategic BPMN should be reviewed against the agreed A/B scope and updated where necessary. The source-page checks above do not establish BPMN alignment.
+**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (UC3 reporting, investigation, traceability, suspension, communication and review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR1–FR8; C p2 underpins ER9.
+
+**Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
+
+**Review still required:** Hakim checks this rationale/A revision. Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn), and the later B revision, remains for the planned cross-check. The mapping above does not record that review as complete.
 
 #### Functionality A: Open questions
 
@@ -96,7 +105,7 @@ These are proposed checks for later implementation, not completed tests.
 
 2. Who may close an early no-risk incident, and does that route require final review?
 
-   **Answer:** We propose an authorised representative approves early closure in A when no genuine risk is found and no further action or review remains due. If B’s final review is still required, return the incident to B.
+   **Answer:** We propose an authorised representative approves early closure in A when no genuine risk is found and no further action or review remains due. Apply section 6 when outstanding work or final review remains.
 
    **Still unresolved:** Early-closure authority and whether approval within A satisfies the review requirement or must happen through B.
 
@@ -108,21 +117,21 @@ These are proposed checks for later implementation, not completed tests.
 
 4. What follow-up or recovery is required for missing details, failed lookups or an unanswered producer?
 
-   **Answer:** Keep the incident open, retain available evidence and contact attempts, record what is missing and arrange follow-up. Do not treat missing information as “no risk”. Possible customer impact can still trigger B before confirmation.
+   **Answer:** Keep the incident open, retain available evidence and contact attempts, record what is missing and arrange follow-up. Do not treat missing information as “no risk”; use section 6 for handover.
 
    **Still unresolved:** Follow-up responsibility, deadlines, retry limits and escalation arrangements.
 
-5. Do Hakim and Isam agree the handover, proposed sequential coordination and return routes?
+5. Do Hakim and Isam agree the handover, sequential coordination and return routes?
 
-   **Answer:** We propose a sequential A → B flow with return routes. A supplies the current findings, relevant order links, uncertainties, sale status and outstanding actions when customers could be affected; confirmation is not required before B starts. Further investigation returns to A, while further communication stays in B. If both are requested, retain both actions, complete the requested investigation in A, then return to B for the outstanding communication and review. Keep the same incident, history and completed notification results throughout.
+   **Answer:** Yes. Isam confirmed agreement with the updated A/B coordination in commit `9e14ff8` on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Section 6 records the agreed rule.
 
-   **Still unresolved:** Isam’s confirmation of the updated coordination wording during review, followed by checking that both scope sections and the strategic BPMN reflect the agreed approach.
+   **Still unresolved:** Detailed implementation arrangements and final consistency checks across both scope sections and the strategic BPMN.
 
 6. Does the module team agree the scope and any proposed seeded orders or simulated services?
 
    **Answer:** The project documents record that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers customer communication and resolution. Seeded historical orders and simulated services remain proposals.
 
-   **Still unresolved:** Detailed handover arrangements and confirmation that the proposed test data and simulated services are acceptable.
+   **Still unresolved:** Confirmation that the proposed test data and simulated services are acceptable; detailed implementation policies remain open.
 
 No staff permissions, timeouts, retry limits, automatic closure or reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
 
