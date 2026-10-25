@@ -2,7 +2,7 @@
 
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
-**Status:** original model prepared on 19 October; revised on 24 October 2026. Group walkthrough and peer review are pending. The two detailed UC3 functionality boundaries still need tutor agreement.
+**Status:** original model prepared on 19 October; revised on 24 October 2026. Group walkthrough and peer review are pending. Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Detailed policies and proposed simulations remain open; see [decision notes](meeting-notes.md).
 
 ## Development responsibilities
 
@@ -48,7 +48,7 @@ ER1 establishes the 20-mile Bristol business context. ER13 applies to producer-f
 
 ## Boundaries and open decisions
 
-Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their proposed connection is shown in the diagram; tutor agreement remains pending.
+Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their connection is shown in the diagram. The A/B split is approved; exact handoff details, permissions and simulations still need agreement.
 
 Possible customer impact can proceed from A to B before the risk is confirmed. Missing evidence is not a no-risk finding. Suspension still requires a confirmed issue and must be appropriate. B records individual notification results, handles failed contact and obtains authorised final review after the required work.
 

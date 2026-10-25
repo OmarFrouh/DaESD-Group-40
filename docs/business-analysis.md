@@ -132,7 +132,7 @@ Business responsibilities below distinguish named participants from functions pe
 
 ### UC3 implementation boundary
 
-P06 is the selected area for detailed implementation. The proposed subdivision is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Their handoff, the no-risk closure route and final review responsibilities need agreement; the module team's approval of both functionality boundaries is still pending.
+P06 is the selected area for detailed implementation. The agreed split is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Dr Khoa agreed the A/B split on 19 October, as reported by Omar on 24 October in [decision notes](meeting-notes.md). Their detailed handoff, no-risk closure authority and operational permissions still need agreement.
 
 The other processes establish the strategic enterprise context. Their presence in this inventory does not commit the group to implementing all of UC1, UC2 or the whole marketplace for Task 1. Historical order data and simulated notifications remain proposed support for UC3, subject to scope agreement.
 
@@ -142,7 +142,7 @@ Specific staff ownership remains unresolved where the sources do not assign it. 
 
 Omar confirmed the group's acceptance of the combined stakeholder, requirements and business-rule analysis and the enterprise process inventory on 19 October 2026. S1-01 and S1-02 are complete and form the agreed starting point for the strategic BPMN.
 
-The clarification questions above remain open, including no-risk closure authority and unassigned operational duties. Tutor agreement on the two detailed functionality boundaries remains pending. We will record these decisions here once agreed.
+The clarification questions above remain open, including no-risk closure authority and unassigned operational duties. Omar added Dr Khoa's 19 October A/B decision to the notes on 24 October. Proposed simulations and the specific operational questions above remain open.
 
 ## Sources
 
