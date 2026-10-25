@@ -140,7 +140,7 @@ No staff permissions, timeouts, retry limits, automatic closure or reinstatement
 ## Functionality B: Customer communication and authorised resolution
 
 **Owner:** Hakim  
-**Status:** Proposed Sprint 1 scope for group and module-team review. This describes the business work; detailed BPMN and Camunda implementation come later.
+**Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. This B revision awaits Isam’s review.
 
 ### 1. Purpose and outcomes
 
@@ -175,7 +175,7 @@ The supporting notification mechanism will be agreed later. A simulated service 
 5. **Handle failed contact:** identify recipients needing alternative communication or manual follow-up. Record the work and its outcome without discarding successful results or automatically repeating all notifications.
 6. **Prepare the review evidence:** bring together investigation updates, containment status, notification outcomes and completed or outstanding actions. Required investigation, containment and communication work must be accounted for before closure.
 7. **Obtain authorised review:** once required actions are complete, the authorised marketplace representative reviews the evidence and either closes the incident or requests further action. Unresolved contact must remain visible; its treatment requires an agreed policy.
-8. **Record and route the decision:** retain the decision and reasoning. Investigation requests return to A; additional communication stays in B. Preserve the same incident, completed results and outstanding actions for the next review.
+8. **Record and route the decision:** retain the decision, reasoning and outstanding actions. Follow section 6 for further-action routes and preservation of the incident history and completed notification results.
 
 ### 5. Information needed and produced
 
@@ -191,9 +191,7 @@ These are business information needs, not an agreed database schema or API contr
 
 **A owns** investigation, producer evidence gathering and appropriate product containment. B uses the relevant order links from A to establish the notification recipients; the exact division of retrieval work needs agreement.
 
-**Proposed coordination for review:** We propose a sequential A → B flow with return routes. A passes its current findings, relevant order links, uncertainties, sale status and outstanding actions to B when customers could be affected; confirmation is not required. Further investigation returns to A, while further customer communication stays in B. If both are requested, retain both actions, complete the requested investigation in A, then return to B for outstanding communication and authorised review. Preserve the same incident, history and completed notification results throughout.
-
-**Return route:** when the reviewer requests further investigation, A updates the same incident and returns its findings for outstanding work and authorised review. Finding no genuine risk during reinvestigation does not bypass a review that is still required. Further customer-contact work stays in B. If both types of work are requested, retain both and follow the proposed coordination order described above. Returning to B does not automatically resend all notifications.
+**Agreed coordination and return routes:** follow [A’s section 6](#6-scope-boundaries-and-handover-to-b), as [confirmed on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). It records the handover before confirmation, investigation-first order when both types of work are requested, return to B for outstanding work or final review, and preservation of the incident history and completed notification results.
 
 Checkout, payment processing, the full product-listing process and automatic product reinstatement are outside B. The authority for early no-risk closure before escalation remains an A/B scope question.
 
@@ -218,17 +216,27 @@ These are proposed checks for later implementation, not completed tests.
 - [ ] Failed lookups, unusable contact details and service failures remain visible and do not create an automatic successful outcome.
 - [ ] A valid result with no affected customers retains its evidence and follows the agreed review route.
 - [ ] Closure requires completed required actions and an authorised review decision; unresolved work is not silently treated as complete.
-- [ ] Further investigation returns to A using the same incident and comes back for outstanding work and review; further communication remains in B without losing completed results.
+- [ ] Further-action cases follow section 6, including investigation before communication when both are requested and preservation of completed results.
 
 ### 9. Sources, verification and open questions
 
-**Sources used for this draft:**
+**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. B covers FR9–FR14 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
 
-- *Task 1 - Use Cases*, page 3, UC3: affected-customer identification, appropriate notification, individual outcomes, failed-contact follow-up and authorised review.
-- `Hakim_Sprint_1_Guide.md`: proposed B scope, information needs, alternatives, acceptance conditions and A/B return routes.
-- Isam's revised Functionality A section supplied with this draft: proposed ownership, handover information and coordination with B.
+| Requirement | Coverage in B |
+| --- | --- |
+| FR9 | Identify affected customers from A’s relevant order links, excluding unrelated purchases (sections 4–5). |
+| FR10 | Prepare and send appropriate notifications reflecting the known concern (sections 3–4). |
+| FR11 | Retain each recipient’s notification attempts and outcomes, including failures (sections 4–5). |
+| FR12 | Identify failed contact and support alternative communication or manual follow-up (sections 4 and 7). |
+| FR13 | Present the incident for authorised review after required actions are completed (sections 3–4). |
+| FR14 | Record the authorised representative’s closure or further-action decision and follow the agreed return routes (sections 4–6). |
+| ER9 (supporting) | Retain affected-customer and order links using A’s product and producer information for targeted communication (sections 4–6). |
 
-**Checks still pending:** Requirement IDs and BPMN alignment with the A/B scope have not yet been verified. The strategic BPMN should be reviewed against the agreed A/B scope and updated where necessary. Proposed coordination is not a record of agreement by Isam or the module team.
+**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (affected-customer identification, appropriate notification, individual outcomes, failed-contact follow-up and authorised review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR9–FR14; C p2 underpins ER9.
+
+**Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
+
+**Review still required:** Isam checks this B revision. Final alignment with the [strategic model notes](strategic-model.md) and [BPMN](../models/strategic.bpmn) remains for the planned cross-check. The mapping above does not record that review as complete.
 
 #### Functionality B: Open questions
 
@@ -250,22 +258,22 @@ These are proposed checks for later implementation, not completed tests.
 
    **Still unresolved:** Approval of the channel and simulator, available alternative contact methods, supported outcome evidence, follow-up responsibilities, deadlines and retry or escalation rules.
 
-4. How will A’s continuing work and B’s communication be coordinated, especially when review requests both investigation and contact work?
+4. How are A’s investigation and B’s communication coordinated when further action is requested?
 
-   **Answer:** We propose a sequential A → B flow with return routes. A supplies the current findings, relevant order links, uncertainties, sale status and outstanding actions when customers could be affected; confirmation is not required before B starts. Further investigation returns to A, while further communication stays in B. If both are requested, retain both actions, complete the requested investigation in A, then return to B for the outstanding communication and review. Keep the same incident, history and completed notification results throughout.
+   **Answer:** The group agreed the sequential coordination and return routes on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Follow [A’s section 6](#6-scope-boundaries-and-handover-to-b) for the agreed rule.
 
-   **Still unresolved:** Isam’s confirmation of the updated coordination wording during review, followed by checking that both scope sections and the strategic BPMN reflect the agreed approach.
+   **Still unresolved:** Detailed implementation arrangements and final consistency checks across both scope sections and the strategic BPMN.
 
 5. How will required work and unresolved contact be assessed before authorised closure, and who may close an early no-risk case?
 
-   **Answer:** B presents the investigation findings, containment status, individual notification results, follow-up evidence and outstanding actions to the authorised representative. Closure requires completion of the required actions and an authorised decision with recorded reasoning. An unreachable customer must not be silently marked as successfully contacted or followed up. Consistent with A’s proposal, an authorised representative could approve an early no-risk closure in A where no further action or review remains due. If B’s final review is still required, the incident returns to B even when reinvestigation finds no genuine risk.
+   **Answer:** B presents the investigation findings, containment status, individual notification results, follow-up evidence and outstanding actions to the authorised representative. Closure requires completion of the required actions and an authorised decision with recorded reasoning. An unreachable customer must not be silently marked as successfully contacted or followed up. Consistent with A’s proposal, an authorised representative could approve an early no-risk closure in A where no further action or review remains due. Apply [A’s section 6](#6-scope-boundaries-and-handover-to-b) whenever outstanding work or final review remains, including after a no-risk finding.
 
    **Still unresolved:** The policy for completing or escalating unreachable-customer cases, early-closure authority and whether approval within A satisfies the review requirement.
 
 6. Do Isam and the module team agree the A/B boundary and any proposed seeded records or simulated services?
 
-   **Answer:** The business analysis records that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers affected-customer communication and resolution. We propose A supplies relevant order links and investigation findings, while B identifies notification recipients and records communication, follow-up and review outcomes. Seeded historical orders and simulated notifications remain proposed support for this implementation.
+   **Answer:** The business analysis records that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers affected-customer communication and resolution. Section 6 refers to the agreed boundary and coordination. Seeded historical orders and simulated notifications remain proposed support for this implementation.
 
-   **Still unresolved:** Agreement with Isam on the detailed handover and coordination, and confirmation that the proposed seeded records and simulated services are acceptable.
+   **Still unresolved:** Confirmation that the proposed seeded records and simulated services are acceptable; detailed implementation policies remain open.
 
 No staff permissions, deadlines, retry limits, automatic closure or product-reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
