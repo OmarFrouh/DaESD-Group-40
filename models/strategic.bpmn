@@ -4,7 +4,7 @@
   <bpmn:dataStore id="Orders" name="Historical customer-product-producer purchases" isUnlimited="true" />
   <bpmn:dataStore id="Payments" name="Transactions, allocations, commission and settlement audit" isUnlimited="true" />
   <bpmn:process id="Process_Enterprise" name="Marketplace enterprise activities" isExecutable="false">
-    <bpmn:documentation>Independent triggers share one marketplace participant. They do not prescribe a single customer journey. Functional lanes group business responsibilities. Repeated store symbols refer to shared logical records. P06 shows our proposed investigation/containment and customer-communication functionalities, including no-risk closure and further-action routes. Detailed operational work remains inside the strategic activities. This is a descriptive, non-executable enterprise model; the A/B scope still needs module-team agreement.</bpmn:documentation>
+    <bpmn:documentation>Independent triggers share one marketplace participant. They do not prescribe a single customer journey. Functional lanes group business responsibilities. Repeated store symbols refer to shared logical records. P06 separates investigation/containment from customer communication and resolution, including no-risk closure and further-action routes. Detailed operational work remains inside the strategic activities. This is a descriptive, non-executable enterprise model. Dr Khoa agreed the broad A/B split on 19 October 2026; detailed policies and proposed simulations remain open.</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_Enterprise">
       <bpmn:lane id="Lane_Catalogue" name="Catalogue and availability">
         <bpmn:flowNodeRef>Start_Catalogue</bpmn:flowNodeRef>
@@ -203,7 +203,7 @@
       <bpmn:outgoing>F_Q3</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:task id="P06" name="P06 / A&#10;Investigate the issue&#10;and contain the product">
-      <bpmn:documentation>FR1-FR8, ER9. C p2; U p3. Record the report and identify the incident, product, responsible producer and relevant orders; request producer information and investigate. Escalate when customers could be affected, including a credible concern before risk is confirmed. Suspend further sale only for a confirmed issue where appropriate. Missing evidence or failed lookups are not a no-risk assessment and must not prevent escalation of possible customer impact. Early no-risk closure is available only when no review or follow-up obligation is outstanding; its authority and policy remain to be confirmed. A return from final review reopens investigation on the same incident record, retaining its history and outstanding actions. The incident returns to B for completion and review even if reinvestigation finds no genuine risk. Proposed functionality A and its operational responsibilities need tutor agreement.</bpmn:documentation>
+      <bpmn:documentation>FR1-FR8, ER9. C p2; U p3. Record the report and identify the incident, product, responsible producer and relevant orders; request producer information and investigate. Escalate when customers could be affected, including a credible concern before risk is confirmed. Suspend further sale only for a confirmed issue where appropriate. Missing evidence or failed lookups are not a no-risk assessment and must not prevent escalation of possible customer impact. Early no-risk closure is available only when no review or follow-up obligation is outstanding; its authority and policy remain to be confirmed. A return from final review reopens investigation on the same incident record, retaining its history and outstanding actions. The incident returns to B for completion and review even if reinvestigation finds no genuine risk. Dr Khoa agreed the broad A/B split on 19 October 2026. Detailed staff responsibilities, permissions and early-closure policy remain open.</bpmn:documentation>
       <bpmn:incoming>F_Q3</bpmn:incoming>
       <bpmn:incoming>F_Q_Investigate</bpmn:incoming>
       <bpmn:outgoing>F_Q_Assess</bpmn:outgoing>
@@ -297,7 +297,7 @@
     <bpmn:dataStoreReference id="Orders_Read" dataStoreRef="Orders" name="Historical purchases: customers, products, producers" />
     <bpmn:dataStoreReference id="Catalogue_Restriction" dataStoreRef="Catalogue" name="Product catalogue and availability" />
     <bpmn:task id="P06_Notify" name="P06 / B&#10;Trace customers, communicate&#10;and obtain authorised review">
-      <bpmn:documentation>FR9-FR14, ER9. C p2; U p3. Handle the escalated incident, retrieve affected-customer/order links and send appropriate notifications when required. Notification content reflects what is known; escalation does not imply that a safety risk has already been confirmed. Record each result and arrange alternative communication or manual follow-up for failures. Preserve successful results when handling further contact work; do not restart all notifications automatically. A case returned after investigation completes its outstanding work and authorised review, including when the new assessment finds no genuine risk; it does not automatically trigger new alerts. After required actions, an authorised marketplace representative reviews the incident and decides whether to close it or request further action. Further investigation returns to A with reviewRequired retained; further communication or follow-up returns to B. These return categories are our proposed allocation of work, pending scope agreement. Requests involving both categories remain recorded until all required work is complete. Do not automatically reinstate a suspended product.</bpmn:documentation>
+      <bpmn:documentation>FR9-FR14, ER9. C p2; U p3. Handle the escalated incident, retrieve affected-customer/order links and send appropriate notifications when required. Notification content reflects what is known; escalation does not imply that a safety risk has already been confirmed. Record each result and arrange alternative communication or manual follow-up for failures. Preserve successful results when handling further contact work; do not restart all notifications automatically. A case returned after investigation completes its outstanding work and authorised review, including when the new assessment finds no genuine risk; it does not automatically trigger new alerts. After required actions, an authorised marketplace representative reviews the incident and decides whether to close it or request further action. Further investigation returns to A with reviewRequired retained; further communication or follow-up returns to B. These return categories follow the current written A/B scope; detailed operational policies remain open. Requests involving both categories remain recorded until all required work is complete. Do not automatically reinstate a suspended product.</bpmn:documentation>
       <bpmn:incoming>F_Q_Confirmed</bpmn:incoming>
       <bpmn:incoming>F_Q_Followup</bpmn:incoming>
       <bpmn:outgoing>F_Q4</bpmn:outgoing>
@@ -332,7 +332,7 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_Q4" sourceRef="P06_Notify" targetRef="Gateway_Incident_Review" />
     <bpmn:exclusiveGateway id="Gateway_Incident_Review" name="Review outcome?" gatewayDirection="Diverging">
-      <bpmn:documentation>Routes the authorised representative's decision made within B. Close only after required actions are complete. Requested investigation returns to A on the same incident with reviewRequired retained so early no-risk closure cannot bypass the outstanding review. Requested communication or follow-up returns to B with prior outcomes retained. If both are required, complete the investigation first and retain the outstanding contact actions for B. This is a proposed allocation of further-action work, not an additional source-prescribed policy.</bpmn:documentation>
+      <bpmn:documentation>Routes the authorised representative's decision made within B. Close only after required actions are complete. Requested investigation returns to A on the same incident with reviewRequired retained so early no-risk closure cannot bypass the outstanding review. Requested communication or follow-up returns to B with prior outcomes retained. If both are required, complete the investigation first and retain the outstanding contact actions for B. This allocation follows the current written A/B scope. It is a group design choice, not an additional source-prescribed policy.</bpmn:documentation>
       <bpmn:incoming>F_Q4</bpmn:incoming>
       <bpmn:outgoing>F_Q_Close</bpmn:outgoing>
       <bpmn:outgoing>F_Q_Investigate</bpmn:outgoing>
@@ -358,10 +358,11 @@
       <bpmn:text>P04 calculates the 5% commission. Weekly settlement is separate from checkout. Both retain financial audit records.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Note_Quality">
-      <bpmn:text>PROPOSED UC3 SCOPE
+      <bpmn:text>UC3 SCOPE
 A: investigation and appropriate containment.
 B: customer communication and authorised review.
-Possible impact can escalate before confirmation. Reinvestigation returns to B for final review. Tutor agreement pending.</bpmn:text>
+A/B split agreed with Dr Khoa, 19 October.
+Detailed policies and simulations remain open.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Note_Community">
       <bpmn:text>These are independent activities, not compulsory steps in a purchase. Request timing, surplus-offer authority and detailed distance inputs remain open.</bpmn:text>
