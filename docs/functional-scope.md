@@ -220,10 +220,39 @@ These are proposed checks for later implementation, not completed tests.
 #### Functionality B: Open questions
 
 1. Who prepares, approves and sends notifications, and who performs manual follow-up?
+
+   **Answer:** We propose designated marketplace staff prepare the communication and perform manual follow-up, with an authorised marketplace representative approving the message before it is sent through the agreed notification mechanism. Messages must reflect whether the concern is suspected or confirmed. Final incident review remains the authorised representative’s responsibility.
+
+   **Still unresolved:** Exact staff roles, permissions and whether message approval and final incident review may be performed by the same person.
+
 2. Which order statuses count as affected purchases, and how should several affected orders for one customer be communicated?
+
+   **Answer:** Use A’s relevant order links and fulfilment information to identify customers who could be affected. Consistent with A’s proposal, do not exclude an order solely because it was cancelled or refunded; the customer may already have received the product. Keep pending or unfulfilled orders visible for assessment. We propose grouping several affected orders into one appropriate notification per customer for the same incident, retaining every relevant order link. Send further messages when new information or required follow-up justifies them.
+
+   **Still unresolved:** Exact order-status filters, treatment of pending or uncertain fulfilment, and agreement on grouping messages and sending updates.
+
 3. Which channels and outcome evidence will be supported, and what follow-up is required for failed or unreachable contact?
-4. How will A's continuing work and B's communication be coordinated, especially when review requests both investigation and contact work?
+
+   **Answer:** We propose email as the initial notification channel, potentially using a simulated service for the project. Record every attempt and its result separately for each recipient. Service acceptance must not be recorded as proof of delivery or reading. Failed contact leads to an available alternative channel or manual follow-up, with the action and result recorded. Preserve successful results rather than automatically repeating every notification. Missing contact details or unavailable services remain outstanding work.
+
+   **Still unresolved:** Approval of the channel and simulator, available alternative contact methods, supported outcome evidence, follow-up responsibilities, deadlines and retry or escalation rules.
+
+4. How will A’s continuing work and B’s communication be coordinated, especially when review requests both investigation and contact work?
+
+   **Answer:** We propose a sequential A → B flow with return routes. A supplies the current findings, relevant order links, uncertainties, sale status and outstanding actions when customers could be affected; confirmation is not required before B starts. Further investigation returns to A, while further communication stays in B. If both are requested, retain both actions, complete the requested investigation in A, then return to B for the outstanding communication and review. Keep the same incident, history and completed notification results throughout.
+
+   **Still unresolved:** Agreement with Isam on this approach and the ordering of required actions. This proposal would replace the simultaneous-work proposal currently written in both scope sections; those paragraphs and the BPMN must be aligned after agreement.
+
 5. How will required work and unresolved contact be assessed before authorised closure, and who may close an early no-risk case?
+
+   **Answer:** B presents the investigation findings, containment status, individual notification results, follow-up evidence and outstanding actions to the authorised representative. Closure requires completion of the required actions and an authorised decision with recorded reasoning. An unreachable customer must not be silently marked as successfully contacted or followed up. Consistent with A’s proposal, an authorised representative could approve an early no-risk closure in A where no further action or review remains due. If B’s final review is still required, the incident returns to B even when reinvestigation finds no genuine risk.
+
+   **Still unresolved:** The policy for completing or escalating unreachable-customer cases, early-closure authority and whether approval within A satisfies the review requirement.
+
 6. Do Isam and the module team agree the A/B boundary and any proposed seeded records or simulated services?
+
+   **Answer:** The business analysis records that Dr Khoa agreed the broad A/B split on 19 October, reported by Omar on 24 October. A covers investigation and containment; B covers affected-customer communication and resolution. We propose A supplies relevant order links and investigation findings, while B identifies notification recipients and records communication, follow-up and review outcomes. Seeded historical orders and simulated notifications remain proposed support for this implementation.
+
+   **Still unresolved:** Agreement with Isam on the detailed handover and coordination, and confirmation that the proposed seeded records and simulated services are acceptable.
 
 No staff permissions, deadlines, retry limits, automatic closure or product-reinstatement rules are assumed. Record actual group agreements and tutor decisions separately from these proposals.
