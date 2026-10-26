@@ -273,7 +273,7 @@ Owner: Omar; all four agree remaining work and availability. Reviewer: Riyad.
 - [x] Merge the reviewed planning work to main.
 - [ ] Confirm remaining availability and rehearsal time with the group.
 - [x] Reconcile the README, sprint plan and backlog with completed work and remaining actions.
-- [ ] Riyad reviews the latest contribution-check and task-status follow-up before merge.
+- [ ] A teammate checks the final published records follow-up.
 - [x] Riyad approves the consolidated records in PR #28; issue/board follow-up records the completed review tasks.
 
 Evidence: [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) is approved and merged. [docs/sprint-1-plan.md](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/sprint-1-plan.md) | [docs/backlog.md](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/backlog.md)
