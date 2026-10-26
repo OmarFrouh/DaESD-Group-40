@@ -1,8 +1,8 @@
 # Group 40 product backlog
 
-Updated 25 October 2026. Use Case 3: Food Quality Incident and Customer Traceability.
+Updated 26 October 2026. Use Case 3: Food Quality Incident and Customer Traceability.
 
-This is the full Task 1 backlog. The [Sprint 1 board](https://github.com/users/OmarFrouh/projects/3/views/1) tracks 14 foundation/Sprint 1 tasks: **7 Done, 7 In Progress, 0 Todo**. Later tasks remain here until their sprint is planned.
+This is the full Task 1 backlog. The [Sprint 1 board](https://github.com/users/OmarFrouh/projects/3/views/1) tracks 14 foundation/Sprint 1 tasks: **10 Done, 4 In Progress, 0 Todo**. Later tasks remain here until their sprint is planned.
 
 ## Scope and responsibilities
 
@@ -16,25 +16,24 @@ Dr Khoa approved the broad A/B split on 19 October. A and B are written, reviewe
 
 | Tasks | Position |
 |---|---|
-| R-01, R-03, S1-01, S1-02 | Complete: agreement, board setup, analysis and inventory |
+| R-01, R-03, R-04, S1-01, S1-02 | Complete: agreement, board setup, analysis and inventory |
 | S1-04, S1-05, S1-06 | Complete: rationale/A and B, including peer reviews |
-| S1-03, S1-07 | Diagram and combined review complete; walkthrough findings and records/correction verification remain |
+| S1-03, S1-07 | Complete: diagram, combined review and walkthrough; records PR #28 approved and merged |
 | S1-08 | [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) reviewed and merged; final planning/availability checks remain |
-| R-04 | Work evidence recorded; personal confirmations and contribution-entry peer checks remain |
-| R-02, S1-09 | Broad split approved; marker access, presentation arrangement and remaining tutor answers open |
+| R-02, S1-09 | Broad split approved; marker access, exact presentation slot and remaining tutor answers open |
 | S1-10 | Preparation underway; rehearsal, assessed review and feedback remain |
 
 ## Remaining work by owner
 
-- **Riyad:** verify the records/corrections and complete walkthrough findings on #11; help confirm access and presentation arrangements.
-- **Omar:** consolidate records, keep the plan/backlog consistent, coordinate contribution checks, confirm assessment arrangements and record tutor answers.
-- **Isam:** address final A/P06 findings, explain P06, confirm contributions and peer-check evidence.
-- **Hakim:** address final B/P07-P09 findings, explain P07-P09, confirm contributions and peer-check evidence.
-- **All four:** agree remaining availability and rehearsal time, complete the walkthrough record, rehearse and attend the chosen review format.
+- **Riyad:** review the records follow-up; help confirm access/submission and rehearse P03-P05.
+- **Omar:** consolidate records, keep the plan/backlog consistent, maintain the completed contribution checks, confirm final assessment arrangements and record tutor answers.
+- **Isam:** explain P06 and the agreed A scope; rehearse the shared model and own contribution.
+- **Hakim:** explain P07-P09 and the agreed B scope; rehearse the shared model and own contribution.
+- **All four:** agree remaining availability and rehearsal time, complete the matrix discussion/signatures, rehearse and attend the chosen review format.
 
-Monday 26 October: practical/Standup 3. Blackboard ZIP deadline: 14:00 UK, Thursday 29 October; in-class groups submit before presenting. Format/tutor arrangement and marker access remain open. [Instructions](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement). SD/SR, operational models and runtime tests are later sprint work.
+Monday 26 October: practical/Standup 3. Blackboard ZIP deadline: 14:00 UK, Thursday 29 October; in-class groups submit before presenting. Omar confirmed the in-class arrangement for 26 October; the exact slot and marker access remain open. [Instructions](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement). SD/SR, operational models and runtime tests are later sprint work.
 
-**Signed matrix:** still outstanding. The [6 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1427725_1&view=announcement) permits adapting the supplied template to this project. Actual percentages, justifications, discussion details and signatures require group agreement. No separate Sprint 1 matrix deadline is established in the announcements.
+**Signed matrix:** a copy of the supplied form is prepared locally with names, IDs, roles and justifications. The [6 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1427725_1&view=announcement) permits adapting the supplied template to this project. Omar reported group agreement to the figures on 25 October. Actual discussion details and signatures remain to be recorded. No separate Sprint 1 matrix deadline is established in the announcements.
 
 ## Tracking work
 
@@ -119,21 +118,17 @@ Keep later sprint tasks in the term plan until needed.
 
 14 tasks added and assigned. Omar has admin access; Allel, Isam and Hakim have write access. Board rules are recorded in the README. The sprint goal is agreed; remaining availability and records checks are tracked under S1-08.
 
-### R-04 - Record individual contributions
+### R-04 - Start individual contribution records
 
-**Status:** In Progress. **Priority/size:** P0/S per member. [Task R-04](https://github.com/OmarFrouh/DaESD-Group-40/issues/4).
+**Status:** Complete. **Priority/size:** P0/S per member. [Task R-04](https://github.com/OmarFrouh/DaESD-Group-40/issues/4).
 
-Omar maintains the shared record. Each member confirms their entries; another member checks the evidence.
+Omar maintains the [contribution record](contributions.md). All four entries were accepted, reported by Omar on 25 October.
 
-- [x] Publish the initial contribution record with setup, analysis and model entries.
-- [x] Publish planning, scope and review evidence in the PRs below.
-- [x] Prepare the latest completed work and review links in the contribution record for teammate checking.
-- [ ] Each member confirms their actual entries.
-- [ ] Another member records their name, check date and any corrections.
+- [x] Record completed work with file, commit and PR evidence.
+- [x] Record all four members' acceptance.
+- [x] Another member checks every entry and records their name, date and corrections.
 
-Evidence: Omar’s planning [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) and model corrections [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23); Isam’s A [PR #16](https://github.com/OmarFrouh/DaESD-Group-40/pull/16), [PR #18](https://github.com/OmarFrouh/DaESD-Group-40/pull/18), [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24); Hakim’s B/coordination [PR #17](https://github.com/OmarFrouh/DaESD-Group-40/pull/17), [PR #19](https://github.com/OmarFrouh/DaESD-Group-40/pull/19), [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22), [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25). Riyad approved #15, #22 and #23; Hakim approved #24; Isam approved #25.
-
-The local [contribution record](contributions.md) includes the completed work and review links and awaits teammate checking and publication. PR reviews verify the named deliverables; each member still confirms their contribution entries.
+All checks were recorded on 25 October with no corrections: Omar: [Riyad, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6404876368), Riyad: [Omar, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6403618336), Isam: [Hakim, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6404137724), Hakim: [Isam, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6404195275). R-04 closed on 26 October. The signed matrix remains a separate deliverable.
 
 ## S1 - strategic analysis, candidate scope and planning
 
@@ -176,7 +171,7 @@ Final accepted version: [65ef2d4](https://github.com/OmarFrouh/DaESD-Group-40/co
 
 ### S1-03 - Construct the strategic BPMN draft
 
-**Status:** In Progress. **Priority/size:** P0/L. [Task S1-03](https://github.com/OmarFrouh/DaESD-Group-40/issues/7).
+**Status:** Complete. **Priority/size:** P0/L. [Task S1-03](https://github.com/OmarFrouh/DaESD-Group-40/issues/7).
 
 Contributors: Omar, Riyad, Isam and Hakim. Editing/publication: Omar. Review coordinator: Riyad.
 
@@ -185,12 +180,12 @@ Contributors: Omar, Riyad, Isam and Hakim. Editing/publication: Omar. Review coo
 - [x] Publish the UC3/layout revision in [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939).
 - [x] Correct approval wording and model notes through [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23), approved by Riyad and merged.
 - [x] Record Riyad’s combined check of `e2fe253` on #11.
-- [ ] Consolidate detailed findings and verification for the walkthrough reported on 25 October.
-- [ ] Resolve and verify any remaining final-review findings.
+- [x] Riyad records the 25 October walkthrough with all four and no additional issues on #11.
+- [x] Records corrections approved by Riyad at `52b9d53` in PR #28 and merged; no other findings recorded.
 
 [models/strategic.bpmn](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/models/strategic.bpmn) | [docs/strategic-model.md](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/strategic-model.md)
 
-Sections: Omar overview/P01-P02; Riyad P03-P05; Isam P06; Hakim P07-P09. The broad A/B split is approved. Detailed policies and proposed simulations remain open. The diagram is prepared; this task stays open for walkthrough findings and final verification.
+Sections: Omar overview/P01-P02; Riyad P03-P05; Isam P06; Hakim P07-P09. The broad A/B split is approved. Detailed policies and proposed simulations remain open. Complete: walkthrough and verification recorded under #11 and PR #28.
 
 ### S1-04 - Record the chosen UC3 and prepare its scope rationale
 
@@ -246,27 +241,27 @@ Output: B in [docs/functional-scope.md](https://github.com/OmarFrouh/DaESD-Group
 
 ### S1-07 - Review and improve strategic coherence
 
-**Status:** In Progress. **Priority/size:** P0/M. [Task S1-07](https://github.com/OmarFrouh/DaESD-Group-40/issues/11).
+**Status:** Complete. **Priority/size:** P0/M. [Task S1-07](https://github.com/OmarFrouh/DaESD-Group-40/issues/11).
 
-Coordinator: Riyad. The walkthrough was reported on 25 October with all four. Omar consolidates the shared records; detailed findings and verification remain open.
+Coordinator: Riyad. The walkthrough was completed on 25 October with all four; no additional issues were found. Omar consolidated the records in PR #28, approved by Riyad and merged.
 
 - [x] Record the model/scope cross-check and text corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23); Riyad approved the correction before merge.
 - [x] Resolve sequential A/B coordination in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22) and obtain [Isam’s confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565).
 - [x] Complete peer review of final A ([PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24), Hakim) and B ([PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25), Isam).
 - [x] Riyad records the combined check of `e2fe253` with no substantive mismatch: [review](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028).
 - [x] Riyad reports a walkthrough on 25 October with all four members.
-- [ ] Complete its detailed findings and correction-verification record.
-- [ ] Owners resolve remaining findings; another member verifies each correction against the revised version.
+- [x] Riyad records no additional walkthrough issues on #11.
+- [x] Riyad approves the consolidated records in PR #28 at `52b9d53`; the PR is merged.
 - [x] Prepare the consolidated review and decisions in [meeting notes](meeting-notes.md).
-- [ ] A teammate verifies the records revision before it is published.
+- [x] Riyad verifies the records revision; PR #28 merged as `613d462`.
 
-Riyad reviewed: [e2fe253](https://github.com/OmarFrouh/DaESD-Group-40/commit/e2fe253ced3c6a91d2e19b41401d6f5c68b00e24). Main now includes approval-record updates #26/#27 at `501c34f`; those later changes were outside his reviewed commit.
+Riyad reviewed: [e2fe253](https://github.com/OmarFrouh/DaESD-Group-40/commit/e2fe253ced3c6a91d2e19b41401d6f5c68b00e24). Approval-record updates #26/#27 were added after that technical check. Riyad then approved the consolidated records in PR #28 at `52b9d53`, merged as `613d462`.
 
 Final checks: P01-P09 coverage and responsibilities; requirement/source alignment; A FR1-FR8 and B FR9-FR14; P06 handover, no-risk closure, failed contact, authorised review and further-action routes.
 
-Sections: Omar overview/P01-P02; Riyad P03-P05; Isam P06; Hakim P07-P09. The combined check is recorded on #11. The walkthrough was reported as held; its detailed findings and correction verification remain open. This records batch preserves #26/#27 and still needs teammate verification before publication.
+Sections: Omar overview/P01-P02; Riyad P03-P05; Isam P06; Hakim P07-P09. The combined check and no-additional-issues walkthrough result are recorded on #11. Riyad approved records PR #28, preserving #26/#27. Complete.
 
-### S1-08 - Agree the Sprint 1 plan and backlog priorities
+### S1-08 - Final planning and records checks
 
 **Status:** In Progress. **Priority/size:** P0/M. [Task S1-08](https://github.com/OmarFrouh/DaESD-Group-40/issues/12).
 
@@ -277,14 +272,15 @@ Owner: Omar; all four agree remaining work and availability. Reviewer: Riyad.
 - [x] Riyad approves the latest planning changes in [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15).
 - [x] Merge the reviewed planning work to main.
 - [ ] Confirm remaining availability and rehearsal time with the group.
-- [x] Reconcile the local README, sprint plan and backlog with completed work and remaining actions; teammate verification and publication remain.
-- [ ] Verify the records and board agree after the final review update.
+- [x] Reconcile the README, sprint plan and backlog with completed work and remaining actions.
+- [ ] Riyad reviews the latest contribution-check and task-status follow-up before merge.
+- [x] Riyad approves the consolidated records in PR #28; issue/board follow-up records the completed review tasks.
 
 Evidence: [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) is approved and merged. [docs/sprint-1-plan.md](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/sprint-1-plan.md) | [docs/backlog.md](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/docs/backlog.md)
 
-The goal and 24-hour review window are agreed. Scope corrections and approval records are merged through #24-27. The local records are reconciled; this task remains open for teammate verification, remaining availability and presentation arrangements.
+The goal and 24-hour review window are agreed. Scope corrections and approval records are merged through #24-27. Records PR #28 is approved and merged. This task remains open for remaining availability, rehearsal timing and review of the latest records follow-up.
 
-### S1-09 - Obtain tutor guidance and record decisions
+### S1-09 - Record tutor decisions and follow-ups
 
 **Status:** In Progress. **Priority/size:** P0/S preparation plus session. [Task S1-09](https://github.com/OmarFrouh/DaESD-Group-40/issues/13).
 
@@ -295,10 +291,11 @@ Owner: Omar. Reviewer/follow-up: Riyad.
 - [x] Publish written A/B definitions and coordination through #22, #24 and #25.
 - [ ] Confirm seeded historical orders and simulated notifications before relying on them in implementation.
 - [x] Establish submission instructions from the 22 October announcement.
-- [ ] Confirm presentation choice/tutor arrangement and marker access; check the full Blackboard submission point under #2.
+- [x] Record Omar’s confirmation of the Monday 26 October in-class arrangement, reported on 25 October.
+- [ ] Check the exact slot, marker access and full Blackboard submission point under #2.
 - [ ] Record new tutor answers, dates and owned follow-ups in the meeting notes.
 
-The Blackboard ZIP is due by 14:00 UK on 29 October, and before an in-class presentation. The group must arrange the in-class option with tutors or submit a maximum 10-minute MP4. Presentation arrangement and marker access remain open. Broad functionality approval is complete; detailed permissions, early no-risk closure and other operational policies remain open for later design.
+The Blackboard ZIP is due by 14:00 UK on 29 October, and before an in-class presentation. The group must arrange the in-class option with tutors or submit a maximum 10-minute MP4. Omar confirmed the in-class arrangement; the exact slot and marker access remain open. Broad functionality approval is complete; detailed permissions, early no-risk closure and other operational policies remain open for later design.
 
 ### S1-10 - Prepare and perform the Sprint 1 review
 
@@ -308,10 +305,12 @@ Owners: all four. Navigation: Riyad. Shared records: Omar.
 
 - [x] Prepare the analysis, native strategic BPMN, written A/B scope and sprint plan in the repository.
 - [x] Riyad completes the combined review on #11.
-- [ ] Finish walkthrough findings, records/correction verification and contribution checks.
+- [x] Complete walkthrough and records verification through #11 and PR #28.
+- [x] Record all four named contribution-entry peer checks on #4, with no corrections.
 - [ ] Verify final links, model opening, assessed version and lecturer access under #2.
 - [ ] Rehearse each person’s section and individual contribution update.
-- [ ] Agree presentation format and tutor arrangement; record the review time.
+- [x] Record Omar’s confirmation of the 26 October in-class arrangement.
+- [ ] Confirm the exact review time.
 - [ ] Prepare the links document and correct Blackboard ZIP; submit before presenting in class or by the video deadline.
 - [ ] Attend the assessed review and record actual feedback and owned follow-ups.
 

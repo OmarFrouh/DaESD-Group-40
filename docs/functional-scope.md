@@ -75,25 +75,25 @@ These are proposed checks for later implementation, not completed tests.
 
 ### 9. Sources, verification and open questions
 
-**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. A covers FR1–FR8 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
+**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. A covers FR1-FR8 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
 
 | Requirement | Coverage in A |
 | --- | --- |
-| FR1 | Accept a report from a customer, producer or marketplace administrator (sections 2–4). |
-| FR2 | Create and retain the incident record (sections 4–5). |
+| FR1 | Accept a report from a customer, producer or marketplace administrator (sections 2-4). |
+| FR2 | Create and retain the incident record (sections 4-5). |
 | FR3 | Identify the affected product (section 4). |
 | FR4 | Retrieve the responsible producer’s information (section 4). |
-| FR5 | Find orders containing the affected product (sections 4–5). |
-| FR6 | Contact the producer and retain requests and evidence (sections 4–5). |
+| FR5 | Find orders containing the affected product (sections 4-5). |
+| FR6 | Contact the producer and retain requests and evidence (sections 4-5). |
 | FR7 | Record the risk assessment and support no-risk closure or escalation when customers could be affected, subject to the unresolved early-closure authority (sections 4 and 6). |
 | FR8 | Temporarily suspend further sale for a confirmed issue where appropriate (section 4). |
-| ER9 (supporting) | Retain product, producer and order links for customer traceability and handover (sections 5–6). |
+| ER9 (supporting) | Retain product, producer and order links for customer traceability and handover (sections 5-6). |
 
-**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (UC3 reporting, investigation, traceability, suspension, communication and review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR1–FR8; C p2 underpins ER9.
+**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (UC3 reporting, investigation, traceability, suspension, communication and review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR1-FR8; C p2 underpins ER9.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review:** Hakim approved [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24), with the approval record preserved in [PR #26](https://github.com/OmarFrouh/DaESD-Group-40/pull/26). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. The reported walkthrough’s detailed findings and correction verification remain open under #11. Acceptance checklists describe later implementation checks, not executed tests.
+**Review:** Hakim approved [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24), with the approval record preserved in [PR #26](https://github.com/OmarFrouh/DaESD-Group-40/pull/26). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. Riyad recorded no additional walkthrough issues and approved the reconciled records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Acceptance checklists describe later implementation checks, not executed tests.
 
 #### Functionality A: Open questions
 
@@ -220,23 +220,23 @@ These are proposed checks for later implementation, not completed tests.
 
 ### 9. Sources, verification and open questions
 
-**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. B covers FR9–FR14 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
+**Requirements trail:** the [UC3 functional requirements](business-analysis.md#uc3-functional-requirements), [enterprise requirements](business-analysis.md#enterprise-requirements) and [UC3 business rules](business-analysis.md#uc3-business-rules) provide the repository requirements baseline. B covers FR9-FR14 and supports ER9’s traceability requirement; it does not implement ER9’s full product-information scope.
 
 | Requirement | Coverage in B |
 | --- | --- |
-| FR9 | Identify affected customers from A’s relevant order links, excluding unrelated purchases (sections 4–5). |
-| FR10 | Prepare and send appropriate notifications reflecting the known concern (sections 3–4). |
-| FR11 | Retain each recipient’s notification attempts and outcomes, including failures (sections 4–5). |
+| FR9 | Identify affected customers from A’s relevant order links, excluding unrelated purchases (sections 4-5). |
+| FR10 | Prepare and send appropriate notifications reflecting the known concern (sections 3-4). |
+| FR11 | Retain each recipient’s notification attempts and outcomes, including failures (sections 4-5). |
 | FR12 | Identify failed contact and support alternative communication or manual follow-up (sections 4 and 7). |
-| FR13 | Present the incident for authorised review after required actions are completed (sections 3–4). |
-| FR14 | Record the authorised representative’s closure or further-action decision and follow the agreed return routes (sections 4–6). |
-| ER9 (supporting) | Retain affected-customer and order links using A’s product and producer information for targeted communication (sections 4–6). |
+| FR13 | Present the incident for authorised review after required actions are completed (sections 3-4). |
+| FR14 | Record the authorised representative’s closure or further-action decision and follow the agreed return routes (sections 4-6). |
+| ER9 (supporting) | Retain affected-customer and order links using A’s product and producer information for targeted communication (sections 4-6). |
 
-**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (affected-customer identification, appropriate notification, individual outcomes, failed-contact follow-up and authorised review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR9–FR14; C p2 underpins ER9.
+**Module sources:** the [business analysis source key](business-analysis.md#sources) identifies **U**, *Task 1 - Use Cases*, page 3 (affected-customer identification, appropriate notification, individual outcomes, failed-contact follow-up and authorised review), and **C**, *Case Study - v2*, page 2 (product information and customer-product-producer traceability). These are supplied module materials, not files stored in this repository. U p3 underpins FR9-FR14; C p2 underpins ER9.
 
 **Decision evidence:** the [tutor decision](meeting-notes.md#19-october-2026-tutor-agreement) records approval of the broad split. [Isam’s agreement on PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) confirms the group’s coordination and return routes; it does not resolve detailed implementation policies.
 
-**Review:** Isam approved [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25), with the approval record preserved in [PR #27](https://github.com/OmarFrouh/DaESD-Group-40/pull/27). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. The reported walkthrough’s detailed findings and correction verification remain open under #11. Acceptance checklists describe later implementation checks, not executed tests.
+**Review:** Isam approved [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25), with the approval record preserved in [PR #27](https://github.com/OmarFrouh/DaESD-Group-40/pull/27). Riyad’s [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. Riyad recorded no additional walkthrough issues and approved the reconciled records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Acceptance checklists describe later implementation checks, not executed tests.
 
 #### Functionality B: Open questions
 

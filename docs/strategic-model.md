@@ -2,7 +2,7 @@
 
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
-**Status:** model revised on 24 October; approval wording corrected on 25 October. Riyad approved #23 and completed the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`, finding no substantive coverage or routing mismatch. The reported walkthrough’s detailed findings and records/correction verification remain open. Dr Khoa’s broad A/B approval is recorded; simulations and detailed policies remain open.
+**Status:** model revised on 24 October; approval wording corrected on 25 October. Riyad approved #23 and completed the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`, finding no substantive coverage or routing mismatch. Riyad recorded no additional walkthrough issues and approved the records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Dr Khoa’s broad A/B approval is recorded; simulations and detailed policies remain open.
 
 ## Development responsibilities
 
@@ -15,7 +15,7 @@ All four members developed the strategic BPMN together from the agreed enterpris
 | Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Each member explains and maintains their section; all four check the connections across the model. Riyad completed the combined review and coordinates verification of the remaining records and corrections. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B.
+Each member explains and maintains their section; all four check the connections across the model. Riyad completed the combined review and approved the reconciled records in PR #28. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B.
 
 
 ## Model structure
@@ -64,11 +64,11 @@ The environmental-information and surplus-offer conditions represent independent
 
 Checked the written scope and business analysis at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) against the strategic BPMN published in [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). A covers FR1-FR8; B covers FR9-FR14; both support ER9. The handover, no-risk route and further-action routes are consistent. Approval wording needed correcting; no routing or layout changes were needed.
 
-Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22). Isam recorded [his confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) there. Rationale/A [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) was approved by Hakim; B [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25) was approved by Isam. Both are merged. Riyad then recorded the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`. He reported a four-person walkthrough on 25 October; its detailed findings and correction verification remain to be recorded. The later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
+Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22). Isam recorded [his confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) there. Rationale/A [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) was approved by Hakim; B [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25) was approved by Isam. Both are merged. Riyad then recorded the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`. He recorded a four-person walkthrough on 25 October with no additional issues. He approved the reconciled records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. The later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
 
 ## Model check
 
-The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The current file passes BPMN schema and import checks without warnings. Riyad approved the wording corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). The [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. Walkthrough findings and verification of this records revision remain under #11.
+The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The current file passes BPMN schema and import checks without warnings. Riyad approved the wording corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). The [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. The walkthrough found no additional issues; Riyad approved the records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28).
 
 
 ## Sources

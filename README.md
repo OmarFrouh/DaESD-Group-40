@@ -17,18 +17,18 @@ The strategic BPMN was developed jointly by all four members. Omar handled editi
 
 ## Sprint 1
 
-Updated 25 October 2026. [Board](https://github.com/users/OmarFrouh/projects/3/views/1): **7 Done, 7 In Progress, 0 Todo**.
+Updated 26 October 2026. [Board](https://github.com/users/OmarFrouh/projects/3/views/1): **10 Done, 4 In Progress, 0 Todo**.
 
 - [Business analysis and enterprise inventory](docs/business-analysis.md): accepted; S1-01/S1-02 complete.
 - [Functional scope](docs/functional-scope.md): rationale, A and B reviewed and merged through [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) and [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25); S1-04/05/06 complete.
-- [Strategic BPMN](models/strategic.bpmn): prepared; approval wording corrected through [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). Open in Camunda Web Modeler or a BPMN modeler. [Model notes](docs/strategic-model.md) explain coverage and decisions.
+- [Strategic BPMN](models/strategic.bpmn): complete for Sprint 1; approval wording corrected through [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). Open in Camunda Web Modeler or a BPMN modeler. [Model notes](docs/strategic-model.md) explain coverage and decisions.
 - [Sprint plan](docs/sprint-1-plan.md): [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15) approved and merged. Final planning and availability checks remain.
-- [Team agreement](docs/team-agreement.md): complete. [Contributions](docs/contributions.md): current work recorded; personal confirmations and entry checks remain.
-- Riyad’s [combined review](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. Next: walkthrough findings/verification, contribution checks, presentation arrangements and rehearsal.
+- [Team agreement](docs/team-agreement.md): complete. [Contributions](docs/contributions.md): entries accepted and all four named peer checks completed on 25 October; R-04 complete.
+- Riyad’s [combined review](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. The walkthrough found no additional issues and Riyad approved [records PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. S1-03/S1-07 are complete. Remaining: matrix discussion details/signatures, final access/submission checks and rehearsal.
 
-Dr Khoa approved the broad A/B split on 19 October. Simulations and detailed policies remain open. Monday 26 October is the practical/Standup 3. The [22 October instructions](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement) require a Blackboard ZIP by **14:00 UK, Thursday 29 October**, or **before presenting** for in-class groups. Agree the in-class option with tutors; otherwise the default is a maximum 10-minute MP4. Format/tutor arrangement and marker access remain to be confirmed. See [meeting notes](docs/meeting-notes.md).
+Dr Khoa approved the broad A/B split on 19 October. Simulations and detailed policies remain open. Monday 26 October is the practical/Standup 3. The [22 October instructions](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1431660_1&view=announcement) require a Blackboard ZIP by **14:00 UK, Thursday 29 October**, or **before presenting** for in-class groups. The default without an in-class arrangement is a maximum 10-minute MP4. Omar confirmed the Monday 26 October in-class arrangement on 25 October. The exact slot and marker access still need checking. See [meeting notes](docs/meeting-notes.md).
 
-The ZIP needs a document with repository/board links and any slides/code snippets used; video groups add the MP4. All four introduce themselves with full name and student ID. In-class attendance is physical. The signed university contribution matrix remains outstanding; the contribution log supports it. See [submission instructions and matrix](docs/meeting-notes.md#sprint-1-submission-instructions).
+The ZIP needs a document with repository/board links and any slides/code snippets used; video groups add the MP4. All four introduce themselves with full name and student ID. In-class attendance is physical. A local copy of the supplied contribution matrix is prepared; the agreed figures are recorded; actual discussion details and signatures remain outstanding. See [submission instructions and matrix](docs/meeting-notes.md#sprint-1-submission-instructions).
 
 ## Working process
 
@@ -40,7 +40,7 @@ We record decisions and tutor feedback in the relevant project document, and com
 
 For new work, each member uses a task branch, such as `omar/sprint-1-plan`, and commits their own changes using their own Git account. We use short commit messages describing the change, then open a pull request for a teammate to review before merging into `main`. The task and contribution record link to the work and review.
 
-A and B are now merged. Riyad’s combined review is on issue #11. Omar consolidates the shared records; Riyad and affected owners check the revision and outstanding findings. Each owner resolves findings on their section. Shared files have one editor at a time, and new branches start from current main.
+A and B are now merged. Riyad’s combined review is on issue #11. Riyad approved the shared records in PR #28. All four contribution-entry checks are recorded on issue #4. Each owner resolves findings on their section. Shared files have one editor at a time, and new branches start from current main.
 
 ## Files
 
