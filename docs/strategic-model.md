@@ -1,5 +1,7 @@
 # Strategic enterprise model
 
+Current follow-up, 2 November 2026: Sprint 1 is complete. Strategic simplification and unresolved implementation decisions are tracked in [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19). Existing broad A/B approval is unchanged.
+
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
 **Status:** model revised on 24 October; approval wording corrected on 25 October. Riyad approved #23 and completed the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`, finding no substantive coverage or routing mismatch. Riyad recorded no additional walkthrough issues and approved the records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Dr Khoa’s broad A/B approval is recorded; simulations and detailed policies remain open.

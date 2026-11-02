@@ -148,3 +148,29 @@ The clarification questions above remain open, including no-risk closure authori
 
 - **C:** *Case Study - v2*, Bristol Regional Food Network - Digital Marketplace, pp1-2. UWE module materials.
 - **U:** *Task 1 - Use Cases*, pp1-3; selected UC3 on p3. UWE module materials.
+
+
+## Delivery traceability
+
+Migrated from the planning record on 2 November 2026. This maps requirements to planned delivery tasks; it does not mark later implementation complete. Current status, estimates and dependencies are in the [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog).
+
+This table links the UC3 requirements to our planned work. Isam coordinates F-A and Hakim coordinates F-B. Omar's proposed component is the traceability lookup; Riyad's is notification integration. We will agree their interfaces and boundaries in S2-08 after scope approval.
+
+| Source requirement | Proposed responsibility and task links | Acceptance check |
+|---|---|---|
+| A customer, producer or marketplace administrator can report a potential issue; create an incident record and identify the product | Isam: S1-05, S2-05, S2-11-12, S3-02 | Each reporting role can create an incident linked to the correct issue and product. |
+| Retrieve producer information and determine which orders contained the affected product | Omar's traceability component: S2-09/S3-04; Isam integrates in F-A | The lookup returns the correct producer and affected orders, excluding unrelated records. |
+| Contact the responsible producer for further information | Isam: S2-05/S2-11, S3-02 | Producer information is collected, linked to the incident and available to the investigator. |
+| Support no-genuine-risk closure or escalation when customers could be affected | Isam: S1-05/S3-02; both leads agree closure responsibility | Both closure and escalation routes work, with the agreed review and decision recorded. |
+| Temporarily suspend further sale where appropriate for a confirmed issue | Isam: S2-12/S3-02; Riyad checks integration | A confirmed issue changes the product sale status when suspension is appropriate; a report alone does not suspend it. |
+| Identify all affected customers and send appropriate notifications | Omar supplies traceability; Hakim S2-13/S3-03; Riyad S2-10/S3-05 supports notification integration | Notifications target the affected customers, with traceable links to their orders. |
+| Record the result of each notification | Hakim and Riyad: S2-13, S3-03/S3-05 | Individual notification outcomes are available, including mixed successes and failures. |
+| Failed notifications permit alternative communication or manual follow-up | Hakim: S3-03/S3-07; Riyad provides controlled failure responses | Failed recipients can be followed up while successful notification results are retained. |
+| After required actions, an authorised representative reviews and closes or requests further action | Hakim: S2-06/S2-13/S3-03; both leads agree return-to-work responsibility | The authorised representative can close the incident or request further action after reviewing the required evidence. |
+| Maintain customer-product-producer traceability links | Omar S2-09/S3-04; Riyad S2-08/S3-08; all model leads S3-10 | Product, producer, purchase and affected-customer records remain linked through incident handling. |
+
+**Implementation proposals to agree:** fictional preloaded historical orders; controllable simulated notification responses; a small shared support implementation appropriate to the taught environment. The lookup, individual notification results and follow-up will still execute. Notification results will distinguish provider acceptance from confirmed customer receipt.
+
+**Open design decisions:** exact producer-response timers, retry counts/delays, contact channels, cancelled/refunded-order treatment, and the BPMN mechanism connecting F-A/F-B. We will record the chosen policies and confirm their assessment scope with the tutor.
+
+**Completed Sprint 1 scope:** business analysis, strategic BPMN, the two candidate functionalities in one shared scope document, product backlog, sprint plan, README/access information and evidence of group activity and contributions. Implementation follows in Sprints 2 and 3.

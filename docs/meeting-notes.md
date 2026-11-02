@@ -26,7 +26,7 @@ The records merge is [613d462](https://github.com/OmarFrouh/DaESD-Group-40/commi
 
 **Walkthrough:** Riyad recorded the walkthrough on 25 October with Omar, Isam, Hakim and Riyad, with no additional issues found. He approved the records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28); the PR is merged.
 
-**Records:** Riyad approved the completed consolidation in PR #28. S1-03 and S1-07 are complete. R-04 was closed on 26 October after all four contribution-entry checks. The board has **10 Done, 4 In Progress, 0 Todo**.
+**Records:** Riyad approved the completed consolidation in PR #28. S1-03 and S1-07 are complete. R-04 was closed on 26 October after all four contribution-entry checks. The board at that stage had **10 Done, 4 In Progress, 0 Todo**; see the 2 November close-out below for current status.
 
 ## Sprint 1 submission instructions
 
@@ -36,9 +36,9 @@ The [22 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767
 - Video: maximum 10 minutes, MP4. Standup 3 is still attended and assessed separately.
 - Everyone participates and introduces themselves with full name and student ID. In-class participation must be physical; Standup 3 is marked with that review.
 - The ZIP contains a document with repository and project-board links, plus slides/code snippets if used. Video groups add the MP4. Slides and a written report are not required.
-- Both the repository and board must be public or accessible to the marking team. Access is not yet confirmed.
+- Both the repository and board must be public or accessible to the marking team. This was a pre-review access check; Omar later confirmed no further access action was needed.
 
-Omar confirmed the Monday 26 October in-class presentation arrangement on 25 October. The exact slot, marker access and full Blackboard submission-point instructions still need checking. The existing project-review handoff ZIP is not the prepared Blackboard submission package.
+Omar confirmed the Monday 26 October in-class presentation arrangement on 25 October. Submission, rehearsal and review are now confirmed complete; see 2 November below.
 
 ## Contribution confirmations
 
@@ -51,18 +51,43 @@ Omar confirmed on 25 October that all four members are happy with their contribu
 | Isam | Hakim | [Hakim, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6404137724) |
 | Hakim | Isam | [Isam, 25 October](https://github.com/OmarFrouh/DaESD-Group-40/issues/4#issuecomment-6404195275) |
 
-The contribution entries and matrix figures were confirmed separately. Omar reported all four agreed the component/overall matrix figures on 25 October; actual discussion details and signatures remain incomplete.
+The contribution entries and matrix figures were confirmed separately. Omar reported all four agreed the component/overall matrix figures on 25 October; discussion details were completed locally on 26 October; signatures remain unconfirmed.
 
 ## Contribution matrix
 
-The brief requires a signed Contribution Matrix through the repository. The contribution log supplies evidence; it is not the signed matrix. The [6 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1427725_1&view=announcement) permits adapting the supplied template’s criteria to the project. A four-member Sprint 1 copy of the supplied template is prepared locally with names, IDs, roles and evidence-based justifications. All four agreed the component allocations and overall split (Omar 35%, Riyad 25%, Isam 20%, Hakim 20%), as reported by Omar on 25 October. Actual discussion details and signatures remain to be completed. No separate Sprint 1 matrix deadline is established by these announcements.
+The brief requires a signed Contribution Matrix through the repository. The contribution log supplies evidence; it is not the signed matrix. The [6 October announcement](https://blackboard.uwe.ac.uk/ultra/courses/_385767_1/announcements/announcement-detail?courseId=_385767_1&announcementId=_1427725_1&view=announcement) permits adapting the supplied template’s criteria to the project. A four-member Sprint 1 copy of the supplied template is prepared locally with names, IDs, roles and evidence-based justifications. All four agreed the component allocations and overall split (Omar 35%, Riyad 25%, Isam 20%, Hakim 20%), as reported by Omar on 25 October. Omar confirmed the discussion took place on 24 October for 20 minutes by call and WhatsApp, with all four present and no disagreements. All four verification statements were confirmed. The local form and print PDF were completed on 26 October; a signed copy remains unconfirmed. No separate Sprint 1 matrix deadline is established by these announcements.
+
+## Sprint 1 review feedback reported on 1 November 2026
+
+Omar confirmed that the Sprint 1 review is complete and no further repository-access action is needed.
+
+Tutor feedback:
+
+- The submitted BPMN has too much detail for a strategic model and too little for an operational model. Simplify it to show the major enterprise processes, responsibilities and interactions. Develop detailed A/B routes in their operational models.
+- Reduce unnecessary Markdown documents and duplicated tracking. Move backlog and sprint tracking to Jira, as required by the tutor. Agree which project documents to retain before removing files.
+- Begin Sprint 2: SD, SR, two operational BPMN models, traceability and initial Camunda execution.
 
 ## Remaining actions
 
 | Action | Owner |
 |---|---|
-| Confirm the exact presentation slot and rehearse | All four |
-| Check Blackboard instructions, marker access and the links document; submit the ZIP before an in-class presentation | Omar and Riyad |
-| Record actual matrix discussion details; each member signs | All four |
-| Confirm proposed simulations and detailed operational policies before relying on them | Omar with A/B leads |
-| Attend the review/stand-up and record actual feedback/actions | All four |
+| Agree the strategic abstraction and simplify the shared BPMN, preserving the submitted version | All four; Omar coordinates editing |
+| Jira migration and duplicate tracking-file removal complete; current tasks and sprint planning are maintained in Jira | Omar coordinates with the group |
+| Develop SD and SR from the accepted stakeholder analysis | Omar: SD; Riyad: SR |
+| Develop detailed A/B models and initial executable Camunda processes | Isam: A; Hakim: B; Omar and Riyad: supporting components |
+| Resolve detailed operational policies and proposed simulations before relying on them | Omar with A/B leads |
+| Complete each member's signature and signing date on the contribution matrix | All four |
+
+## 2 November 2026: Sprint 1 close-out
+
+Omar confirmed on 2 November 2026 that Sprint 1 planning, rehearsal, submission and the assessed review are complete. R-02 and S1-08/09/10 are Done. All 14 foundation/Sprint 1 items are complete in [Jira](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog). The historical sprint is closed and original GitHub evidence retained.
+
+Seeded historical orders, simulated notifications and detailed operational policies remain unresolved and are transferred to [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19). Broad A/B approval is unchanged. Routine design rules will be proposed by the group; material scope questions will be raised with the tutor. Strategic BPMN simplification is also tracked there. Sprint 2 remains unstarted.
+
+## 2 November 2026: task tracking
+
+Jira is the single place for backlog, sprint planning, owners, status, dependencies and completion checks. GitHub holds artefacts and code reviews; WhatsApp supports day-to-day coordination. Duplicate Markdown task lists have been removed. UC3 requirement-to-task coverage is retained in [business analysis](business-analysis.md#delivery-traceability); assessment and submission instructions remain in these notes.
+
+[Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog) | [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC)
+
+Schedule reference retained from the original term plan: Sprint 2 review week begins 16 November and Sprint 3 review week begins 7 December, with exact appointments unconfirmed. Final Task 1 repository submission is before 14:00 UK on 10 December 2026, with no 48-hour late window.
