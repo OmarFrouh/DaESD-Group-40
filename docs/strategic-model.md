@@ -4,11 +4,11 @@ Current follow-up, 2 November 2026: Sprint 1 is complete. Strategic simplificati
 
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
-**Status:** model revised on 24 October; approval wording corrected on 25 October. Riyad approved #23 and completed the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`, finding no substantive coverage or routing mismatch. Riyad recorded no additional walkthrough issues and approved the records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Dr Khoa’s broad A/B approval is recorded; simulations and detailed policies remain open.
+The [strategic BPMN](../models/strategic.bpmn) was revised locally on 2 November 2026 to reflect the simplified enterprise overview and its final layout refinement. This revision does not record new group or tutor approval. Dr Khoa's agreement to the broad A/B split on 19 October is recorded separately in the [decision notes](meeting-notes.md).
 
 ## Development responsibilities
 
-All four members developed the strategic BPMN together from the agreed enterprise analysis. Omar handled editing and pushed the shared model to GitHub as organiser.
+All four members developed the original strategic BPMN together from the agreed enterprise analysis. Omar handled editing and publication as organiser. The existing section responsibilities are retained below; they do not imply that each member has reviewed this revision.
 
 | Member | Strategic BPMN contribution |
 | --- | --- |
@@ -17,65 +17,96 @@ All four members developed the strategic BPMN together from the agreed enterpris
 | Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Each member explains and maintains their section; all four check the connections across the model. Riyad completed the combined review and approved the reconciled records in PR #28. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B.
+Each member explains and maintains their section; all four check the connections across the model. Riyad completed the combined review of the preceding model and approved the reconciled Sprint 1 records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Those checks are recorded in the review history below. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B. Implementation leads are not enterprise job roles.
 
+## How the revision addresses Khoa's feedback
 
-## Model structure
+Khoa's feedback, as reported by the group, was that the previous diagram was too complicated for a strategic model while not detailed enough to be operational. We addressed the mixed level of detail by raising the abstraction consistently across the enterprise.
 
-The central pool is the Bristol Regional Food Network marketplace. Its five lanes group business functions; they do not create staff departments. Customers, producers, the payment service and the certification service are separate participants. The three customer segments in the business analysis share the Customers participant.
+| Change | Strategic purpose |
+| --- | --- |
+| Use eight broad activities covering P01-P09; group P03 and P04 as **Manage orders and payments**. | Show major business responsibilities and outcomes without exposing selected checkout steps. |
+| Represent P06 as one **Manage quality incidents and customer traceability** activity. | Keep investigation, containment, communication and resolution together at enterprise level. A/B responsibilities, decisions, exceptions and return routes remain documented. |
+| Remove data-store cylinders and their data arrows; retain three short dependency notes. | Explain important relationships without repeated information-management detail. Catalogue, accounting and traceability obligations remain requirements. |
+| Use three functional lanes and retain the five participants and principal messages. | Make responsibilities and external interactions quick to identify without inventing departments. |
+| Align activities and separate customer and payment exchanges. | Improve readability without shrinking labels or removing business coverage. |
 
-Solid arrows show work order inside the marketplace. Dashed arrows show messages across participant boundaries. Dotted data arrows show information read or maintained. Repeated catalogue and purchase-store symbols refer to the same logical records, not separate databases. The cylinder symbols describe retained information, not a prescribed implementation architecture.
+A cylinder is a valid BPMN **Data Store** symbol: it represents retained information, not an executable activity. Such symbols can appear in executable processes. Their presence does not make a model operational, and their absence does not make it strategic. We removed them because their repeated symbols and connections added too much detail to this overview, not because they were invalid. The model is explicitly non-executable.
 
-We modelled the triggered flows independently. Browsing does not require a purchase, settlement runs weekly, and quality reports can arrive independently of checkout. The two incident starts represent external reporters and an internal administrator; the exclusive merge does not wait for both.
+The result remains a business-process overview with valid start-activity-end paths, rather than only a stakeholder map. Detailed requirements are supported by element documentation, the business analysis and the functional scope; they are not all explicitly drawn on the canvas. No operational decomposition is claimed to be implemented here.
 
-The named tasks represent substantial business activities. Their internal forms, decisions, retries and services are described in the activity documentation and will be expanded where required. P03 appears before and after P04 to show that successful payment precedes confirmation, stock updates and producer notification. Order confirmation does not mean delivery has completed. P06 shows A and B activities, a no-risk closure route and the routes for further investigation or customer follow-up.
+## Model structure and notation
 
-## Coverage
+The central **BRFN marketplace** pool represents the Bristol Regional Food Network marketplace. Its three lanes group business functions, not departments or assigned staff roles:
 
-Process and requirement IDs refer to the [agreed business analysis](business-analysis.md).
+- **Products and sales:** P01, P02 and P03-P04.
+- **Finance and quality:** P05 and P06.
+- **Environment and community:** P07, P08 and P09.
+
+Local food producers, Customers, Payment service and Certification verification service are separate participants. The Customers participant aggregates professionals/families, community group buyers and independent restaurants/cafes. Producers supply product information, prepare orders, provide incident evidence and community content, and receive settlements. Customers discover products, purchase and report concerns; affected customers receive notices. The two external services support payment and conditional certification verification.
+
+All eight activities are native collapsed BPMN subprocesses, with consistent **+** markers. Their internal operational flow is intentionally not included. Solid sequence flows stay within the marketplace; dashed message flows connect separate participants. The three short text notes use associations to explain business dependencies, not work order or data architecture.
+
+Each start-activity-end path represents independent business initiation, rather than eight compulsory steps in one marketplace journey. Browsing need not lead to purchase; quality reports can arrive independently of checkout. P05 has a weekly timer without an invented weekday or cut-off. P07/P08 initiation timing remains unspecified.
+
+## Coverage and principal relationships
+
+Process and requirement IDs refer to the [agreed business analysis](business-analysis.md). P03 and P04 retain their separate business coverage within one displayed activity.
 
 | Process | Strategic responsibility and outcome | Requirements |
 | --- | --- | --- |
-| P01 | Validate and maintain the catalogue, including seasonal availability and conditional certification checks. | ER2, ER3, ER5, ER9, ER13 |
-| P02 | Help customers discover products and assemble selections from catalogue information. | ER4, ER5 |
-| P03 | Check availability and agree supplier-specific orders and fulfilment arrangements; confirm orders after successful payment and retain purchase links. | ER3, ER6, ER9 |
-| P04 | Process payment, support retry/exception handling, and calculate producer amounts and 5% commission. | ER7, ER14 |
-| P05 | Settle producer amounts weekly and maintain accounting and tax-reporting audit records. | ER7, ER8, ER14 |
-| P06 | Investigate quality reports, contain confirmed issues where appropriate, trace affected customers, record communication results and resolve incidents through the required review. | FR1-FR14, ER9 |
-| P07 | Produce postcode-based food-mile information. | ER10 |
-| P08 | Communicate surplus announcements and last-minute discounts. | ER11 |
-| P09 | Enable producer recipes, storage guidance and farm stories to reach the community. | ER12 |
+| P01 | Manage catalogue and availability, including seasonal information and conditional certification checks. | ER2, ER3, ER5, ER9, ER13 |
+| P02 | Support product discovery, searching and selection using catalogue information. | ER4, ER5 |
+| P03-P04 | Coordinate supplier-specific orders and fulfilment arrangements, obtain payment outcomes, calculate producer allocations and 5% commission, and retain purchase links. | ER3, ER6, ER7, ER9, ER14 |
+| P05 | Settle producer payments weekly and retain accounting and tax-reporting audit trails. | ER7, ER8, ER14 |
+| P06 | Investigate reports, contain confirmed issues where appropriate, trace affected customers, communicate and obtain authorised resolution. | FR1-FR14, supporting ER9 |
+| P07 | Calculate postcode-based food miles. | ER10 |
+| P08 | Promote surplus announcements and last-minute discounts. | ER11 |
+| P09 | Share producer recipes, storage guidance and farm stories with the community. | ER12 |
 
-ER1 establishes the 20-mile Bristol business context. ER13 applies to producer-facing usability; ER14 applies to financial processing. These constraints do not create extra workflow steps. The minimum 48-hour preparation lead time constrains order arrangements; it is not a process delay. The weekly timer represents cadence, without inventing a settlement weekday or cut-off.
+The principal relationships remain meaningful without forcing a single sequence:
 
-## Boundaries and open decisions
+- Catalogue information from P01 supports discovery and orders. A customer selection may lead to checkout, but discovery does not require a purchase.
+- Successful payment inside P03-P04 precedes order confirmation, stock changes and producer notification. Order confirmation does not mean delivery has completed. Declines, service failures and retry handling remain encapsulated; no failed payment is treated as successful.
+- Order/payment allocations support P05's weekly settlement. Checkout and settlement remain separate because their timing and outcomes differ.
+- Purchase links support P06's customer traceability; appropriate incident sale restrictions affect catalogue availability. These dependencies remain documented even though the cylinders and data arrows were removed.
+- P08 sends **Surplus offers** and P09 sends **Community content** directly to Customers. Producer content enters P09. P07-P09 support sustainability, waste reduction and community education without becoming mandatory purchase steps.
 
-Only P06 is selected for detailed implementation. A covers investigation and product containment; B covers affected-customer communication and resolution. Their connection is shown in the diagram. Dr Khoa approved the broad A/B split. The current written scope defines sequential handover and return routes; technical handoff details, permissions and proposed simulations remain open.
+ER1 defines the 20-mile Bristol city-centre context, not an automatic outside-area rejection rule. The minimum 48-hour producer preparation lead time constrains order arrangements, rather than requiring a process delay. ER13's producer usability and ER14's financial compliance apply across the relevant activities. Secure financial processing, audit records and customer-product-producer traceability remain requirements despite their simplified representation.
 
-Possible customer impact can proceed from A to B before the risk is confirmed. Missing evidence is not a no-risk finding. Suspension still requires a confirmed issue and must be appropriate. B records individual notification results, handles failed contact and obtains authorised final review after the required work.
+## P06 responsibilities and open decisions
 
-The reviewer can close the incident, return it to A for further investigation, or return it to B for further communication or follow-up. Returning work keeps the same incident and completed notification results. A case returned for investigation must come back to B for outstanding work and review, even if the new finding is no risk; it cannot bypass review through early closure. New alerts are not sent automatically on every return.
+Only P06 is selected for detailed implementation. The [functional scope](functional-scope.md) defines the following responsibilities inside the collapsed activity:
 
-The return categories match the current written scope. If both investigation and contact work are requested, A investigates first and B then completes outstanding communication and review. Early no-risk closure authority and operational staff assignments remain unresolved. The gateway conditions record the intended decisions; this strategic file is not an executable workflow.
+- **A: investigation and appropriate product containment (FR1-FR8), led by Isam.** Accept customer, producer or administrator reports; record the incident; identify product, producer and orders; obtain producer evidence; assess risk and possible customer impact; support no-risk closure subject to agreed authority; temporarily suspend further sale for a confirmed issue where appropriate.
+- **B: customer communication and authorised resolution (FR9-FR14), led by Hakim.** Identify affected recipients, send appropriate notices, record each outcome including failures, support alternative/manual follow-up and coordinate authorised review after required actions. The authorised representative decides closure or further action.
 
-P04's continuation represents successful payment. Declined-payment retry opportunities and service failures remain within that activity until resolved; the diagram does not imply that a failed or unavailable payment confirms an order. Exact retry, cancellation and response-time policies are not prescribed here.
+A passes to B when customers could be affected; confirmed risk is not a prerequisite. Further investigation returns to A; communication remains in B. If both are requested, investigate first and return to B for outstanding communication and review. Preserve the same incident history and completed notification results; returns do not automatically resend notices. Missing evidence or failed lookups are not no-risk findings. A later no-risk finding does not bypass outstanding work or required review. These routes are encapsulated, not explicitly drawn on the strategic canvas.
 
-The environmental-information and surplus-offer conditions represent independent business triggers. Their precise timing, responsibility and inputs remain to be agreed. The environmental-report recipient and the relationship between last-minute surplus offers and preparation lead time are open questions. Our model does not assume an additional notification, logistics or mapping provider.
+Staff assignments and permissions, suspension criteria, early no-risk closure/review authority, affected-order status filters, response deadlines, failed-contact policies, reinstatement and technical handover remain unresolved. Proposed seeded data and notification simulations are not new approvals. P07's inputs, recipient and timing; P08's authorship, approval and relationship to preparation lead time; and P09's moderation responsibility also remain unspecified. No additional notification, logistics, mapping or payout provider is assumed.
 
-## Scope check - 25 October
+## Layout and verification
 
-Checked the written scope and business analysis at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) against the strategic BPMN published in [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). A covers FR1-FR8; B covers FR9-FR14; both support ER9. The handover, no-risk route and further-action routes are consistent. Approval wording needed correcting; no routing or layout changes were needed.
+The final layout gives the payment service its own space between the marketplace and Customers. Checkout passes above it, payment request/result connect directly to it, and purchase result passes below. Customer reports, notices, surplus offers and community content have separate aligned routes. Message labels sit beside their arrows; the producer-content label is beside its route into P09. Activities use consistent sizes and spacing, and pool/lane headings remain readable.
 
-Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22). Isam recorded [his confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565) there. Rationale/A [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24) was approved by Hakim; B [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25) was approved by Isam. Both are merged. Riyad then recorded the [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253`. He recorded a four-person walkthrough on 25 October with no additional issues. He approved the reconciled records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. The later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
+The replacement is byte-for-byte identical to the previously rendered and checked standalone layout. Checks on that artifact included official BPMN XML/DI schemas, unique IDs and references, lane membership, valid independent paths, correct sequence/message boundaries, eight collapsed subprocess markers and weekly cadence. bpmn-js imported it without warnings and produced a schema-valid roundtrip. Its PNG and vector PDF were visually inspected; rendered text bounds were checked for collisions. Camunda Desktop itself was not launched.
 
-## Model check
+After replacement, the repository file was checked against the standalone source, including schema validation, references, process coverage and documentation consistency. The strategic model supports the brief's major processes, responsibilities, participants, services and relationships; technical validity alone does not establish a grade or tutor acceptance. No SD/SR model files were available locally for direct cross-model verification.
 
-The diagram covers P01-P09 and the 20-mile Bristol city-centre scope. Activities are assigned to functional lanes, sequence flows stay within the marketplace and messages connect separate participants. Each start has a route to a business outcome. The current file passes BPMN schema and import checks without warnings. Riyad approved the wording corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23). The [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) is recorded. The walkthrough found no additional issues; Riyad approved the records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28).
+## Sprint 1 review history
 
+The 25 October scope cross-check compared the scope at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) with the preceding model at [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22), where Isam recorded [his confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Riyad also approved the wording corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23).
 
-## Sources
+Hakim approved rationale/A in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24); Isam approved B in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25). Both are merged. Riyad's [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. He recorded a four-person walkthrough on 25 October with no additional issues and approved the reconciled records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. Later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
+
+These completed checks concern the preceding model and records. They are historical evidence, not approval of the simplified 2 November revision. The current documentation preserves the agreed A/B scope without marking a new group walkthrough or tutor confirmation complete.
+
+## Sources and attribution
 
 - *Case Study - v2*, Bristol Regional Food Network - Digital Marketplace, pp1-2.
 - *Task 1 - Use Cases*, pp1-3; selected UC3 on p3.
-- *Task 1 assessment brief*, pp3-4 and Sprint 1 marking criteria.
-- [BPMN 2.0.2 specification](https://www.omg.org/spec/BPMN/2.0.2/About-BPMN) for notation.
+- Current supplied *UFCFTR-30-3 Task 1 assessment brief* (`UFCFTR-30-3_Task_1_.pdf`), PDF p3 (strategic model requirements) and PDF p12 / printed p14 (Sprint 1 rubric).
+- Repository [business analysis](business-analysis.md), [functional scope](functional-scope.md) and [decision notes](meeting-notes.md).
+- [OMG BPMN 2.0.2 specification and schemas](https://www.omg.org/spec/BPMN/2.0.2/), including Data Stores (printed p207).
+
+Generative AI assisted simplification, XML editing, layout and checking, following the group's stated tutor permission. The group remains responsible for understanding, explaining and accurately acknowledging that assistance.
