@@ -2,45 +2,44 @@
 
 Distributed and Enterprise Software Development, UWE, 2026-27.
 
-**Use Case 3:** Food Quality Incident and Customer Traceability.
+We chose **Use Case 3: Food Quality Incident and Customer Traceability**. Our strategic BPMN covers the whole Bristol Regional Food Network. The two functionalities for later implementation are **A: investigation and product containment** and **B: affected-customer communication and resolution**.
 
 ## Team
 
-| Member | Responsibility |
-| --- | --- |
-| Omar | SD, project coordination and publication of the shared strategic BPMN |
-| Allel | SR and shared technical setup |
-| Isam | Operational BPMN A: investigation and product containment |
-| Hakim | Operational BPMN B: customer communication and resolution |
+| Member | Sprint 1 work | Later model responsibility |
+|---|---|---|
+| Omar | Stakeholders and process inventory; planning, backlog and records; BPMN overview/P01-P02, editing and publication | Strategic Dependency (SD) |
+| Riyad (Allel) | Requirements and business rules; combined review; BPMN P03-P05 | Strategic Rationale (SR) |
+| Isam | UC3 rationale, A scope and coordination; BPMN P06 | Operational BPMN A |
+| Hakim | B scope and coordination; BPMN P07-P09 | Operational BPMN B |
 
-The strategic BPMN was developed jointly by all four members. Omar handled editing and publication as organiser. The [section responsibilities](docs/strategic-model.md#development-responsibilities) record each member's contribution.
+All four developed the strategic BPMN together. Omar edited and published the shared file. SD, SR and the operational models are Sprint 2 work.
 
-## Sprint 1
+## Sprint 1 progress
 
-- [Sprint 1 task board](https://github.com/users/OmarFrouh/projects/3/views/1)
-- [Sprint 1 plan](docs/sprint-1-plan.md): draft in [PR #15](https://github.com/OmarFrouh/DaESD-Group-40/pull/15), awaiting Riyad's review; goal agreed and reviews due within 24 hours. We still need individual hours and exact times. S1-08 is In Progress.
-- [Team agreement (R-01)](docs/team-agreement.md): complete.
-- [Contribution record (R-04)](docs/contributions.md): started; member confirmations and peer checks pending.
-- [Business analysis (S1-01)](docs/business-analysis.md): complete; group acceptance confirmed on 19 October.
-- [Enterprise processes (S1-02)](docs/business-analysis.md#enterprise-processes-and-responsibilities): complete; nine activities, responsibilities and relationships agreed on 19 October.
-- Foundation and Sprint 1 tasks are assigned on the board. All four members have edit access.
-- [Strategic BPMN (S1-03)](models/strategic.bpmn): prepared; peer review pending. The editable file opens in Camunda Web Modeler or a BPMN desktop modeler. Its coverage and decisions are recorded in the [model notes](docs/strategic-model.md).
-- Next: finish the shared A/B scope document, review the strategic model and complete the remaining planning checks.
-- Dr Khoa agreed the A/B split on 19 October, reported by Omar on 24 October. Simulated notifications and seeded orders still need agreement.
-- Reviews are due by Sunday 25 October. The stand-up and assessed Sprint 1 review are Monday 26 October; Sprint 1 submission is Thursday 29 October. We still need the exact times and submission method. Lecturer access is not arranged. See the [decision notes](docs/meeting-notes.md).
+Updated 2 November 2026. Sprint 1 submission, rehearsal and assessed review are complete. All 14 foundation/Sprint 1 tasks are Done.
 
-## Working process
+[Current Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog). Sprint 1 is retained as a closed historical record with original GitHub evidence. Sprint 2 is unstarted. Strategic BPMN simplification and unresolved implementation decisions are tracked in [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19).
 
-The [product backlog](docs/backlog.md) covers the full term. The Sprint 1 board tracks our current foundation and Sprint 1 tasks.
+The contribution matrix discussion and figures are recorded; signatures remain unconfirmed.
 
-We use **Todo**, **In Progress** and **Done** on the board. A task is complete when its evidence is linked and its named reviewer has checked it. Blocked tasks carry the `blocked` label and a recorded next action. Estimates remain provisional until we agree capacity in S1-08.
+## Project files
 
-We record decisions and tutor feedback in the relevant project document, and completed work in the [contribution record](docs/contributions.md). Omar publishes agreed changes in batches.
+- [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
+- [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md): enterprise processes and coverage. Open the BPMN in Camunda Web Modeler or another BPMN viewer.
+- [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
+- [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
+- [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.
+- [Team agreement](docs/team-agreement.md), [meeting notes](docs/meeting-notes.md) and [contributions](docs/contributions.md): working arrangements, decisions and work evidence.
 
-For new work, each member uses a task branch, such as `omar/sprint-1-plan`, and commits their own changes using their own Git account. We use short commit messages describing the change, then open a pull request for a teammate to review before merging into `main`. The task and contribution record link to the work and review.
+## Sprint 1 submission record
 
-Isam prepares the rationale/A scope first; Hakim drafts B alongside him and adds it to the current reviewed shared file. Riyad can start model/source checks now; the final scope alignment needs both definitions. Omar coordinates shared BPMN, README, backlog and contribution edits. Riyad records model review and Omar records tutor decisions in the same meeting-notes file at agreed times. We use one editor per shared file at a time and update task branches after relevant merges.
+Sprint 1 rehearsal, submission and assessed review are complete, confirmed by Omar on 2 November. No further repository-access action is needed.
 
-## Files
+The published Blackboard deadline was **14:00 UK, Thursday 29 October**, with in-class groups submitting before presenting. The original instructions are retained in the [meeting notes](docs/meeting-notes.md#sprint-1-submission-instructions).
 
-Project records are in `docs/`; editable diagrams are in `models/`. Implementation and tests will use `src/` and `tests/` when that work begins.
+## Working together
+
+We coordinate through WhatsApp and track tasks and sprints in Jira. Each member updates their own tasks and links work and review evidence. GitHub holds project files, branches, commits and pull requests. We normally use task branches and teammate review, with one editor per shared file. Changes are published in batches, and decisions are recorded in the relevant project document.
+
+Task statuses are To Do, In Progress and Done. We mark tasks Done after their completion checks and review. Blockers include a reason, owner and next action. Priorities and estimates are agreed during sprint planning. The former GitHub project board is retained only as historical evidence.

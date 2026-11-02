@@ -1,5 +1,7 @@
 # Strategic enterprise model
 
+Current follow-up, 2 November 2026: Sprint 1 is complete. Strategic simplification and unresolved implementation decisions are tracked in [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19). Existing broad A/B approval is unchanged.
+
 Group 40 | S1-03 | Developers: Omar, Riyad (Allel), Isam and Hakim | Editor and publisher: Omar
 
 The [strategic BPMN](../models/strategic.bpmn) was revised locally on 2 November 2026 to reflect the simplified enterprise overview and its final layout refinement. This revision does not record new group or tutor approval. Dr Khoa's agreement to the broad A/B split on 19 October is recorded separately in the [decision notes](meeting-notes.md).
@@ -15,7 +17,7 @@ All four members developed the original strategic BPMN together from the agreed 
 | Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Each member explains and maintains their section; all four check the connections across the model. Riyad coordinates peer review, with each section checked by another member. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B. Implementation leads are not enterprise job roles.
+Each member explains and maintains their section; all four check the connections across the model. Riyad completed the combined review of the preceding model and approved the reconciled Sprint 1 records in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28). Those checks are recorded in the review history below. These strategic sections are separate from the detailed model responsibilities: Omar leads SD, Riyad leads SR, Isam leads operational A and Hakim leads operational B. Implementation leads are not enterprise job roles.
 
 ## How the revision addresses Khoa's feedback
 
@@ -91,7 +93,13 @@ The replacement is byte-for-byte identical to the previously rendered and checke
 
 After replacement, the repository file was checked against the standalone source, including schema validation, references, process coverage and documentation consistency. The strategic model supports the brief's major processes, responsibilities, participants, services and relationships; technical validity alone does not establish a grade or tutor acceptance. No SD/SR model files were available locally for direct cross-model verification.
 
-The 25 October scope cross-check compared the scope at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) with the preceding model at [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). It and the coordination approvals in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22) are historical evidence, not approval of this simplified revision. The current documentation preserves the agreed A/B scope without marking a new group walkthrough or tutor confirmation complete.
+## Sprint 1 review history
+
+The 25 October scope cross-check compared the scope at [9b072a6](https://github.com/OmarFrouh/DaESD-Group-40/commit/9b072a629d89225d161107d0fc11894864fd8eff) with the preceding model at [066473b](https://github.com/OmarFrouh/DaESD-Group-40/commit/066473bc9468982068a0deb0d663b3437525d939). Riyad approved the coordination correction in [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22), where Isam recorded [his confirmation](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Riyad also approved the wording corrections in [PR #23](https://github.com/OmarFrouh/DaESD-Group-40/pull/23).
+
+Hakim approved rationale/A in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24); Isam approved B in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25). Both are merged. Riyad's [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. He recorded a four-person walkthrough on 25 October with no additional issues and approved the reconciled records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. Later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
+
+These completed checks concern the preceding model and records. They are historical evidence, not approval of the simplified 2 November revision. The current documentation preserves the agreed A/B scope without marking a new group walkthrough or tutor confirmation complete.
 
 ## Sources and attribution
 
