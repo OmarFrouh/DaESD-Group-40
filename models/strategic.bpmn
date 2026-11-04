@@ -1,190 +1,390 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Group40_Strategic" targetNamespace="urn:daesd:group40:strategic" name="DaESD Group 40 - strategic marketplace" exporter="bpmn-js" exporterVersion="18.31.1">
-  <bpmn:process id="Marketplace_Process" name="Marketplace enterprise overview" isExecutable="false">
-    <bpmn:documentation>Strategic enterprise overview of the Bristol Regional Food Network marketplace. Business context: local producers and consumers within twenty miles of Bristol city centre (ER1; C p1); this does not prescribe automatic customer rejection outside the area. Eight collapsed activities cover P01-P09 at a consistent enterprise level. P03 and P04 are grouped to encapsulate order/payment coordination and preserve successful-payment prerequisites to confirmation, stock changes and producer information. Each start-activity-end path represents independent business initiation; the enterprise is not one mandatory sequence. P05 runs weekly. Three short business notes identify catalogue, settlement and quality dependencies; they are not control flow or a data architecture. Full accounting, audit and customer-product-producer traceability requirements remain in element documentation. P06 encapsulates A investigation/containment and B customer communication/authorised resolution, including decisions, exceptions and return routes. Lanes are functional groupings, not departments or staff assignments. Customers aggregate the three case-study segments. Sources: C Case Study v2 pp1-2; U Task 1 Use Cases pp1-3; B UFCFTR-30-3_Task_1_ PDF p3 and p12 (printed p14); repository business-analysis.md, functional-scope.md, strategic-model.md and strategic.bpmn. This is a non-executable business model, not an operational implementation. AI-assisted modelling/editing; the group remains responsible for explaining and acknowledging its use.</bpmn:documentation>
-    <bpmn:laneSet id="Lanes">
-      <bpmn:lane id="Lane_Products" name="Products and sales">
-        <bpmn:documentation>Functional grouping only; not a staff department or an assertion about operational ownership.</bpmn:documentation>
-        <bpmn:flowNodeRef>Start_P01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Start_P02</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P02</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P02</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Start_P03_P04</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P03_P04</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P03_P04</bpmn:flowNodeRef>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_BRfn" targetNamespace="urn:brfn:group40:strategic:overview">
+  <bpmn:process id="Process_BRfn" name="BRFN marketplace service" isExecutable="false">
+    <bpmn:documentation>Group 40 strategic enterprise overview. Customer and Local food producer are independent participants. Their message flows connect basket submission to BRFN payment processing and producer order release to preparation. BRFN order management and marketplace support share the BRFN pool. Payment and certification providers are separate participants. The purchase path shows a successful checkout through to an order ready for collection or delivery. Each producer prepares its own part of a multi-vendor order. Catalogue updates, weekly settlements and quality reports have separate triggers. Sources: BRFN Case Study v2 pp. 1-2, Task 1 Use Cases pp. 1-3, UFCFTR-30-3 Task 1 strategic model brief, Week 08 strategic process slides, Week 11 strategic modelling tutorial, and Group 40 business analysis and functional scope. AI-assisted local alternative, subject to group review.</bpmn:documentation>
+    <bpmn:laneSet id="Responsibilities">
+      <bpmn:lane id="Sales" name="BRFN order management">
+        <bpmn:flowNodeRef>Pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Assurance" name="Finance and quality">
-        <bpmn:documentation>Functional grouping only; not a staff department or an assertion about operational ownership.</bpmn:documentation>
-        <bpmn:flowNodeRef>Start_P05</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P05</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P05</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Start_P06</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P06</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P06</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_Community" name="Environment and community">
-        <bpmn:documentation>Functional grouping only; not a staff department or an assertion about operational ownership.</bpmn:documentation>
-        <bpmn:flowNodeRef>Start_P07</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P07</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P07</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Start_P08</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P08</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P08</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Start_P09</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P09</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_P09</bpmn:flowNodeRef>
+      <bpmn:lane id="Support" name="BRFN marketplace support">
+        <bpmn:flowNodeRef>Update</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Publish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Updated</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Week</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Settle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Settled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Resolve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Resolved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StoryReceived</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ShareStories</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StoriesShared</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MilesNeeded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FoodMiles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MilesReported</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="Start_P01" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P01</bpmn:outgoing>
+    <bpmn:subProcess id="Pay" name="Check order and&#10;process payment">
+      <bpmn:documentation>P03-P04 / UC2. On the successful purchase path the selected quantities are available. The marketplace identifies the producers and delivery or collection arrangements. The customer confirms the order and the test or simulated payment service authorises payment.</bpmn:documentation>
+      <bpmn:outgoing>Paid</bpmn:outgoing>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Confirm" name="Confirm sale and&#10;release producer orders">
+      <bpmn:documentation>Successful payment is required. Confirm the marketplace order and producer-specific order parts, update stock, calculate producer allocations and the 5% network commission, retain customer-product-producer links, and send the producer its order with at least 48 hours to prepare.</bpmn:documentation>
+      <bpmn:incoming>Paid</bpmn:incoming>
+    </bpmn:subProcess>
+    <bpmn:startEvent id="Update">
+      <bpmn:outgoing>InfoStart</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="ListingUpdateMessage"/>
     </bpmn:startEvent>
-    <bpmn:subProcess id="P01" name="P01&#10;Manage catalogue&#10;and availability">
-      <bpmn:documentation>ER2, ER3, ER5, ER9, ER13; C pp1-2; U p1. Producers supply product details and seasonal/stock updates; the marketplace validates, publishes and maintains sale availability. Include names, descriptions, category, price, quantity, availability period, origin, harvest date, allergens, best-before and certification information as applicable. Conditional external/simulated certification verification, corrections, failures, zero-stock availability and replenishment rules are encapsulated. Sale restrictions from P06 affect this same catalogue; automatic incident-related reinstatement is not assumed. Producer usability without extensive technical training is a cross-cutting requirement.</bpmn:documentation>
-      <bpmn:incoming>In_P01</bpmn:incoming>
-      <bpmn:outgoing>Out_P01</bpmn:outgoing>
-      </bpmn:subProcess>
-    <bpmn:endEvent id="End_P01">
-      <bpmn:incoming>Out_P01</bpmn:incoming>
+    <bpmn:task id="Publish" name="Manage product listings and publish surplus offers">
+      <bpmn:documentation>P01 / UC1. Validate and publish producer product listings, seasonal availability and stock updates. Listings include harvest dates, origin, allergens and best-before information. Check external certification only when claimed. Surplus and last-minute discount information can be published with the relevant listing.</bpmn:documentation>
+      <bpmn:incoming>InfoStart</bpmn:incoming>
+      <bpmn:outgoing>InfoEnd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Updated">
+      <bpmn:incoming>InfoEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P01" sourceRef="Start_P01" targetRef="P01"/>
-    <bpmn:sequenceFlow id="Out_P01" sourceRef="P01" targetRef="End_P01"/>
-    <bpmn:startEvent id="Start_P02" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P02</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="P02" name="P02&#10;Support product discovery">
-      <bpmn:documentation>ER4, ER5; C p2; U p2. Customers browse categories, search, inspect origin/harvest/seasonal information and assemble a selection. Covers young professionals/families, community group buyers, and independent restaurants/cafes. Uses P01 catalogue information; the selection may feed checkout in P03-P04. Browsing need not lead to purchase. Separate paths intentionally avoid a mandatory purchase; the customer-requested checkout dependency is documented rather than expressed as unconditional sequence flow.</bpmn:documentation>
-      <bpmn:incoming>In_P02</bpmn:incoming>
-      <bpmn:outgoing>Out_P02</bpmn:outgoing>
-      </bpmn:subProcess>
-    <bpmn:endEvent id="End_P02">
-      <bpmn:incoming>Out_P02</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P02" sourceRef="Start_P02" targetRef="P02"/>
-    <bpmn:sequenceFlow id="Out_P02" sourceRef="P02" targetRef="End_P02"/>
-    <bpmn:startEvent id="Start_P03_P04" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P03_P04</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="P03_P04" name="P03-P04&#10;Manage orders&#10;and payments">
-      <bpmn:documentation>P03: ER3, ER6, ER9; P04: ER7, ER14. C p2; U p2. One strategic activity preserves both order coordination and payment allocation. Customers review/confirm or amend; the marketplace checks quantities, coordinates supplier-specific delivery/collection responsibilities, creates the overall and producer-specific order elements, submits payment to an external/simulated payment service and calculates producer amounts and 5% network commission. Only successful payment permits confirmation, stock reduction and producer notification. Decline/retry, unavailable service and order amendments stay inside this activity. Producers receive order/preparation details and prepare products; a delivery operator is not specified. Minimum 48-hour preparation lead time is a constraint, not a timer delay. Uses P01 catalogue information and a customer selection from P02; retains customer-product-producer order links for P06 and transaction/allocation records for independent weekly P05. Confirmation is not delivery completion. This merged strategic scope does not change underlying P03/P04 requirements.</bpmn:documentation>
-      <bpmn:incoming>In_P03_P04</bpmn:incoming>
-      <bpmn:outgoing>Out_P03_P04</bpmn:outgoing>
-      </bpmn:subProcess>
-    <bpmn:endEvent id="End_P03_P04">
-      <bpmn:incoming>Out_P03_P04</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P03_P04" sourceRef="Start_P03_P04" targetRef="P03_P04"/>
-    <bpmn:sequenceFlow id="Out_P03_P04" sourceRef="P03_P04" targetRef="End_P03_P04"/>
-    <bpmn:startEvent id="Start_P05" name="Weekly">
-      <bpmn:documentation>Independent process initiation. Weekly cadence is explicit in C p2; no weekday/cutoff assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P05</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="Weekly_Timer">
-        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1W</bpmn:timeCycle>
+    <bpmn:startEvent id="Week" name="Weekly">
+      <bpmn:outgoing>FinanceStart</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="WeeklySchedule">
+        <bpmn:timeCycle>R/P1W</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
-    <bpmn:subProcess id="P05" name="P05&#10;Settle producer payments">
-      <bpmn:documentation>ER7, ER8, ER14; C p2. Marketplace distributes amounts to producers in weekly settlements, retaining transparent financial audit trails for accounting and tax reporting. Uses P03-P04 transaction, producer allocation and 5% commission records. Settlement is independently scheduled; it is not an immediate next step for every checkout. No weekday, cutoff, payout provider or internal staff owner is invented. Financial-data protection and applicable financial-services compliance remain cross-cutting requirements.</bpmn:documentation>
-      <bpmn:incoming>In_P05</bpmn:incoming>
-      <bpmn:outgoing>Out_P05</bpmn:outgoing>
-      </bpmn:subProcess>
-    <bpmn:endEvent id="End_P05">
-      <bpmn:incoming>Out_P05</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P05" sourceRef="Start_P05" targetRef="P05"/>
-    <bpmn:sequenceFlow id="Out_P05" sourceRef="P05" targetRef="End_P05"/>
-    <bpmn:startEvent id="Start_P06" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P06</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="P06" name="P06&#10;Manage quality incidents&#10;and customer traceability">
-      <bpmn:documentation>FR1-FR14 and supporting ER9; C p2; U p3; functional-scope.md A/B sections 1-9. ONE strategic activity encapsulates all incident work. Reporter may be a customer, producer or marketplace administrator. A (investigation and appropriate product containment; implementation lead Isam) covers FR1-FR8: record report/incident, identify product, producer and relevant orders, obtain producer evidence, assess possible customer impact/no-risk findings, and temporarily suspend further sale for a confirmed issue where appropriate. B (customer communication and authorised resolution; implementation lead Hakim) covers FR9-FR14: identify affected recipients and order links, prepare appropriate communications, retain individual notification outcomes including failures, arrange alternative/manual follow-up, and coordinate review by an authorised marketplace representative after required actions; the representative closes or requests further action. Student leads are development responsibilities, not business staff roles. A passes to B when customers could be affected; confirmation is not required. Further investigation returns to A, communication stays in B; if both are required investigate first then return findings to B for outstanding communication/review. Retain the same incident history and completed notification results; returns do not automatically resend notices. A returned no-risk finding does not bypass outstanding work/review. Failed lookups and missing evidence are unresolved, not no-risk conclusions. Reads catalogue/product/producer and retained purchase links; appropriate sale restrictions update P01. All lookup, notification-attempt, risk/review, exception and return paths are intentionally encapsulated. Open: staff/permissions, confirmation/suspension criteria, early no-risk closure authority/review, affected order statuses, response deadlines, failed-contact/closure policy and simulations. No automatic reinstatement policy is assumed.</bpmn:documentation>
-      <bpmn:incoming>In_P06</bpmn:incoming>
-      <bpmn:outgoing>Out_P06</bpmn:outgoing>
-      </bpmn:subProcess>
-    <bpmn:endEvent id="End_P06">
-      <bpmn:incoming>Out_P06</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P06" sourceRef="Start_P06" targetRef="P06"/>
-    <bpmn:sequenceFlow id="Out_P06" sourceRef="P06" targetRef="End_P06"/>
-    <bpmn:startEvent id="Start_P07" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P07</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="P07" name="P07&#10;Calculate food miles">
-      <bpmn:documentation>ER10; C p2. Marketplace supports sustainability through postcode-based distance calculations. Human owner, exact postcode inputs, recipient and initiation timing are unspecified. Plain start indicates an independent activity without inventing a schedule or conditional trigger. A mapping/distance service is not a prescribed participant. Supports the enterprise independently of a mandatory purchase path.</bpmn:documentation>
-      <bpmn:incoming>In_P07</bpmn:incoming>
-      <bpmn:outgoing>Out_P07</bpmn:outgoing>
+    <bpmn:subProcess id="Settle" name="Settle producer payments">
+      <bpmn:documentation>P05. Settle eligible producer allocations from paid transactions once each week and retain statements and audit records for accounting and tax reporting.</bpmn:documentation>
+      <bpmn:incoming>FinanceStart</bpmn:incoming>
+      <bpmn:outgoing>FinanceEnd</bpmn:outgoing>
     </bpmn:subProcess>
-    <bpmn:endEvent id="End_P07">
-      <bpmn:incoming>Out_P07</bpmn:incoming>
+    <bpmn:endEvent id="Settled" name="Settlements recorded">
+      <bpmn:incoming>FinanceEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P07" sourceRef="Start_P07" targetRef="P07"/>
-    <bpmn:sequenceFlow id="Out_P07" sourceRef="P07" targetRef="End_P07"/>
-    <bpmn:startEvent id="Start_P08" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P08</bpmn:outgoing>
+    <bpmn:startEvent id="Report" name="Issue reported">
+      <bpmn:outgoing>SafetyStart</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:subProcess id="P08" name="P08&#10;Promote surplus offers">
-      <bpmn:documentation>ER11; C p2. Marketplace supports surplus announcements and last-minute discounts to reduce food waste, for customers. Offer authorship, approval, precise trigger and operational ownership are unassigned. Catalogue/discovery relationship is conceptual, not a prescribed technical interface. Relationship to minimum 48-hour preparation lead time remains unresolved. Not mandatory for every purchase; a plain start invents no event policy.</bpmn:documentation>
-      <bpmn:incoming>In_P08</bpmn:incoming>
-      <bpmn:outgoing>Out_P08</bpmn:outgoing>
+    <bpmn:subProcess id="Resolve" name="Investigate quality incidents and&#10;notify affected customers as needed">
+      <bpmn:documentation>P06 / UC3. Customer, producer or administrator reports initiate this process. A investigates with the responsible producer and temporarily restricts further catalogue sales when an issue is confirmed and suspension is appropriate. When customers could be affected, B traces them through purchase records, sends appropriate notifications, records each outcome and follows up failed contact. Escalation to B does not require confirmed risk. The authorised representative reviews completed actions and can require further investigation or communication. Close only when permitted. Preserve case history across returns.</bpmn:documentation>
+      <bpmn:incoming>SafetyStart</bpmn:incoming>
+      <bpmn:outgoing>SafetyEnd</bpmn:outgoing>
     </bpmn:subProcess>
-    <bpmn:endEvent id="End_P08">
-      <bpmn:incoming>Out_P08</bpmn:incoming>
+    <bpmn:endEvent id="Resolved" name="Incident closed">
+      <bpmn:incoming>SafetyEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P08" sourceRef="Start_P08" targetRef="P08"/>
-    <bpmn:sequenceFlow id="Out_P08" sourceRef="P08" targetRef="End_P08"/>
-    <bpmn:startEvent id="Start_P09" name="">
-      <bpmn:documentation>Independent process initiation. No further timing, staff or event-policy details are assumed.</bpmn:documentation>
-      <bpmn:outgoing>In_P09</bpmn:outgoing>
+    <bpmn:sequenceFlow id="Paid" sourceRef="Pay" targetRef="Confirm" name="Payment successful">
+      </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="InfoStart" sourceRef="Update" targetRef="Publish"/>
+    <bpmn:sequenceFlow id="InfoEnd" sourceRef="Publish" targetRef="Updated"/>
+    <bpmn:sequenceFlow id="FinanceStart" sourceRef="Week" targetRef="Settle"/>
+    <bpmn:sequenceFlow id="FinanceEnd" sourceRef="Settle" targetRef="Settled"/>
+    <bpmn:sequenceFlow id="SafetyStart" sourceRef="Report" targetRef="Resolve"/>
+    <bpmn:sequenceFlow id="SafetyEnd" sourceRef="Resolve" targetRef="Resolved"/>
+    <bpmn:startEvent id="StoryReceived">
+      <bpmn:outgoing>StoryReceivedFlow</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="StoryReceivedMessage"/>
     </bpmn:startEvent>
-    <bpmn:subProcess id="P09" name="P09&#10;Share community content">
-      <bpmn:documentation>ER12; C p2. Producers supply seasonal recipes, storage guidance and farm stories; marketplace enables sharing with the customer community. Supports education and community connections independently of purchasing. No moderation team, policy or product-linking interface is invented. Publication details and customer distribution are encapsulated; not all information exchanges are drawn on this selective overview.</bpmn:documentation>
-      <bpmn:incoming>In_P09</bpmn:incoming>
-      <bpmn:outgoing>Out_P09</bpmn:outgoing>
-    </bpmn:subProcess>
-    <bpmn:endEvent id="End_P09">
-      <bpmn:incoming>Out_P09</bpmn:incoming>
+    <bpmn:task id="ShareStories" name="Share producer stories&#10;and recipes">
+      <bpmn:documentation>P09. Share seasonal recipes, storage guidance and farm stories provided by local producers.</bpmn:documentation>
+      <bpmn:incoming>StoryReceivedFlow</bpmn:incoming>
+      <bpmn:outgoing>StoriesSharedFlow</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="StoriesShared">
+      <bpmn:incoming>StoriesSharedFlow</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="In_P09" sourceRef="Start_P09" targetRef="P09"/>
-    <bpmn:sequenceFlow id="Out_P09" sourceRef="P09" targetRef="End_P09"/>
-    <bpmn:textAnnotation id="N_Catalogue"><bpmn:documentation>P01 provides product, producer and availability information to P02 discovery and P03-P04 order checks. Confirmed successful orders update stock through catalogue management. This informational dependency does not require each catalogue update to start a purchase.</bpmn:documentation><bpmn:text>Catalogue supports discovery and orders.</bpmn:text></bpmn:textAnnotation><bpmn:association id="A_N_Catalogue" sourceRef="P01" targetRef="N_Catalogue" associationDirection="None"><bpmn:documentation>Associates a short business-dependency note with its activity. This is neither sequence flow, message flow nor a data association.</bpmn:documentation></bpmn:association><bpmn:textAnnotation id="N_Settlement"><bpmn:documentation>P03-P04 retains transaction and producer-allocation records used by independent weekly P05 settlements, including network commission and accounting auditability. The association to this note carries no execution token.</bpmn:documentation><bpmn:text>Allocations from orders and payments.</bpmn:text></bpmn:textAnnotation><bpmn:association id="A_N_Settlement" sourceRef="P05" targetRef="N_Settlement" associationDirection="None"><bpmn:documentation>Associates a short business-dependency note with its activity. This is neither sequence flow, message flow nor a data association.</bpmn:documentation></bpmn:association><bpmn:textAnnotation id="N_Traceability"><bpmn:documentation>P03-P04 retains customer-product-producer purchase links used by P06. Appropriate temporary sale restrictions for confirmed incidents affect P01 catalogue availability. Lookups and policy decisions stay encapsulated. This is a business dependency, not a mandatory sequence.</bpmn:documentation><bpmn:text>Purchase links from orders;
-sale restrictions to catalogue.</bpmn:text></bpmn:textAnnotation><bpmn:association id="A_N_Traceability" sourceRef="P06" targetRef="N_Traceability" associationDirection="None"><bpmn:documentation>Associates a short business-dependency note with its activity. This is neither sequence flow, message flow nor a data association.</bpmn:documentation></bpmn:association></bpmn:process>
-  <bpmn:collaboration id="Marketplace_Collaboration">
-    <bpmn:participant id="Producers" name="Local food producers">
-      <bpmn:documentation>C pp1-2; U pp1,3. Supply/update listings; receive orders and prepare products; receive weekly settlements; may report issues and provide investigation evidence; supply community content. Forty SMEs; no invented department.</bpmn:documentation>
-    </bpmn:participant>
-    <bpmn:participant id="Marketplace" name="BRFN marketplace" processRef="Marketplace_Process">
-      <bpmn:documentation>Bristol Regional Food Network (BRFN) marketplace. C pp1-2; U pp1-3. Network marketplace coordinates products, purchasing, payment allocations, settlement, traceability and community functions. Internal administrator may report; authorised representative reviews incidents. Exact investigation/containment/follow-up staff permissions remain open. Functional lanes are not departments.</bpmn:documentation>
-    </bpmn:participant>
-    <bpmn:participant id="Customers" name="Customers">
-      <bpmn:documentation>C pp1-2; U pp2-3. Aggregates professionals/families, community buyers and restaurants/cafes. Browse/select, review and pay for purchases; may report issues; affected customers receive appropriate notices. Community information and surplus offers also serve these customers; not every message is drawn.</bpmn:documentation>
-    </bpmn:participant>
-    <bpmn:participant id="Certification" name="Certification verification service">
-      <bpmn:documentation>U p1. External or simulated verification service used if organic certification is claimed; correction and outage handling are encapsulated in P01.</bpmn:documentation>
-    </bpmn:participant>
-    <bpmn:participant id="Payment" name="Payment service">
-      <bpmn:documentation>U p2. External or simulated payment service; sandbox/simulation only for assessment. No live provider or payout provider prescribed.</bpmn:documentation>
-    </bpmn:participant>
-    <bpmn:messageFlow id="M_Product" name="Product updates" sourceRef="Producers" targetRef="P01"><bpmn:documentation>Producer product details and seasonal/stock updates to P01; listing validation and outcome handling remain inside P01.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Cert_Request" name="Certification check" sourceRef="P01" targetRef="Certification"><bpmn:documentation>P01 requests external/simulated verification if an organic-certification claim is made (U p1).</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Cert_Result" name="Verification result" sourceRef="Certification" targetRef="P01"><bpmn:documentation>Certification verification outcome to P01; unavailability and correction paths are encapsulated.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Browse" name="Browse / search" sourceRef="Customers" targetRef="P02"><bpmn:documentation>Customer browsing/search requests to P02, serving all three customer segments.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Product_Info" name="Product information" sourceRef="P02" targetRef="Customers"><bpmn:documentation>P02 returns product information supporting discovery and selection.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Checkout" name="Checkout" sourceRef="Customers" targetRef="P03_P04"><bpmn:documentation>Customer checkout, review/confirmation or amendment and payment details to the combined P03-P04 activity. Does not require all browsing to result in purchase.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Order_Outcome" name="Purchase result" sourceRef="P03_P04" targetRef="Customers"><bpmn:documentation>Order confirmation, payment outcome and opportunities to amend/retry are communicated appropriately inside P03-P04; a failed payment is not an order confirmation.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Producer_Orders" name="Orders" sourceRef="P03_P04" targetRef="Producers"><bpmn:documentation>After successful payment, producer-specific orders and preparation/fulfilment-arrangement information; minimum preparation lead time is 48 hours.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Payment_Request" name="Payment request" sourceRef="P03_P04" targetRef="Payment"><bpmn:documentation>Payment request to the external/simulated payment service, within P03-P04. Assessment payment uses sandbox/simulation.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Payment_Result" name="Payment result" sourceRef="Payment" targetRef="P03_P04"><bpmn:documentation>Payment service outcome to P03-P04. Declines and service failures remain encapsulated until appropriately resolved.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Settlement" name="Settlements" sourceRef="P05" targetRef="Producers"><bpmn:documentation>Weekly producer settlement and transparent settlement statement/accounting information from P05. No weekday or payout provider prescribed.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Producer_Evidence" name="Reports / evidence" sourceRef="Producers" targetRef="P06"><bpmn:documentation>Producer incident reports and subsequent producer information/evidence to P06. The original distinct business meanings are retained despite the shorter label.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Evidence_Request" name="Information request" sourceRef="P06" targetRef="Producers"><bpmn:documentation>P06 investigation requests further information from the responsible producer.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Report" name="Issue reports" sourceRef="Customers" targetRef="P06"><bpmn:documentation>Customer report of a potential food-quality or safety issue relating to a sold product. Producer reports use M_Producer_Evidence; administrator reporting is internal to P06.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Notice" name="Customer notices" sourceRef="P06" targetRef="Customers"><bpmn:documentation>Appropriate P06 communication to affected customers, reflecting known concerns/findings. Per-recipient outcomes, failures and alternative/manual follow-up remain inside P06.</bpmn:documentation></bpmn:messageFlow>
-    <bpmn:messageFlow id="M_Content" name="Producer content" sourceRef="Producers" targetRef="P09"><bpmn:documentation>Producer recipes, seasonal storage guidance and farm stories supplied to P09.</bpmn:documentation></bpmn:messageFlow>
-  <bpmn:messageFlow id="M_Surplus_Offers" sourceRef="P08" targetRef="Customers" name="Surplus offers"><bpmn:documentation>P08 publishes surplus announcements and last-minute discounts to customers (ER11; C p2). Offer authorship, approval and communication channels remain unspecified.</bpmn:documentation></bpmn:messageFlow><bpmn:messageFlow id="M_Community_Content" sourceRef="P09" targetRef="Customers" name="Community content"><bpmn:documentation>P09 shares producer recipes, storage guidance and farm stories with customers and the community (ER12; C p2). No moderation policy or distribution service is invented.</bpmn:documentation></bpmn:messageFlow></bpmn:collaboration>
-  <bpmndi:BPMNDiagram id="Diagram_Group40_Strategic"><bpmndi:BPMNPlane id="Plane_Group40_Strategic" bpmnElement="Marketplace_Collaboration"><bpmndi:BPMNShape id="Shape_Producers" bpmnElement="Producers" isHorizontal="true" bioc:fill="#f7f9fb" bioc:stroke="#33485c"><dc:Bounds x="20" y="220" width="200" height="1430"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Marketplace" bpmnElement="Marketplace" isHorizontal="true" bioc:fill="#ffffff" bioc:stroke="#33485c"><dc:Bounds x="320" y="220" width="1720" height="1430"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Customers" bpmnElement="Customers" isHorizontal="true" bioc:fill="#f7f9fb" bioc:stroke="#33485c"><dc:Bounds x="2650" y="220" width="200" height="1430"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Certification" bpmnElement="Certification" isHorizontal="true" bioc:fill="#f7f9fb" bioc:stroke="#33485c"><dc:Bounds x="520" y="80" width="360" height="90"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Payment" bpmnElement="Payment" isHorizontal="true" bioc:fill="#f7f9fb" bioc:stroke="#33485c"><dc:Bounds x="2260" y="560" width="240" height="180"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Lane_Products" bpmnElement="Lane_Products" isHorizontal="true" bioc:fill="#ffffff" bioc:stroke="#33485c"><dc:Bounds x="350" y="220" width="1690" height="580"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Lane_Assurance" bpmnElement="Lane_Assurance" isHorizontal="true" bioc:fill="#ffffff" bioc:stroke="#33485c"><dc:Bounds x="350" y="800" width="1690" height="420"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Lane_Community" bpmnElement="Lane_Community" isHorizontal="true" bioc:fill="#ffffff" bioc:stroke="#33485c"><dc:Bounds x="350" y="1220" width="1690" height="430"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_Start_P01" bpmnElement="Start_P01"><dc:Bounds x="462" y="367" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P01" bpmnElement="P01" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="560" y="320" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P01" bpmnElement="End_P01"><dc:Bounds x="882" y="367" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P01" bpmnElement="In_P01"><di:waypoint x="498" y="385"/><di:waypoint x="560" y="385"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P01" bpmnElement="Out_P01"><di:waypoint x="840" y="385"/><di:waypoint x="882" y="385"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P02" bpmnElement="Start_P02"><dc:Bounds x="982" y="367" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P02" bpmnElement="P02" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="1080" y="320" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P02" bpmnElement="End_P02"><dc:Bounds x="1402" y="367" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P02" bpmnElement="In_P02"><di:waypoint x="1018" y="385"/><di:waypoint x="1080" y="385"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P02" bpmnElement="Out_P02"><di:waypoint x="1360" y="385"/><di:waypoint x="1402" y="385"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P03_P04" bpmnElement="Start_P03_P04"><dc:Bounds x="1502" y="612" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P03_P04" bpmnElement="P03_P04" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="1600" y="565" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P03_P04" bpmnElement="End_P03_P04"><dc:Bounds x="1922" y="612" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P03_P04" bpmnElement="In_P03_P04"><di:waypoint x="1538" y="630"/><di:waypoint x="1600" y="630"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P03_P04" bpmnElement="Out_P03_P04"><di:waypoint x="1880" y="630"/><di:waypoint x="1922" y="630"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P05" bpmnElement="Start_P05"><dc:Bounds x="462" y="987" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="440" y="1040" width="80" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P05" bpmnElement="P05" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="560" y="940" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P05" bpmnElement="End_P05"><dc:Bounds x="882" y="987" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P05" bpmnElement="In_P05"><di:waypoint x="498" y="1005"/><di:waypoint x="560" y="1005"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P05" bpmnElement="Out_P05"><di:waypoint x="840" y="1005"/><di:waypoint x="882" y="1005"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P06" bpmnElement="Start_P06"><dc:Bounds x="1502" y="987" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P06" bpmnElement="P06" isExpanded="false" bioc:fill="#e6f3ef" bioc:stroke="#33485c"><dc:Bounds x="1600" y="940" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P06" bpmnElement="End_P06"><dc:Bounds x="1922" y="987" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P06" bpmnElement="In_P06"><di:waypoint x="1538" y="1005"/><di:waypoint x="1600" y="1005"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P06" bpmnElement="Out_P06"><di:waypoint x="1880" y="1005"/><di:waypoint x="1922" y="1005"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P07" bpmnElement="Start_P07"><dc:Bounds x="462" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P07" bpmnElement="P07" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="560" y="1410" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P07" bpmnElement="End_P07"><dc:Bounds x="882" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P07" bpmnElement="In_P07"><di:waypoint x="498" y="1475"/><di:waypoint x="560" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P07" bpmnElement="Out_P07"><di:waypoint x="840" y="1475"/><di:waypoint x="882" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P08" bpmnElement="Start_P08"><dc:Bounds x="982" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P08" bpmnElement="P08" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="1080" y="1410" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P08" bpmnElement="End_P08"><dc:Bounds x="1402" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P08" bpmnElement="In_P08"><di:waypoint x="1018" y="1475"/><di:waypoint x="1080" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P08" bpmnElement="Out_P08"><di:waypoint x="1360" y="1475"/><di:waypoint x="1402" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_Start_P09" bpmnElement="Start_P09"><dc:Bounds x="1502" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_P09" bpmnElement="P09" isExpanded="false" bioc:fill="#edf4fa" bioc:stroke="#33485c"><dc:Bounds x="1600" y="1410" width="280" height="130"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_End_P09" bpmnElement="End_P09"><dc:Bounds x="1922" y="1457" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_In_P09" bpmnElement="In_P09"><di:waypoint x="1538" y="1475"/><di:waypoint x="1600" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_Out_P09" bpmnElement="Out_P09"><di:waypoint x="1880" y="1475"/><di:waypoint x="1922" y="1475"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_N_Catalogue" bpmnElement="N_Catalogue"><dc:Bounds x="560" y="510" width="520" height="60"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_A_N_Catalogue" bpmnElement="A_N_Catalogue"><di:waypoint x="700" y="450"/><di:waypoint x="700" y="510"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_N_Settlement" bpmnElement="N_Settlement"><dc:Bounds x="1080" y="915" width="380" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_A_N_Settlement" bpmnElement="A_N_Settlement"><di:waypoint x="840" y="965"/><di:waypoint x="1080" y="965"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Shape_N_Traceability" bpmnElement="N_Traceability"><dc:Bounds x="1600" y="1130" width="430" height="70"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_A_N_Traceability" bpmnElement="A_N_Traceability"><di:waypoint x="1740" y="1070"/><di:waypoint x="1740" y="1130"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Product" bpmnElement="M_Product"><di:waypoint x="220" y="345"/><di:waypoint x="560" y="345"/><bpmndi:BPMNLabel><dc:Bounds x="390" y="285" width="150" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Cert_Request" bpmnElement="M_Cert_Request"><di:waypoint x="620" y="320"/><di:waypoint x="620" y="170"/><bpmndi:BPMNLabel><dc:Bounds x="420" y="175" width="185" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Cert_Result" bpmnElement="M_Cert_Result"><di:waypoint x="780" y="170"/><di:waypoint x="780" y="320"/><bpmndi:BPMNLabel><dc:Bounds x="795" y="175" width="200" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Browse" bpmnElement="M_Browse"><di:waypoint x="2650" y="345"/><di:waypoint x="1360" y="345"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="295" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Product_Info" bpmnElement="M_Product_Info"><di:waypoint x="1360" y="430"/><di:waypoint x="2650" y="430"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="380" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Checkout" bpmnElement="M_Checkout"><di:waypoint x="2650" y="500"/><di:waypoint x="1770" y="500"/><di:waypoint x="1770" y="565"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="510" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Order_Outcome" bpmnElement="M_Order_Outcome"><di:waypoint x="1800" y="695"/><di:waypoint x="1800" y="780"/><di:waypoint x="2650" y="780"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="795" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Producer_Orders" bpmnElement="M_Producer_Orders"><di:waypoint x="1600" y="675"/><di:waypoint x="1560" y="675"/><di:waypoint x="1560" y="740"/><di:waypoint x="280" y="740"/><di:waypoint x="280" y="650"/><di:waypoint x="220" y="650"/><bpmndi:BPMNLabel><dc:Bounds x="880" y="690" width="150" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Payment_Request" bpmnElement="M_Payment_Request"><di:waypoint x="1880" y="590"/><di:waypoint x="2260" y="590"/><bpmndi:BPMNLabel><dc:Bounds x="2060" y="540" width="180" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Payment_Result" bpmnElement="M_Payment_Result"><di:waypoint x="2260" y="675"/><di:waypoint x="1880" y="675"/><bpmndi:BPMNLabel><dc:Bounds x="2060" y="690" width="180" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Settlement" bpmnElement="M_Settlement"><di:waypoint x="620" y="1070"/><di:waypoint x="620" y="1180"/><di:waypoint x="220" y="1180"/><bpmndi:BPMNLabel><dc:Bounds x="340" y="1150" width="160" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Producer_Evidence" bpmnElement="M_Producer_Evidence"><di:waypoint x="220" y="1120"/><di:waypoint x="1480" y="1120"/><di:waypoint x="1480" y="965"/><di:waypoint x="1600" y="965"/><bpmndi:BPMNLabel><dc:Bounds x="1080" y="1130" width="260" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Evidence_Request" bpmnElement="M_Evidence_Request"><di:waypoint x="1600" y="948"/><di:waypoint x="1500" y="948"/><di:waypoint x="1500" y="830"/><di:waypoint x="220" y="830"/><bpmndi:BPMNLabel><dc:Bounds x="750" y="845" width="250" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Report" bpmnElement="M_Report"><di:waypoint x="2650" y="965"/><di:waypoint x="1880" y="965"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="915" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Notice" bpmnElement="M_Notice"><di:waypoint x="1880" y="1050"/><di:waypoint x="2650" y="1050"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="1065" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Content" bpmnElement="M_Content"><di:waypoint x="220" y="1600"/><di:waypoint x="1690" y="1600"/><di:waypoint x="1690" y="1540"/><bpmndi:BPMNLabel><dc:Bounds x="1705" y="1550" width="180" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Surplus_Offers" bpmnElement="M_Surplus_Offers"><di:waypoint x="1220" y="1410"/><di:waypoint x="1220" y="1340"/><di:waypoint x="2650" y="1340"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="1295" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_M_Community_Content" bpmnElement="M_Community_Content"><di:waypoint x="1880" y="1520"/><di:waypoint x="2650" y="1520"/><bpmndi:BPMNLabel><dc:Bounds x="2410" y="1535" width="210" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
+    <bpmn:sequenceFlow id="StoryReceivedFlow" sourceRef="StoryReceived" targetRef="ShareStories"/>
+    <bpmn:sequenceFlow id="StoriesSharedFlow" sourceRef="ShareStories" targetRef="StoriesShared"/>
+    <bpmn:startEvent id="MilesNeeded">
+      <bpmn:outgoing>MilesNeededFlow</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="FoodMiles" name="Calculate food miles">
+      <bpmn:documentation>P07. Calculate food miles using postcode-based distance measurements. Producer farm postcode information is an input. The case study does not specify an initiating actor or schedule.</bpmn:documentation>
+      <bpmn:incoming>MilesNeededFlow</bpmn:incoming>
+      <bpmn:outgoing>MilesReportedFlow</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="MilesReported">
+      <bpmn:incoming>MilesReportedFlow</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="MilesNeededFlow" sourceRef="MilesNeeded" targetRef="FoodMiles"/>
+    <bpmn:sequenceFlow id="MilesReportedFlow" sourceRef="FoodMiles" targetRef="MilesReported"/>
+    <bpmn:textAnnotation id="RecordsNote">
+      <bpmn:text>Paid orders support weekly payouts and customer tracing. Confirmed quality issues can suspend affected listings.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="RecordsLink" sourceRef="Confirm" targetRef="RecordsNote" associationDirection="None"/>
+  </bpmn:process>
+  <bpmn:process id="Process_Customer" name="Customer" isExecutable="false">
+    <bpmn:startEvent id="Shop" name="Shopping begins">
+      <bpmn:outgoing>Begin</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:subProcess id="Choose" name="Choose available products&#10;and proceed to checkout">
+      <bpmn:documentation>P02. Customers browse the published catalogue, search and submit a basket. Product information includes harvest dates, origin and seasonal availability. The purchase journey shown begins with an intended purchase. Browsing without checkout creates no order.</bpmn:documentation>
+      <bpmn:incoming>Begin</bpmn:incoming>
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="Begin" sourceRef="Shop" targetRef="Choose"/>
+  </bpmn:process>
+  <bpmn:process id="Process_Producer" name="Local food producer" isExecutable="false">
+    <bpmn:task id="Prepare" name="Prepare order for&#10;collection or delivery">
+      <bpmn:documentation>Each responsible producer prepares its part of the paid order for the agreed collection or delivery. The strategic boundary is readiness. Actual delivery is outside this path.</bpmn:documentation>
+      <bpmn:outgoing>Prepared</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Ready" name="Order ready">
+      <bpmn:incoming>Prepared</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Prepared" sourceRef="Prepare" targetRef="Ready"/>
+  </bpmn:process>
+  <bpmn:collaboration id="BRFN">
+    <bpmn:participant id="Network" name="Bristol Regional Food Network" processRef="Process_BRfn"/>
+    <bpmn:participant id="Payment" name="Payment service"/>
+    <bpmn:participant id="Cert" name="Certification service"/>
+    <bpmn:participant id="Customer" name="Customer" processRef="Process_Customer"/>
+    <bpmn:participant id="Producer" name="Local food producer" processRef="Process_Producer"/>
+    <bpmn:messageFlow id="RequestPayment" sourceRef="Pay" targetRef="Payment" name="Payment request"/>
+    <bpmn:messageFlow id="PaymentResult" sourceRef="Payment" targetRef="Pay" name="Payment result"/>
+    <bpmn:messageFlow id="CertRequest" sourceRef="Publish" targetRef="Cert" name="Certification claim"/>
+    <bpmn:messageFlow id="CertResult" sourceRef="Cert" targetRef="Publish" name="Verification result"/>
+    <bpmn:messageFlow id="Basket" sourceRef="Choose" targetRef="Pay" name="Basket submitted"/>
+    <bpmn:messageFlow id="Released" sourceRef="Confirm" targetRef="Prepare" name="Paid order"/>
+    <bpmn:messageFlow id="ProducerListing" name="Product details or stock update" sourceRef="Producer" targetRef="Update"/>
+    <bpmn:messageFlow id="ProducerStory" name="Story, recipe or storage guidance" sourceRef="Producer" targetRef="StoryReceived"/>
+    <bpmn:messageFlow id="ProducerPostcode" name="Farm postcode" sourceRef="Producer" targetRef="FoodMiles"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="StrategicOverview">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="BRFN">
+      <bpmndi:BPMNShape id="Shape_Network" bpmnElement="Network" isHorizontal="true">
+        <dc:Bounds x="60" y="275" width="1590" height="485"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Customer" bpmnElement="Customer" isHorizontal="true">
+        <dc:Bounds x="60" y="125" width="450" height="135"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sales" bpmnElement="Sales" isHorizontal="true">
+        <dc:Bounds x="90" y="275" width="1560" height="195"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Producer" bpmnElement="Producer" isHorizontal="true">
+        <dc:Bounds x="1160" y="125" width="490" height="135"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Support" bpmnElement="Support" isHorizontal="true">
+        <dc:Bounds x="90" y="470" width="1560" height="290"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Payment" bpmnElement="Payment" isHorizontal="true">
+        <dc:Bounds x="565" y="28" width="220" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Cert" bpmnElement="Cert" isHorizontal="true">
+        <dc:Bounds x="225" y="805" width="225" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Shop" bpmnElement="Shop">
+        <dc:Bounds x="155" y="193" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="130" y="234" width="90" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Choose" bpmnElement="Choose" isExpanded="false" bioc:fill="#f0f5f8">
+        <dc:Bounds x="270" y="175" width="220" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pay" bpmnElement="Pay" isExpanded="false" bioc:fill="#f0f5f8">
+        <dc:Bounds x="560" y="305" width="230" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Confirm" bpmnElement="Confirm" isExpanded="false" bioc:fill="#f0f5f8">
+        <dc:Bounds x="930" y="305" width="235" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Prepare" bpmnElement="Prepare" bioc:fill="#f0f5f8">
+        <dc:Bounds x="1240" y="170" width="210" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ready" bpmnElement="Ready">
+        <dc:Bounds x="1520" y="189" width="32" height="32"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1490" y="230" width="95" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Update" bpmnElement="Update">
+        <dc:Bounds x="150" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Publish" bpmnElement="Publish" bioc:fill="#f2f6f1">
+        <dc:Bounds x="230" y="533" width="220" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Updated" bpmnElement="Updated">
+        <dc:Bounds x="484" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Week" bpmnElement="Week">
+        <dc:Bounds x="605" y="659" width="32" height="32"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="590" y="699" width="65" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Settle" bpmnElement="Settle" isExpanded="false" bioc:fill="#f2f6f1">
+        <dc:Bounds x="680" y="639" width="215" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Settled" bpmnElement="Settled">
+        <dc:Bounds x="940" y="659" width="32" height="32"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="699" width="126" height="35"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Report" bpmnElement="Report">
+        <dc:Bounds x="1080" y="659" width="32" height="32"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1050" y="699" width="95" height="35"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Resolve" bpmnElement="Resolve" isExpanded="false" bioc:fill="#f2f6f1">
+        <dc:Bounds x="1155" y="639" width="245" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Resolved" bpmnElement="Resolved">
+        <dc:Bounds x="1460" y="659" width="32" height="32"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430" y="699" width="95" height="35"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Begin" bpmnElement="Begin">
+        <di:waypoint x="189" y="210"/>
+        <di:waypoint x="270" y="210"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Basket" bpmnElement="Basket">
+        <di:waypoint x="490" y="210"/>
+        <di:waypoint x="530" y="210"/>
+        <di:waypoint x="530" y="340"/>
+        <di:waypoint x="560" y="340"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="385" y="247" width="125" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Paid" bpmnElement="Paid">
+        <di:waypoint x="790" y="340"/>
+        <di:waypoint x="930" y="340"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="790" y="309" width="140" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Released" bpmnElement="Released">
+        <di:waypoint x="1165" y="340"/>
+        <di:waypoint x="1200" y="340"/>
+        <di:waypoint x="1200" y="205"/>
+        <di:waypoint x="1240" y="205"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1206" y="278" width="80" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Prepared" bpmnElement="Prepared">
+        <di:waypoint x="1450" y="205"/>
+        <di:waypoint x="1520" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_InfoStart" bpmnElement="InfoStart">
+        <di:waypoint x="182" y="565"/>
+        <di:waypoint x="230" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_InfoEnd" bpmnElement="InfoEnd">
+        <di:waypoint x="450" y="565"/>
+        <di:waypoint x="484" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FinanceStart" bpmnElement="FinanceStart">
+        <di:waypoint x="637" y="675"/>
+        <di:waypoint x="680" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FinanceEnd" bpmnElement="FinanceEnd">
+        <di:waypoint x="895" y="675"/>
+        <di:waypoint x="940" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SafetyStart" bpmnElement="SafetyStart">
+        <di:waypoint x="1112" y="675"/>
+        <di:waypoint x="1155" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SafetyEnd" bpmnElement="SafetyEnd">
+        <di:waypoint x="1400" y="675"/>
+        <di:waypoint x="1460" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_RecordsNote" bpmnElement="RecordsNote">
+        <dc:Bounds x="850" y="385" width="400" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_RecordsLink" bpmnElement="RecordsLink">
+        <di:waypoint x="1047" y="380"/>
+        <di:waypoint x="1047" y="385"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_RequestPayment" bpmnElement="RequestPayment">
+        <di:waypoint x="625" y="305"/>
+        <di:waypoint x="625" y="96"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="490" y="109" width="125" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PaymentResult" bpmnElement="PaymentResult">
+        <di:waypoint x="735" y="96"/>
+        <di:waypoint x="735" y="305"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="745" y="109" width="120" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_CertRequest" bpmnElement="CertRequest">
+        <di:waypoint x="275" y="597"/>
+        <di:waypoint x="275" y="805"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="125" y="766" width="145" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_CertResult" bpmnElement="CertResult">
+        <di:waypoint x="395" y="805"/>
+        <di:waypoint x="395" y="597"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="766" width="135" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_StoryReceived" bpmnElement="StoryReceived">
+        <dc:Bounds x="634" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ShareStories" bpmnElement="ShareStories" bioc:fill="#f2f6f1">
+        <dc:Bounds x="715" y="533" width="220" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_StoriesShared" bpmnElement="StoriesShared">
+        <dc:Bounds x="974" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_StoryReceivedFlow" bpmnElement="StoryReceivedFlow">
+        <di:waypoint x="666" y="565"/>
+        <di:waypoint x="715" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_StoriesSharedFlow" bpmnElement="StoriesSharedFlow">
+        <di:waypoint x="935" y="565"/>
+        <di:waypoint x="974" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_MilesNeeded" bpmnElement="MilesNeeded">
+        <dc:Bounds x="1094" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_FoodMiles" bpmnElement="FoodMiles" bioc:fill="#f2f6f1">
+        <dc:Bounds x="1175" y="533" width="220" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_MilesReported" bpmnElement="MilesReported">
+        <dc:Bounds x="1434" y="549" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_MilesNeededFlow" bpmnElement="MilesNeededFlow">
+        <di:waypoint x="1126" y="565"/>
+        <di:waypoint x="1175" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MilesReportedFlow" bpmnElement="MilesReportedFlow">
+        <di:waypoint x="1395" y="565"/>
+        <di:waypoint x="1434" y="565"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ProducerListing" bpmnElement="ProducerListing">
+        <di:waypoint x="1290" y="260"/>
+        <di:waypoint x="1290" y="460"/>
+        <di:waypoint x="166" y="460"/>
+        <di:waypoint x="166" y="549"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="595" y="440" width="240" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ProducerStory" bpmnElement="ProducerStory">
+        <di:waypoint x="1350" y="260"/>
+        <di:waypoint x="1350" y="485"/>
+        <di:waypoint x="650" y="485"/>
+        <di:waypoint x="650" y="549"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="490" width="250" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ProducerPostcode" bpmnElement="ProducerPostcode">
+        <di:waypoint x="1440" y="260"/>
+        <di:waypoint x="1440" y="510"/>
+        <di:waypoint x="1285" y="510"/>
+        <di:waypoint x="1285" y="533"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1270" y="490" width="110" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
