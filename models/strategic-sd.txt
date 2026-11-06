@@ -1,0 +1,983 @@
+{
+  "actors": [
+    {
+      "id": "Producer",
+      "text": "Local food producer",
+      "type": "istar.Role",
+      "x": 100,
+      "y": 650,
+      "nodes": [],
+      "customProperties": {
+        "Boundary": "Collective role of local SME suppliers; forty instances are not forty actor symbols."
+      }
+    },
+    {
+      "id": "BRFN",
+      "text": "BRFN organisation",
+      "type": "istar.Agent",
+      "x": 900,
+      "y": 650,
+      "nodes": [],
+      "customProperties": {
+        "Boundary": "Bristol Regional Food Network marketplace organisation: its staff, authorised representatives and supporting marketplace software. It is not the software alone. A/B and the two BPMN lanes remain inside this boundary."
+      }
+    },
+    {
+      "id": "Customer",
+      "text": "Customer",
+      "type": "istar.Role",
+      "x": 1700,
+      "y": 650,
+      "nodes": [],
+      "customProperties": {
+        "Boundary": "Shared buyer role covering families/professionals, community groups and restaurants/cafes; the table records segment-specific expectations."
+      }
+    },
+    {
+      "id": "Payment",
+      "text": "Payment service",
+      "type": "istar.Actor",
+      "x": 650,
+      "y": 1320,
+      "nodes": [],
+      "customProperties": {
+        "Boundary": "External or simulated payment-processing service, as prescribed by UC2; no specific supplier is selected."
+      }
+    },
+    {
+      "id": "Certification",
+      "text": "Certification service",
+      "type": "istar.Actor",
+      "x": 1230,
+      "y": 1320,
+      "nodes": [],
+      "customProperties": {
+        "Boundary": "External or simulated organic-certification verification service, used conditionally when a claim is made; not a regulator actor."
+      }
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "D01",
+      "text": "D01 Listing & availability data",
+      "type": "istar.Resource",
+      "x": 420,
+      "y": 160,
+      "source": "BRFN",
+      "target": "Producer",
+      "customProperties": {
+        "Source justification": "C pp1-2; U p1; BA ER2/3/5/9/11",
+        "BPMN stage": "Publish; ProducerProductUpdate",
+        "Interpretation and constraints": "Product descriptions, prices, quantity/seasonal availability, origin, harvest, allergens, best-before and claimed certification information. Includes surplus/discount facts when offered. Customer-product-producer links are retained internally by BRFN; no new traceability provider.",
+        "If unfulfilled": "Without reliable source facts, catalogue availability, informed purchases and later tracing are weakened.",
+        "Direction check": "BRFN organisation depends on Local food producer for listing & availability data."
+      }
+    },
+    {
+      "id": "D02",
+      "text": "D02 Local customers reached",
+      "type": "istar.Goal",
+      "x": 420,
+      "y": 280,
+      "source": "Producer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p1 producer market-reach problem; BA ST-01/05",
+        "BPMN stage": "Publish; Choose; Pay",
+        "Interpretation and constraints": "Strategic market-access outcome supported by ordinary listings and surplus promotion. It does not promise a volume of sales or replace community education with a sales objective.",
+        "If unfulfilled": "Producers remain dependent on limited farm-gate/market channels.",
+        "Direction check": "Local food producer depends on BRFN organisation for local customers reached."
+      }
+    },
+    {
+      "id": "D03",
+      "text": "D03 Easy product updating",
+      "type": "istar.Quality",
+      "x": 420,
+      "y": 400,
+      "source": "Producer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p1; BA ER13",
+        "BPMN stage": "Publish",
+        "Interpretation and constraints": "The update mechanism should be intuitive without extensive technical knowledge or training. No numeric usability score is invented.",
+        "If unfulfilled": "Varied technical capability becomes a barrier to participation and current inventory.",
+        "Direction check": "Local food producer depends on BRFN organisation for easy product updating."
+      }
+    },
+    {
+      "id": "D04",
+      "text": "D04 Paid-order details with \u226548-hour preparation notice",
+      "type": "istar.Resource",
+      "x": 420,
+      "y": 520,
+      "source": "Producer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C pp1-2; U p2; BA ER3/6",
+        "BPMN stage": "Pay; Released; Prepare",
+        "Interpretation and constraints": "Producer-specific confirmed paid orders, quantities and agreed collection/delivery commitments; minimum 48-hour preparation notice. Successful payment permits release. This reliance runs opposite to the BPMN message.",
+        "If unfulfilled": "The producer cannot plan or prepare its correct share in time.",
+        "Direction check": "Local food producer depends on BRFN organisation for paid-order details with \u226548-hour preparation notice."
+      }
+    },
+    {
+      "id": "D05",
+      "text": "D05 Weekly payment received",
+      "type": "istar.Goal",
+      "x": 420,
+      "y": 640,
+      "source": "Producer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; BA ER7/8",
+        "BPMN stage": "Pay; Settle; SettlementOutcome",
+        "Interpretation and constraints": "Weekly producer net payment accounts for BRFN 5% commission and eligible allocations. Outcome dependency; no invented weekday, cutoff or payout provider.",
+        "If unfulfilled": "Producer cash flow and confidence in participation suffer.",
+        "Direction check": "Local food producer depends on BRFN organisation for weekly payment received."
+      }
+    },
+    {
+      "id": "D06",
+      "text": "D06 Settlement records",
+      "type": "istar.Resource",
+      "x": 420,
+      "y": 760,
+      "source": "Producer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; BA ER8",
+        "BPMN stage": "Settle; SettlementOutcome",
+        "Interpretation and constraints": "Transparent audit/statement information suitable for accounting and tax reporting. Distinct from actually receiving payment in D05.",
+        "If unfulfilled": "The producer cannot explain, reconcile or account for its allocations and deductions.",
+        "Direction check": "Local food producer depends on BRFN organisation for settlement records."
+      }
+    },
+    {
+      "id": "D07",
+      "text": "D07 Incident evidence",
+      "type": "istar.Resource",
+      "x": 420,
+      "y": 880,
+      "source": "BRFN",
+      "target": "Producer",
+      "customProperties": {
+        "Source justification": "U p3; BA FR6; FS A sections 3-7",
+        "BPMN stage": "Resolve; InvestigationRequest; ProvideIncidentInformation; ProducerInformation",
+        "Interpretation and constraints": "Further product/incident information from the responsible producer, correlated to the existing incident. Missing evidence is not a no-risk finding.",
+        "If unfulfilled": "Investigation, appropriate containment and advice may remain uncertain or delayed.",
+        "Direction check": "BRFN organisation depends on Local food producer for incident evidence."
+      }
+    },
+    {
+      "id": "D08",
+      "text": "D08 Recipes, guidance & stories",
+      "type": "istar.Resource",
+      "x": 420,
+      "y": 1000,
+      "source": "BRFN",
+      "target": "Producer",
+      "customProperties": {
+        "Source justification": "C p2; BA ER12",
+        "BPMN stage": "ShareStories; ProducerCommunityContent",
+        "Interpretation and constraints": "Independent producer-authored seasonal recipes, storage guidance and farm stories. Contribution is optional per producer and unrelated to paid preparation/listing submission; publication capability depends on supplied content.",
+        "If unfulfilled": "BRFN has less producer-specific material for community education and connection.",
+        "Direction check": "BRFN organisation depends on Local food producer for recipes, guidance & stories."
+      }
+    },
+    {
+      "id": "D09",
+      "text": "D09 Published product information",
+      "type": "istar.Resource",
+      "x": 1240,
+      "y": 190,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; U p1/2; BA ER4/5/9/11",
+        "BPMN stage": "Publish; Choose",
+        "Interpretation and constraints": "Browsable/searchable catalogue facts, current availability, supplier identity and relevant safety/certification facts; surplus offers when present. BRFN publishes/validates producer source facts from D01.",
+        "If unfulfilled": "Customers cannot make informed local purchasing and fulfilment choices.",
+        "Direction check": "Customer depends on BRFN organisation for published product information."
+      }
+    },
+    {
+      "id": "D10",
+      "text": "D10 Purchases coordinated",
+      "type": "istar.Goal",
+      "x": 1240,
+      "y": 310,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; U p2; BA ER6/7",
+        "BPMN stage": "Choose; Pay",
+        "Interpretation and constraints": "Coherent single-/multi-vendor purchasing with clear individual supplier responsibilities and collection/delivery arrangements. Payment declines/outages are not successful purchases.",
+        "If unfulfilled": "The customer must coordinate multiple suppliers separately or cannot complete the intended purchase.",
+        "Direction check": "Customer depends on BRFN organisation for purchases coordinated."
+      }
+    },
+    {
+      "id": "D11",
+      "text": "D11 Convenient local purchasing",
+      "type": "istar.Quality",
+      "x": 1240,
+      "y": 430,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p1 customer segments; C p2; BA ST-02/03/04",
+        "BPMN stage": "Choose; Pay",
+        "Interpretation and constraints": "Interpretation of limited opening hours, efficient discovery and reduced multi-supplier administration. D10 states the outcome; this states how usable/convenient it should be. Reliable supply for institutional buyers also constrains D18.",
+        "If unfulfilled": "The original time/access/administration barriers remain despite technical availability.",
+        "Direction check": "Customer depends on BRFN organisation for convenient local purchasing."
+      }
+    },
+    {
+      "id": "D12",
+      "text": "D12 Secure transactions",
+      "type": "istar.Quality",
+      "x": 1240,
+      "y": 550,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; BA ER7/14",
+        "BPMN stage": "Pay; Settle",
+        "Interpretation and constraints": "Required security is allocated to the customer expectation of BRFN. Outsourcing processing does not remove organisational responsibility. No claim of verified legal compliance.",
+        "If unfulfilled": "Customers and participation are exposed to transaction/data risks.",
+        "Direction check": "Customer depends on BRFN organisation for secure transactions."
+      }
+    },
+    {
+      "id": "D13",
+      "text": "D13 Affected customers informed",
+      "type": "istar.Goal",
+      "x": 1240,
+      "y": 670,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; U p3; BA FR9-14; FS B",
+        "BPMN stage": "Resolve; AffectedCustomerNotice",
+        "Interpretation and constraints": "Applies to affected customers, not every user or every reporter. Advice must reflect suspected/confirmed knowledge and be rapid; no fabricated deadline. Tracing, failed-contact follow-up and authorised review remain internal A/B work; sending is not proof of receipt.",
+        "If unfulfilled": "Potentially affected people may lack timely, relevant information and further contact may remain outstanding.",
+        "Direction check": "Customer depends on BRFN organisation for affected customers informed."
+      }
+    },
+    {
+      "id": "D14",
+      "text": "D14 Published community content",
+      "type": "istar.Resource",
+      "x": 1240,
+      "y": 790,
+      "source": "Customer",
+      "target": "BRFN",
+      "customProperties": {
+        "Source justification": "C p2; BA ER12; BPMN customer/content documentation",
+        "BPMN stage": "ShareStories; Choose (optional access)",
+        "Interpretation and constraints": "Customers/community can access producer recipes, storage guidance and stories without purchasing. D08 supplies raw producer material; D14 concerns accessible published material. No compulsory reading or push notification.",
+        "If unfulfilled": "Local food education and community connection are reduced.",
+        "Direction check": "Customer depends on BRFN organisation for published community content."
+      }
+    },
+    {
+      "id": "D15",
+      "text": "D15 Confirmed order and fulfilment choices",
+      "type": "istar.Resource",
+      "x": 1240,
+      "y": 910,
+      "source": "BRFN",
+      "target": "Customer",
+      "customProperties": {
+        "Source justification": "U p2; BA ER6; BA ST-05",
+        "BPMN stage": "Choose; Basket; Pay",
+        "Interpretation and constraints": "Customer-confirmed basket products and quantities, and acceptance of the relevant collection/delivery arrangements presented by BRFN. Under UC2, BRFN identifies those arrangements, the customer reviews/confirms the purchase, and BRFN itself then creates the marketplace/producer order records before payment submission. This resource is information supplied by the customer, not instructions sent to the customer; it does not mean an already paid order or a guarantee of revenue. No unsupported personal-data fields or unlimited fulfilment options are assumed.",
+        "If unfulfilled": "BRFN cannot establish the intended purchase and producer-specific commitments.",
+        "Direction check": "BRFN organisation depends on Customer for confirmed order and fulfilment choices."
+      }
+    },
+    {
+      "id": "D16",
+      "text": "D16 Process submitted payments",
+      "type": "istar.Task",
+      "x": 650,
+      "y": 1150,
+      "source": "BRFN",
+      "target": "Payment",
+      "customProperties": {
+        "Source justification": "U p2; C p2; BA ER7",
+        "BPMN stage": "Pay; RequestPayment; PaymentResult",
+        "Interpretation and constraints": "Prescribed processing and an interpretable outcome through the external/simulated service. Declines/unavailability remain possible; allocation/commission policy stays with BRFN.",
+        "If unfulfilled": "BRFN cannot establish payment success and must retain the unresolved/retry situation rather than release paid orders.",
+        "Direction check": "BRFN organisation depends on Payment service for process submitted payments."
+      }
+    },
+    {
+      "id": "D17",
+      "text": "D17 Verify claimed certification",
+      "type": "istar.Task",
+      "x": 1080,
+      "y": 1150,
+      "source": "BRFN",
+      "target": "Certification",
+      "customProperties": {
+        "Source justification": "U p1; BA ER9",
+        "BPMN stage": "Publish; CertRequest; CertResult",
+        "Interpretation and constraints": "Check an organic-certification claim and return its result only when claimed. Failure/unavailability is not approval; no check on every listing is asserted.",
+        "If unfulfilled": "Claim validation remains unresolved; BRFN cannot treat missing verification as success.",
+        "Direction check": "BRFN organisation depends on Certification service for verify claimed certification."
+      }
+    },
+    {
+      "id": "D18",
+      "text": "D18 Orders ready as agreed",
+      "type": "istar.Goal",
+      "x": 840,
+      "y": 25,
+      "source": "Customer",
+      "target": "Producer",
+      "customProperties": {
+        "Source justification": "C p2; U p2; BA ER6; BPMN Prepare",
+        "BPMN stage": "Prepare; Ready",
+        "Interpretation and constraints": "Customer depends on Producer for actual readiness of the accepted paid order under agreed supplier-specific collection/delivery arrangements. BRFN coordinates the purchase and releases each producer order after successful payment; D10 and D04 support this reliance. This SD dependency does not assert direct customer-producer communication, bypass the marketplace, or establish completed delivery. Dependable supply matters particularly to institutional buyers.",
+        "If unfulfilled": "Coordination/payment alone do not provide the food the customer needs.",
+        "Direction check": "Customer depends on Local food producer for orders ready as agreed."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "D01-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D01"
+    },
+    {
+      "id": "D01-out",
+      "type": "istar.DependencyLink",
+      "source": "D01",
+      "target": "Producer"
+    },
+    {
+      "id": "D02-in",
+      "type": "istar.DependencyLink",
+      "source": "Producer",
+      "target": "D02"
+    },
+    {
+      "id": "D02-out",
+      "type": "istar.DependencyLink",
+      "source": "D02",
+      "target": "BRFN"
+    },
+    {
+      "id": "D03-in",
+      "type": "istar.DependencyLink",
+      "source": "Producer",
+      "target": "D03"
+    },
+    {
+      "id": "D03-out",
+      "type": "istar.DependencyLink",
+      "source": "D03",
+      "target": "BRFN"
+    },
+    {
+      "id": "D04-in",
+      "type": "istar.DependencyLink",
+      "source": "Producer",
+      "target": "D04"
+    },
+    {
+      "id": "D04-out",
+      "type": "istar.DependencyLink",
+      "source": "D04",
+      "target": "BRFN"
+    },
+    {
+      "id": "D05-in",
+      "type": "istar.DependencyLink",
+      "source": "Producer",
+      "target": "D05"
+    },
+    {
+      "id": "D05-out",
+      "type": "istar.DependencyLink",
+      "source": "D05",
+      "target": "BRFN"
+    },
+    {
+      "id": "D06-in",
+      "type": "istar.DependencyLink",
+      "source": "Producer",
+      "target": "D06"
+    },
+    {
+      "id": "D06-out",
+      "type": "istar.DependencyLink",
+      "source": "D06",
+      "target": "BRFN"
+    },
+    {
+      "id": "D07-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D07"
+    },
+    {
+      "id": "D07-out",
+      "type": "istar.DependencyLink",
+      "source": "D07",
+      "target": "Producer"
+    },
+    {
+      "id": "D08-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D08"
+    },
+    {
+      "id": "D08-out",
+      "type": "istar.DependencyLink",
+      "source": "D08",
+      "target": "Producer"
+    },
+    {
+      "id": "D09-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D09"
+    },
+    {
+      "id": "D09-out",
+      "type": "istar.DependencyLink",
+      "source": "D09",
+      "target": "BRFN"
+    },
+    {
+      "id": "D10-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D10"
+    },
+    {
+      "id": "D10-out",
+      "type": "istar.DependencyLink",
+      "source": "D10",
+      "target": "BRFN"
+    },
+    {
+      "id": "D11-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D11"
+    },
+    {
+      "id": "D11-out",
+      "type": "istar.DependencyLink",
+      "source": "D11",
+      "target": "BRFN"
+    },
+    {
+      "id": "D12-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D12"
+    },
+    {
+      "id": "D12-out",
+      "type": "istar.DependencyLink",
+      "source": "D12",
+      "target": "BRFN"
+    },
+    {
+      "id": "D13-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D13"
+    },
+    {
+      "id": "D13-out",
+      "type": "istar.DependencyLink",
+      "source": "D13",
+      "target": "BRFN"
+    },
+    {
+      "id": "D14-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D14"
+    },
+    {
+      "id": "D14-out",
+      "type": "istar.DependencyLink",
+      "source": "D14",
+      "target": "BRFN"
+    },
+    {
+      "id": "D15-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D15"
+    },
+    {
+      "id": "D15-out",
+      "type": "istar.DependencyLink",
+      "source": "D15",
+      "target": "Customer"
+    },
+    {
+      "id": "D16-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D16"
+    },
+    {
+      "id": "D16-out",
+      "type": "istar.DependencyLink",
+      "source": "D16",
+      "target": "Payment"
+    },
+    {
+      "id": "D17-in",
+      "type": "istar.DependencyLink",
+      "source": "BRFN",
+      "target": "D17"
+    },
+    {
+      "id": "D17-out",
+      "type": "istar.DependencyLink",
+      "source": "D17",
+      "target": "Certification"
+    },
+    {
+      "id": "D18-in",
+      "type": "istar.DependencyLink",
+      "source": "Customer",
+      "target": "D18"
+    },
+    {
+      "id": "D18-out",
+      "type": "istar.DependencyLink",
+      "source": "D18",
+      "target": "Producer"
+    }
+  ],
+  "display": {
+    "Producer": {
+      "collapsed": true
+    },
+    "BRFN": {
+      "collapsed": true
+    },
+    "Customer": {
+      "collapsed": true
+    },
+    "Payment": {
+      "collapsed": true
+    },
+    "Certification": {
+      "collapsed": true
+    },
+    "D01": {
+      "width": 240,
+      "height": 60
+    },
+    "D01-in": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 190.0
+        }
+      ]
+    },
+    "D01-out": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 190.0
+        }
+      ]
+    },
+    "D02": {
+      "width": 240,
+      "height": 60
+    },
+    "D02-in": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 310.0
+        }
+      ]
+    },
+    "D02-out": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 310.0
+        }
+      ]
+    },
+    "D03": {
+      "width": 240,
+      "height": 75
+    },
+    "D03-in": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 437.5
+        }
+      ]
+    },
+    "D03-out": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 437.5
+        }
+      ]
+    },
+    "D04": {
+      "width": 240,
+      "height": 60
+    },
+    "D04-in": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 550.0
+        }
+      ]
+    },
+    "D04-out": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 550.0
+        }
+      ]
+    },
+    "D05": {
+      "width": 240,
+      "height": 60
+    },
+    "D05-in": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 670.0
+        }
+      ]
+    },
+    "D05-out": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 670.0
+        }
+      ]
+    },
+    "D06": {
+      "width": 240,
+      "height": 60
+    },
+    "D06-in": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 790.0
+        }
+      ]
+    },
+    "D06-out": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 790.0
+        }
+      ]
+    },
+    "D07": {
+      "width": 240,
+      "height": 60
+    },
+    "D07-in": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 910.0
+        }
+      ]
+    },
+    "D07-out": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 910.0
+        }
+      ]
+    },
+    "D08": {
+      "width": 240,
+      "height": 60
+    },
+    "D08-in": {
+      "vertices": [
+        {
+          "x": 780,
+          "y": 1030.0
+        }
+      ]
+    },
+    "D08-out": {
+      "vertices": [
+        {
+          "x": 300,
+          "y": 1030.0
+        }
+      ]
+    },
+    "D09": {
+      "width": 240,
+      "height": 60
+    },
+    "D09-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 220.0
+        }
+      ]
+    },
+    "D09-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 220.0
+        }
+      ]
+    },
+    "D10": {
+      "width": 240,
+      "height": 60
+    },
+    "D10-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 340.0
+        }
+      ]
+    },
+    "D10-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 340.0
+        }
+      ]
+    },
+    "D11": {
+      "width": 240,
+      "height": 75
+    },
+    "D11-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 467.5
+        }
+      ]
+    },
+    "D11-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 467.5
+        }
+      ]
+    },
+    "D12": {
+      "width": 240,
+      "height": 75
+    },
+    "D12-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 587.5
+        }
+      ]
+    },
+    "D12-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 587.5
+        }
+      ]
+    },
+    "D13": {
+      "width": 240,
+      "height": 60
+    },
+    "D13-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 700.0
+        }
+      ]
+    },
+    "D13-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 700.0
+        }
+      ]
+    },
+    "D14": {
+      "width": 240,
+      "height": 60
+    },
+    "D14-in": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 820.0
+        }
+      ]
+    },
+    "D14-out": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 820.0
+        }
+      ]
+    },
+    "D15": {
+      "width": 240,
+      "height": 60
+    },
+    "D15-in": {
+      "vertices": [
+        {
+          "x": 1110,
+          "y": 940.0
+        }
+      ]
+    },
+    "D15-out": {
+      "vertices": [
+        {
+          "x": 1560,
+          "y": 940.0
+        }
+      ]
+    },
+    "D16": {
+      "width": 240,
+      "height": 60
+    },
+    "D16-in": {
+      "vertices": [
+        {
+          "x": 900,
+          "y": 860
+        },
+        {
+          "x": 900,
+          "y": 1060
+        }
+      ]
+    },
+    "D17": {
+      "width": 240,
+      "height": 60
+    },
+    "D17-in": {
+      "vertices": [
+        {
+          "x": 970,
+          "y": 860
+        },
+        {
+          "x": 970,
+          "y": 1060
+        }
+      ]
+    },
+    "D18": {
+      "width": 240,
+      "height": 60
+    },
+    "D18-in": {
+      "vertices": [
+        {
+          "x": 1850,
+          "y": 670
+        },
+        {
+          "x": 1900,
+          "y": 400
+        },
+        {
+          "x": 1900,
+          "y": 160
+        },
+        {
+          "x": 1750,
+          "y": 55
+        },
+        {
+          "x": 1200,
+          "y": 55
+        }
+      ]
+    },
+    "D18-out": {
+      "vertices": [
+        {
+          "x": 700,
+          "y": 55
+        },
+        {
+          "x": 210,
+          "y": 55
+        },
+        {
+          "x": 30,
+          "y": 160
+        },
+        {
+          "x": 30,
+          "y": 400
+        },
+        {
+          "x": 60,
+          "y": 670
+        }
+      ]
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Fri, 06 Nov 2026 16:04:01 GMT",
+  "diagram": {
+    "width": 1940,
+    "height": 1460,
+    "name": "BRFN enterprise Strategic Dependency model",
+    "customProperties": {
+      "Scope": "Enterprise SD only. Read depender depends on dependee for dependum. BRFN is the organisation including staff and software; no SR internal nodes.",
+      "Notation limitation": "Supplied i* lecture files/relevant book chapters were not located. iStar 2.0 is adopted using the official language guide and piStar 2.1.0; taught-version compatibility is unconfirmed.",
+      "BPMN baseline": "models/strategic.bpmn is byte-identical to the agreed strategic-label-final.bpmn. Preserved unchanged.",
+      "Quality terminology": "iStar 2.0 Quality represents the brief softgoal expectations; convenience/usability are interpretive, without fabricated numeric targets."
+    }
+  }
+}
