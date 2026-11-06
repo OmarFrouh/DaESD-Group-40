@@ -1,12 +1,10 @@
 # Strategic Dependency model: dependency table
 
-Read each row as **Depender depends on Dependee for Dependum**. G = goal; T = task; R = resource; Q = quality (softgoal expectation). C = Case Study v2, U = Task 1 Use Cases, BA = business analysis, FS = functional scope. PDF page numbers are used. Full constraints and consequences are in the native model Properties.
+Read each row as **Depender depends on Dependee for Dependum**.
 
-Open the [native SD model](../models/strategic-sd.txt) in [piStar](https://www.cin.ufpe.br/~jhcp/pistar/tool/) using **File → Load Model**. The `.txt` file contains piStar-native JSON. BRFN represents the marketplace organisation, including staff and software. This is an iStar 2.0 SD view with five actors, eighteen dependencies and no internal SR breakdown. Quality represents the brief's softgoal expectations.
+**Types:** G = Goal; T = Task; R = Resource; Q = Quality (softgoal).
 
-D04 includes at least 48 hours’ preparation notice. D15 is the customer’s confirmed basket and acceptance of the fulfilment arrangements presented by BRFN; BRFN creates the marketplace and producer order records. D18 expresses customer reliance on producer readiness, supported by marketplace coordination, without implying direct communication.
-
-Validation: native import, save and reimport passed in an offline copy of the official piStar editor; all eighteen dependency directions were checked against native endpoints and this table. The taught notation version remains unconfirmed because the module-specific i* lecture files/relevant book chapters were unavailable. The model adopts the [official iStar 2.0 guide](https://arxiv.org/html/1605.07767). This is an AI-assisted draft, not tutor approval; the strategic BPMN is unchanged.
+**Sources:** C = Case Study v2; U = Task 1 Use Cases; BA = business analysis; FS = functional scope.
 
 | ID | Depender | Dependee | Dependum | Type | Source justification | BPMN stage |
 |---|---|---|---|---|---|---|
