@@ -27,6 +27,7 @@ The contribution matrix discussion and figures are recorded; signatures remain u
 
 - [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
 - [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md): enterprise processes and coverage. Open the BPMN in Camunda Web Modeler or another BPMN viewer.
+- [Strategic Dependency model](models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md): piStar-native SD draft, with source justification, actor reliance and BPMN traceability. Load the model through piStar's File menu.
 - [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
 - [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
 - [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.
