@@ -69,7 +69,7 @@ Tutor feedback:
 
 ## Actions carried forward from Sprint 1
 
-The Sprint 2 stand-up update below records the revised model assignments.
+This table records the original handover plan. For the current split, see the [Sprint 2 stand-up update](#sprint-2-stand-up-update-recorded-8-november-2026). Hakim owns the SD, Isam owns the SR and Omar leads the review.
 
 | Action | Owner |
 |---|---|

@@ -49,12 +49,13 @@ Staff assignments and permissions, suspension criteria, early no-risk closure/re
 
 The exact GitHub file passed the BPMN XML schema check and opened in a local bpmn-js preview with zero import warnings. The pools, labels and handovers were visible. This was a rendering check for the strategic model. The group walkthrough and approval are pending.
 
+[PR #34](https://github.com/OmarFrouh/DaESD-Group-40/pull/34) removed the obsolete reference from the BPMN documentation.
+
 | Open finding | Proposed update |
 | --- | --- |
 | **Quality report received** has no incoming report message on the canvas. The model notes already name customer, producer and administrator intake. | Show one external report handover and keep the other intake routes in the notes. |
 | The weekly settlement note is visible, but the file has no association attaching it. The embedded notes say it is attached to **Coordinate order and payment**. | Attach the note where the relationship is easiest to read and align the embedded description with the diagram. |
 | The 20-mile scope is in the business analysis and absent from the diagram. | Add a short scope note. |
-| The BPMN's embedded documentation says “See final-draft-notes.md”. That file is absent from main. | Remove the old reference or point it to the existing strategic model notes. |
 
 ## Sprint 1 review history
 
