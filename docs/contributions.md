@@ -53,3 +53,14 @@ The matrix is separate. Its figures and discussion details are recorded; each me
 ## Sprint 1 close-out confirmed on 2 November 2026
 
 Omar confirmed that the group completed Sprint 1 planning, rehearsal, submission and assessed review. R-02 and S1-08/09/10 are now Done in Jira. This records the confirmation date, not a new date for the original work. Existing individual contribution entries and review evidence are unchanged. Remaining implementation questions are tracked in S2-01.
+
+## Sprint 2 work, recorded 8 November 2026
+
+| Member | Work so far |
+|---|---|
+| Omar | Coordinated Jira, GitHub and meetings for the stand-up and leads the group review. Initial model checks are recorded in the [meeting notes](meeting-notes.md#sprint-2-stand-up-update-recorded-8-november-2026). |
+| Riyad | Revised the strategic BPMN following tutor feedback. [BPMN commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb) |
+| Isam | Developed the SR through the group’s WhatsApp work. [S2-03](https://omarfrouh.atlassian.net/browse/DESD40-21) |
+| Hakim | Raised an issue in the strategic BPMN and published the next revision. Also developed the SD. [BPMN commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908) and [SD commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/fd0b5d0d9ebe7026fce6d5625cfaac3301813520) |
+
+The initial checks are recorded. Group approval is pending.

@@ -6,28 +6,28 @@ We chose **Use Case 3: Food Quality Incident and Customer Traceability**. Our st
 
 ## Team
 
-| Member | Sprint 1 work | Later model responsibility |
+| Member | Sprint 1 work | Sprint 2 work |
 |---|---|---|
-| Omar | Stakeholders and process inventory; planning, backlog and records; BPMN overview/P01-P02, editing and publication | Strategic Dependency (SD) |
-| Riyad (Allel) | Requirements and business rules; combined review; BPMN P03-P05 | Strategic Rationale (SR) |
-| Isam | UC3 rationale, A scope and coordination; BPMN P06 | Operational BPMN A |
-| Hakim | B scope and coordination; BPMN P07-P09 | Operational BPMN B |
+| Omar | Stakeholders and process inventory, planning and records, BPMN overview/P01-P02, editing and publication | Jira, GitHub and meetings. Leads review of the strategic BPMN, SD and SR |
+| Riyad (Allel) | Requirements and business rules, combined review, BPMN P03-P05 | Strategic BPMN revision with Hakim |
+| Isam | UC3 rationale, A scope and coordination, BPMN P06 | SR draft and operational BPMN A |
+| Hakim | B scope and coordination, BPMN P07-P09 | SD draft, strategic BPMN revision with Riyad, and operational BPMN B |
 
-All four developed the strategic BPMN together. Omar edited and published the shared file. SD, SR and the operational models are Sprint 2 work.
+All four developed the Sprint 1 strategic BPMN together. Omar edited and published the shared file.
 
-## Sprint 1 progress
+## Sprint progress
 
-Updated 2 November 2026. Sprint 1 submission, rehearsal and assessed review are complete. All 14 foundation/Sprint 1 tasks are Done.
+Sprint 1 rehearsal, submission and assessed review are complete. All 14 foundation/Sprint 1 tasks are Done.
 
-[Current Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog). Sprint 1 is retained as a closed historical record with original GitHub evidence. Sprint 2 is unstarted. Strategic BPMN simplification and unresolved implementation decisions are tracked in [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19).
+Sprint 2 is active in [Jira](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1) with 3 items In Progress and 12 To Do. The strategic BPMN, SD and SR have had initial checks. Findings and group approval are still open. The final week also covers the operational models and initial Camunda work.
 
-The contribution matrix discussion and figures are recorded; signatures remain unconfirmed.
+[Strategic BPMN follow-up](https://omarfrouh.atlassian.net/browse/DESD40-19) | [SD](https://omarfrouh.atlassian.net/browse/DESD40-20) | [SR](https://omarfrouh.atlassian.net/browse/DESD40-21) | [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog)
 
 ## Project files
 
 - [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
-- [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md): enterprise processes and coverage. Open the BPMN in Camunda Web Modeler or another BPMN viewer.
-- [Strategic Dependency model](models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md): piStar-native SD draft, with source justification, actor reliance and BPMN traceability. Load the model through piStar's File menu.
+- [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md) cover the enterprise model and its open review findings. Open the BPMN in Camunda Modeler or another BPMN viewer.
+- [SD draft](models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md) record actor dependencies, their sources and links to the BPMN. Open the SD through piStar’s File menu. Isam’s SR draft was shared through WhatsApp.
 - [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
 - [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
 - [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.

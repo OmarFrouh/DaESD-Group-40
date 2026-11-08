@@ -67,11 +67,13 @@ Tutor feedback:
 - Reduce unnecessary Markdown documents and duplicated tracking. Move backlog and sprint tracking to Jira, as required by the tutor. Agree which project documents to retain before removing files.
 - Begin Sprint 2: SD, SR, two operational BPMN models, traceability and initial Camunda execution.
 
-## Remaining actions
+## Actions carried forward from Sprint 1
+
+The Sprint 2 stand-up update below records the revised model assignments.
 
 | Action | Owner |
 |---|---|
-| Agree the strategic abstraction and simplify the shared BPMN, preserving the submitted version | All four; Omar coordinates editing |
+| Strategic simplification merged in PR #30; review the revised model and record tutor feedback. Assessed version retained in Git history | All four; Riyad coordinates review |
 | Jira migration and duplicate tracking-file removal complete; current tasks and sprint planning are maintained in Jira | Omar coordinates with the group |
 | Develop SD and SR from the accepted stakeholder analysis | Omar: SD; Riyad: SR |
 | Develop detailed A/B models and initial executable Camunda processes | Isam: A; Hakim: B; Omar and Riyad: supporting components |
@@ -82,7 +84,7 @@ Tutor feedback:
 
 Omar confirmed on 2 November 2026 that Sprint 1 planning, rehearsal, submission and the assessed review are complete. R-02 and S1-08/09/10 are Done. All 14 foundation/Sprint 1 items are complete in [Jira](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog). The historical sprint is closed and original GitHub evidence retained.
 
-Seeded historical orders, simulated notifications and detailed operational policies remain unresolved and are transferred to [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19). Broad A/B approval is unchanged. Routine design rules will be proposed by the group; material scope questions will be raised with the tutor. Strategic BPMN simplification is also tracked there. Sprint 2 remains unstarted.
+Seeded historical orders, simulated notifications and detailed operational policies remain unresolved and are transferred to [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19). Broad A/B approval is unchanged. Routine design rules will be proposed by the group; material scope questions will be raised with the tutor. Strategic BPMN simplification is also tracked there. At the 2 November handover, the Jira sprint had yet to be started.
 
 ## 2 November 2026: task tracking
 
@@ -91,3 +93,27 @@ Jira is the single place for backlog, sprint planning, owners, status, dependenc
 [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog) | [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC)
 
 Schedule reference retained from the original term plan: Sprint 2 review week begins 16 November and Sprint 3 review week begins 7 December, with exact appointments unconfirmed. Final Task 1 repository submission is before 14:00 UK on 10 December 2026, with no 48-hour late window.
+
+## Strategic model follow-up, 2 November 2026
+
+[PR #30](https://github.com/OmarFrouh/DaESD-Group-40/pull/30) merged the simplified strategic BPMN at `05a2f51`. It uses eight broad activities covering P01-P09.
+
+[S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) is In Progress. Strategic simplification is checked; simulation boundaries and detailed operational policies remain open. Sprint 1 tasks remain Done.
+
+Riyad joined the Jira project as an administrator on 2 November. His task assignments were restored at that point.
+
+## Sprint 2 stand-up update, recorded 8 November 2026
+
+The tutor said the simpler model was good and asked us to make the process links clearer. The group worked through WhatsApp. Hakim raised an issue in the strategic BPMN and worked with Riyad on a revision. Hakim developed the SD, and Isam developed the SR. Omar coordinated Jira, GitHub and meetings and will lead review of the three drafts.
+
+Initial checks covered [Hakim’s strategic BPMN at `e6defce`](https://github.com/OmarFrouh/DaESD-Group-40/blob/e6defce67e60caf97f2601135f5a34a349ed1908/models/strategic.bpmn), [Hakim’s SD at `fd0b5d0`](https://github.com/OmarFrouh/DaESD-Group-40/blob/fd0b5d0d9ebe7026fce6d5625cfaac3301813520/models/strategic-sd.txt) and Isam’s supplied `BRFN-SR.txt`. The BPMN opened in a local bpmn-js preview with zero import warnings. Both i* files opened in piStar.
+
+The [strategic model notes](strategic-model.md#checks-and-pending-fixes) record the open BPMN findings. The SD and SR findings below are pending. Group approval is also pending.
+
+### Pending SD and SR findings
+
+- **SD and dependency table (Hakim).** D15 should point to the later purchase confirmation because `Basket` is the initial request. D13 should distinguish sending a notice from evidence that the customer was informed. Clarify who BRFN relies on to get a quality concern reported. The mappings refer to Hakim’s current BPMN. Six rows would need remapping if the group returned to Riyad’s earlier version.
+- **SR (Isam).** Link B-T6 (alternative or manual contact) to the notification and follow-up work so it reads as a fallback after the first attempt fails. Show in B-T5 that sending a notice supports the goal of informing the customer and that the outcome still needs to be recorded. Make the trade-off visible in the SR: manual follow-up can reach customers the first attempt missed, but it takes more time.
+- **Across the models (Hakim and Isam).** Make clear who has authority to close a case and keep that role consistent across the models. The agreed scope gives the final decision to an authorised marketplace representative. Early closure authority is still open. In operational BPMN B, Hakim will show what triggers the fallback after an unsuccessful contact attempt.
+
+[Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1) is active with 3 items In Progress and 12 To Do. The provisional Jira end is 20 November at 17:00 UK time. The final week covers fixes, operational BPMN A/B, initial Camunda execution and review preparation.
