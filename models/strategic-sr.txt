@@ -357,7 +357,7 @@
           "y": 810,
           "customProperties": {
             "Rationale": "The customer confirms products, quantities and arrangements presented by BRFN.",
-            "Strategic BPMN": "Basket, Pay"
+            "Strategic BPMN": "Choose, Pay"
           }
         },
         {
@@ -594,11 +594,11 @@
         {
           "id": "B-T3",
           "type": "istar.Task",
-          "text": "Authorised BRFN representative reviews and decides closure or further action",
+          "text": "Authorised BRFN representative reviews outcomes and decides closure or further action",
           "x": 2272,
           "y": 1707,
           "customProperties": {
-            "Rationale": "After the required work is complete, the authorised marketplace representative reviews the findings and recorded actions. They close the incident or request further action. An unreachable customer stays visible for the reviewer and is handled under the agreed policy. Further investigation returns to A. Further contact stays in B. Early no-risk closure before escalation remains open. FR13–FR14.",
+            "Rationale": "Use the recorded contact outcomes for each recipient, including unanswered, pending and unresolved outcomes, alongside the investigation and containment findings. The authorised BRFN marketplace representative decides whether to close the escalated incident or request further action. Closure requires the required work to be complete under the agreed policy. Keep any required work open and visible. Further investigation returns to A. Further contact stays in B. Early no-risk closure authority remains open. FR13–FR14.",
             "Strategic BPMN": "Resolve"
           }
         },
@@ -627,11 +627,11 @@
         {
           "id": "B-T6",
           "type": "istar.Task",
-          "text": "Use alternative or manual contact after a recorded initial failure",
+          "text": "Follow up manually or via another channel after failure. Record outcome and keep further work open.",
           "x": 2056,
           "y": 2048,
           "customProperties": {
-            "Rationale": "Follow up the affected recipient only when their initial contact has failed and follow-up is required. Record the outcome of follow-up. It may still leave the recipient unreachable and open work visible. FR12.",
+            "Rationale": "Follow up only where the initial attempt has a recorded failure and policy requires follow-up. Complete this follow-up task only after recording the outcome for the recipient and keeping any work still required open. Record an unanswered call as unanswered. A completed attempt does not establish successful contact or readiness for closure. FR12.",
             "Strategic BPMN": "Resolve"
           }
         },
@@ -741,7 +741,7 @@
           "x": 2137,
           "y": 1858,
           "customProperties": {
-            "Rationale": "Assess this goal per recipient. A known outcome with no follow-up due, or completion of the follow-up required after recorded failure, can satisfy it. Keep pending results and any further required work open.",
+            "Rationale": "Account for follow-up per recipient. A known outcome with no follow-up due or a required follow-up with a recorded outcome can satisfy this goal. Keep unresolved outcomes and further required work open and visible to the authorised reviewer.",
             "Strategic BPMN": "Resolve"
           }
         },
@@ -797,6 +797,17 @@
           "y": 2180,
           "customProperties": {
             "Rationale": "Alternative or manual contact can reach recipients the initial notice missed. The effect is qualitative and depends on successful contact.",
+            "Strategic BPMN": "Resolve"
+          }
+        },
+        {
+          "id": "B-R3",
+          "type": "istar.Resource",
+          "text": "Recorded contact outcomes and outstanding work, including unresolved contact",
+          "x": 2285,
+          "y": 1577,
+          "customProperties": {
+            "Rationale": "Per-recipient initial and follow-up outcomes, including failures, unanswered calls and unresolved contact, plus any work that remains open. The authorised reviewer uses this record to decide closure or further action. FR11–FR14.",
             "Strategic BPMN": "Resolve"
           }
         }
@@ -875,7 +886,7 @@
           "y": 842,
           "customProperties": {
             "Rationale": "Customer reviews BRFN’s proposed arrangements and confirms or amends the selections.",
-            "Strategic BPMN": "Choose, Basket, Pay"
+            "Strategic BPMN": "Choose, Pay"
           }
         },
         {
@@ -1279,7 +1290,7 @@
       "target": "CU-CONFIRM",
       "customProperties": {
         "Source justification": "U p2; BA ER6; BA ST-05",
-        "BPMN stage": "Choose; Basket; Pay",
+        "BPMN stage": "Choose; Pay",
         "Interpretation and constraints": "Customer-confirmed basket products and quantities, and acceptance of the relevant collection/delivery arrangements presented by BRFN. Under UC2, BRFN identifies those arrangements, the customer reviews/confirms the purchase, and BRFN itself then creates the marketplace/producer order records before payment submission. This resource is information supplied by the customer, not instructions sent to the customer; it does not mean an already paid order or a guarantee of revenue. No unsupported personal-data fields or unlimited fulfilment options are assumed.",
         "If unfulfilled": "BRFN cannot establish the intended purchase and producer-specific commitments.",
         "Direction check": "BRFN organisation depends on Customer for confirmed order and fulfilment choices.",
@@ -1991,213 +2002,222 @@
         "Rationale": "Follow-up can reach a customer the initial notice missed, at the cost of extra time."
       },
       "label": "help"
+    },
+    {
+      "id": "L-B-R3-B-T3-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "B-R3",
+      "target": "B-T3",
+      "customProperties": {
+        "Rationale": "Review requires the recorded outcomes and visibility of unresolved contact and outstanding work."
+      }
     }
   ],
   "display": {
     "BR-CAT-G": {
       "width": 272,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-T": {
       "width": 280,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-VALIDATE": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-UPDATE": {
       "width": 228,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-PUBLISH": {
       "width": 250,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-REACH": {
       "width": 230,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-EASE": {
       "width": 230,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CAT-DISCOVERY": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CERT-T": {
       "width": 230,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-CERT-G": {
       "width": 202,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-G": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-T": {
       "width": 262,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-ARRANGE": {
       "width": 225,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-CONFIRM": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-RECORD": {
       "width": 218,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-PAY": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-RELEASE": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-AUDIT": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-ORDER-EASE": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-PAY-SECURITY": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-SETTLE-G": {
       "width": 228,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-SETTLE-T": {
       "width": 238,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-SETTLE-NET": {
       "width": 215,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-SETTLE-STATEMENT": {
       "width": 231,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-SETTLE-ALLOCATIONS": {
       "width": 248,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "A-G1": {
       "width": 355,
       "height": 62,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "A-T0": {
       "width": 332,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "A-T1": {
       "width": 244,
       "height": 76,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "A-T2": {
       "width": 238,
       "height": 76,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "A-T3": {
       "width": 253,
       "height": 76,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "R01": {
       "width": 246,
       "height": 67,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "B-G1": {
       "width": 339,
       "height": 74,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "B-T0": {
       "width": 339,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T1": {
       "width": 238,
       "height": 76,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T2": {
       "width": 266,
       "height": 76,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T3": {
       "width": 263,
       "height": 92,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T4": {
       "width": 259,
       "height": 73,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T5": {
       "width": 245,
       "height": 73,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-T6": {
       "width": 229,
-      "height": 83,
-      "backgroundColor": "#E4EFFB"
+      "height": 108,
+      "backgroundColor": "#CCFACD"
     },
     "B-G2": {
       "width": 233,
       "height": 68,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "B-S1": {
       "width": 244,
       "height": 83,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "L-R01-B-T1-NeededBy": {
       "vertices": [
@@ -2218,77 +2238,77 @@
     "BR-STORY-G": {
       "width": 250,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-STORY-IN": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-STORY-T": {
       "width": 255,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-STORY-COORD": {
       "width": 275,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-MILES-G": {
       "width": 252,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "BR-MILES-T": {
       "width": 252,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "BR-MILES-R": {
       "width": 228,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "PR-SELL-G": {
       "width": 245,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-SELL-T": {
       "width": 245,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-LIST": {
       "width": 239,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-REACH": {
       "width": 220,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-EASE": {
       "width": 224,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-ORDER-DETAILS": {
       "width": 237,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "PR-PREPARE": {
       "width": 223,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-READY": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "L-PR-PREPARE-PR-READY-OrRefinement": {
       "vertices": [
@@ -2305,97 +2325,97 @@
     "PR-EARN-G": {
       "width": 235,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-EARN-T": {
       "width": 232,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-PAID": {
       "width": 234,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-RECONCILE": {
       "width": 233,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-STATEMENT": {
       "width": 231,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "PR-INCIDENT-G": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-INCIDENT": {
       "width": 228,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PR-STORY-G": {
       "width": 238,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PR-STORY": {
       "width": 232,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CU-BUY-G": {
       "width": 233,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "CU-BUY-T": {
       "width": 250,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CU-CATALOGUE": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "CU-CHOOSE": {
       "width": 240,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CU-EASE": {
       "width": 246,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "CU-CONFIRM": {
       "width": 250,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CU-COORD": {
       "width": 233,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "CU-PAY": {
       "width": 246,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CU-SECURE": {
       "width": 246,
       "height": 64,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "CU-READY": {
       "width": 246,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "L-CU-CONFIRM-CU-BUY-T-AndRefinement": {
       "vertices": [
@@ -2436,117 +2456,117 @@
     "CU-INCIDENT": {
       "width": 250,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "CU-STORY-R": {
       "width": 248,
       "height": 64,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "CU-STORY-T": {
       "width": 248,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "CE-G": {
       "width": 238,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "CE-T": {
       "width": 224,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "PS-G": {
       "width": 223,
       "height": 64,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "PS-T": {
       "width": 223,
       "height": 64,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "D01": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D02": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "D03": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "D04": {
       "width": 235,
       "height": 67,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D05": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "D06": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D07": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D08": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D09": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D10": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "D11": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "D12": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
     },
     "D13": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "D14": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D15": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "D16": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "D16-in": {
       "vertices": [
@@ -2563,12 +2583,12 @@
     "D17": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "D18": {
       "width": 235,
       "height": 58,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "D18-in": {
       "vertices": [
@@ -2597,37 +2617,57 @@
     "B-G3": {
       "width": 245,
       "height": 73,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "B-G4": {
       "width": 230,
       "height": 66,
-      "backgroundColor": "#DEF1E6"
+      "backgroundColor": "#CCFACD"
     },
     "B-R1": {
       "width": 213,
       "height": 71,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "B-T7": {
       "width": 233,
       "height": 83,
-      "backgroundColor": "#E4EFFB"
+      "backgroundColor": "#CCFACD"
     },
     "B-R2": {
       "width": 233,
       "height": 70,
-      "backgroundColor": "#FFF1D4"
+      "backgroundColor": "#CCFACD"
     },
     "B-S2": {
       "width": 242,
       "height": 76,
-      "backgroundColor": "#EDE2F6"
+      "backgroundColor": "#CCFACD"
+    },
+    "B-R3": {
+      "width": 250,
+      "height": 81,
+      "backgroundColor": "#CCFACD"
+    },
+    "Producer": {
+      "backgroundColor": "#CCFACD"
+    },
+    "BRFN": {
+      "backgroundColor": "#CCFACD"
+    },
+    "Customer": {
+      "backgroundColor": "#CCFACD"
+    },
+    "Payment": {
+      "backgroundColor": "#CCFACD"
+    },
+    "Certification": {
+      "backgroundColor": "#CCFACD"
     }
   },
   "tool": "pistar.2.1.0",
   "istar": "2.0",
-  "saveDate": "Mon, 09 Nov 2026 00:40:05 GMT",
+  "saveDate": "Mon, 09 Nov 2026 14:20:03 GMT",
   "diagram": {
     "width": 3180,
     "height": 2910,
@@ -2637,11 +2677,11 @@
       "Notation": "iStar 2.0 in piStar. AND refinements show required parts, OR refinements show means, Needed-By links connect resources to tasks, qualification associates qualities with their subjects, and D markers show reliance.",
       "Implementation boundary": "Detailed automation remains UC3 A and B within P06 Resolve. Other activities establish enterprise context.",
       "Incident handover": "Possible customer impact triggers B. Reuse the incident record when returning to A. Further communication stays with B. Preserve evidence, history and notification outcomes.",
-      "Source baseline": "BRFN-SD.txt, dependency-table.md, strategic.bpmn, business-analysis.md, functional-scope.md and the existing UC3 SR.",
+      "Source baseline": "models/strategic-sd.txt, docs/strategic-dependencies.md, models/strategic.bpmn, docs/business-analysis.md, docs/functional-scope.md and the existing UC3 SR.",
       "Reading the model": "Actor boundaries can be collapsed with Option-click on a Mac. The model uses spatial groupings without implying execution order.",
       "Layout revision": "Reserved actor header space and reduced gaps between enterprise topic bands. Exported preview uses an opaque white background.",
-      "Notification evidence": "B-T5 is the initial send. B-T4 records evidence per recipient. B-T6 requires a recorded failure where follow-up is due, and can increase reach while adding time. B-T7 confirms successful contact from evidence before counting D13 as satisfied.",
-      "Closure authority": "For escalated incidents, the authorised BRFN marketplace representative decides closure or further action after required work. Authority for early no-risk closure before escalation remains open. Check that Functionality B uses the same role and evidence rules."
+      "Notification evidence": "B-T5 sends the initial notice. B-T4 records evidence per recipient. B-T6 requires a recorded initial failure where follow-up is due. Complete B-T6 after recording its outcome and keeping further required work open. B-T7 confirms successful contact from evidence before counting D13 as satisfied.",
+      "Closure authority": "The authorised BRFN marketplace representative uses recorded contact outcomes and outstanding work, including unresolved contact, to decide closure or further action for escalated incidents. Closure requires the required work to be complete. Authority for early no-risk closure before escalation remains open."
     }
   }
 }
