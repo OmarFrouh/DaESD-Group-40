@@ -1,7 +1,7 @@
 # Group 40 team working agreement
 
 **Date recorded:** 19 October 2026  
-**Progress updated:** 8 November 2026
+**Progress updated:** 10 November 2026
 
 **Task:** R-01  
 **Coordinator:** Omar Al Frouh
@@ -14,8 +14,8 @@ Our group has agreed to follow the Task 1 master plan for Use Case 3, Food Quali
 |---|---|---|
 | Omar Al Frouh | Reviewer for strategic BPMN, SD and SR | Team coordination, business analysis, traceability lookup, model consistency and legal, ethical, social and professional evaluation; editing and publication of the shared strategic BPMN. |
 | Allel Riad (Riyad) Akhelal | Sprint 2 strategic BPMN revision with Hakim | Stakeholder rationale, notification integration, shared contracts and technical setup. |
-| Isam Sameer Isam Abukhalil | SR and operational BPMN A | Incident investigation and product containment, including Forms, process logic and supporting code. |
-| Chouaib Hakim | SD, strategic BPMN revision with Riyad, and operational BPMN B | Customer communication and incident resolution, including Forms, process logic and supporting code. |
+| Isam Sameer Isam Abukhalil | SR | Sprint 1 UC3 rationale and Functionality A scope. |
+| Chouaib Hakim | SD and strategic BPMN revision with Riyad | Sprint 1 Functionality B scope. |
 
 All four developed the Sprint 1 strategic BPMN together. Omar handled editing and publication. The Sprint 1 sections were:
 
@@ -26,7 +26,7 @@ All four developed the Sprint 1 strategic BPMN together. Omar handled editing an
 | Isam | Quality incidents, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Omar coordinates Jira, GitHub and meetings, and leads review of the three Sprint 2 drafts. Isam and Hakim review and test each other’s operational workflows. Each member records their own contributions.
+Omar coordinates Jira, GitHub and meetings. He completed the strategic model review. The group will agree the build and review assignments for operational A and B in Sprint 2 planning. Each member records their own contributions.
 
 ## Working arrangements
 
@@ -40,4 +40,4 @@ Omar coordinates Jira, GitHub and meetings, and leads review of the three Sprint
 
 Sprint 1 planning, rehearsal, submission and assessed review are complete, confirmed by Omar on 2 November. All 14 foundation/Sprint 1 tasks are Done in the [historical Jira record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC); original GitHub reviews and contribution evidence are retained.
 
-The strategic BPMN, SD and SR are In Progress in [Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1). The model owners handle their own revisions and Omar coordinates the review. The final week includes the outstanding model findings, operational BPMN A/B and initial Camunda execution.
+The strategic models are ready to use for operational planning. The remaining fixes, operational BPMN A/B and initial Camunda execution are tracked in [Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1).

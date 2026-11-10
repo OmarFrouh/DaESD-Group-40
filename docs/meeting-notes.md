@@ -2,7 +2,7 @@
 
 ## 19 October 2026: tutor agreement
 
-Recorded by Omar on 24 October after the discussion with Dr Khoa. The broad UC3 split was approved: **A: investigation and product containment**, led by Isam; **B: affected-customer communication and resolution**, led by Hakim. Seeded orders, simulated notifications and detailed operational policies were not included in that approval.
+Recorded by Omar on 24 October after the discussion with Dr Khoa. The broad UC3 split was approved. Isam drafted **A: investigation and product containment** and Hakim drafted **B: affected-customer communication and resolution**. Seeded orders, simulated notifications and detailed operational policies were not included in that approval.
 
 ## 24 October 2026: planning arrangements
 
@@ -76,7 +76,7 @@ This table records the original handover plan. For the current split, see the [S
 | Strategic simplification merged in PR #30; review the revised model and record tutor feedback. Assessed version retained in Git history | All four; Riyad coordinates review |
 | Jira migration and duplicate tracking-file removal complete; current tasks and sprint planning are maintained in Jira | Omar coordinates with the group |
 | Develop SD and SR from the accepted stakeholder analysis | Omar: SD; Riyad: SR |
-| Develop detailed A/B models and initial executable Camunda processes | Isam: A; Hakim: B; Omar and Riyad: supporting components |
+| Develop detailed A/B models and initial executable Camunda processes | Initial proposal was Isam for A, Hakim for B, and Omar and Riyad for supporting components |
 | Resolve detailed operational policies and proposed simulations before relying on them | Omar with A/B leads |
 | Complete each member's signature and signing date on the contribution matrix | All four |
 
@@ -108,12 +108,20 @@ The tutor said the simpler model was good and asked us to make the process links
 
 Initial checks covered [Hakim’s strategic BPMN at `e6defce`](https://github.com/OmarFrouh/DaESD-Group-40/blob/e6defce67e60caf97f2601135f5a34a349ed1908/models/strategic.bpmn), [Hakim’s SD at `fd0b5d0`](https://github.com/OmarFrouh/DaESD-Group-40/blob/fd0b5d0d9ebe7026fce6d5625cfaac3301813520/models/strategic-sd.txt) and Isam’s supplied `BRFN-SR.txt`. The BPMN opened in a local bpmn-js preview with zero import warnings. Both i* files opened in piStar.
 
-The [strategic model notes](strategic-model.md#checks-and-pending-fixes) record the open BPMN findings. The SD and SR findings below are pending. Group approval is also pending.
+### Follow-up recorded 10 November 2026
 
-### Pending SD and SR findings
+Omar closed the strategic BPMN, SD and SR review against [GitHub main at `ed76314`](https://github.com/OmarFrouh/DaESD-Group-40/tree/ed763149e235dd8f2decca41e749eb439a36a3f3). The models are ready to use for operational planning. The following fixes stay open in Jira.
 
-- **SD and dependency table (Hakim).** D15 should point to the later purchase confirmation because `Basket` is the initial request. D13 should distinguish sending a notice from evidence that the customer was informed. Clarify who BRFN relies on to get a quality concern reported. The mappings refer to Hakim’s current BPMN. Six rows would need remapping if the group returned to Riyad’s earlier version.
-- **SR (Isam).** Link B-T6 (alternative or manual contact) to the notification and follow-up work so it reads as a fallback after the first attempt fails. Show in B-T5 that sending a notice supports the goal of informing the customer and that the outcome still needs to be recorded. Make the trade-off visible in the SR: manual follow-up can reach customers the first attempt missed, but it takes more time.
-- **Across the models (Hakim and Isam).** Make clear who has authority to close a case and keep that role consistent across the models. The agreed scope gives the final decision to an authorised marketplace representative. Early closure authority is still open. In operational BPMN B, Hakim will show what triggers the fallback after an unsuccessful contact attempt.
+- **SD (Hakim).** [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35) merged the [editable SD](https://github.com/OmarFrouh/DaESD-Group-40/blob/302f8bfafff69f8aec3bc50ee28cb3123094b278/models/strategic-sd.txt) on 9 November. The model already distinguishes a send attempt from an informed customer and the initial purchase request from later confirmation. Remove `Basket` from D15 in the dependency table. [S2-02](https://omarfrouh.atlassian.net/browse/DESD40-20)
+- **SR (Isam).** Omar approved [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36) after the revised [editable SR](https://github.com/OmarFrouh/DaESD-Group-40/blob/ed763149e235dd8f2decca41e749eb439a36a3f3/models/strategic-sr.txt) opened in piStar with zero warnings. It merged on 10 November and matches all five SD actors and 18 dependencies. Clarify that the initial notice applies when affected customers are found. A valid zero-result lookup goes to review. [S2-03](https://omarfrouh.atlassian.net/browse/DESD40-21)
+- **Strategic BPMN (Hakim and Riyad).** Correct the settlement description to match the unattached note and restore the 20-mile Bristol scope. The quality-report trigger and its senders are documented. A visible sender arrow remains optional. [Model notes](strategic-model.md#checks-and-pending-fixes) · [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19)
 
-[Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1) is active with 3 items In Progress and 12 To Do. The provisional Jira end is 20 November at 17:00 UK time. The final week covers fixes, operational BPMN A/B, initial Camunda execution and review preparation.
+### Planning the rest of Sprint 2
+
+Operational A and B build and review assignments are open for group discussion. The earlier scope authorship and the agreed A/B handover are recorded above and in the [functional scope](functional-scope.md#6-scope-boundaries-and-handover-to-b).
+
+1. Agree who owns each operational model, its Forms and Camunda wiring, and who reviews each flow. [Operational A](https://omarfrouh.atlassian.net/browse/DESD40-23) · [Operational B](https://omarfrouh.atlassian.net/browse/DESD40-24)
+2. Agree the Camunda handover and the data and service rules needed for the initial runs. [Shared setup and contracts](https://omarfrouh.atlassian.net/browse/DESD40-26)
+3. Agree which paths to run at the review and how to show traceability from the strategic models. [Five-model baseline](https://omarfrouh.atlassian.net/browse/DESD40-25) · [Sprint 2 review](https://omarfrouh.atlassian.net/browse/DESD40-33)
+
+The provisional Jira sprint end is 20 November at 17:00 UK time. [Sprint 2 board](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1)

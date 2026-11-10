@@ -63,4 +63,4 @@ Omar confirmed that the group completed Sprint 1 planning, rehearsal, submission
 | Isam | Developed the SR through the group’s WhatsApp work. [S2-03](https://omarfrouh.atlassian.net/browse/DESD40-21) |
 | Hakim | Raised an issue in the strategic BPMN and published the next revision. Also developed the SD. [BPMN commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908) and [SD commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/fd0b5d0d9ebe7026fce6d5625cfaac3301813520) |
 
-The initial checks are recorded. Group approval is pending.
+The strategic review was completed on 10 November. Hakim’s SD merged in [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35), and Isam’s revised SR merged in [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36) after Omar’s review and approval. The [stand-up record](meeting-notes.md#follow-up-recorded-10-november-2026) lists the remaining fixes.

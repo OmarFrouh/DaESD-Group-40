@@ -1,6 +1,6 @@
 # Strategic enterprise model
 
-These notes describe [Hakim’s current strategic BPMN](https://github.com/OmarFrouh/DaESD-Group-40/blob/e6defce67e60caf97f2601135f5a34a349ed1908/models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad revised the model first](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), then [Hakim updated it on main](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). The group review is still open in [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19).
+These notes describe the [strategic BPMN on main](../models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad revised the model first](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), then [Hakim updated it on main](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). Omar completed the strategic review. [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) tracks the remaining fixes and implementation decisions.
 
 ## Development responsibilities
 
@@ -13,7 +13,7 @@ All four members developed the original strategic BPMN together from the agreed 
 | Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Omar is coordinating the Sprint 2 review. Hakim developed the SD and Isam developed the SR. Isam leads operational A and Hakim leads operational B.
+Hakim developed the SD and Isam developed the SR. The group will agree the operational A and B build and review assignments in Sprint 2 planning.
 
 ## What the current diagram shows
 
@@ -38,8 +38,8 @@ Catalogue availability supports browsing and checkout. Paid order records suppor
 
 Only P06 is selected for detailed implementation. The [functional scope](functional-scope.md) defines the following responsibilities inside the collapsed activity:
 
-- **A: investigation and appropriate product containment (FR1-FR8), led by Isam.** Accept customer, producer or administrator reports; record the incident; identify product, producer and orders; obtain producer evidence; assess risk and possible customer impact; support no-risk closure subject to agreed authority; temporarily suspend further sale for a confirmed issue where appropriate.
-- **B: customer communication and authorised resolution (FR9-FR14), led by Hakim.** Identify affected recipients, send appropriate notices, record each outcome including failures, support alternative/manual follow-up and coordinate authorised review after required actions. The authorised representative decides closure or further action.
+- **A: investigation and appropriate product containment (FR1-FR8).** Accept customer, producer or administrator reports; record the incident; identify product, producer and orders; obtain producer evidence; assess risk and possible customer impact; support no-risk closure subject to agreed authority; temporarily suspend further sale for a confirmed issue where appropriate.
+- **B: customer communication and authorised resolution (FR9-FR14).** Identify affected recipients, send appropriate notices, record each outcome including failures, support alternative/manual follow-up and coordinate authorised review after required actions. The authorised representative decides closure or further action.
 
 A passes to B when customers could be affected; confirmed risk is not a prerequisite. Further investigation returns to A; communication remains in B. If both are requested, investigate first and return to B for outstanding communication and review. Preserve the same incident history and completed notification results; returns do not automatically resend notices. Missing evidence or failed lookups are not no-risk findings. A later no-risk finding does not bypass outstanding work or required review. These routes are encapsulated, not explicitly drawn on the strategic canvas.
 
@@ -47,14 +47,14 @@ Staff assignments and permissions, suspension criteria, early no-risk closure/re
 
 ## Checks and pending fixes
 
-The exact GitHub file passed the BPMN XML schema check and opened in a local bpmn-js preview with zero import warnings. The pools, labels and handovers were visible. This was a rendering check for the strategic model. The group walkthrough and approval are pending.
+The GitHub file passed the BPMN XML schema check and opened in a local bpmn-js preview with zero import warnings. The strategic review is complete. [Stand-up record](meeting-notes.md#follow-up-recorded-10-november-2026)
 
 [PR #34](https://github.com/OmarFrouh/DaESD-Group-40/pull/34) removed the obsolete reference from the BPMN documentation.
 
 | Open finding | Proposed update |
 | --- | --- |
-| **Quality report received** has no incoming report message on the canvas. The model notes already name customer, producer and administrator intake. | Show one external report handover and keep the other intake routes in the notes. |
-| The weekly settlement note is visible, but the file has no association attaching it. The embedded notes say it is attached to **Coordinate order and payment**. | Attach the note where the relationship is easiest to read and align the embedded description with the diagram. |
+| **Quality report received** names the customer, producer and administrator in its documentation. The external sender arrows were omitted in the current version. | Optional: restore a visible external sender arrow if the group wants the handover on the canvas. |
+| The weekly settlement note is deliberately unattached. Another embedded description says it is attached to **Coordinate order and payment**. | Correct that description to match the diagram. |
 | The 20-mile scope is in the business analysis and absent from the diagram. | Add a short scope note. |
 
 ## Sprint 1 review history

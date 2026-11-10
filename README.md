@@ -10,8 +10,8 @@ We chose **Use Case 3: Food Quality Incident and Customer Traceability**. Our st
 |---|---|---|
 | Omar | Stakeholders and process inventory, planning and records, BPMN overview/P01-P02, editing and publication | Jira, GitHub and meetings. Leads review of the strategic BPMN, SD and SR |
 | Riyad (Allel) | Requirements and business rules, combined review, BPMN P03-P05 | Strategic BPMN revision with Hakim |
-| Isam | UC3 rationale, A scope and coordination, BPMN P06 | SR draft and operational BPMN A |
-| Hakim | B scope and coordination, BPMN P07-P09 | SD draft, strategic BPMN revision with Riyad, and operational BPMN B |
+| Isam | UC3 rationale, A scope and coordination, BPMN P06 | SR |
+| Hakim | B scope and coordination, BPMN P07-P09 | SD and strategic BPMN revision with Riyad |
 
 All four developed the Sprint 1 strategic BPMN together. Omar edited and published the shared file.
 
@@ -19,7 +19,9 @@ All four developed the Sprint 1 strategic BPMN together. Omar edited and publish
 
 Sprint 1 rehearsal, submission and assessed review are complete. All 14 foundation/Sprint 1 tasks are Done.
 
-Sprint 2 is active in [Jira](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1) with 3 items In Progress and 12 To Do. The strategic BPMN, SD and SR have had initial checks. Findings and group approval are still open. The final week also covers the operational models and initial Camunda work.
+The strategic model review is complete. Hakim’s SD and Isam’s SR are on `main` through [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35) and [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36). They agree on all five actors and 18 dependencies. The remaining fixes are recorded in the [stand-up notes](docs/meeting-notes.md#follow-up-recorded-10-november-2026).
+
+The group will agree who builds and reviews operational A and B in the next Sprint 2 planning discussion. [Sprint 2 board](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1)
 
 [Strategic BPMN follow-up](https://omarfrouh.atlassian.net/browse/DESD40-19) | [SD](https://omarfrouh.atlassian.net/browse/DESD40-20) | [SR](https://omarfrouh.atlassian.net/browse/DESD40-21) | [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog)
 
@@ -27,7 +29,7 @@ Sprint 2 is active in [Jira](https://omarfrouh.atlassian.net/jira/software/proje
 
 - [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
 - [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md) cover the enterprise model and its open review findings. Open the BPMN in Camunda Modeler or another BPMN viewer.
-- [SD draft](models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md) record actor dependencies, their sources and links to the BPMN. Open the SD through piStar’s File menu. Isam’s SR draft was shared through WhatsApp.
+- The [SD](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md) record actor dependencies and their links to the BPMN. The [SR](https://github.com/OmarFrouh/DaESD-Group-40/blob/main/models/strategic-sr.txt) explains the actors’ goals and decisions. Open both model files in piStar.
 - [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
 - [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
 - [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.

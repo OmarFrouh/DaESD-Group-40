@@ -10,7 +10,8 @@ Dr Khoa approved the broad A/B split on 19 October, as reported by Omar on 24 Oc
 
 ## Functionality A: Incident investigation and appropriate product containment
 
-**Owner:** Isam  
+**Scope author:** Isam
+
 **Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. Hakim reviewed and approved this A revision on 25 October 2026 in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24#pullrequestreview-5644490431).
 
 ### 1. Purpose and outcomes
@@ -141,7 +142,8 @@ No staff permissions, timeouts, retry limits, automatic closure or reinstatement
 
 ## Functionality B: Customer communication and authorised resolution
 
-**Owner:** Hakim  
+**Scope author:** Hakim
+
 **Status:** Broad A/B split approved by Dr Khoa; sequential coordination and return routes agreed by the group on [PR #22](https://github.com/OmarFrouh/DaESD-Group-40/pull/22#issuecomment-6400993565). Detailed BPMN, Camunda implementation and operational policies remain open. Isam reviewed and approved this B revision on 25 October 2026 in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25#pullrequestreview-5644595663).
 
 ### 1. Purpose and outcomes

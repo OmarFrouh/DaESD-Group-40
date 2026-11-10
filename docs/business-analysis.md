@@ -132,7 +132,7 @@ Business responsibilities below distinguish named participants from functions pe
 
 ### UC3 implementation boundary
 
-P06 is the selected area for detailed implementation. The agreed split is **A: investigation and product containment**, led by Isam, and **B: affected-customer communication and resolution**, led by Hakim. Dr Khoa agreed the A/B split on 19 October, as reported by Omar on 24 October in [decision notes](meeting-notes.md). The [written scope](functional-scope.md) sets out sequential A to B coordination and return routes. Technical handoff details, early no-risk closure authority and operational permissions remain open.
+P06 is the selected area for detailed implementation. The agreed split is **A: investigation and product containment** and **B: affected-customer communication and resolution**. Dr Khoa agreed the A/B split on 19 October, as reported by Omar on 24 October in [decision notes](meeting-notes.md). The [written scope](functional-scope.md) sets out sequential A to B coordination and return routes. Build assignments, technical handoff details, early no-risk closure authority and operational permissions remain open.
 
 The other processes establish the strategic enterprise context. Their presence in this inventory does not commit the group to implementing all of UC1, UC2 or the whole marketplace for Task 1. Historical order data and simulated notifications remain proposed support for UC3, subject to scope agreement.
 
@@ -154,19 +154,19 @@ The clarification questions above remain open, including no-risk closure authori
 
 Migrated from the planning record on 2 November 2026. This maps requirements to planned delivery tasks; it does not mark later implementation complete. Current status, estimates and dependencies are in the [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog).
 
-This table links the UC3 requirements to our planned work. Isam coordinates F-A and Hakim coordinates F-B. Omar's proposed component is the traceability lookup; Riyad's is notification integration. We will agree their interfaces and boundaries in S2-08 after scope approval.
+The group will agree the operational A and B build assignments during Sprint 2 planning. Omar's proposed component is the traceability lookup. Riyad's is notification integration. We will agree their interfaces and boundaries in S2-08 after scope approval.
 
 | Source requirement | Proposed responsibility and task links | Acceptance check |
 |---|---|---|
-| A customer, producer or marketplace administrator can report a potential issue; create an incident record and identify the product | Isam: S1-05, S2-05, S2-11-12, S3-02 | Each reporting role can create an incident linked to the correct issue and product. |
-| Retrieve producer information and determine which orders contained the affected product | Omar's traceability component: S2-09/S3-04; Isam integrates in F-A | The lookup returns the correct producer and affected orders, excluding unrelated records. |
-| Contact the responsible producer for further information | Isam: S2-05/S2-11, S3-02 | Producer information is collected, linked to the incident and available to the investigator. |
-| Support no-genuine-risk closure or escalation when customers could be affected | Isam: S1-05/S3-02; both leads agree closure responsibility | Both closure and escalation routes work, with the agreed review and decision recorded. |
-| Temporarily suspend further sale where appropriate for a confirmed issue | Isam: S2-12/S3-02; Riyad checks integration | A confirmed issue changes the product sale status when suspension is appropriate; a report alone does not suspend it. |
-| Identify all affected customers and send appropriate notifications | Omar supplies traceability; Hakim S2-13/S3-03; Riyad S2-10/S3-05 supports notification integration | Notifications target the affected customers, with traceable links to their orders. |
-| Record the result of each notification | Hakim and Riyad: S2-13, S3-03/S3-05 | Individual notification outcomes are available, including mixed successes and failures. |
-| Failed notifications permit alternative communication or manual follow-up | Hakim: S3-03/S3-07; Riyad provides controlled failure responses | Failed recipients can be followed up while successful notification results are retained. |
-| After required actions, an authorised representative reviews and closes or requests further action | Hakim: S2-06/S2-13/S3-03; both leads agree return-to-work responsibility | The authorised representative can close the incident or request further action after reviewing the required evidence. |
+| A customer, producer or marketplace administrator can report a potential issue; create an incident record and identify the product | A scope S1-05. Operational A S2-05, S2-11/12 and S3-02 | Each reporting role can create an incident linked to the correct issue and product. |
+| Retrieve producer information and determine which orders contained the affected product | Omar's traceability component S2-09/S3-04 and operational A integration | The lookup returns the correct producer and affected orders, excluding unrelated records. |
+| Contact the responsible producer for further information | Operational A S2-05/S2-11 and S3-02 | Producer information is collected, linked to the incident and available to the investigator. |
+| Support no-genuine-risk closure or escalation when customers could be affected | A scope S1-05 and operational A S3-02. Agree closure responsibility across A and B | Both closure and escalation routes work, with the agreed review and decision recorded. |
+| Temporarily suspend further sale where appropriate for a confirmed issue | Operational A S2-12/S3-02 | A confirmed issue changes the product sale status when suspension is appropriate; a report alone does not suspend it. |
+| Identify all affected customers and send appropriate notifications | Omar supplies traceability. Operational B S2-13/S3-03. Riyad supports notification integration in S2-10/S3-05 | Notifications target the affected customers, with traceable links to their orders. |
+| Record the result of each notification | Operational B S2-13/S3-03 and notification integration S3-05 | Individual notification outcomes are available, including mixed successes and failures. |
+| Failed notifications permit alternative communication or manual follow-up | Operational B S3-03/S3-07. Riyad provides controlled failure responses if simulation is agreed | Failed recipients can be followed up while successful notification results are retained. |
+| After required actions, an authorised representative reviews and closes or requests further action | Operational B S2-06/S2-13/S3-03. Agree return-to-work responsibility across A and B | The authorised representative can close the incident or request further action after reviewing the required evidence. |
 | Maintain customer-product-producer traceability links | Omar S2-09/S3-04; Riyad S2-08/S3-08; all model leads S3-10 | Product, producer, purchase and affected-customer records remain linked through incident handling. |
 
 **Implementation proposals to agree:** fictional preloaded historical orders; controllable simulated notification responses; a small shared support implementation appropriate to the taught environment. The lookup, individual notification results and follow-up will still execute. Notification results will distinguish provider acceptance from confirmed customer receipt.
