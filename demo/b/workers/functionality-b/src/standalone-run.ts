@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { B_PROCESS_ID } from './contracts.js';
-import { createClient, PROJECT_ROOT, readConfig } from './config.js';
+import { B_FORM_DIRECTORY, B_MODEL_PATH, createClient, PROJECT_ROOT, readConfig } from './config.js';
 import { createDemoDatabase } from './seed-database.js';
 import { CaseStore } from './storage.js';
 import { NotificationAdapter } from './notification-adapter.js';
@@ -42,11 +42,13 @@ const runId = previous?.runId ?? randomUUID(); const directory = resolve(PROJECT
 const databasePath = resolve(directory, 'brfn-demo.sqlite');
 assert.notEqual(databasePath, base.databasePath);
 mkdirSync(directory, { recursive: true });
-const resourceNames = ['BRFN_FunctionalityB.bpmn', 'prepare-communication.form', 'follow-up-contact.form', 'authorised-review.form'];
-const manifest = JSON.parse(readFileSync(resolve(PROJECT_ROOT, 'models/operational-sources.json'), 'utf8')) as {
+const formNames = ['prepare-communication.form', 'follow-up-contact.form', 'authorised-review.form'];
+const resourcePaths = [B_MODEL_PATH, ...formNames.map(name => B_FORM_DIRECTORY + '/' + name)];
+const manifest = JSON.parse(readFileSync(resolve(PROJECT_ROOT, 'operational-sources.json'), 'utf8')) as {
   sources: { files: { path: string; sha256: string }[] }[] };
-const resources = resourceNames.map(name => {
-  const path = 'models/operational-b/' + name; const content = readFileSync(resolve(PROJECT_ROOT, path));
+const resources = resourcePaths.map(path => {
+  const name = basename(path);
+  const content = readFileSync(resolve(PROJECT_ROOT, path));
   const sha256 = createHash('sha256').update(content).digest('hex');
   assert.equal(sha256, manifest.sources.flatMap(s => s.files).find(f => f.path === path)?.sha256, 'Supplied resource changed: ' + name);
   return { name, content, sha256 };

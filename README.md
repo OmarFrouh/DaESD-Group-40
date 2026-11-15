@@ -21,7 +21,7 @@ Sprint 1 rehearsal, submission and assessed review are complete. All 14 foundati
 
 The strategic model review is complete. Hakim’s SD and Isam’s SR are on `main` through [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35) and [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36). They agree on all five actors and 18 dependencies. The [Sprint 2 notes](docs/meeting-notes.md#local-sprint-2-integration-follow-up-15-november-2026) record the corrections and local integration.
 
-A and B use one SQLite database and run together in Camunda 8. The [demo setup](demo/README.md) covers both workers, Forms and rehearsal cases. The [requirements and checks](docs/operational-traceability.md) link the models to the implementation, results and open decisions. [Sprint 2 board](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1)
+A and B use one SQLite database and run together in Camunda 8. [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) merged the tested build. The [demo setup](demo/README.md) covers both workers and Forms. The [Monday plan](docs/meeting-notes.md#monday-demo-plan) records the speaking order and live case. The [requirements and checks](docs/operational-traceability.md) link the models to the implementation, results and open decisions. [Sprint 2 board](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1)
 
 [Strategic BPMN follow-up](https://omarfrouh.atlassian.net/browse/DESD40-19) | [SD](https://omarfrouh.atlassian.net/browse/DESD40-20) | [SR](https://omarfrouh.atlassian.net/browse/DESD40-21) | [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog)
 
@@ -30,7 +30,7 @@ A and B use one SQLite database and run together in Camunda 8. The [demo setup](
 - [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
 - [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md) describe the enterprise and its process links. Open the BPMN in Camunda Modeler or another BPMN viewer.
 - The [SD](models/strategic-sd.txt) and [dependency table](docs/strategic-dependencies.md) record actor dependencies and their links to the BPMN. The [SR](models/strategic-sr.txt) explains the actors’ goals and decisions. Open both model files in piStar.
-- [Operational A](models/operational-a.bpmn) and [operational B](demo/b/models/operational-b/BRFN_FunctionalityB.bpmn) are the deployable BPMN files.
+- [Operational A](models/operational-a.bpmn) and [operational B](models/operational-b.bpmn) are the deployable BPMN files.
 - [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
 - [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
 - [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.

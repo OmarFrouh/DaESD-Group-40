@@ -20,7 +20,7 @@ python3 demo/init_a_storage.py "$BRFN_DB_PATH"
 
 Use the same absolute database path in both worker terminals. Choose a fresh path for a new rehearsal. Initialisation refuses to overwrite an existing database.
 
-Deploy [A](../models/operational-a.bpmn), [B](b/models/operational-b/BRFN_FunctionalityB.bpmn), all [A Forms](forms) and all [B Forms](b/models/operational-b) together. Save A's process definition key from the deployment result. In the A terminal, use that key to start:
+Deploy [A](../models/operational-a.bpmn), [B](../models/operational-b.bpmn), all [A Forms](forms) and all [B Forms](b/forms) together. Save A's process definition key from the deployment result. In the A terminal, use that key to start:
 
 ```sh
 python3 demo/run_a_worker.py --definition-key "$A_DEFINITION_KEY"
@@ -38,6 +38,8 @@ export BRFN_NOTIFICATION_SCENARIO=accept-all
 Those policies are for the fictional demo. Acceptance records that the simulator accepted the send. Delivery and contact require separate evidence. Change the scenario to `mixed` before starting B on a fresh rehearsal to fail contact for `CUS-02`.
 
 ## Demo path
+
+For Monday, use steps 1 to 4 for one confirmed complaint through to closure. The [demo plan](../docs/meeting-notes.md#monday-demo-plan) records who presents each part.
 
 1. In Tasklist, start A and register a concern for `PROD-01` with a fresh report reference. Ask the producer for a batch check and choose to wait for the reply.
 2. In the A terminal environment, run `python3 demo/publish_demo_reply.py REPORT-DEMO-01` with the reference used in Tasklist. The script saves and publishes the fictional reply.

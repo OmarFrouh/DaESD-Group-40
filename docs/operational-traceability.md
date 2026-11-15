@@ -1,6 +1,6 @@
 # UC3 operational traceability
 
-The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. [SD](../models/strategic-sd.txt) records who depends on whom, [SR](../models/strategic-sr.txt) records why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../demo/b/models/operational-b/BRFN_FunctionalityB.bpmn).
+The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. [SD](../models/strategic-sd.txt) records who depends on whom, [SR](../models/strategic-sr.txt) records why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn).
 
 | Requirement | SD / SR | Operational model and evidence |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Camunda 8 Run 8.10.9 deployed both BPMNs with 23 Forms. The A suite passed 19 te
 
 With the original worker, withholding the completion audit record for 17 seconds sent the notice to recovery. In the final targeted case, the same delay was applied to the notice and authorised review. Each job retried once and completed using the matching audit record. An earlier delayed run passed B’s checks but timed out while A waited for its return job. A fresh run completed the return and closure.
 
-These checks use the two fictional accepted-sending policies. A shared Tasklist and Operate rehearsal is still due.
+These checks use the two fictional accepted-sending policies. [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) merged the tested A/B build and these results. The [Monday plan](meeting-notes.md#monday-demo-plan) uses one confirmed case. The group Tasklist and Operate rehearsal is still due.
 
 ## Open decisions for the assessed demo
 

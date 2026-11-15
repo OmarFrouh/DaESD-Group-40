@@ -63,14 +63,14 @@ Omar confirmed that the group completed Sprint 1 planning, rehearsal, submission
 | Isam | Developed the SR through the group’s WhatsApp work. [S2-03](https://omarfrouh.atlassian.net/browse/DESD40-21) |
 | Hakim | Raised an issue in the strategic BPMN and published the next revision. Also developed the SD. [BPMN commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908) and [SD commit](https://github.com/OmarFrouh/DaESD-Group-40/commit/fd0b5d0d9ebe7026fce6d5625cfaac3301813520) |
 
-The strategic review was completed on 10 November. Hakim’s SD merged in [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35), and Isam’s revised SR merged in [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36) after Omar’s review and approval. The [stand-up record](meeting-notes.md#follow-up-recorded-10-november-2026) lists the remaining fixes.
+The strategic review was completed on 10 November. Hakim’s SD merged in [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35), and Isam’s revised SR merged in [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36) after Omar’s review and approval. The [stand-up record](meeting-notes.md#follow-up-recorded-10-november-2026) lists the fixes later included in [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37).
 
 ## Operational work in Sprint 2
 
 | Member | Work recorded for group review |
 | --- | --- |
 | Omar and Hakim | [Operational A](../models/operational-a.bpmn), A Forms and workers. The two pair on the investigation and B handover. |
-| Isam | [Operational B](../demo/b/models/operational-b/BRFN_FunctionalityB.bpmn) and its three Forms. The BPMN and Forms match his first B handover. |
+| Isam | [Operational B](../models/operational-b.bpmn) and its three Forms. The BPMN and Forms match his first B handover. |
 | Riyad | B workers, [shared SQLite](../demo/b/database/README.md), simulated notifications, targeted repeat notices and the demo sending policy. |
 
-The joint local check is recorded with the [requirements and test evidence](operational-traceability.md). Peer review and shared publication are still due.
+The integrated build and [test evidence](operational-traceability.md) were published in [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37). The group rehearsal and peer checks are still due.

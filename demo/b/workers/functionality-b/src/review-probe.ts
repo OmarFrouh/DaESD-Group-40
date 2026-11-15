@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { ElementId, ProcessDefinitionId, type ProcessInstanceKey, type ScopeKey } from '@camunda8/orchestration-cluster-api';
-import { createClient, PROJECT_ROOT, readConfig } from './config.js';
+import { B_FORM_DIRECTORY, B_MODEL_PATH, createClient, PROJECT_ROOT, readConfig } from './config.js';
 import { B_JOBS } from './contracts.js';
 import { CaseStore, type NewRecord } from './storage.js';
 import { createDemoDatabase } from './seed-database.js';
@@ -56,7 +56,7 @@ for (const scenario of selected) {
   const profile = ['zero-closure', 'denied-reviewer', 'stale-review'].includes(scenario) ? 'no-matches' : 'review-only';
   const processId = `BRFN_Step6Probe_${runId}_${scenario.replaceAll('-', '_')}`;
   const jobTypes = Object.fromEntries(Object.keys(B_JOBS).map(name => [name, `brfn-step6-${runId}-${scenario}-${name}`])) as Record<keyof typeof B_JOBS, string>;
-  let xml = readFileSync(resolve(PROJECT_ROOT, 'models/operational-b/BRFN_FunctionalityB.bpmn'), 'utf8').replaceAll('BRFN_FunctionalityB', processId);
+  let xml = readFileSync(resolve(PROJECT_ROOT, B_MODEL_PATH), 'utf8').replaceAll('BRFN_FunctionalityB', processId);
   for (const name of Object.keys(B_JOBS) as (keyof typeof B_JOBS)[]) xml = xml.replaceAll(B_JOBS[name], jobTypes[name]);
   const databasePath = resolve(directory, scenario, 'brfn-demo.sqlite'); createDemoDatabase(databasePath, profile);
   const store = new CaseStore(databasePath); const adapter = new NotificationAdapter(databasePath);
@@ -85,7 +85,7 @@ for (const scenario of selected) {
   try {
     await client.createDeployment({ resources: [new File([xml], processId + '.bpmn', { type: 'application/xml' }),
       ...['prepare-communication.form', 'follow-up-contact.form', 'authorised-review.form'].map(name =>
-        new File([readFileSync(resolve(PROJECT_ROOT, 'models/operational-b', name), 'utf8')], name, { type: 'application/json' }))] });
+        new File([readFileSync(resolve(PROJECT_ROOT, B_FORM_DIRECTORY, name), 'utf8')], name, { type: 'application/json' }))] });
     let instance = await start(); let review = await task(instance, 'AuthorisedReview', completed);
     let display = await values(instance, review.elementInstanceKey);
     assert.equal(display.saleStatus, 'suspended'); assert.ok(typeof display.contactOutcomes === 'string');

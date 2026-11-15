@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import createCamundaClient from "@camunda8/orchestration-cluster-api";
 
 export const PROJECT_ROOT = fileURLToPath(new URL("../", import.meta.url));
+export const B_MODEL_PATH = "../../models/operational-b.bpmn";
+export const B_FORM_DIRECTORY = "forms";
 
 export interface LocalConfig {
   restAddress: string;

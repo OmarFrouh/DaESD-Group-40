@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { ElementId, ProcessDefinitionId } from '@camunda8/orchestration-cluster-api';
-import { createClient, PROJECT_ROOT, readConfig } from './config.js';
+import { B_FORM_DIRECTORY, B_MODEL_PATH, createClient, PROJECT_ROOT, readConfig } from './config.js';
 import { B_JOBS } from './contracts.js';
 import { startCommunicationWorkers } from './communication-registry.js';
 import { createDemoDatabase } from './seed-database.js';
@@ -16,7 +16,7 @@ const suffix = randomUUID().replaceAll('-', '');
 const client = createClient(readConfig());
 const directory = resolve(PROJECT_ROOT, '.local/step4-probes', suffix);
 mkdirSync(directory, { recursive: true });
-const baseline = readFileSync(resolve(PROJECT_ROOT, 'models/operational-b/BRFN_FunctionalityB.bpmn'), 'utf8');
+const baseline = readFileSync(resolve(PROJECT_ROOT, B_MODEL_PATH), 'utf8');
 const formNames = ['prepare-communication.form', 'follow-up-contact.form', 'authorised-review.form'];
 const reports: unknown[] = [];
 async function waitFor<T>(read: () => Promise<T | undefined>, description: string): Promise<T> {
@@ -50,7 +50,7 @@ for (const scenario of ['confirmed', 'undetermined', 'no-matches', 'lookup-faile
   let instanceKey: Parameters<typeof client.cancelProcessInstance>[0]['processInstanceKey'] | undefined;
   try {
     await client.createDeployment({ resources: [new File([xml], processId + '.bpmn', { type: 'application/xml' }),
-      ...formNames.map(name => new File([readFileSync(resolve(PROJECT_ROOT, 'models/operational-b', name), 'utf8')], name, { type: 'application/json' }))] });
+      ...formNames.map(name => new File([readFileSync(resolve(PROJECT_ROOT, B_FORM_DIRECTORY, name), 'utf8')], name, { type: 'application/json' }))] });
     const started = await client.createProcessInstance({ processDefinitionId: ProcessDefinitionId.assumeExists(processId), variables: { ...caller } });
     instanceKey = started.processInstanceKey;
     let checkpoint: unknown;
