@@ -1,0 +1,67 @@
+{
+  "components": [
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident reference",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_riskFinding",
+      "key": "riskFinding",
+      "label": "Risk finding",
+      "type": "select",
+      "values": [
+        {
+          "label": "Confirmed",
+          "value": "confirmed"
+        },
+        {
+          "label": "No genuine risk found",
+          "value": "noRisk"
+        },
+        {
+          "label": "Undetermined",
+          "value": "undetermined"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_customerImpactPossible",
+      "key": "customerImpactPossible",
+      "label": "Customers may be affected",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_findings",
+      "key": "findings",
+      "label": "Findings and reasons",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_requestedInvestigation",
+      "key": "requestedInvestigation",
+      "label": "Further investigation requested by B",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_investigationCompleted",
+      "key": "investigationCompleted",
+      "label": "The investigation requested by B is complete",
+      "type": "checkbox"
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_Assess",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

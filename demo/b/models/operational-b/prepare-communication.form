@@ -1,0 +1,104 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Prepare customer communication"
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_incidentRevision",
+      "key": "incidentRevision",
+      "label": "Saved revision",
+      "type": "number",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_productRef",
+      "key": "productRef",
+      "label": "Product reference",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_target",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_concernStatus",
+      "key": "concernStatus",
+      "label": "Concern status",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_target",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_recipientCount",
+      "key": "recipientCount",
+      "label": "Customers due a notice",
+      "type": "number",
+      "readonly": true
+    },
+    {
+      "id": "Field_targetOrderRefs",
+      "key": "targetOrderRefs",
+      "label": "Affected order references for this notice",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_priorResultsRef",
+      "key": "priorResultsRef",
+      "label": "Prior notification results reference",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_messageSummary",
+      "key": "messageSummary",
+      "label": "Customer message",
+      "type": "textarea",
+      "description": "Describe the affected product, reflect the concern status above and say what the customer should do.",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_notificationChannel",
+      "key": "notificationChannel",
+      "label": "Channel",
+      "type": "select",
+      "values": [
+        {
+          "label": "Email",
+          "value": "email"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "id": "BRFN_B_PrepareCommunication",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}

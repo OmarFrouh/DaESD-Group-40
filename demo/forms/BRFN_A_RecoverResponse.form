@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "id": "Field_recoveryError",
+      "key": "recoveryError",
+      "label": "Reason the operation stopped",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_recoveryNote",
+      "key": "recoveryNote",
+      "label": "What was fixed or checked before retrying?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_RecoverResponse",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

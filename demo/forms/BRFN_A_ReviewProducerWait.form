@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "id": "Field_requestId",
+      "key": "requestId",
+      "label": "Producer request reference",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_evidenceGapReason",
+      "key": "evidenceGapReason",
+      "label": "Why are we continuing without a reply?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_ReviewProducerWait",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

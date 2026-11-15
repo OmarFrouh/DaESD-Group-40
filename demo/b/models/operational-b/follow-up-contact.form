@@ -1,0 +1,147 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Record manual or alternate follow-up"
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_incidentRevision",
+      "key": "incidentRevision",
+      "label": "Saved revision",
+      "type": "number",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_recipientRef",
+      "key": "recipientRef",
+      "label": "Customer reference",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_recipient",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_priorAttemptRef",
+      "key": "priorAttemptRef",
+      "label": "Prior attempt reference",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_recipient",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_priorFailureReason",
+      "key": "priorFailureReason",
+      "label": "Prior failure or reason for follow-up",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_followUpOutstanding",
+      "key": "followUpOutstanding",
+      "label": "Outstanding action",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_priorResultsRef",
+      "key": "priorResultsRef",
+      "label": "Notification results reference",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_followUpAction",
+      "key": "followUpAction",
+      "label": "Action taken",
+      "type": "select",
+      "values": [
+        {
+          "label": "Alternate channel",
+          "value": "alternateContact"
+        },
+        {
+          "label": "Manual contact",
+          "value": "manualContact"
+        },
+        {
+          "label": "Escalated for follow-up",
+          "value": "escalate"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpOutcome",
+      "key": "followUpOutcome",
+      "label": "Observed outcome",
+      "type": "select",
+      "values": [
+        {
+          "label": "Contact evidenced",
+          "value": "contactEvidenced"
+        },
+        {
+          "label": "No contact",
+          "value": "noContact"
+        },
+        {
+          "label": "Still pending",
+          "value": "pending"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpReason",
+      "key": "followUpReason",
+      "label": "Action and outcome details",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpEvidenceRef",
+      "key": "followUpEvidenceRef",
+      "label": "Evidence reference",
+      "type": "textfield",
+      "description": "Enter the reference for evidence of customer contact.",
+      "conditional": {
+        "hide": "= followUpOutcome != \"contactEvidenced\""
+      },
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "id": "BRFN_B_FollowUpContact",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}

@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "key": "incidentId",
+      "label": "Incident reference",
+      "type": "textfield",
+      "readonly": true,
+      "id": "Field_incidentId"
+    },
+    {
+      "key": "correctedBReference",
+      "label": "Corrected review or further work reference",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_correctedBReference"
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_ResolveBContract",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

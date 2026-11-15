@@ -616,11 +616,11 @@
         {
           "id": "B-T5",
           "type": "istar.Task",
-          "text": "Send the appropriate initial notice",
+          "text": "Send notice to affected customers",
           "x": 1568,
           "y": 1858,
           "customProperties": {
-            "Rationale": "Send advice that reflects suspected or confirmed findings. A send or service acceptance is an attempt. Successful contact needs evidence appropriate to the channel. FR10–FR11.",
+            "Rationale": "Send advice that reflects suspected or confirmed findings only when affected customers are identified. A completed lookup with zero recipients proceeds to review without sending. A send or service acceptance is an attempt. Successful contact needs evidence appropriate to the channel. FR10–FR11.",
             "Strategic BPMN": "Resolve"
           }
         },
@@ -2680,7 +2680,7 @@
       "Source baseline": "models/strategic-sd.txt, docs/strategic-dependencies.md, models/strategic.bpmn, docs/business-analysis.md, docs/functional-scope.md and the existing UC3 SR.",
       "Reading the model": "Actor boundaries can be collapsed with Option-click on a Mac. The model uses spatial groupings without implying execution order.",
       "Layout revision": "Reserved actor header space and reduced gaps between enterprise topic bands. Exported preview uses an opaque white background.",
-      "Notification evidence": "B-T5 sends the initial notice. B-T4 records evidence per recipient. B-T6 requires a recorded initial failure where follow-up is due. Complete B-T6 after recording its outcome and keeping further required work open. B-T7 confirms successful contact from evidence before counting D13 as satisfied.",
+      "Notification evidence": "B-T5 sends the initial notice when there are affected customers. A completed lookup with zero recipients goes to review. B-T4 records evidence per recipient. B-T6 requires a recorded initial failure where follow-up is due. Complete B-T6 after recording its outcome and keeping further required work open. B-T7 confirms successful contact from evidence before counting D13 as satisfied.",
       "Closure authority": "The authorised BRFN marketplace representative uses recorded contact outcomes and outstanding work, including unresolved contact, to decide closure or further action for escalated incidents. Closure requires the required work to be complete. Authority for early no-risk closure before escalation remains open."
     }
   }

@@ -1,0 +1,22 @@
+{
+  "incidentId": "INC-DEMO-02",
+  "incidentRevision": 3,
+  "handoverMode": "reviewOnly",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": "NOTIFY-DEMO-02",
+    "orderLookupStatus": "matched",
+    "orderLinks": [
+      { "orderId": "ORD-01", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-02", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-03", "fulfilmentStatus": "fulfilled" }
+    ],
+    "riskFinding": "confirmed",
+    "findings": "Fictional batch issue confirmed; prior communication records are ready for review.",
+    "evidenceReferences": ["EVIDENCE-DEMO-02"],
+    "uncertainties": [],
+    "outstandingActions": ["authorisedReview"],
+    "saleStatus": "suspended"
+  }
+}

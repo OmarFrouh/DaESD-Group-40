@@ -1,0 +1,8 @@
+{
+  "policyId": "local-review-accepted-demo-v1",
+  "simulationOnly": true,
+  "reviewerIds": ["demo"],
+  "closureRule": "confirmedSuspendedWithAcceptedSendingOrSavedZero",
+  "groupBusinessPolicyAgreed": false,
+  "caseClosureOwner": "A"
+}

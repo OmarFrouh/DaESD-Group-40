@@ -1,0 +1,44 @@
+{
+  "components": [
+    {
+      "id": "Field_findings",
+      "key": "findings",
+      "label": "Recorded findings",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_earlyReviewDecision",
+      "key": "earlyReviewDecision",
+      "label": "Decision",
+      "type": "select",
+      "values": [
+        {
+          "label": "Approve closure",
+          "value": "close"
+        },
+        {
+          "label": "Keep investigation open",
+          "value": "defer"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_earlyReviewReason",
+      "key": "earlyReviewReason",
+      "label": "Reason for the decision",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_DecideEarlyClosure",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

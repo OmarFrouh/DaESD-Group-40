@@ -22,7 +22,7 @@ Read each row as **Depender depends on Dependee for Dependum**.
 | D12 | Customer | BRFN organisation | Secure transactions | Quality | C p2; BA ER7/14 | Pay; Settle |
 | D13 | Customer | BRFN organisation | Affected customers informed | Goal | C p2; U p3; BA FR9-14; FS B | Resolve; AffectedCustomerNotice |
 | D14 | Customer | BRFN organisation | Published community content | Resource | C p2; BA ER12; BPMN customer/content documentation | ShareStories; Choose (optional access) |
-| D15 | BRFN organisation | Customer | Confirmed order and fulfilment choices | Resource | U p2; BA ER6; BA ST-05 | Choose; Basket; Pay |
+| D15 | BRFN organisation | Customer | Confirmed order and fulfilment choices | Resource | U p2; BA ER6; BA ST-05 | Choose; Pay (reviewed order confirmed before payment) |
 | D16 | BRFN organisation | Payment service | Process submitted payments | Task | U p2; C p2; BA ER7 | Pay; RequestPayment; PaymentResult |
 | D17 | BRFN organisation | Certification service | Verify claimed certification | Task | U p1; BA ER9 | Publish; CertRequest; CertResult |
 | D18 | Customer | Local food producer | Orders ready as agreed | Goal | C p2; U p2; BA ER6; BPMN Prepare | Prepare; Ready |

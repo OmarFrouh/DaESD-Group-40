@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "importedOn": "2026-11-11",
+  "sources": [
+    {
+      "sourceFile": "operational-b-part-1.zip",
+      "sha256": "b7726feb25c28a2da16ff9d023e6ceb37e56d5c3a1a8a5d7befc7ed763f89d60",
+      "files": [
+        {
+          "path": "models/operational-b/BRFN_FunctionalityB.bpmn",
+          "archiveMember": "operational-b-part-1/BRFN_FunctionalityB.bpmn",
+          "sha256": "e468233bb5e727ca49ec90ad9adcdef582b022b1070583337b29314a3c658d74"
+        },
+        {
+          "path": "models/operational-b/prepare-communication.form",
+          "archiveMember": "operational-b-part-1/prepare-communication.form",
+          "sha256": "58e922aa433cb798ed19e07e07f43c083e3705e7d4ac1f07171ef77436167b44"
+        },
+        {
+          "path": "models/operational-b/follow-up-contact.form",
+          "archiveMember": "operational-b-part-1/follow-up-contact.form",
+          "sha256": "ac8cbe5776883eba2a0c2c352b3161f9c6fd1ad387f603caba26833dc2196d21"
+        },
+        {
+          "path": "models/operational-b/authorised-review.form",
+          "archiveMember": "operational-b-part-1/authorised-review.form",
+          "sha256": "53eb6479953ba1648a1df71091acabb48ad8fa4c086a9e8a9707112abed58d78"
+        }
+      ]
+    }
+  ]
+}

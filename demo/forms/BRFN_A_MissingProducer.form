@@ -1,0 +1,18 @@
+{
+  "components": [
+    {
+      "id": "Field_missingProducerReason",
+      "key": "missingProducerReason",
+      "label": "What producer information needs checking?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_MissingProducer",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

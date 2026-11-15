@@ -1,0 +1,89 @@
+{
+  "specificationStatus": "proposed",
+  "simulationOnly": true,
+  "requests": [
+    {
+      "operationId": "NOTIFY-OP-DEMO-01",
+      "incidentId": "INC-DEMO-01",
+      "customerId": "CUS-01",
+      "orderIds": ["ORD-01", "ORD-02"],
+      "intendedAttempt": 1,
+      "channel": "email",
+      "destination": "customer01@brfn.example",
+      "message": {
+        "version": "v1",
+        "purpose": "initialNotice",
+        "subject": "Fictional demo: confirmed product concern",
+        "body": "Local simulation only. A fictional concern about PROD-01 is confirmed. Your relevant orders are ORD-01 and ORD-02."
+      }
+    },
+    {
+      "operationId": "NOTIFY-OP-DEMO-02",
+      "incidentId": "INC-DEMO-01",
+      "customerId": "CUS-02",
+      "orderIds": ["ORD-03"],
+      "intendedAttempt": 1,
+      "channel": "email",
+      "destination": "customer02@brfn.example",
+      "message": {
+        "version": "v1",
+        "purpose": "initialNotice",
+        "subject": "Fictional demo: confirmed product concern",
+        "body": "Local simulation only. A fictional concern about PROD-01 is confirmed. Your relevant order is ORD-03."
+      }
+    },
+    {
+      "operationId": "NOTIFY-OP-DEMO-06",
+      "incidentId": "INC-DEMO-06",
+      "customerId": "CUS-01",
+      "orderIds": ["ORD-01", "ORD-02"],
+      "intendedAttempt": 1,
+      "channel": "email",
+      "destination": "customer01@brfn.example",
+      "message": {
+        "version": "v1",
+        "purpose": "initialNotice",
+        "subject": "Fictional demo: possible product concern",
+        "body": "Local simulation only. A fictional concern about PROD-01 remains undetermined and is being investigated. Your relevant orders are ORD-01 and ORD-02."
+      }
+    }
+  ],
+  "terminalResultExamples": [
+    {
+      "operationId": "NOTIFY-OP-DEMO-01",
+      "outcome": "accepted",
+      "timestamp": "2026-11-11T09:00:00Z",
+      "providerReference": "SIM-ACCEPT-DEMO-01",
+      "reason": null,
+      "simulated": true
+    },
+    {
+      "operationId": "NOTIFY-OP-DEMO-02",
+      "outcome": "failed",
+      "timestamp": "2026-11-11T09:00:01Z",
+      "providerReference": null,
+      "reason": "Controlled local contact failure for the mixed-outcome scenario.",
+      "simulated": true
+    }
+  ],
+  "alternativeErrorExamples": [
+    {
+      "operationId": "NOTIFY-OP-DEMO-02",
+      "error": {
+        "code": "serviceUnavailable",
+        "message": "Controlled local service outage before acceptance.",
+        "acceptanceState": "notAccepted"
+      },
+      "simulated": true
+    },
+    {
+      "operationId": "NOTIFY-OP-DEMO-02",
+      "error": {
+        "code": "acceptanceUnknown",
+        "message": "Controlled interruption; reconcile the original operation before further action.",
+        "acceptanceState": "unknown"
+      },
+      "simulated": true
+    }
+  ]
+}

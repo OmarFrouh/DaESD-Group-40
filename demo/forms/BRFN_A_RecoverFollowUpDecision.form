@@ -1,0 +1,91 @@
+{
+  "components": [
+    {
+      "id": "Field_recoveryError",
+      "key": "recoveryError",
+      "label": "Reason the operation stopped",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_recoveryNote",
+      "key": "recoveryNote",
+      "label": "What was fixed or checked before retrying?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpAction",
+      "key": "followUpAction",
+      "label": "Basis for continuing",
+      "type": "select",
+      "values": [
+        {
+          "label": "New information",
+          "value": "newInformation"
+        },
+        {
+          "label": "Service recovered",
+          "value": "serviceRecovered"
+        },
+        {
+          "label": "Urgency changed",
+          "value": "urgencyChanged"
+        },
+        {
+          "label": "New investigation step",
+          "value": "newInvestigationStep"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpDecisionRef",
+      "key": "followUpDecisionRef",
+      "label": "Decision reference",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpReason",
+      "key": "followUpReason",
+      "label": "Reason and supporting information",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_followUpOwner",
+      "key": "followUpOwner",
+      "label": "Person responsible for the next step",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_reconciledRevision",
+      "key": "reconciledRevision",
+      "label": "Reviewed current revision, if the earlier revision is stale",
+      "type": "number"
+    },
+    {
+      "id": "Field_updatedProductReference",
+      "key": "updatedProductReference",
+      "label": "Updated product reference, if identified",
+      "type": "textfield"
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_RecoverFollowUpDecision",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

@@ -1,0 +1,22 @@
+{
+  "incidentId": "INC-DEMO-06",
+  "incidentRevision": 3,
+  "handoverMode": "communicationAndReview",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": null,
+    "orderLookupStatus": "matched",
+    "orderLinks": [
+      { "orderId": "ORD-01", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-02", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-03", "fulfilmentStatus": "fulfilled" }
+    ],
+    "riskFinding": "undetermined",
+    "findings": "A fictional concern may affect customers; investigation has not established a confirmed issue.",
+    "evidenceReferences": ["EVIDENCE-DEMO-06"],
+    "uncertainties": ["The concern is not confirmed; further investigation is required."],
+    "outstandingActions": ["investigation", "customerCommunication", "authorisedReview"],
+    "saleStatus": "available"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "id": "Field_productId",
+      "key": "productId",
+      "label": "Identified product",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_suspensionApproved",
+      "key": "suspensionApproved",
+      "label": "Approve temporary suspension",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_approvedProductId",
+      "key": "approvedProductId",
+      "label": "Product reference covered by the decision",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_restrictionReason",
+      "key": "restrictionReason",
+      "label": "Reason for the decision",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_ApproveRestriction",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

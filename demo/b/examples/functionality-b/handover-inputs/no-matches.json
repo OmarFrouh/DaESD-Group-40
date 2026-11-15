@@ -1,0 +1,18 @@
+{
+  "incidentId": "INC-DEMO-03",
+  "incidentRevision": 3,
+  "handoverMode": "communicationAndReview",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": null,
+    "orderLookupStatus": "noMatches",
+    "orderLinks": [],
+    "riskFinding": "confirmed",
+    "findings": "Fictional batch issue confirmed; the completed relevant-order lookup found no matches.",
+    "evidenceReferences": ["EVIDENCE-DEMO-03"],
+    "uncertainties": [],
+    "outstandingActions": ["authorisedReview"],
+    "saleStatus": "suspended"
+  }
+}

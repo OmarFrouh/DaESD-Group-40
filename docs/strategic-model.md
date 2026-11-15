@@ -1,6 +1,6 @@
 # Strategic enterprise model
 
-These notes describe the [strategic BPMN on main](../models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad revised the model first](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), then [Hakim updated it on main](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). Omar completed the strategic review. [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) tracks the remaining fixes and implementation decisions.
+These notes describe the [strategic BPMN](../models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad revised the model first](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), then [Hakim updated it on main](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). Omar completed the strategic review. [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) tracks the remaining fixes and implementation decisions.
 
 ## Development responsibilities
 
@@ -13,7 +13,7 @@ All four members developed the original strategic BPMN together from the agreed 
 | Isam | Quality incidents: reporting, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Hakim developed the SD and Isam developed the SR. The group will agree the operational A and B build and review assignments in Sprint 2 planning.
+Hakim developed the SD and Isam developed the SR. Omar and Hakim work on operational A, and Isam and Riyad work on operational B. Both pairs will review the shared build.
 
 ## What the current diagram shows
 
@@ -43,19 +43,13 @@ Only P06 is selected for detailed implementation. The [functional scope](functio
 
 A passes to B when customers could be affected; confirmed risk is not a prerequisite. Further investigation returns to A; communication remains in B. If both are requested, investigate first and return to B for outstanding communication and review. Preserve the same incident history and completed notification results; returns do not automatically resend notices. Missing evidence or failed lookups are not no-risk findings. A later no-risk finding does not bypass outstanding work or required review. These routes are encapsulated, not explicitly drawn on the strategic canvas.
 
-Staff assignments and permissions, suspension criteria, early no-risk closure/review authority, affected-order status filters, response deadlines, failed-contact policies, reinstatement and technical handover remain unresolved. Proposed seeded data and notification simulations are not new approvals. P07's inputs, recipient and timing; P08's authorship, approval and relationship to preparation lead time; and P09's moderation responsibility also remain unspecified. No additional notification, logistics, mapping or payout provider is assumed.
+Staff assignments and permissions, suspension criteria, early no-risk closure/review authority, affected-order status filters, response deadlines, failed-contact policies, and reinstatement remain unresolved. The [operational traceability notes](operational-traceability.md) record the tested technical handover. The current local tests use seeded orders and simulated notifications. Their use in the assessed demo is still open. P07's inputs, recipient and timing; P08's authorship, approval and relationship to preparation lead time; and P09's moderation responsibility also remain unspecified. No additional notification, logistics, mapping or payout provider is assumed.
 
-## Checks and pending fixes
+## Review and follow-up
 
-The GitHub file passed the BPMN XML schema check and opened in a local bpmn-js preview with zero import warnings. The strategic review is complete. [Stand-up record](meeting-notes.md#follow-up-recorded-10-november-2026)
+The strategic review is recorded in the [10 November stand-up notes](meeting-notes.md#follow-up-recorded-10-november-2026). The diagram now shows the 20-mile radius from Bristol city centre. The settlement documentation identifies the unattached note and explains how independently timed settlement uses paid order records. The quality report documentation identifies the senders. Operational A shows the customer and producer messages and the separate administrator start.
 
-[PR #34](https://github.com/OmarFrouh/DaESD-Group-40/pull/34) removed the obsolete reference from the BPMN documentation.
-
-| Open finding | Proposed update |
-| --- | --- |
-| **Quality report received** names the customer, producer and administrator in its documentation. The external sender arrows were omitted in the current version. | Optional: restore a visible external sender arrow if the group wants the handover on the canvas. |
-| The weekly settlement note is deliberately unattached. Another embedded description says it is attached to **Coordinate order and payment**. | Correct that description to match the diagram. |
-| The 20-mile scope is in the business analysis and absent from the diagram. | Add a short scope note. |
+Most links on the strategic diagram are between participants. The catalogue, settlement and incident notes describe shared information used by independently started processes.
 
 ## Sprint 1 review history
 
@@ -63,7 +57,7 @@ The 25 October scope cross-check compared the scope at [9b072a6](https://github.
 
 Hakim approved rationale/A in [PR #24](https://github.com/OmarFrouh/DaESD-Group-40/pull/24); Isam approved B in [PR #25](https://github.com/OmarFrouh/DaESD-Group-40/pull/25). Both are merged. Riyad's [combined check](https://github.com/OmarFrouh/DaESD-Group-40/issues/11#issuecomment-6401984028) at `e2fe253` found no substantive coverage or routing mismatch. He recorded a four-person walkthrough on 25 October with no additional issues and approved the reconciled records at `52b9d53` in [PR #28](https://github.com/OmarFrouh/DaESD-Group-40/pull/28), now merged. Later approval-record changes in #26/#27 are preserved and were outside that reviewed commit.
 
-These checks cover the Sprint 1 versions. Sprint 2 findings are listed above.
+These checks cover the Sprint 1 versions. The Sprint 2 follow-up is recorded above.
 
 ## Sources and attribution
 
@@ -73,4 +67,4 @@ These checks cover the Sprint 1 versions. Sprint 2 findings are listed above.
 - Repository [business analysis](business-analysis.md), [functional scope](functional-scope.md) and [decision notes](meeting-notes.md).
 - [OMG BPMN 2.0.2 specification and schemas](https://www.omg.org/spec/BPMN/2.0.2/).
 
-Generative AI assisted the PR #30 simplification, XML editing, layout and checking, following the group's stated tutor permission. The group remains responsible for understanding, explaining and accurately acknowledging that assistance.
+Generative AI assisted with the simplification, XML edits, layout and checks for PR #30. The group reported tutor permission for this use.
