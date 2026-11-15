@@ -1,0 +1,22 @@
+{
+  "incidentId": "INC-DEMO-01",
+  "incidentRevision": 3,
+  "handoverMode": "communicationAndReview",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": null,
+    "orderLookupStatus": "matched",
+    "orderLinks": [
+      { "orderId": "ORD-01", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-02", "fulfilmentStatus": "fulfilled" },
+      { "orderId": "ORD-03", "fulfilmentStatus": "fulfilled" }
+    ],
+    "riskFinding": "confirmed",
+    "findings": "Fictional batch issue confirmed during investigation.",
+    "evidenceReferences": ["EVIDENCE-DEMO-01"],
+    "uncertainties": [],
+    "outstandingActions": ["customerCommunication", "authorisedReview"],
+    "saleStatus": "suspended"
+  }
+}

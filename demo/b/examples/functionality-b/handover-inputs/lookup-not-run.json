@@ -1,0 +1,18 @@
+{
+  "incidentId": "INC-DEMO-05",
+  "incidentRevision": 3,
+  "handoverMode": "communicationAndReview",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": null,
+    "orderLookupStatus": "notRun",
+    "orderLinks": [],
+    "riskFinding": "undetermined",
+    "findings": "Possible customer impact identified; A escalated before attempting the relevant-order lookup.",
+    "evidenceReferences": ["EVIDENCE-DEMO-05"],
+    "uncertainties": ["The concern is not confirmed; further investigation is required.", "Affected purchases have not yet been looked up."],
+    "outstandingActions": ["orderLookup", "investigation", "customerCommunication", "authorisedReview"],
+    "saleStatus": "available"
+  }
+}

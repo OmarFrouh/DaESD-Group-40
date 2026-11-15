@@ -1,0 +1,53 @@
+{
+  "components": [
+    {
+      "id": "Field_productId",
+      "key": "productId",
+      "label": "Identified product",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_producerId",
+      "key": "producerId",
+      "label": "Responsible producer",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_customerImpactPossible",
+      "key": "customerImpactPossible",
+      "label": "Customers may be affected. Escalate without waiting",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_requestNeeded",
+      "key": "requestNeeded",
+      "label": "Request further information from the producer",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_waitForProducer",
+      "key": "waitForProducer",
+      "label": "Wait for the producer reply when appropriate",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_handoverNow",
+      "key": "handoverNow",
+      "label": "Continue to the handover without requesting or waiting",
+      "type": "checkbox"
+    },
+    {
+      "id": "Field_requestedQuestions",
+      "key": "requestedQuestions",
+      "label": "Questions for the producer",
+      "type": "textarea"
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_EvidenceReview",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

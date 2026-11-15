@@ -1,0 +1,9 @@
+{
+  "policyId": "local-notification-rehearsal-v1",
+  "simulationOnly": true,
+  "operatorIds": ["demo"],
+  "messageApproval": "operatorPreparationForLocalSimulation",
+  "contactCompletion": "separateEvidenceRequired",
+  "unresolvedFollowUp": "reviewWithWorkOutstanding",
+  "groupBusinessPolicyAgreed": false
+}

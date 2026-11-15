@@ -1,0 +1,9 @@
+{
+  "policyId": "local-notification-accepted-demo-v1",
+  "simulationOnly": true,
+  "operatorIds": ["demo"],
+  "messageApproval": "operatorPreparationForLocalSimulation",
+  "contactCompletion": "acceptedSendingWithResolvedFollowUp",
+  "unresolvedFollowUp": "reviewWithWorkOutstanding",
+  "groupBusinessPolicyAgreed": false
+}

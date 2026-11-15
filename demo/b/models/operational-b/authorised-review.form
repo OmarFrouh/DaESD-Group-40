@@ -1,0 +1,137 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Authorised incident review"
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_incidentRevision",
+      "key": "incidentRevision",
+      "label": "Saved revision",
+      "type": "number",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_findingsSummary",
+      "key": "findingsSummary",
+      "label": "Investigation and containment findings",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_saleStatus",
+      "key": "saleStatus",
+      "label": "Actual sale status",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_affectedOrderRefs",
+      "key": "affectedOrderRefs",
+      "label": "Affected order references",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_contactOutcomes",
+      "key": "contactOutcomes",
+      "label": "Contact outcomes and follow-up evidence",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_outstandingActionsSummary",
+      "key": "outstandingActionsSummary",
+      "label": "Outstanding actions",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_priorResultsRef",
+      "key": "priorResultsRef",
+      "label": "Notification results reference",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_reviewFeedback",
+      "key": "reviewFeedback",
+      "label": "Review correction required",
+      "type": "textarea",
+      "conditional": {
+        "hide": "= reviewFeedback = null or reviewFeedback = \"\""
+      },
+      "readonly": true
+    },
+    {
+      "id": "Field_reviewDecision",
+      "key": "reviewDecision",
+      "label": "Decision",
+      "type": "select",
+      "values": [
+        {
+          "label": "Close incident",
+          "value": "closed"
+        },
+        {
+          "label": "Further communication",
+          "value": "communication"
+        },
+        {
+          "label": "Further investigation",
+          "value": "investigate"
+        },
+        {
+          "label": "Investigation then communication",
+          "value": "both"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_reviewReason",
+      "key": "reviewReason",
+      "label": "Reason for decision",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_requestedWork",
+      "key": "requestedWork",
+      "label": "Requested work",
+      "type": "textarea",
+      "description": "Describe the actions still needed. For both, specify the investigation and communication work.",
+      "conditional": {
+        "hide": "= reviewDecision = null or reviewDecision = \"closed\""
+      },
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "id": "BRFN_B_AuthorisedReview",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}

@@ -1,7 +1,7 @@
 # Group 40 team working agreement
 
 **Date recorded:** 19 October 2026  
-**Progress updated:** 10 November 2026
+**Progress updated:** 15 November 2026
 
 **Task:** R-01  
 **Coordinator:** Omar Al Frouh
@@ -26,7 +26,7 @@ All four developed the Sprint 1 strategic BPMN together. Omar handled editing an
 | Isam | Quality incidents, investigation, containment, traceability, customer communication and resolution (P06). |
 | Hakim | Food miles, surplus offers, waste reduction and community content (P07-P09). |
 
-Omar coordinates Jira, GitHub and meetings. He completed the strategic model review. The group will agree the build and review assignments for operational A and B in Sprint 2 planning. Each member records their own contributions.
+Omar coordinates Jira, GitHub and meetings. He completed the strategic model review. Omar and Hakim work on operational A. Isam owns the B model and Forms, and Riyad owns the B workers and shared setup. Each member records their contribution and checks the links from the strategic models to the workflow.
 
 ## Working arrangements
 
@@ -40,4 +40,4 @@ Omar coordinates Jira, GitHub and meetings. He completed the strategic model rev
 
 Sprint 1 planning, rehearsal, submission and assessed review are complete, confirmed by Omar on 2 November. All 14 foundation/Sprint 1 tasks are Done in the [historical Jira record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC); original GitHub reviews and contribution evidence are retained.
 
-The strategic models are ready to use for operational planning. The remaining fixes, operational BPMN A/B and initial Camunda execution are tracked in [Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1).
+The [operational traceability notes](operational-traceability.md) record the local A/B checks. The group rehearsal and review are tracked in [Sprint 2](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1).

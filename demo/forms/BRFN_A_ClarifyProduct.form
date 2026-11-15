@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "id": "Field_productReference",
+      "key": "productReference",
+      "label": "Product reference provided",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_clarificationReason",
+      "key": "clarificationReason",
+      "label": "Details needed to identify the product",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_ClarifyProduct",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

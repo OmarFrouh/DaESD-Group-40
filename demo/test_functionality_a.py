@@ -1,0 +1,157 @@
+import json
+import os
+import sqlite3
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+B_DATABASE = Path(os.environ.get(
+    "BRFN_B_DATABASE_DIR", HERE.parents[1] / "output/b-review-2026-11-14/BRFN-B-review/database",
+))
+
+
+class FunctionalityATest(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:", isolation_level=None)
+        self.addCleanup(self.db.close)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys = ON")
+        for path in (B_DATABASE / "schema.sql", B_DATABASE / "seed.sql", B_DATABASE / "migrations/002-notification-journal.sql",
+                     HERE / "schema.sql", HERE / "seed.sql"):
+            self.assertTrue(path.is_file(), f"Missing {path}")
+            self.db.executescript(path.read_text())
+
+    def test_seed_traces_three_orders_and_two_distinct_customers(self):
+        rows = self.db.execute("""
+            SELECT o.order_id, o.customer_id FROM order_items i
+            JOIN orders o ON o.order_id = i.order_id
+            WHERE i.product_id = 'PROD-01' ORDER BY o.order_id
+        """).fetchall()
+        self.assertEqual([tuple(row) for row in rows], [
+            ("ORD-01", "CUS-01"), ("ORD-02", "CUS-01"), ("ORD-03", "CUS-02"),
+        ])
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_report_retry_and_stale_revision_cannot_duplicate_history(self):
+        self.assertTrue((HERE / "functionality_a.py").is_file(), "Missing A worker")
+        from functionality_a import AWorker, StaleRevision
+
+        worker = AWorker(self.db)
+        report = {
+            "reportId": "REPORT-01", "reporterRole": "administrator",
+            "concern": "Fictional quality concern", "productReference": "PROD-01",
+        }
+        first = worker.handle("brfn-incident-open", report, "1", "instance-1")
+        self.assertEqual(first["incidentRevision"], 1)
+        self.assertEqual(worker.handle("brfn-incident-open", report, "1", "instance-1"), first)
+        values = first | {"uncertainties": ["Producer reply pending"]}
+        saved = worker.handle("brfn-evidence-gaps-save", values, "2", "instance-1")
+        self.assertEqual(saved["incidentRevision"], 2)
+        self.assertEqual(worker.handle("brfn-evidence-gaps-save", values, "2", "instance-1"), saved)
+        with self.assertRaises(StaleRevision):
+            worker.handle("brfn-evidence-gaps-save", values, "3", "instance-1")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM reports").fetchone()[0], 1)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM case_changes").fetchone()[0], 2)
+
+    def test_approval_requires_an_authorised_user_and_the_matching_listing(self):
+        self.assertTrue((HERE / "functionality_a.py").is_file(), "Missing A worker")
+        from functionality_a import AWorker, InvalidDecision
+
+        worker = AWorker(self.db)
+        intake = worker.handle("brfn-incident-open", {
+            "reportId": "REPORT-02", "reporterRole": "administrator",
+            "concern": "Fictional concern",
+        }, "4", "instance-2")
+        values = intake | {
+            "riskFinding": "confirmed", "suspensionApproved": True,
+            "productId": "PROD-01", "approvedProductId": "PROD-01",
+            "restrictionReason": "Evidence supports suspension",
+        }
+        for approval in (
+            {"approvedBy": "customer"},
+            {"approvedBy": "demo", "approvedProductId": "PROD-OTHER"},
+        ):
+            with self.assertRaises(InvalidDecision):
+                worker.handle("brfn-listing-suspend", values | approval, "5", "instance-2")
+        self.assertEqual(self.db.execute(
+            "SELECT sale_status FROM products WHERE product_id = 'PROD-01'"
+        ).fetchone()[0], "available")
+
+    def test_confirmed_case_saves_a_typed_handover_without_unrelated_orders(self):
+        self.assertTrue((HERE / "functionality_a.py").is_file(), "Missing A worker")
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        report = {
+            "reportId": "REPORT-03", "reporterRole": "administrator",
+            "concern": "Fictional concern", "productReference": "PROD-01",
+        }
+        case = report | worker.handle("brfn-incident-open", report, "10", "instance-3")
+        for key, job in enumerate(("product", "producer", "order"), 11):
+            case.update(worker.handle(f"brfn-{job}-lookup", case, str(key), "instance-3"))
+        case.update({
+            "riskFinding": "confirmed", "customerImpactPossible": True,
+            "findings": "Batch issue confirmed", "evidenceReferences": [],
+            "suspensionApproved": True, "approvedProductId": "PROD-01",
+            "approvedBy": "demo", "restrictionReason": "Batch issue confirmed",
+        })
+        case.update(worker.handle("brfn-listing-suspend", case, "14", "instance-3"))
+        saved = worker.handle("brfn-incident-save-assessment", case, "15", "instance-3")
+        self.assertEqual(saved["incidentRevision"], 3)
+        self.assertEqual(saved["handoverMode"], "communicationAndReview")
+        self.assertEqual(saved["handover"]["saleStatus"], "suspended")
+        self.assertEqual(saved["handover"]["orderLinks"], [
+            {"orderId": f"ORD-0{number}", "fulfilmentStatus": "fulfilled"}
+            for number in range(1, 4)
+        ])
+        self.assertEqual(saved["handover"]["outstandingActions"], [
+            "customerCommunication", "authorisedReview",
+        ])
+
+
+    def ready_for_b(self, policy="pending", risk="confirmed", product="PROD-EMPTY"):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db, early_closure_policy=policy)
+        self.db.execute("INSERT INTO products VALUES ('PROD-EMPTY','SUP-01','No orders','available')")
+        report = {"reportId": "R-A", "reporterRole": "administrator", "concern": "Batch check",
+                  "productReference": product, "supportingEvidence": "Batch inspection record"}
+        case = report | worker.handle("brfn-incident-open", report, "21", "a")
+        for key, stage in enumerate(("product", "producer", "order"), 22):
+            case.update(worker.handle(f"brfn-{stage}-lookup", case, str(key), "a"))
+        case.update({"riskFinding": risk, "findings": "Inspection completed", "evidenceReferences": []})
+        case.update(worker.handle("brfn-incident-save-assessment", case, "25", "a"))
+        return worker, case
+
+    def test_producer_reply_keeps_original_content_when_replayed(self):
+        from functionality_a import AWorker
+        from publish_demo_reply import store_reply
+
+        worker = AWorker(self.db)
+        report = {"reportId": "R-P", "reporterRole": "producer", "concern": "Batch concern"}
+        case = worker.handle("brfn-incident-open", report, "60", "a")
+        case.update({"productId": "PROD-01", "producerId": "SUP-01", "requestedQuestions": "Which batch?"})
+        case.update(worker.handle("brfn-evidence-request-save", case, "61", "a"))
+        case.update(worker.handle("brfn-producer-request-send", case, "62", "a"))
+        store_reply(self.db, case["requestId"], "RESP-P", "Batch 12")
+        store_reply(self.db, case["requestId"], "RESP-P", "Batch 12")
+        with self.assertRaises(ValueError):
+            store_reply(self.db, case["requestId"], "RESP-P", "Batch 13")
+        case.update({"responseId": "RESP-P", "producerEvidence": "Batch 12"})
+        worker.handle("brfn-evidence-response-save", case, "63", "a")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM case_records WHERE kind = 'evidence'").fetchone()[0], 1)
+        inbox = self.db.execute("SELECT details, recorded_at FROM producer_inbox").fetchone()
+        self.assertEqual(inbox["details"], "Batch 12")
+        self.assertIsNotNone(inbox["recorded_at"])
+
+    def test_early_review_requires_explicit_policy_and_saved_evidence(self):
+        worker, case = self.ready_for_b("reviewInA", "noRisk")
+        self.assertTrue(case["earlyClosureEligible"])
+        decision = case | {"earlyReviewDecision": "close", "earlyReviewReason": "Evidence clears the concern", "reviewedBy": "demo"}
+        verified = worker.handle("brfn-incident-early-review-save", decision, "52", "a")
+        self.assertEqual(verified["earlyClosureStatus"], "closed")
+        self.assertTrue(verified["earlyReviewId"])
+
+
+if __name__ == "__main__":
+    unittest.main()

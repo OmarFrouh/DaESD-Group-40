@@ -1,0 +1,32 @@
+{
+  "components": [
+    {
+      "id": "Field_failedLookupStage",
+      "key": "failedLookupStage",
+      "label": "Lookup stage",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_recoveryError",
+      "key": "recoveryError",
+      "label": "Reason the operation stopped",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_lookupFailureReason",
+      "key": "lookupFailureReason",
+      "label": "What needs checking or restoring?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_LookupProblem",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

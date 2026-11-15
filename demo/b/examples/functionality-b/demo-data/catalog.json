@@ -1,0 +1,21 @@
+{
+  "datasetVersion": "brfn-demo-v1",
+  "producers": [
+    { "producerId": "SUP-01", "name": "Fictional Demo Producer" }
+  ],
+  "products": [
+    { "productId": "PROD-01", "producerId": "SUP-01", "name": "Fictional Affected Product" },
+    { "productId": "PROD-OTHER", "producerId": "SUP-01", "name": "Fictional Unrelated Product" }
+  ],
+  "customers": [
+    { "customerId": "CUS-01", "name": "Fictional Customer One", "email": "customer01@brfn.example" },
+    { "customerId": "CUS-02", "name": "Fictional Customer Two", "email": "customer02@brfn.example" },
+    { "customerId": "CUS-03", "name": "Fictional Customer Three", "email": "customer03@brfn.example" }
+  ],
+  "orders": [
+    { "orderId": "ORD-01", "customerId": "CUS-01", "fulfilmentStatus": "fulfilled", "productIds": ["PROD-01"] },
+    { "orderId": "ORD-02", "customerId": "CUS-01", "fulfilmentStatus": "fulfilled", "productIds": ["PROD-01"] },
+    { "orderId": "ORD-03", "customerId": "CUS-02", "fulfilmentStatus": "fulfilled", "productIds": ["PROD-01"] },
+    { "orderId": "ORD-04", "customerId": "CUS-03", "fulfilmentStatus": "fulfilled", "productIds": ["PROD-OTHER"] }
+  ]
+}

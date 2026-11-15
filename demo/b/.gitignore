@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.cache/
+.local/
+node_modules/
+dist/
+*.tsbuildinfo
+brfn-demo.sqlite*

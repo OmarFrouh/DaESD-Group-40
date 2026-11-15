@@ -114,14 +114,20 @@ Omar closed the strategic BPMN, SD and SR review against [GitHub main at `ed7631
 
 - **SD (Hakim).** [PR #35](https://github.com/OmarFrouh/DaESD-Group-40/pull/35) merged the [editable SD](https://github.com/OmarFrouh/DaESD-Group-40/blob/302f8bfafff69f8aec3bc50ee28cb3123094b278/models/strategic-sd.txt) on 9 November. The model already distinguishes a send attempt from an informed customer and the initial purchase request from later confirmation. Remove `Basket` from D15 in the dependency table. [S2-02](https://omarfrouh.atlassian.net/browse/DESD40-20)
 - **SR (Isam).** Omar approved [PR #36](https://github.com/OmarFrouh/DaESD-Group-40/pull/36) after the revised [editable SR](https://github.com/OmarFrouh/DaESD-Group-40/blob/ed763149e235dd8f2decca41e749eb439a36a3f3/models/strategic-sr.txt) opened in piStar with zero warnings. It merged on 10 November and matches all five SD actors and 18 dependencies. Clarify that the initial notice applies when affected customers are found. A valid zero-result lookup goes to review. [S2-03](https://omarfrouh.atlassian.net/browse/DESD40-21)
-- **Strategic BPMN (Hakim and Riyad).** Correct the settlement description to match the unattached note and restore the 20-mile Bristol scope. The quality-report trigger and its senders are documented. A visible sender arrow remains optional. [Model notes](strategic-model.md#checks-and-pending-fixes) · [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19)
+- **Strategic BPMN (Hakim and Riyad).** Correct the settlement description to match the unattached note and restore the 20-mile Bristol scope. The quality-report trigger and its senders are documented. A visible sender arrow remains optional. [Model notes](strategic-model.md#review-and-follow-up) · [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19)
 
-### Planning the rest of Sprint 2
+### Sprint 2 planning notes, 10 November
 
-Operational A and B build and review assignments are open for group discussion. The earlier scope authorship and the agreed A/B handover are recorded above and in the [functional scope](functional-scope.md#6-scope-boundaries-and-handover-to-b).
+At this point we had yet to confirm who would build and review operational A and B. The earlier scope authorship and the agreed A/B handover are recorded above and in the [functional scope](functional-scope.md#6-scope-boundaries-and-handover-to-b).
 
 1. Agree who owns each operational model, its Forms and Camunda wiring, and who reviews each flow. [Operational A](https://omarfrouh.atlassian.net/browse/DESD40-23) · [Operational B](https://omarfrouh.atlassian.net/browse/DESD40-24)
 2. Agree the Camunda handover and the data and service rules needed for the initial runs. [Shared setup and contracts](https://omarfrouh.atlassian.net/browse/DESD40-26)
 3. Agree which paths to run at the review and how to show traceability from the strategic models. [Five-model baseline](https://omarfrouh.atlassian.net/browse/DESD40-25) · [Sprint 2 review](https://omarfrouh.atlassian.net/browse/DESD40-33)
 
 The provisional Jira sprint end is 20 November at 17:00 UK time. [Sprint 2 board](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1)
+
+### Local Sprint 2 integration follow-up, 15 November 2026
+
+Omar and Hakim pair on A. Isam produced the B BPMN and Forms, and Riyad produced the B workers and SQLite setup. Both workflows and their Forms are in the local review copy. The 20-mile scope and settlement wording were corrected, D15 points to confirmed checkout choices, and the SR now explains the zero-recipient path.
+
+B retries the job when Camunda is slow to show who completed the task. It checks the matching task and authorised actor before sending a notice or saving a decision. The [traceability and test record](operational-traceability.md) accompanies the models. The group rehearsal and demo-policy decisions are still open.

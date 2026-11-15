@@ -1,0 +1,60 @@
+{
+  "datasetVersion": "brfn-demo-v1",
+  "profiles": [
+    {
+      "profileId": "confirmed",
+      "inputFile": "../handover-inputs/confirmed.json",
+      "orderProductOverrides": [],
+      "expectedRecipients": [
+        { "customerId": "CUS-01", "orderIds": ["ORD-01", "ORD-02"] },
+        { "customerId": "CUS-02", "orderIds": ["ORD-03"] }
+      ],
+      "requiredPriorNotificationResultsRef": null
+    },
+    {
+      "profileId": "review-only",
+      "inputFile": "../handover-inputs/review-only.json",
+      "orderProductOverrides": [],
+      "expectedRecipients": [
+        { "customerId": "CUS-01", "orderIds": ["ORD-01", "ORD-02"] },
+        { "customerId": "CUS-02", "orderIds": ["ORD-03"] }
+      ],
+      "requiredPriorNotificationResultsRef": "NOTIFY-DEMO-02"
+    },
+    {
+      "profileId": "no-matches",
+      "inputFile": "../handover-inputs/no-matches.json",
+      "orderProductOverrides": [
+        { "orderId": "ORD-01", "productIds": ["PROD-OTHER"] },
+        { "orderId": "ORD-02", "productIds": ["PROD-OTHER"] },
+        { "orderId": "ORD-03", "productIds": ["PROD-OTHER"] }
+      ],
+      "expectedRecipients": [],
+      "requiredPriorNotificationResultsRef": null
+    },
+    {
+      "profileId": "lookup-failed",
+      "inputFile": "../handover-inputs/lookup-failed.json",
+      "orderProductOverrides": [],
+      "expectedRecipients": null,
+      "requiredPriorNotificationResultsRef": null
+    },
+    {
+      "profileId": "lookup-not-run",
+      "inputFile": "../handover-inputs/lookup-not-run.json",
+      "orderProductOverrides": [],
+      "expectedRecipients": null,
+      "requiredPriorNotificationResultsRef": null
+    },
+    {
+      "profileId": "undetermined",
+      "inputFile": "../handover-inputs/undetermined.json",
+      "orderProductOverrides": [],
+      "expectedRecipients": [
+        { "customerId": "CUS-01", "orderIds": ["ORD-01", "ORD-02"] },
+        { "customerId": "CUS-02", "orderIds": ["ORD-03"] }
+      ],
+      "requiredPriorNotificationResultsRef": null
+    }
+  ]
+}

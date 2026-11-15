@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "id": "Field_reportId",
+      "key": "reportId",
+      "label": "Report reference",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_reporterRole",
+      "key": "reporterRole",
+      "label": "Reporter role",
+      "type": "select",
+      "values": [
+        {
+          "label": "Marketplace administrator",
+          "value": "administrator"
+        },
+        {
+          "label": "Customer",
+          "value": "customer"
+        },
+        {
+          "label": "Producer",
+          "value": "producer"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_concern",
+      "key": "concern",
+      "label": "What was reported?",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_productReference",
+      "key": "productReference",
+      "label": "Product reference, if known",
+      "type": "textfield"
+    },
+    {
+      "id": "Field_supportingEvidence",
+      "key": "supportingEvidence",
+      "label": "Supporting information",
+      "type": "textarea"
+    }
+  ],
+  "type": "default",
+  "id": "BRFN_A_RegisterReport",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 16
+}

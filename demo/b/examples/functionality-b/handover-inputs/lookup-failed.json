@@ -1,0 +1,18 @@
+{
+  "incidentId": "INC-DEMO-04",
+  "incidentRevision": 3,
+  "handoverMode": "communicationAndReview",
+  "handover": {
+    "productId": "PROD-01",
+    "producerId": "SUP-01",
+    "notificationResultsRef": null,
+    "orderLookupStatus": "failed",
+    "orderLinks": [],
+    "riskFinding": "confirmed",
+    "findings": "Fictional batch issue confirmed; the relevant-order lookup failed.",
+    "evidenceReferences": ["EVIDENCE-DEMO-04"],
+    "uncertainties": ["Affected purchases could not be established because the lookup failed."],
+    "outstandingActions": ["orderLookup", "customerCommunication", "authorisedReview"],
+    "saleStatus": "suspended"
+  }
+}
