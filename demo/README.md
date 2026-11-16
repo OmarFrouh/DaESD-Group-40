@@ -1,59 +1,163 @@
-# Run UC3 in Camunda
+# Run the UC3 demo in Camunda
 
-A handles the report, investigation and containment. B handles customer communication, follow-up and authorised review. Both use the same SQLite file. A checks B's saved decision before it closes the incident.
+Operational A records the complaint, investigates it and decides whether to suspend sales. Operational B prepares customer notices and records the review. A checks B's saved decision before it closes the case.
 
-## Setup
+## Start Camunda
 
-Use Camunda 8 Run 8.10.9, Python 3.11+ and Node 24+. Start Camunda 8 Run with Basic authentication and open Tasklist and Operate on its local HTTP address. The commands below use the default port and local demo account.
+Use Camunda 8 Run 8.10.9, Python 3.11+ and Node.js 24+. These commands use macOS Terminal on an Apple silicon Mac. Download the Camunda 8 Run ZIP for your machine and adjust the archive name or location if needed. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
 
-From the repository root, prepare a new database. The catalog profile creates fictional historical orders and starts with no incidents.
+From the repository root, make a fresh practice folder and extract Camunda into it. The local configuration enables Basic authentication for the demo account. Git ignores the practice folder.
 
-```sh
-export CAMUNDA_REST_ADDRESS=http://127.0.0.1:8080/v2
+```zsh
+REPO_DIR="$PWD"
+PRACTICE_DIR="$REPO_DIR/demo/b/.local/demo-practice"
+
+mkdir -p "$REPO_DIR/demo/b/.local"
+mkdir "$PRACTICE_DIR" &&
+unzip -q "$HOME/Downloads/camunda8-run-8.10.9-darwin-aarch64.zip" -d "$PRACTICE_DIR" &&
+cp demo/b/runtime/camunda-local.yaml "$PRACTICE_DIR/c8run-8.10.9/practice.yaml"
+```
+
+```zsh
+cd "$PRACTICE_DIR/c8run-8.10.9"
+mkdir -p log camunda-data
+export C8RUN_SECRETS_DIR="$PWD/secrets"
+./c8run start --no-browser --disable-connectors --port 18084 --config practice.yaml
+```
+
+When the startup message confirms Camunda is running, open [Tasklist](http://localhost:18084/tasklist) and [Operate](http://localhost:18084/operate) in separate tabs. Sign in as `demo` with password `demo`. Tasklist is where we complete Forms. Operate shows the path each case follows.
+
+## Seed SQLite and deploy the models
+
+Use the same setup Terminal. The settings file gives both workers the same Camunda address and SQLite file. The `catalog` profile loads fictional products, producers, customers and orders. The A setup adds its incident tables. The first complaint is entered live.
+
+```zsh
+cd "$REPO_DIR"
+cat > "$PRACTICE_DIR/workers.env" <<EOF
+export CAMUNDA_REST_ADDRESS=http://127.0.0.1:18084/v2
 export CAMUNDA_AUTH_STRATEGY=BASIC
 export CAMUNDA_BASIC_AUTH_USERNAME=demo
 export CAMUNDA_BASIC_AUTH_PASSWORD=demo
-export BRFN_DB_PATH="$PWD/demo/b/.local/rehearsal.sqlite"
-(cd demo/b && npm ci && npm run build && npm run db:init -- --profile catalog)
-python3 demo/init_a_storage.py "$BRFN_DB_PATH"
+export BRFN_DB_PATH="$PRACTICE_DIR/brfn-demo.sqlite"
+EOF
+
+source "$PRACTICE_DIR/workers.env"
+(cd demo/b && npm ci && npm run build && npm run db:init -- --profile catalog) &&
+python3 -B demo/init_a_storage.py "$BRFN_DB_PATH"
 ```
 
-Use the same absolute database path in both worker terminals. Choose a fresh path for a new rehearsal. Initialisation refuses to overwrite an existing database.
+Wait for **Functionality A storage is ready**. For the demo, `PROD-01` starts available for sale and belongs to `SUP-01`. The [seed](b/database/seed.sql) gives it three fulfilled orders.
 
-Deploy [A](../models/operational-a.bpmn), [B](../models/operational-b.bpmn), all [A Forms](forms) and all [B Forms](b/forms) together. Save A's process definition key from the deployment result. In the A terminal, use that key to start:
+| Orders | Customer | Product |
+| --- | --- | --- |
+| `ORD-01`, `ORD-02` | `CUS-01` | `PROD-01` |
+| `ORD-03` | `CUS-02` | `PROD-01` |
+| `ORD-04` | `CUS-03` | `PROD-OTHER` |
 
-```sh
-python3 demo/run_a_worker.py --definition-key "$A_DEFINITION_KEY"
+Send [A](../models/operational-a.bpmn), [B](../models/operational-b.bpmn), and all [A Forms](forms) and [B Forms](b/forms) in one deployment. The check confirms both models and 23 Forms, then puts A's deployed definition key in the settings file.
+
+```zsh
+resources=()
+for file in models/operational-{a,b}.bpmn demo/forms/*.form demo/b/forms/*.form; do
+  resources+=(-F "resources=@$file")
+done
+
+curl -fsS -u demo:demo "${resources[@]}" "$CAMUNDA_REST_ADDRESS/deployments" \
+  > "$PRACTICE_DIR/deployment.json" &&
+python3 - "$PRACTICE_DIR" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+folder = Path(sys.argv[1])
+items = json.loads((folder / "deployment.json").read_text())["deployments"]
+keys = {}
+for item in items:
+    process = item.get("processDefinition")
+    if process:
+        keys[process["processDefinitionId"]] = process["processDefinitionKey"]
+
+if set(keys) != {"BRFN_FunctionalityA", "BRFN_FunctionalityB"}:
+    raise SystemExit("Expected both A and B in the deployment.")
+if sum(bool(item.get("form")) for item in items) != 23:
+    raise SystemExit("Expected 23 Forms in the deployment.")
+
+with (folder / "workers.env").open("a") as settings:
+    key = keys["BRFN_FunctionalityA"]
+    settings.write(f"export A_DEFINITION_KEY={key}\n")
+print(f"Deployed A, B and 23 Forms. A definition key: {key}")
+PY
 ```
 
-In the B terminal, export the same Camunda and database settings. Run the following from the repository root:
+## Start the workers
 
-```sh
+Open two more Terminal tabs at the repository root. Keep the setup tab for publishing the fictional producer reply. The workers do the automatic tasks, such as looking up orders or recording a notice outcome.
+
+In the **A worker** tab, load the settings and start the Python worker for the deployed version of A.
+
+```zsh
+source demo/b/.local/demo-practice/workers.env
+python3 -B demo/run_a_worker.py --definition-key "$A_DEFINITION_KEY"
+```
+
+In the **B worker** tab, load the same settings and start the TypeScript workers with the demo policies.
+
+```zsh
+source demo/b/.local/demo-practice/workers.env
 export BRFN_NOTIFICATION_POLICY_PATH=runtime/notification-accepted-demo.json
 export BRFN_REVIEW_POLICY_PATH=runtime/review-accepted-demo.json
 export BRFN_NOTIFICATION_SCENARIO=accept-all
 (cd demo/b && npm run workers:all)
 ```
 
-Those policies are for the fictional demo. Acceptance records that the simulator accepted the send. Delivery and contact require separate evidence. Change the scenario to `mixed` before starting B on a fresh rehearsal to fail contact for `CUS-02`.
+A prints **A worker watching definition**. B lists seven subscribed job types. Keep both tabs running. The `accept-all` setting makes the simulator accept each send. Delivery and successful contact require separate evidence.
 
-## Demo path
+## Run one complaint
 
-For Monday, use steps 1 to 4 for one confirmed complaint through to closure. The [demo plan](../docs/meeting-notes.md#monday-demo-plan) records who presents each part.
+In Tasklist, use **☰ → Processes → Functionality A → Start process**. If **Register concern** does not open automatically, find it under **☰ → Tasks**. Use **Assign to me** on each task when needed, fill in the Form and click **Complete Task**.
 
-1. In Tasklist, start A and register a concern for `PROD-01` with a fresh report reference. Ask the producer for a batch check and choose to wait for the reply.
-2. In the A terminal environment, run `python3 demo/publish_demo_reply.py REPORT-DEMO-01` with the reference used in Tasklist. The script saves and publishes the fictional reply.
-3. Assess the issue as confirmed, record possible customer impact and approve the appropriate suspension. In Operate, check that A calls B with the same incident ID and linked orders.
-4. In B, prepare the notice and open authorised review. For the basic run, approve closure after reviewing the evidence. In Operate check that A verifies the B decision and closes the incident.
-5. For a repeat notice, choose **Investigation then communication** at the first B review. Use three separate lines in Requested work: `Investigation: Recheck the batch evidence.`, `Communication: Send the updated advice.`, and `Recipients: CUS-02`. Update the findings in A and complete the requested investigation. In B, check that the repeat scope contains only `CUS-02` and that both original outcomes remain in the history.
+### A. Investigate and suspend the listing
 
-If B is waiting on the Camunda audit record, the worker retries the current job. If Tasklist shows **Resolve issue before retrying**, check the B process variables and worker diagnostics in Operate before completing the recovery task.
+| Task | Values for this run |
+| --- | --- |
+| **Register concern** | **Report reference** `DEMO-A-01`. **Reporter role** Marketplace administrator. **What was reported?** A customer reported a possible broken seal on a food package. **Product reference, if known** `PROD-01`. Supporting information can be left blank. |
+| **Review urgency and evidence needed** | Check that the product is `PROD-01` and the producer is `SUP-01`. Tick **Request further information from the producer** and **Wait for the producer reply when appropriate**. Leave the other boxes clear. For **Questions for the producer**, enter “Please check the affected batch for a broken seal.” |
+| **Review producer wait or release with gaps** | Leave this task open. In the setup Terminal, run the reply command below. The reply records that the fictional producer confirmed a seal defect. |
+| **Assess findings and customer impact** | Set **Risk finding** to **Confirmed**. Tick **Customers may be affected**. For **Findings and reasons**, enter “The producer confirmed a broken seal. Customers who bought the affected product may be affected.” Leave the investigation-requested-by-B box clear. |
+| **Decide whether to suspend sale** | Tick **Approve temporary suspension**. Enter `PROD-01` in **Product reference covered by the decision**. For **Reason for the decision**, enter “Pause sales while affected customers are warned about the confirmed seal defect.” |
 
-Run component checks from the repository root:
+Publish the reply when A is waiting. Use the same report reference entered in **Register concern**. The script finds that report's saved request and sends the matching message to Camunda.
 
-```sh
-(cd demo/b && npm test)
-BRFN_B_DATABASE_DIR="$PWD/demo/b/database" python3 -m unittest discover -s demo -v
+```zsh
+python3 -B demo/publish_demo_reply.py DEMO-A-01
 ```
 
-See [requirements, checks and open decisions](../docs/operational-traceability.md).
+In Operate, open **Processes** and click A's **Process Instance Key**. Collapse **Filter** if the key is hidden. **Instance History** shows the completed steps and the active step. Once A reaches **Hand over to B**, click that box, then **Details → Called Process Instance** to open B. Compare the `incidentId` in both instances under **Variables**. A starts B automatically.
+
+### B. Prepare the notice and review the case
+
+1. In Tasklist, open **Prepare targeted message**. Check for **2 customers** and `ORD-01`, `ORD-02`, `ORD-03`. Select **Email** and enter “Please set the affected product aside, do not use it, and wait for further advice.” Complete the task.
+2. Open **Decide closure or further work**. Check the confirmed findings, sale status `suspended`, and the two accepted send outcomes. Select **Close incident** and enter “The affected listing is suspended and both simulated notices were accepted.” Complete the task.
+3. In Operate, return to the original A instance. Check **Verify B outcome and recorded review**, then **Closure authorised in B**. A should show **Completed**, with the same `incidentId` and `closureVerified = true`.
+
+See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking order and [test evidence](../docs/operational-traceability.md) for the checked paths.
+
+## Repeat a run or handle a problem
+
+- **Fresh run.** Stop both workers with **Ctrl+C**. From the practice installation, run `./c8run stop`. Rename `demo-practice` to keep the previous run, then repeat the setup with a fresh folder. A new SQLite file starts with `PROD-01` available again.
+- **Report already belongs to a saved case.** Find the original case in Operate, or start a new A case with a unique report reference. Use that exact reference when publishing the producer reply.
+- **Record clarification needed.** A could not identify the product. For the straight-through run, use a fresh report reference and `PROD-01`.
+- **Record failed restriction and urgent action.** On the suspension Form, the approval must cover the exact listing, `PROD-01`. The recovery Form records the failure. B can still handle urgent communication, with containment outstanding.
+- **Resolve issue before retrying.** Check the worker output and the active step in Operate. The B worker retries while Camunda catches up with the completion audit record.
+
+## Other test cases
+
+- To simulate a failed send for `CUS-02`, use `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the B worker on a fresh run. Unresolved follow-up keeps the case open.
+- To test a targeted repeat after changed findings, choose **Investigation then communication** at the first B review. Put `Investigation: Recheck the batch evidence.`, `Communication: Send the updated advice.`, and `Recipients: CUS-02` on separate lines in **Requested work**. When A gets the case back, update the findings and mark the requested investigation complete. On the second B visit, only `CUS-02` should be due a repeat notice. Both original outcomes stay in the case history.
+
+Run the component checks from the repository root:
+
+```zsh
+(cd demo/b && npm test)
+BRFN_B_DATABASE_DIR="$PWD/demo/b/database" python3 -B -m unittest discover -s demo -v
+```
