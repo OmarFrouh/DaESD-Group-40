@@ -11,25 +11,25 @@
   <bpmn:error id="ProducerSendError" name="PRODUCER_REQUEST_FAILED" errorCode="PRODUCER_REQUEST_FAILED" />
   <bpmn:error id="RestrictionError" name="RESTRICTION_FAILED" errorCode="RESTRICTION_FAILED" />
   <bpmn:process id="BRFN_FunctionalityA" name="Functionality A | Investigate and contain a quality concern" isExecutable="true">
-    <bpmn:documentation>Operational model for UC3 Functionality A (FR1–FR8, supporting ER9). Strategic trace: P06 Resolve. i* trace: D07 and SR A-T1–A-T3/R01. A owns investigation and appropriate temporary containment. B owns affected-customer communication and authorised review for escalated cases. An early no-risk case stays open unless an agreed policy selects review in A or B. The executable configuration uses linked Camunda Forms, job workers, persisted incident state, a report/evidence adapter and a configured B process. Seeded data and simulated transport are proposed for demonstration.</bpmn:documentation>
+    <bpmn:documentation>Operational model for UC3 Functionality A (FR1–FR8, supporting ER9). Strategic trace: P06 Resolve. i* trace: SD D01–D08, D10 and D13–D16; SR A-G1 and A-G5. A owns investigation and appropriate temporary containment. B owns affected-customer communication and authorised review for escalated cases. An early no-risk case stays open unless an agreed policy selects review in A or B. The executable configuration uses linked Camunda Forms, job workers, persisted incident state, a producer-reply demo adapter and a configured B process. Customer and producer intake is modelled as an incoming report message. The demo uses seeded data and simulated transport.</bpmn:documentation>
     <bpmn:laneSet id="BRFN_FunctionalityA_Lanes">
-      <bpmn:lane id="Investigator" name="Investigator / incident staff (proposed)">
-        <bpmn:flowNodeRef>ExternalReport</bpmn:flowNodeRef>
+      <bpmn:lane id="AdministratorIntake" name="Marketplace administrator">
         <bpmn:flowNodeRef>AdminStart</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RegisterReport</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>IntakeMerge</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Investigator" name="A investigator">
         <bpmn:flowNodeRef>Evidence</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Assess</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Confirmed</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RecordRestrictionFailure</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ContainmentMerge</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>RouteB</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResolveBContract</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeAfterFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeOpenInvestigation</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Authoriser" name="Authorised containment decision (proposed)">
+      <bpmn:lane id="Authoriser" name="Authorised decisions">
+        <bpmn:documentation>The A containment approver decides temporary suspension. Any early no-risk review uses the authority set by the agreed policy; that role assignment remains open.</bpmn:documentation>
         <bpmn:flowNodeRef>ApproveRestriction</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Suspend</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EarlyReview</bpmn:flowNodeRef>
@@ -37,7 +37,9 @@
         <bpmn:flowNodeRef>ClosedInA</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EarlyReviewDeferred</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Automation" name="Marketplace automation / B interface">
+      <bpmn:lane id="Automation" name="Marketplace automation">
+        <bpmn:flowNodeRef>IntakeMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExternalReport</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>OpenIncident</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Trace</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Restrict</bpmn:flowNodeRef>
@@ -50,10 +52,11 @@
         <bpmn:flowNodeRef>ResumeInvestigation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeAfterB</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ValidateBOutcome</bpmn:flowNodeRef>
-      </bpmn:lane>
+      <bpmn:flowNodeRef>RouteB</bpmn:flowNodeRef>
+        </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="ExternalReport" name="Quality concern&#10;received">
-      <bpmn:documentation>FR1. The customer or producer submits a quality concern. The ingress adapter retains the report, assigns a stable message identity and routes updates to the existing incident. The incident service enforces one active owner, including for reports entered by staff.</bpmn:documentation>
+      <bpmn:documentation>FR1; SD D01–D02. This message start models reports submitted by customers and producers. The reporting channel needs to supply a stable report identity and the existing incident reference for updates. The incident service retains reports and enforces one active owner. The checked-in demo starts intake with the administrator form.</bpmn:documentation>
       <bpmn:outgoing>M01</bpmn:outgoing>
       <bpmn:messageEventDefinition id="ExternalReport_Definition" messageRef="ReportMessage" />
     </bpmn:startEvent>
@@ -61,7 +64,7 @@
       <bpmn:outgoing>M02</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="RegisterReport" name="Register concern">
-      <bpmn:documentation>FR1; SR A-T2. Fields: concern, reporterRole=administrator, reportId, productReference if known, supportingEvidence. Missing product details do not reject the report.</bpmn:documentation>
+      <bpmn:documentation>FR1; SD/SR D03; SR A-T1. Fields: concern, reporterRole=administrator, reportId, productReference if known, supportingEvidence. Missing product details do not reject the report.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_RegisterReport" bindingType="deployment" />
@@ -75,7 +78,7 @@
       <bpmn:outgoing>M04</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="OpenIncident" name="Create or load&#10;incident">
-      <bpmn:documentation>FR2; A-T2/R01. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
+      <bpmn:documentation>FR2; SR A-T1. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentId" target="incidentId" />
@@ -121,7 +124,7 @@
       <bpmn:incoming>M04</bpmn:incoming>
       <bpmn:outgoing>M05</bpmn:outgoing>
       <bpmn:laneSet id="OpenIncident_Lanes">
-        <bpmn:lane id="OpenIncident_Staff" name="Staff recovery (proposed)">
+        <bpmn:lane id="OpenIncident_Staff" name="Staff recovery">
           <bpmn:flowNodeRef>RecoverOpen</bpmn:flowNodeRef>
         </bpmn:lane>
         <bpmn:lane id="OpenIncident_System" name="Marketplace automation">
@@ -132,7 +135,7 @@
         </bpmn:lane>
       </bpmn:laneSet>
       <bpmn:serviceTask id="OpenIncident_Operation" name="Create or load&#10;incident">
-        <bpmn:documentation>FR2; A-T2/R01. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Load functionalityBProcessId from deployment configuration, independently of the report payload.</bpmn:documentation>
+        <bpmn:documentation>FR2; SR A-T1. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Load functionalityBProcessId from deployment configuration, independently of the report payload.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-incident-open" retries="1" />
         </bpmn:extensionElements>
@@ -170,7 +173,7 @@
       <bpmn:sequenceFlow id="OpenIncident_Finish" sourceRef="OpenIncident_Operation" targetRef="OpenIncident_Done" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Trace" name="Identify product&#10;and trace orders">
-      <bpmn:documentation>FR3-FR5, ER9; A-T2/R01. Open the traceability detail view. Always return explicit statuses: failed is not notFound or noMatches. No automatic retry inside this subprocess.</bpmn:documentation>
+      <bpmn:documentation>FR3-FR5, ER9; SD/SR D06 and D08; SR A-T15 and A-R1. Open the traceability detail view. Always return explicit statuses: failed is not notFound or noMatches. No automatic retry inside this subprocess.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= productStatus" target="productStatus" />
@@ -191,7 +194,7 @@
       <bpmn:incoming>M34</bpmn:incoming>
       <bpmn:outgoing>M06</bpmn:outgoing>
       <bpmn:laneSet id="Trace_Lanes">
-        <bpmn:lane id="TraceStaff" name="Investigator">
+        <bpmn:lane id="TraceStaff" name="A investigator">
           <bpmn:flowNodeRef>ClarifyProduct</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>MissingProducer</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>LookupProblem</bpmn:flowNodeRef>
@@ -363,7 +366,7 @@
       <bpmn:sequenceFlow id="T18" sourceRef="OrderMatches" targetRef="LookupProblem" name="Invalid result" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Evidence" name="Review urgency /&#10;seek producer&#10;evidence">
-      <bpmn:documentation>FR6–FR7, SR A-T1/D07. A first possible-impact escalation skips optional dispatch and waiting, retaining outstanding producer work. The overview message arrows summarise the request and reply inside this subprocess.</bpmn:documentation>
+      <bpmn:documentation>FR6–FR7; SD/SR D05; SR A-T2, A-T13, A-T14 and A-R2. A first possible-impact escalation skips optional dispatch and waiting, retaining outstanding producer work. The overview message arrows summarise the request and reply inside this subprocess.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentRevision" target="incidentRevision" />
@@ -386,7 +389,7 @@
       <bpmn:incoming>M06</bpmn:incoming>
       <bpmn:outgoing>M07</bpmn:outgoing>
       <bpmn:laneSet id="Evidence_Lanes">
-        <bpmn:lane id="EvidenceStaff" name="Investigator">
+        <bpmn:lane id="EvidenceStaff" name="A investigator">
           <bpmn:flowNodeRef>EStart</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>EvidenceReview</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>NeedRequest</bpmn:flowNodeRef>
@@ -410,7 +413,7 @@
         <bpmn:outgoing>E01</bpmn:outgoing>
       </bpmn:startEvent>
       <bpmn:userTask id="EvidenceReview" name="Review urgency and&#10;evidence needed">
-        <bpmn:documentation>FR6–FR7, SR A-T1. Assess urgency before dispatch or waiting. For the first possible-impact escalation, record any deferred producer contact as outstanding and proceed. After B requests investigation, reuse an open request unless new questions justify another. Missing evidence alone cannot support a no-risk finding.</bpmn:documentation>
+        <bpmn:documentation>FR6–FR7; SR A-T2. Assess urgency before dispatch or waiting. For the first possible-impact escalation, record any deferred producer contact as outstanding and proceed. After B requests investigation, reuse an open request unless new questions justify another. Missing evidence alone cannot support a no-risk finding.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
           <zeebe:formDefinition formId="BRFN_A_EvidenceReview" bindingType="deployment" />
@@ -436,7 +439,7 @@
         <bpmn:incoming>E03</bpmn:incoming>
         <bpmn:outgoing>E05</bpmn:outgoing>
         <bpmn:laneSet id="SaveRequest_Lanes">
-          <bpmn:lane id="SaveRequest_Staff" name="Staff recovery (proposed)">
+          <bpmn:lane id="SaveRequest_Staff" name="Staff recovery">
             <bpmn:flowNodeRef>RecoverRequest</bpmn:flowNodeRef>
           </bpmn:lane>
           <bpmn:lane id="SaveRequest_System" name="Marketplace automation">
@@ -479,13 +482,13 @@
           <bpmn:incoming>E16</bpmn:incoming>
           <bpmn:outgoing>E17</bpmn:outgoing>
         </bpmn:userTask>
-        <bpmn:sequenceFlow id="E16" sourceRef="RequestStorage" targetRef="RecoverRequest" />
+        <bpmn:sequenceFlow id="E16" sourceRef="RequestStorage" targetRef="RecoverRequest" name="Storage unavailable" />
         <bpmn:sequenceFlow id="E17" sourceRef="RecoverRequest" targetRef="SaveRequest_Operation" name="Staff retry" />
         <bpmn:sequenceFlow id="SaveRequest_Begin" sourceRef="SaveRequest_Start" targetRef="SaveRequest_Operation" />
         <bpmn:sequenceFlow id="SaveRequest_Finish" sourceRef="SaveRequest_Operation" targetRef="SaveRequest_Done" />
       </bpmn:subProcess>
       <bpmn:sendTask id="SendProducer" name="Request producer&#10;information">
-        <bpmn:documentation>FR6/D07. Send the persisted request to the identified producer; include incidentId/requestId/correlation key. A bounded transport attempt returns producerRequestStatus=sent on transport acceptance or throws PRODUCER_REQUEST_FAILED with status failed. Acceptance is not a producer reply. The transport deduplicates by requestId.</bpmn:documentation>
+        <bpmn:documentation>FR6; SD/SR D05; SR A-T2. Send the persisted request to the identified producer; include incidentId/requestId/correlation key. A bounded transport attempt returns producerRequestStatus=sent on transport acceptance or throws PRODUCER_REQUEST_FAILED with status failed. Acceptance is not a producer reply. The transport deduplicates by requestId.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-producer-request-send" retries="1" />
         </bpmn:extensionElements>
@@ -535,7 +538,7 @@
         <bpmn:incoming>E13</bpmn:incoming>
         <bpmn:outgoing>E14</bpmn:outgoing>
         <bpmn:laneSet id="SaveProducerEvidence_Lanes">
-          <bpmn:lane id="SaveProducerEvidence_Staff" name="Staff recovery (proposed)">
+          <bpmn:lane id="SaveProducerEvidence_Staff" name="Staff recovery">
             <bpmn:flowNodeRef>RecoverResponse</bpmn:flowNodeRef>
           </bpmn:lane>
           <bpmn:lane id="SaveProducerEvidence_System" name="Marketplace automation">
@@ -578,7 +581,7 @@
           <bpmn:incoming>E18</bpmn:incoming>
           <bpmn:outgoing>E19</bpmn:outgoing>
         </bpmn:userTask>
-        <bpmn:sequenceFlow id="E18" sourceRef="ResponseStorage" targetRef="RecoverResponse" />
+        <bpmn:sequenceFlow id="E18" sourceRef="ResponseStorage" targetRef="RecoverResponse" name="Storage unavailable" />
         <bpmn:sequenceFlow id="E19" sourceRef="RecoverResponse" targetRef="SaveProducerEvidence_Operation" name="Staff retry" />
         <bpmn:sequenceFlow id="SaveProducerEvidence_Begin" sourceRef="SaveProducerEvidence_Start" targetRef="SaveProducerEvidence_Operation" />
         <bpmn:sequenceFlow id="SaveProducerEvidence_Finish" sourceRef="SaveProducerEvidence_Operation" targetRef="SaveProducerEvidence_Done" />
@@ -599,7 +602,7 @@
         <bpmn:incoming>E12</bpmn:incoming>
         <bpmn:outgoing>E15</bpmn:outgoing>
         <bpmn:laneSet id="SaveEvidenceGaps_Lanes">
-          <bpmn:lane id="SaveEvidenceGaps_Staff" name="Staff recovery (proposed)">
+          <bpmn:lane id="SaveEvidenceGaps_Staff" name="Staff recovery">
             <bpmn:flowNodeRef>RecoverGaps</bpmn:flowNodeRef>
           </bpmn:lane>
           <bpmn:lane id="SaveEvidenceGaps_System" name="Marketplace automation">
@@ -642,7 +645,7 @@
           <bpmn:incoming>E20</bpmn:incoming>
           <bpmn:outgoing>E21</bpmn:outgoing>
         </bpmn:userTask>
-        <bpmn:sequenceFlow id="E20" sourceRef="GapsStorage" targetRef="RecoverGaps" />
+        <bpmn:sequenceFlow id="E20" sourceRef="GapsStorage" targetRef="RecoverGaps" name="Storage unavailable" />
         <bpmn:sequenceFlow id="E21" sourceRef="RecoverGaps" targetRef="SaveEvidenceGaps_Operation" name="Staff retry" />
         <bpmn:sequenceFlow id="SaveEvidenceGaps_Begin" sourceRef="SaveEvidenceGaps_Start" targetRef="SaveEvidenceGaps_Operation" />
         <bpmn:sequenceFlow id="SaveEvidenceGaps_Finish" sourceRef="SaveEvidenceGaps_Operation" targetRef="SaveEvidenceGaps_Done" />
@@ -694,7 +697,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:association id="EvidencePolicy_Link" sourceRef="ReviewProducerWait" targetRef="EvidencePolicy" associationDirection="None" />
     </bpmn:subProcess>
     <bpmn:userTask id="Assess" name="Assess findings and&#10;customer impact">
-      <bpmn:documentation>FR7; A-T1/A-T3. Fields: riskFinding=confirmed|noRisk|undetermined, customerImpactPossible boolean, findings, evidenceReferences, uncertainties, outstandingActions. Require evidence and reasoning for noRisk; an absent reply, failed lookup or zero orders is never sufficient by itself. Reassess after new evidence. Preserve all B-owned communication results and review obligations.</bpmn:documentation>
+      <bpmn:documentation>FR7; SD/SR D04, D08 and D16; SR A-T3 and A-T6. Fields: riskFinding=confirmed|noRisk|undetermined, customerImpactPossible boolean, findings, evidenceReferences, uncertainties, outstandingActions. Require evidence and reasoning for noRisk; an absent reply, failed lookup or zero orders is never sufficient by itself. Reassess after new evidence. Preserve all B-owned communication results and review obligations.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_Assess" bindingType="deployment" />
@@ -708,7 +711,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="ApproveRestriction" name="Decide whether to&#10;suspend sale">
-      <bpmn:documentation>FR8, SR A-T3. Record the decision, reason, approving identity and affected listing scope. The listing worker checks the recorded approval and target before changing sale status. If the target is unresolved, retain outstanding containment work. Exact approval roles and suspension criteria remain for agreement.</bpmn:documentation>
+      <bpmn:documentation>FR8; SD/SR D07 and D15–D16. Record the decision, reason, approving identity and affected listing scope. The listing worker checks the recorded approval and target before changing sale status. If the target is unresolved, retain outstanding containment work. Exact approval roles and suspension criteria remain for agreement.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_ApproveRestriction" bindingType="deployment" />
@@ -756,7 +759,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M17</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="SaveAssessment" name="Save findings and&#10;prepare next step">
-      <bpmn:documentation>FR7/R01. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot.</bpmn:documentation>
+      <bpmn:documentation>FR7; SR A-T4. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentRevision" target="incidentRevision" />
@@ -773,7 +776,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:incoming>M17</bpmn:incoming>
       <bpmn:outgoing>M18</bpmn:outgoing>
       <bpmn:laneSet id="SaveAssessment_Lanes">
-        <bpmn:lane id="SaveAssessment_Staff" name="Staff recovery (proposed)">
+        <bpmn:lane id="SaveAssessment_Staff" name="Staff recovery">
           <bpmn:flowNodeRef>RecoverSave</bpmn:flowNodeRef>
         </bpmn:lane>
         <bpmn:lane id="SaveAssessment_System" name="Marketplace automation">
@@ -784,7 +787,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         </bpmn:lane>
       </bpmn:laneSet>
       <bpmn:serviceTask id="SaveAssessment_Operation" name="Save findings and&#10;prepare next step">
-        <bpmn:documentation>FR7/R01. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot. Return explicit Boolean flags, the policy and eligibility, and the new incident revision.</bpmn:documentation>
+        <bpmn:documentation>FR7; SR A-T4. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot. Return explicit Boolean flags, the policy and eligibility, and the new incident revision.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-incident-save-assessment" retries="1" />
         </bpmn:extensionElements>
@@ -845,7 +848,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:incoming>M44</bpmn:incoming>
       <bpmn:outgoing>M21</bpmn:outgoing>
       <bpmn:laneSet id="FollowUp_Lanes">
-        <bpmn:lane id="FollowUpStaff" name="Investigator / follow-up owner (proposed)">
+        <bpmn:lane id="FollowUpStaff" name="A investigator">
           <bpmn:flowNodeRef>FollowUpStart</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>ReviewFollowUp</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>FollowUpReady</bpmn:flowNodeRef>
@@ -916,7 +919,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:sequenceFlow id="F07" sourceRef="RecoverFollowUpDecision" targetRef="CommitFollowUp" name="Staff retry" />
     </bpmn:subProcess>
     <bpmn:callActivity id="CallB" name="Hand over to B">
-      <bpmn:documentation>B receives incidentId, incidentRevision, handoverMode and the handover snapshot. B retains completed notification results and handles communication-only work internally. B returns the same incident reference and revision, and either a recorded authorised closure or a request for further investigation. When both investigation and communication are required, A investigates first and returns the updated case. The deployment supplies functionalityBProcessId through incident initialisation.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D08 and D10; SR A-T10. B receives incidentId, incidentRevision, handoverMode and the handover snapshot. B retains completed notification results and handles communication-only work internally. B returns the same incident reference and revision, and either a recorded authorised closure or a request for further investigation. When both investigation and communication are required, A investigates first and returns the updated case. The deployment supplies functionalityBProcessId through incident initialisation.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:calledElement processId="= functionalityBProcessId" propagateAllParentVariables="false" propagateAllChildVariables="false" />
         <zeebe:ioMapping>
@@ -938,7 +941,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M25</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="Reload" name="Load returned incident&#10;and requested work">
-      <bpmn:documentation>Require existing incidentId and a valid review request. NEVER create or clear an incident. Load current revision/history, retain completed communication and outstanding communication/review obligations; set returnToBRequired=true. If action=both, perform requested investigation before returning to B. Requested work is recorded by EvidenceReview; carry unfinished items forward explicitly. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D14; SR A-T5 and A-R3. Require existing incidentId and a valid review request. NEVER create or clear an incident. Load current revision/history, retain completed communication and outstanding communication/review obligations; set returnToBRequired=true. If action=both, perform requested investigation before returning to B. Requested work is recorded by EvidenceReview; carry unfinished items forward explicitly. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentId" target="incidentId" />
@@ -990,7 +993,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:incoming>M24</bpmn:incoming>
       <bpmn:outgoing>M27</bpmn:outgoing>
       <bpmn:laneSet id="Reload_Lanes">
-        <bpmn:lane id="Reload_Staff" name="Staff recovery (proposed)">
+        <bpmn:lane id="Reload_Staff" name="Staff recovery">
           <bpmn:flowNodeRef>RecoverReload</bpmn:flowNodeRef>
         </bpmn:lane>
         <bpmn:lane id="Reload_System" name="Marketplace automation">
@@ -1088,7 +1091,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M16" sourceRef="RecordRestrictionFailure" targetRef="ContainmentMerge" />
     <bpmn:sequenceFlow id="M17" sourceRef="ContainmentMerge" targetRef="SaveAssessment" />
     <bpmn:sequenceFlow id="M18" sourceRef="SaveAssessment" targetRef="RouteB" />
-    <bpmn:sequenceFlow id="M19" sourceRef="RouteB" targetRef="CallB" name="B work or review required">
+    <bpmn:sequenceFlow id="M19" sourceRef="RouteB" targetRef="CallB" name="Work for B">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= investigationPending != true and ((customerImpactPossible = true or returnToBRequired = true or reviewRequired = true or communicationRequired = true) or riskFinding = "confirmed" or (riskFinding = "noRisk" and earlyClosureEligible = true and earlyNoRiskClosurePolicy = "reviewInB"))</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="M20" sourceRef="RouteB" targetRef="FollowUp" name="Keep open" />
@@ -1105,7 +1108,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M27" sourceRef="Reload" targetRef="ResumeAfterB" name="Same incident" />
     <bpmn:sequenceFlow id="M34" sourceRef="ResumeInvestigation" targetRef="Trace" />
     <bpmn:subProcess id="EarlyReview" name="Review early no-risk&#10;closure in A">
-      <bpmn:documentation>FR7. Available only under an agreed policy permitting review in A. An authorised representative checks the no-risk finding and outstanding work. A deferred or rejected decision returns to open investigation.</bpmn:documentation>
+      <bpmn:documentation>FR7; SR A-T12. Available only under an agreed policy permitting review in A. An authorised representative checks the no-risk finding and outstanding work. A deferred or rejected decision returns to open investigation.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= earlyClosureStatus" target="earlyClosureStatus" />
@@ -1116,7 +1119,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:incoming>M40</bpmn:incoming>
       <bpmn:outgoing>M41</bpmn:outgoing>
       <bpmn:laneSet id="EarlyReview_Lanes">
-        <bpmn:lane id="EarlyReview_Authoriser" name="Authorised representative">
+        <bpmn:lane id="EarlyReview_Authoriser" name="Authorised early reviewer">
           <bpmn:flowNodeRef>EarlyReviewStart</bpmn:flowNodeRef>
           <bpmn:flowNodeRef>DecideEarlyClosure</bpmn:flowNodeRef>
         </bpmn:lane>
@@ -1168,11 +1171,11 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>An authorised closure is recorded for the same incident and current revision under the agreed early no-risk policy.</bpmn:documentation>
       <bpmn:incoming>M42</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:intermediateThrowEvent id="EarlyReviewDeferred" name="Keep investigation open">
+    <bpmn:intermediateThrowEvent id="EarlyReviewDeferred" name="Open investigation">
       <bpmn:incoming>M43</bpmn:incoming>
       <bpmn:linkEventDefinition id="EarlyReviewDeferred_Definition" name="OpenInvestigation" />
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateCatchEvent id="ResumeOpenInvestigation" name="Continue open investigation">
+    <bpmn:intermediateCatchEvent id="ResumeOpenInvestigation" name="Open investigation">
       <bpmn:outgoing>M44</bpmn:outgoing>
       <bpmn:linkEventDefinition id="ResumeOpenInvestigation_Definition" name="OpenInvestigation" />
     </bpmn:intermediateCatchEvent>
@@ -1186,7 +1189,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M43" sourceRef="EarlyReviewResult" targetRef="EarlyReviewDeferred" name="Still open" />
     <bpmn:sequenceFlow id="M44" sourceRef="ResumeOpenInvestigation" targetRef="FollowUp" />
     <bpmn:serviceTask id="ValidateBOutcome" name="Verify B outcome&#10;and recorded review">
-      <bpmn:documentation>Verify the B response against the persisted record for the same incident and returned revision. Check the recorded review ID, reviewer authority and required-action completion before returning bOutcome=closed, closureVerified=true and verifiedReviewId. For further work, validate the recorded request and return investigate or both. Return invalid for missing, stale or inconsistent results. If staff supplies a corrected record reference, fetch and check it against the same incident. An unavailable verification service leaves the case active as a Camunda incident.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D13–D14. Verify the B response against the persisted record for the same incident and returned revision. Check the recorded review ID, reviewer authority and required-action completion before returning bOutcome=closed, closureVerified=true and verifiedReviewId. For further work, validate the recorded request and return investigate or both. Return invalid for missing, stale or inconsistent results. If staff supplies a corrected record reference, fetch and check it against the same incident. An unavailable verification service leaves the case active as a Camunda incident.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="brfn-incident-verify-b-outcome" retries="3" />
         <zeebe:ioMapping>
@@ -1221,6 +1224,10 @@ If both are requested: investigate first, then return to B.</bpmn:text>
 Early no-risk closure follows the agreed policy. A case stays open while the policy is pending.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:association id="HandoverPolicy_Link" sourceRef="RouteB" targetRef="HandoverPolicy" associationDirection="None" />
+    <bpmn:textAnnotation id="ContainmentApproverRole">
+      <bpmn:text>A containment approver</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="ContainmentApproverRole_Link" sourceRef="ApproveRestriction" targetRef="ContainmentApproverRole" associationDirection="None" />
   </bpmn:process>
   <bpmn:collaboration id="Collaboration_FunctionalityA">
     <bpmn:participant id="Customer" name="Customer (reporter)" />
@@ -1240,424 +1247,426 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="780" y="10" width="700" height="75" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_BRFN" bpmnElement="BRFN" isHorizontal="true">
-        <dc:Bounds x="70" y="180" width="3630" height="1060" />
+        <dc:Bounds x="70" y="180" width="3630" height="1190" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Overview_Shape_AdministratorIntake" bpmnElement="AdministratorIntake" isHorizontal="true">
+        <dc:Bounds x="100" y="180" width="3600" height="130" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Investigator" bpmnElement="Investigator" isHorizontal="true">
-        <dc:Bounds x="100" y="180" width="3600" height="400" />
+        <dc:Bounds x="100" y="310" width="3600" height="400" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Authoriser" bpmnElement="Authoriser" isHorizontal="true">
-        <dc:Bounds x="100" y="580" width="3600" height="200" />
+        <dc:Bounds x="100" y="710" width="3600" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Automation" bpmnElement="Automation" isHorizontal="true">
-        <dc:Bounds x="100" y="780" width="3600" height="460" />
+        <dc:Bounds x="100" y="910" width="3600" height="460" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ExternalReport" bpmnElement="ExternalReport">
-        <dc:Bounds x="180" y="317" width="36" height="36" />
+        <dc:Bounds x="180" y="953" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="131" y="362" width="134" height="42" />
+          <dc:Bounds x="131" y="994" width="134" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_AdminStart" bpmnElement="AdminStart">
-        <dc:Bounds x="180" y="500" width="36" height="36" />
+        <dc:Bounds x="180" y="227" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="131" y="545" width="134" height="42" />
+          <dc:Bounds x="151" y="267" width="94" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_RegisterReport" bpmnElement="RegisterReport" bioc:fill="#fff7e5">
-        <dc:Bounds x="270" y="475" width="160" height="82" />
+        <dc:Bounds x="270" y="204" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_IntakeMerge" bpmnElement="IntakeMerge">
-        <dc:Bounds x="470" y="310" width="50" height="50" />
+        <dc:Bounds x="485" y="946" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_OpenIncident" bpmnElement="OpenIncident" isExpanded="false">
-        <dc:Bounds x="560" y="800" width="160" height="82" />
+        <dc:Bounds x="560" y="930" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Trace" bpmnElement="Trace" isExpanded="false">
-        <dc:Bounds x="790" y="800" width="160" height="82" />
+        <dc:Bounds x="790" y="930" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Evidence" bpmnElement="Evidence" isExpanded="false">
-        <dc:Bounds x="1020" y="300" width="160" height="82" />
+        <dc:Bounds x="1020" y="430" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Assess" bpmnElement="Assess" bioc:fill="#fff7e5">
-        <dc:Bounds x="1260" y="300" width="160" height="82" />
+        <dc:Bounds x="1260" y="430" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Confirmed" bpmnElement="Confirmed">
-        <dc:Bounds x="1480" y="316" width="50" height="50" />
+        <dc:Bounds x="1480" y="446" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1340" y="385" width="150" height="40" />
+          <dc:Bounds x="1340" y="515" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ApproveRestriction" bpmnElement="ApproveRestriction" bioc:fill="#fff7e5">
-        <dc:Bounds x="1590" y="630" width="160" height="82" />
+        <dc:Bounds x="1590" y="760" width="160" height="82" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Overview_Shape_ContainmentApproverRole" bpmnElement="ContainmentApproverRole">
+        <dc:Bounds x="1590" y="722" width="160" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Overview_Edge_ContainmentApproverRole_Link" bpmnElement="ContainmentApproverRole_Link">
+        <di:waypoint x="1670" y="760" />
+        <di:waypoint x="1670" y="746" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Overview_Shape_Suspend" bpmnElement="Suspend">
-        <dc:Bounds x="1800" y="646" width="50" height="50" />
+        <dc:Bounds x="1800" y="776" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1650" y="720" width="145" height="42" />
+          <dc:Bounds x="1650" y="850" width="145" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Restrict" bpmnElement="Restrict" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1930" y="800" width="160" height="82" />
+        <dc:Bounds x="1930" y="930" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_RestrictionFailure" bpmnElement="RestrictionFailure">
-        <dc:Bounds x="2020" y="864" width="36" height="36" />
+        <dc:Bounds x="2027" y="912" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_RecordRestrictionFailure" bpmnElement="RecordRestrictionFailure" bioc:fill="#fff7e5">
-        <dc:Bounds x="2070" y="430" width="160" height="82" />
+        <dc:Bounds x="2070" y="560" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ContainmentMerge" bpmnElement="ContainmentMerge">
-        <dc:Bounds x="2240" y="316" width="50" height="50" />
+        <dc:Bounds x="2240" y="446" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_SaveAssessment" bpmnElement="SaveAssessment" isExpanded="false">
-        <dc:Bounds x="2340" y="800" width="160" height="82" />
+        <dc:Bounds x="2340" y="939" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_RouteB" bpmnElement="RouteB">
-        <dc:Bounds x="2560" y="316" width="50" height="50" />
+        <dc:Bounds x="2560" y="955" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2450" y="365" width="125" height="48" />
+          <dc:Bounds x="2490" y="1015" width="135" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_FollowUp" bpmnElement="FollowUp" isExpanded="false">
-        <dc:Bounds x="2350" y="470" width="160" height="82" />
+        <dc:Bounds x="2430" y="600" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_CallB" bpmnElement="CallB" bioc:fill="#f3f0fa">
-        <dc:Bounds x="2680" y="800" width="180" height="100" />
+        <dc:Bounds x="2680" y="930" width="180" height="100" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_BResult" bpmnElement="BResult">
-        <dc:Bounds x="3140" y="825" width="50" height="50" />
+        <dc:Bounds x="3140" y="955" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3148" y="889" width="110" height="38" />
+          <dc:Bounds x="3200" y="1015" width="110" height="38" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Reload" bpmnElement="Reload" isExpanded="false">
-        <dc:Bounds x="3290" y="1000" width="170" height="82" />
+        <dc:Bounds x="3290" y="1130" width="170" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ResolveBContract" bpmnElement="ResolveBContract" bioc:fill="#fff7e5">
-        <dc:Bounds x="3260" y="470" width="190" height="82" />
+        <dc:Bounds x="3260" y="600" width="190" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ClosedByB" bpmnElement="ClosedByB">
-        <dc:Bounds x="3540" y="832" width="36" height="36" />
+        <dc:Bounds x="3540" y="962" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3488" y="883" width="140" height="45" />
+          <dc:Bounds x="3488" y="1013" width="140" height="45" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ResumeInvestigation" bpmnElement="ResumeInvestigation">
-        <dc:Bounds x="850" y="1030" width="36" height="36" />
+        <dc:Bounds x="850" y="1160" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="801" y="1075" width="134" height="42" />
+          <dc:Bounds x="801" y="1205" width="134" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterFollowUp" bpmnElement="ResumeAfterFollowUp">
-        <dc:Bounds x="2680" y="493" width="36" height="36" />
+        <dc:Bounds x="2680" y="623" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2631" y="538" width="134" height="42" />
+          <dc:Bounds x="2631" y="668" width="134" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterB" bpmnElement="ResumeAfterB">
-        <dc:Bounds x="3550" y="1023" width="36" height="36" />
+        <dc:Bounds x="3550" y="1153" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3500" y="1068" width="136" height="42" />
+          <dc:Bounds x="3500" y="1198" width="136" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_MainPolicy" bpmnElement="MainPolicy">
-        <dc:Bounds x="2680" y="1130" width="560" height="78" />
+        <dc:Bounds x="2680" y="1260" width="560" height="78" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_ReturnPolicy" bpmnElement="ReturnPolicy">
-        <dc:Bounds x="1010" y="1030" width="700" height="78" />
+        <dc:Bounds x="1010" y="1160" width="700" height="78" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_HandoverPolicy" bpmnElement="HandoverPolicy">
-        <dc:Bounds x="2290" y="190" width="690" height="78" />
+        <dc:Bounds x="1920" y="1075" width="690" height="78" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Overview_Edge_M01" bpmnElement="M01">
-        <di:waypoint x="216" y="335" />
-        <di:waypoint x="470" y="335" />
+        <di:waypoint x="216" y="971" />
+        <di:waypoint x="485" y="971" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M02" bpmnElement="M02">
-        <di:waypoint x="216" y="518" />
-        <di:waypoint x="270" y="518" />
+        <di:waypoint x="216" y="245" />
+        <di:waypoint x="270" y="245" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M03" bpmnElement="M03">
-        <di:waypoint x="430" y="516" />
-        <di:waypoint x="495" y="516" />
-        <di:waypoint x="495" y="360" />
+        <di:waypoint x="430" y="245" />
+        <di:waypoint x="510" y="245" />
+        <di:waypoint x="510" y="946" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M04" bpmnElement="M04">
-        <di:waypoint x="495" y="360" />
-        <di:waypoint x="495" y="841" />
-        <di:waypoint x="560" y="841" />
+        <di:waypoint x="535" y="971" />
+        <di:waypoint x="560" y="971" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M05" bpmnElement="M05">
-        <di:waypoint x="720" y="841.0" />
-        <di:waypoint x="790" y="841.0" />
+        <di:waypoint x="720" y="971" />
+        <di:waypoint x="790" y="971" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M06" bpmnElement="M06">
-        <di:waypoint x="950" y="841" />
-        <di:waypoint x="980" y="841" />
-        <di:waypoint x="980" y="341" />
-        <di:waypoint x="1020" y="341" />
+        <di:waypoint x="950" y="971" />
+        <di:waypoint x="980" y="971" />
+        <di:waypoint x="980" y="471" />
+        <di:waypoint x="1020" y="471" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M07" bpmnElement="M07">
-        <di:waypoint x="1180" y="341.0" />
-        <di:waypoint x="1260" y="341.0" />
+        <di:waypoint x="1180" y="471" />
+        <di:waypoint x="1260" y="471" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M08" bpmnElement="M08">
-        <di:waypoint x="1420" y="341.0" />
-        <di:waypoint x="1480" y="341.0" />
+        <di:waypoint x="1420" y="471" />
+        <di:waypoint x="1480" y="471" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M09" bpmnElement="M09">
-        <di:waypoint x="1505" y="366" />
-        <di:waypoint x="1505" y="671" />
-        <di:waypoint x="1590" y="671" />
+        <di:waypoint x="1505" y="496" />
+        <di:waypoint x="1505" y="801" />
+        <di:waypoint x="1590" y="801" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1518" y="500" width="55" height="20" />
+          <dc:Bounds x="1518" y="630" width="55" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M10" bpmnElement="M10">
-        <di:waypoint x="1530" y="341" />
-        <di:waypoint x="2240" y="341" />
+        <di:waypoint x="1530" y="471" />
+        <di:waypoint x="2240" y="471" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1760" y="310" width="130" height="20" />
+          <dc:Bounds x="1760" y="440" width="130" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M11" bpmnElement="M11">
-        <di:waypoint x="1750" y="671.0" />
-        <di:waypoint x="1800" y="671.0" />
+        <di:waypoint x="1750" y="801" />
+        <di:waypoint x="1800" y="801" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M12" bpmnElement="M12">
-        <di:waypoint x="1825" y="696" />
-        <di:waypoint x="1825" y="841" />
-        <di:waypoint x="1930" y="841" />
+        <di:waypoint x="1825" y="826" />
+        <di:waypoint x="1825" y="971" />
+        <di:waypoint x="1930" y="971" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1840" y="742" width="50" height="20" />
+          <dc:Bounds x="1840" y="872" width="50" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M13" bpmnElement="M13">
-        <di:waypoint x="1850" y="671" />
-        <di:waypoint x="1980" y="671" />
-        <di:waypoint x="1980" y="400" />
-        <di:waypoint x="2220" y="400" />
-        <di:waypoint x="2220" y="351" />
-        <di:waypoint x="2250" y="351" />
+        <di:waypoint x="1850" y="801" />
+        <di:waypoint x="1980" y="801" />
+        <di:waypoint x="1980" y="530" />
+        <di:waypoint x="2220" y="530" />
+        <di:waypoint x="2220" y="481" />
+        <di:waypoint x="2250" y="481" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1855" y="640" width="170" height="20" />
+          <dc:Bounds x="1860" y="759" width="118" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M14" bpmnElement="M14">
-        <di:waypoint x="2090" y="841" />
-        <di:waypoint x="2265" y="841" />
-        <di:waypoint x="2265" y="366" />
+        <di:waypoint x="2090" y="971" />
+        <di:waypoint x="2265" y="971" />
+        <di:waypoint x="2265" y="496" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M15" bpmnElement="M15">
-        <di:waypoint x="2038" y="900" />
-        <di:waypoint x="2038" y="940" />
-        <di:waypoint x="2150" y="940" />
-        <di:waypoint x="2150" y="512" />
+        <di:waypoint x="2045" y="912" />
+        <di:waypoint x="2045" y="601" />
+        <di:waypoint x="2070" y="601" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2158" y="910" width="135" height="20" />
+          <dc:Bounds x="2054" y="686" width="135" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M16" bpmnElement="M16">
-        <di:waypoint x="2230" y="471" />
-        <di:waypoint x="2305" y="471" />
-        <di:waypoint x="2305" y="290" />
-        <di:waypoint x="2265" y="290" />
-        <di:waypoint x="2265" y="316" />
+        <di:waypoint x="2230" y="601" />
+        <di:waypoint x="2248" y="601" />
+        <di:waypoint x="2248" y="486" />
+        <di:waypoint x="2255" y="486" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M17" bpmnElement="M17">
-        <di:waypoint x="2290" y="341" />
-        <di:waypoint x="2320" y="341" />
-        <di:waypoint x="2320" y="841" />
-        <di:waypoint x="2340" y="841" />
+        <di:waypoint x="2290" y="471" />
+        <di:waypoint x="2320" y="471" />
+        <di:waypoint x="2320" y="980" />
+        <di:waypoint x="2340" y="980" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M18" bpmnElement="M18">
-        <di:waypoint x="2500" y="841" />
-        <di:waypoint x="2535" y="841" />
-        <di:waypoint x="2535" y="341" />
-        <di:waypoint x="2560" y="341" />
+        <di:waypoint x="2500" y="980" />
+        <di:waypoint x="2560" y="980" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M19" bpmnElement="M19">
-        <di:waypoint x="2610" y="341" />
-        <di:waypoint x="2640" y="341" />
-        <di:waypoint x="2640" y="850" />
-        <di:waypoint x="2680" y="850" />
+        <di:waypoint x="2610" y="980" />
+        <di:waypoint x="2680" y="980" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2650" y="712" width="95" height="40" />
+          <dc:Bounds x="2605" y="940" width="68" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M20" bpmnElement="M20">
-        <di:waypoint x="2585" y="366" />
-        <di:waypoint x="2585" y="430" />
-        <di:waypoint x="2430" y="430" />
-        <di:waypoint x="2430" y="470" />
+        <di:waypoint x="2572" y="967" />
+        <di:waypoint x="2572" y="735" />
+        <di:waypoint x="2510" y="735" />
+        <di:waypoint x="2510" y="682" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2467" y="397" width="93" height="26" />
+          <dc:Bounds x="2466" y="752" width="94" height="26" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M21" bpmnElement="M21">
-        <di:waypoint x="2510" y="511.0" />
-        <di:waypoint x="2680" y="511.0" />
+        <di:waypoint x="2590" y="641" />
+        <di:waypoint x="2680" y="641" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M22" bpmnElement="M22">
-        <di:waypoint x="2860" y="850" />
-        <di:waypoint x="2910" y="850" />
+        <di:waypoint x="2860" y="980" />
+        <di:waypoint x="2910" y="980" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M23" bpmnElement="M23">
-        <di:waypoint x="3190" y="850" />
-        <di:waypoint x="3540" y="850" />
+        <di:waypoint x="3190" y="980" />
+        <di:waypoint x="3540" y="980" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3280" y="813" width="150" height="26" />
+          <dc:Bounds x="3280" y="943" width="150" height="26" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M24" bpmnElement="M24">
-        <di:waypoint x="3165" y="875" />
-        <di:waypoint x="3165" y="1041" />
-        <di:waypoint x="3290" y="1041" />
+        <di:waypoint x="3165" y="1005" />
+        <di:waypoint x="3165" y="1171" />
+        <di:waypoint x="3290" y="1171" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3180" y="980" width="98" height="40" />
+          <dc:Bounds x="3180" y="1110" width="98" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M25" bpmnElement="M25">
-        <di:waypoint x="3165" y="825" />
-        <di:waypoint x="3165" y="790" />
-        <di:waypoint x="3475" y="790" />
-        <di:waypoint x="3475" y="511" />
-        <di:waypoint x="3450" y="511" />
+        <di:waypoint x="3165" y="955" />
+        <di:waypoint x="3165" y="920" />
+        <di:waypoint x="3475" y="920" />
+        <di:waypoint x="3475" y="641" />
+        <di:waypoint x="3450" y="641" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3484" y="697" width="138" height="32" />
+          <dc:Bounds x="3484" y="827" width="138" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M26" bpmnElement="M26">
-        <di:waypoint x="3260" y="511" />
-        <di:waypoint x="2905" y="511" />
-        <di:waypoint x="2905" y="585" />
-        <di:waypoint x="2790" y="585" />
-        <di:waypoint x="2790" y="768" />
-        <di:waypoint x="3002" y="768" />
-        <di:waypoint x="3002" y="808" />
+        <di:waypoint x="3350" y="682" />
+        <di:waypoint x="3350" y="903" />
+        <di:waypoint x="3002" y="903" />
+        <di:waypoint x="3002" y="938" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2840" y="730" width="153" height="28" />
+          <dc:Bounds x="3130" y="879" width="153" height="22" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M27" bpmnElement="M27">
-        <di:waypoint x="3460" y="1041" />
-        <di:waypoint x="3550" y="1041" />
+        <di:waypoint x="3460" y="1171" />
+        <di:waypoint x="3550" y="1171" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3467" y="1007" width="82" height="24" />
+          <dc:Bounds x="3467" y="1137" width="82" height="24" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M34" bpmnElement="M34">
-        <di:waypoint x="868" y="1030" />
-        <di:waypoint x="868" y="882" />
+        <di:waypoint x="868" y="1160" />
+        <di:waypoint x="868" y="1012" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_CustomerReport" bpmnElement="CustomerReport">
         <di:waypoint x="310" y="85" />
-        <di:waypoint x="310" y="215" />
-        <di:waypoint x="198" y="215" />
-        <di:waypoint x="198" y="317" />
+        <di:waypoint x="310" y="110" />
+        <di:waypoint x="130" y="110" />
+        <di:waypoint x="130" y="971" />
+        <di:waypoint x="180" y="971" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="320" y="130" width="130" height="20" />
+          <dc:Bounds x="170" y="93" width="130" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_ProducerReport" bpmnElement="ProducerReport">
         <di:waypoint x="850" y="85" />
         <di:waypoint x="850" y="120" />
-        <di:waypoint x="150" y="120" />
-        <di:waypoint x="150" y="335" />
-        <di:waypoint x="180" y="335" />
+        <di:waypoint x="147" y="120" />
+        <di:waypoint x="147" y="938" />
+        <di:waypoint x="198" y="938" />
+        <di:waypoint x="198" y="953" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="470" y="92" width="140" height="20" />
+          <dc:Bounds x="540" y="126" width="140" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_EvidenceRequest" bpmnElement="EvidenceRequest">
-        <di:waypoint x="1060" y="300" />
+        <di:waypoint x="1060" y="430" />
         <di:waypoint x="1060" y="85" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="880" y="210" width="170" height="20" />
+          <dc:Bounds x="880" y="340" width="170" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_EvidenceResponse" bpmnElement="EvidenceResponse">
         <di:waypoint x="1380" y="85" />
-        <di:waypoint x="1380" y="250" />
-        <di:waypoint x="1140" y="250" />
-        <di:waypoint x="1140" y="300" />
+        <di:waypoint x="1380" y="380" />
+        <di:waypoint x="1140" y="380" />
+        <di:waypoint x="1140" y="430" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1180" y="200" width="170" height="20" />
+          <dc:Bounds x="1180" y="330" width="170" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_MainPolicy_Link" bpmnElement="MainPolicy_Link">
-        <di:waypoint x="2770" y="900" />
-        <di:waypoint x="2770" y="1130" />
+        <di:waypoint x="2770" y="1030" />
+        <di:waypoint x="2770" y="1260" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_ReturnPolicy_Link" bpmnElement="ReturnPolicy_Link">
-        <di:waypoint x="886" y="1048" />
-        <di:waypoint x="1010" y="1069" />
+        <di:waypoint x="886" y="1178" />
+        <di:waypoint x="1010" y="1199" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_HandoverPolicy_Link" bpmnElement="HandoverPolicy_Link">
-        <di:waypoint x="2585" y="316" />
-        <di:waypoint x="2585" y="268" />
+        <di:waypoint x="2596" y="994" />
+        <di:waypoint x="2625" y="994" />
+        <di:waypoint x="2625" y="1115" />
+        <di:waypoint x="2610" y="1115" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReview" bpmnElement="EarlyReview" isExpanded="false">
-        <dc:Bounds x="2820" y="630" width="200" height="82" />
+        <dc:Bounds x="2820" y="760" width="200" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReviewResult" bpmnElement="EarlyReviewResult">
-        <dc:Bounds x="3060" y="646" width="50" height="50" />
+        <dc:Bounds x="3060" y="776" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3005" y="600" width="150" height="32" />
+          <dc:Bounds x="3005" y="730" width="150" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_ClosedInA" bpmnElement="ClosedInA">
-        <dc:Bounds x="3240" y="653" width="36" height="36" />
+        <dc:Bounds x="3240" y="783" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3192" y="602" width="132" height="42" />
+          <dc:Bounds x="3192" y="732" width="132" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReviewDeferred" bpmnElement="EarlyReviewDeferred">
-        <dc:Bounds x="3067" y="735" width="36" height="36" />
+        <dc:Bounds x="3067" y="865" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3114" y="724" width="140" height="34" />
+          <dc:Bounds x="3114" y="854" width="140" height="34" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_ResumeOpenInvestigation" bpmnElement="ResumeOpenInvestigation">
-        <dc:Bounds x="2260" y="493" width="36" height="36" />
+        <dc:Bounds x="2355" y="623" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2225" y="540" width="110" height="38" />
+          <dc:Bounds x="2318" y="669" width="110" height="38" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_ValidateBOutcome" bpmnElement="ValidateBOutcome">
-        <dc:Bounds x="2910" y="808" width="185" height="84" />
+        <dc:Bounds x="2910" y="938" width="185" height="84" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M40" bpmnElement="M40">
-        <di:waypoint x="2585" y="316" />
-        <di:waypoint x="2585" y="285" />
-        <di:waypoint x="2750" y="285" />
-        <di:waypoint x="2750" y="671" />
-        <di:waypoint x="2820" y="671" />
+        <di:waypoint x="2585" y="955" />
+        <di:waypoint x="2585" y="801" />
+        <di:waypoint x="2820" y="801" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2762" y="605" width="100" height="37" />
+          <dc:Bounds x="2650" y="765" width="106" height="35" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M41" bpmnElement="M41">
-        <di:waypoint x="3020" y="671" />
-        <di:waypoint x="3060" y="671" />
+        <di:waypoint x="3020" y="801" />
+        <di:waypoint x="3060" y="801" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M42" bpmnElement="M42">
-        <di:waypoint x="3110" y="671" />
-        <di:waypoint x="3240" y="671" />
+        <di:waypoint x="3110" y="801" />
+        <di:waypoint x="3240" y="801" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3150" y="639" width="62" height="24" />
+          <dc:Bounds x="3150" y="769" width="62" height="24" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M43" bpmnElement="M43">
-        <di:waypoint x="3085" y="696" />
-        <di:waypoint x="3085" y="735" />
-      </bpmndi:BPMNEdge>
+        <di:waypoint x="3085" y="826" />
+        <di:waypoint x="3085" y="865" />
+      <bpmndi:BPMNLabel><dc:Bounds x="3102" y="831" width="65" height="22" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M44" bpmnElement="M44">
-        <di:waypoint x="2296" y="511" />
-        <di:waypoint x="2350" y="511" />
+        <di:waypoint x="2391" y="641" />
+        <di:waypoint x="2430" y="641" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M45" bpmnElement="M45">
-        <di:waypoint x="3095" y="850" />
-        <di:waypoint x="3140" y="850" />
+        <di:waypoint x="3095" y="980" />
+        <di:waypoint x="3140" y="980" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
@@ -1730,7 +1739,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="770" y="506" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="TraceabilityDetail_Shape_OrderFailure" bpmnElement="OrderFailure">
-        <dc:Bounds x="1370" y="506" width="36" height="36" />
+        <dc:Bounds x="1370" y="424" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="TraceabilityDetail_Shape_LookupProblem" bpmnElement="LookupProblem" bioc:fill="#fff7e5">
         <dc:Bounds x="1250" y="120" width="160" height="82" />
@@ -1790,9 +1799,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T09" bpmnElement="T09">
         <di:waypoint x="1030" y="161" />
-        <di:waypoint x="1085" y="161" />
-        <di:waypoint x="1085" y="483" />
-        <di:waypoint x="1130" y="483" />
+        <di:waypoint x="1155" y="161" />
+        <di:waypoint x="1155" y="458" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T10" bpmnElement="T10">
         <di:waypoint x="1180" y="483.0" />
@@ -1820,24 +1828,21 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T14" bpmnElement="T14">
         <di:waypoint x="388" y="542" />
         <di:waypoint x="388" y="610" />
-        <di:waypoint x="1200" y="610" />
-        <di:waypoint x="1200" y="161" />
+        <di:waypoint x="1230" y="610" />
+        <di:waypoint x="1230" y="161" />
         <di:waypoint x="1250" y="161" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T15" bpmnElement="T15">
         <di:waypoint x="788" y="542" />
         <di:waypoint x="788" y="585" />
-        <di:waypoint x="1215" y="585" />
-        <di:waypoint x="1215" y="179" />
-        <di:waypoint x="1250" y="179" />
+        <di:waypoint x="1195" y="585" />
+        <di:waypoint x="1195" y="106" />
+        <di:waypoint x="1320" y="106" />
+        <di:waypoint x="1320" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T16" bpmnElement="T16">
-        <di:waypoint x="1388" y="542" />
-        <di:waypoint x="1388" y="650" />
-        <di:waypoint x="1490" y="650" />
-        <di:waypoint x="1490" y="250" />
-        <di:waypoint x="1330" y="250" />
-        <di:waypoint x="1330" y="202" />
+        <di:waypoint x="1388" y="424" />
+        <di:waypoint x="1388" y="202" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T17" bpmnElement="T17">
         <di:waypoint x="1410" y="161" />
@@ -1845,11 +1850,10 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="TraceabilityDetail_Edge_T18" bpmnElement="T18">
         <di:waypoint x="1565" y="458" />
-        <di:waypoint x="1565" y="285" />
-        <di:waypoint x="1380" y="285" />
-        <di:waypoint x="1380" y="202" />
+        <di:waypoint x="1565" y="180" />
+        <di:waypoint x="1410" y="180" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1580" y="330" width="110" height="20" />
+          <dc:Bounds x="1580" y="352" width="110" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
@@ -1887,7 +1891,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="990" y="754" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_ProducerContactProblem" bpmnElement="ProducerContactProblem" bioc:fill="#fff7e5">
-        <dc:Bounds x="940" y="420" width="160" height="82" />
+        <dc:Bounds x="1195" y="420" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_WaitMerge" bpmnElement="WaitMerge">
         <dc:Bounds x="1150" y="223" width="50" height="50" />
@@ -1905,15 +1909,15 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="1630" y="271" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_SaveProducerEvidence" bpmnElement="SaveProducerEvidence" isExpanded="false">
-        <dc:Bounds x="1820" y="690" width="160" height="82" />
+        <dc:Bounds x="1820" y="560" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_SaveEvidenceGaps" bpmnElement="SaveEvidenceGaps" isExpanded="false">
         <dc:Bounds x="2110" y="690" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_EvidenceReceived" bpmnElement="EvidenceReceived">
-        <dc:Bounds x="1910" y="900" width="36" height="36" />
+        <dc:Bounds x="2040" y="583" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1861" y="945" width="134" height="42" />
+          <dc:Bounds x="1990" y="627" width="134" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProducerEvidenceDetail_Shape_EvidenceIncomplete" bpmnElement="EvidenceIncomplete">
@@ -1954,25 +1958,23 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E06" bpmnElement="E06">
         <di:waypoint x="1060" y="731" />
-        <di:waypoint x="1125" y="731" />
-        <di:waypoint x="1125" y="248" />
-        <di:waypoint x="1150" y="248" />
+        <di:waypoint x="1175" y="731" />
+        <di:waypoint x="1175" y="273" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1070" y="600" width="145" height="40" />
+          <dc:Bounds x="1010" y="596" width="145" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E07" bpmnElement="E07">
         <di:waypoint x="1008" y="790" />
-        <di:waypoint x="1008" y="850" />
-        <di:waypoint x="1110" y="850" />
-        <di:waypoint x="1110" y="461" />
-        <di:waypoint x="1100" y="461" />
+        <di:waypoint x="1008" y="815" />
+        <di:waypoint x="1230" y="815" />
+        <di:waypoint x="1230" y="502" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E08" bpmnElement="E08">
-        <di:waypoint x="1100" y="461" />
-        <di:waypoint x="2050" y="461" />
-        <di:waypoint x="2050" y="731" />
-        <di:waypoint x="2110" y="731" />
+        <di:waypoint x="1300" y="502" />
+        <di:waypoint x="1300" y="845" />
+        <di:waypoint x="2170" y="845" />
+        <di:waypoint x="2170" y="772" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E09" bpmnElement="E09">
         <di:waypoint x="1200" y="248.0" />
@@ -1987,12 +1989,12 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E11" bpmnElement="E11">
         <di:waypoint x="1345" y="273" />
-        <di:waypoint x="1345" y="560" />
-        <di:waypoint x="2075" y="560" />
-        <di:waypoint x="2075" y="731" />
+        <di:waypoint x="1345" y="386" />
+        <di:waypoint x="1410" y="386" />
+        <di:waypoint x="1410" y="731" />
         <di:waypoint x="2110" y="731" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1370" y="530" width="110" height="20" />
+          <dc:Bounds x="1435" y="699" width="110" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E12" bpmnElement="E12">
@@ -2005,17 +2007,15 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E13" bpmnElement="E13">
         <di:waypoint x="1648" y="307" />
-        <di:waypoint x="1648" y="731" />
-        <di:waypoint x="1820" y="731" />
+        <di:waypoint x="1648" y="601" />
+        <di:waypoint x="1820" y="601" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1660" y="610" width="145" height="20" />
+          <dc:Bounds x="1670" y="568" width="145" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E14" bpmnElement="E14">
-        <di:waypoint x="1900" y="772" />
-        <di:waypoint x="1900" y="850" />
-        <di:waypoint x="1928" y="850" />
-        <di:waypoint x="1928" y="900" />
+        <di:waypoint x="1980" y="601" />
+        <di:waypoint x="2040" y="601" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ProducerEvidenceDetail_Edge_E15" bpmnElement="E15">
         <di:waypoint x="2270" y="731.0" />
@@ -2051,27 +2051,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="OpenIncidentStorageDetail_Shape_OpenStorage" bpmnElement="OpenStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="OpenIncidentStorageDetail_Shape_RecoverOpen" bpmnElement="RecoverOpen" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="OpenIncidentStorageDetail_Edge_M28" bpmnElement="M28">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="OpenIncidentStorageDetail_Edge_M29" bpmnElement="M29">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="OpenIncidentStorageDetail_Edge_OpenIncident_Begin" bpmnElement="OpenIncident_Begin">
@@ -2108,27 +2107,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveAssessmentStorageDetail_Shape_SaveStorage" bpmnElement="SaveStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveAssessmentStorageDetail_Shape_RecoverSave" bpmnElement="RecoverSave" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SaveAssessmentStorageDetail_Edge_M30" bpmnElement="M30">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveAssessmentStorageDetail_Edge_M31" bpmnElement="M31">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveAssessmentStorageDetail_Edge_SaveAssessment_Begin" bpmnElement="SaveAssessment_Begin">
@@ -2165,27 +2163,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ReloadStorageDetail_Shape_ReloadStorage" bpmnElement="ReloadStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ReloadStorageDetail_Shape_RecoverReload" bpmnElement="RecoverReload" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="ReloadStorageDetail_Edge_M32" bpmnElement="M32">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ReloadStorageDetail_Edge_M33" bpmnElement="M33">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ReloadStorageDetail_Edge_Reload_Begin" bpmnElement="Reload_Begin">
@@ -2222,27 +2219,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveRequestStorageDetail_Shape_RequestStorage" bpmnElement="RequestStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveRequestStorageDetail_Shape_RecoverRequest" bpmnElement="RecoverRequest" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SaveRequestStorageDetail_Edge_E16" bpmnElement="E16">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveRequestStorageDetail_Edge_E17" bpmnElement="E17">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveRequestStorageDetail_Edge_SaveRequest_Begin" bpmnElement="SaveRequest_Begin">
@@ -2279,27 +2275,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveProducerEvidenceStorageDetail_Shape_ResponseStorage" bpmnElement="ResponseStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveProducerEvidenceStorageDetail_Shape_RecoverResponse" bpmnElement="RecoverResponse" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SaveProducerEvidenceStorageDetail_Edge_E18" bpmnElement="E18">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveProducerEvidenceStorageDetail_Edge_E19" bpmnElement="E19">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveProducerEvidenceStorageDetail_Edge_SaveProducerEvidence_Begin" bpmnElement="SaveProducerEvidence_Begin">
@@ -2336,27 +2331,26 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveEvidenceGapsStorageDetail_Shape_GapsStorage" bpmnElement="GapsStorage">
-        <dc:Bounds x="410" y="354" width="36" height="36" />
+        <dc:Bounds x="430" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SaveEvidenceGapsStorageDetail_Shape_RecoverGaps" bpmnElement="RecoverGaps" bioc:fill="#fff7e5">
         <dc:Bounds x="320" y="100" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SaveEvidenceGapsStorageDetail_Edge_E20" bpmnElement="E20">
-        <di:waypoint x="428" y="390" />
-        <di:waypoint x="600" y="390" />
+        <di:waypoint x="448" y="272" />
+        <di:waypoint x="448" y="250" />
+        <di:waypoint x="600" y="250" />
         <di:waypoint x="600" y="141" />
         <di:waypoint x="480" y="141" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="610" y="210" width="150" height="40" />
+          <dc:Bounds x="610" y="206" width="150" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveEvidenceGapsStorageDetail_Edge_E21" bpmnElement="E21">
-        <di:waypoint x="320" y="141" />
-        <di:waypoint x="280" y="141" />
-        <di:waypoint x="280" y="331" />
-        <di:waypoint x="320" y="331" />
+        <di:waypoint x="400" y="182" />
+        <di:waypoint x="400" y="290" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="210" width="95" height="20" />
+          <dc:Bounds x="296" y="198" width="95" height="20" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SaveEvidenceGapsStorageDetail_Edge_SaveEvidenceGaps_Begin" bpmnElement="SaveEvidenceGaps_Begin">
@@ -2450,9 +2444,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="1050" y="228" />
         <di:waypoint x="1020" y="228" />
         <di:waypoint x="1020" y="480" />
-        <di:waypoint x="780" y="480" />
-        <di:waypoint x="780" y="561" />
-        <di:waypoint x="810" y="561" />
+        <di:waypoint x="890" y="480" />
+        <di:waypoint x="890" y="520" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1030" y="350" width="120" height="20" />
         </bpmndi:BPMNLabel>
