@@ -1,63 +1,99 @@
 {
   "actors": [
     {
-      "id": "Producer",
-      "text": "Local food producer",
-      "type": "istar.Role",
-      "x": 100,
-      "y": 650,
-      "nodes": [],
-      "customProperties": {
-        "Meaning": "Local food producers supply products and information to BRFN and prepare customers’ orders.",
-        "Requirement and BPMN link": "Supports producers listing products, preparing paid orders and providing incident information."
-      }
-    },
-    {
       "id": "BRFN",
-      "text": "BRFN organisation",
+      "text": "BRFN",
       "type": "istar.Agent",
-      "x": 900,
-      "y": 650,
+      "x": 660,
+      "y": 340,
       "nodes": [],
       "customProperties": {
-        "Meaning": "BRFN operates the marketplace and coordinates producers, customers and supporting services.",
-        "Requirement and BPMN link": "Supports BRFN managing listings, purchases, payments and quality incidents."
+        "Role name": "BRFN marketplace organisation",
+        "Meaning": "Receives reports, maintains product and purchase records, coordinates restrictions and requires an authorised final decision."
       }
     },
     {
       "id": "Customer",
       "text": "Customer",
       "type": "istar.Role",
-      "x": 1700,
-      "y": 650,
+      "x": 1430,
+      "y": 340,
       "nodes": [],
       "customProperties": {
-        "Meaning": "Customers depend on BRFN to coordinate purchases and on producers to prepare orders.",
-        "Requirement and BPMN link": "Supports customers browsing products, confirming purchases and receiving incident notices."
+        "Role name": "Customer",
+        "Meaning": "A customer may report a concern, have an affected purchase, or both. Each dependency specifies the relevant situation."
       }
     },
     {
-      "id": "Payment",
-      "text": "Payment service",
-      "type": "istar.Actor",
-      "x": 650,
-      "y": 1320,
+      "id": "Producer",
+      "text": "Local food producer",
+      "type": "istar.Role",
+      "x": 350,
+      "y": 554,
       "nodes": [],
       "customProperties": {
-        "Meaning": "The payment service processes payments submitted by BRFN.",
-        "Requirement and BPMN link": "Supports processing payments during Coordinate order and payment."
+        "Role name": "Local food producer",
+        "Meaning": "A producer may submit an initial report. The responsible producer may later provide evidence about a product."
       }
     },
     {
-      "id": "Certification",
-      "text": "Certification service",
-      "type": "istar.Actor",
-      "x": 1230,
-      "y": 1320,
+      "id": "Administrator",
+      "text": "BRFN admin",
+      "type": "istar.Role",
+      "x": 350,
+      "y": 151,
       "nodes": [],
       "customProperties": {
-        "Meaning": "The certification service verifies organic claims for BRFN when needed.",
-        "Requirement and BPMN link": "Supports checking organic claims during Manage listings, availability and surplus offers."
+        "Role name": "Marketplace administrator",
+        "Meaning": "Registers a quality concern in the administrator entry route. Authorised review and approval of containment have separate responsibilities."
+      }
+    },
+    {
+      "id": "Investigator",
+      "text": "A investigator",
+      "type": "istar.Role",
+      "x": 660,
+      "y": 795,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "Functionality A investigator",
+        "Meaning": "The BRFN investigation responsibility in A. It uses records and evidence, assesses the concern and supplies findings and linked orders to B. Staffing and permissions remain open."
+      }
+    },
+    {
+      "id": "Coordinator",
+      "text": "B coordinator",
+      "type": "istar.Role",
+      "x": 1430,
+      "y": 795,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "Functionality B communication and review coordination",
+        "Meaning": "The BRFN coordination responsibility in B. It arranges customer contact and follow-up, assembles review material and routes the authorised outcome. Staffing and permissions remain open."
+      }
+    },
+    {
+      "id": "Reviewer",
+      "text": "Authorised reviewer",
+      "type": "istar.Role",
+      "x": 1390,
+      "y": 102,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "Authorised marketplace representative",
+        "Meaning": "Reviews the incident and decides whether it can close or needs more work after considering the evidence and actions. This is distinct from registering the concern or arranging notices."
+      }
+    },
+    {
+      "id": "ContainmentApprover",
+      "text": "A approver",
+      "type": "istar.Role",
+      "x": 70,
+      "y": 567,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "A containment approver",
+        "Meaning": "The proposed authorised responsibility in Functionality A that decides whether the identified listing should be suspended. BRFN staff assignments, criteria and permissions remain open."
       }
     }
   ],
@@ -65,236 +101,226 @@
   "dependencies": [
     {
       "id": "D01",
-      "text": "D01 Listing & availability data",
-      "type": "istar.Resource",
-      "x": 420,
-      "y": 160,
+      "text": "D01 Report a customer concern",
+      "type": "istar.Task",
+      "x": 914,
+      "y": 261,
       "source": "BRFN",
-      "target": "Producer",
+      "target": "Customer",
       "customProperties": {
-        "Meaning": "BRFN depends on producers for product and availability details so customers can make informed choices.",
-        "Requirement and BPMN link": "Supports displaying accurate product details during Manage listings, availability and surplus offers."
+        "Meaning": "BRFN depends on a customer who notices a quality concern to report it with the details they know.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1. A: customer report message (CustomerReport) → Quality concern received (ExternalReport).",
+        "Scope and limits": "The customer pool sends a report message. The documented demo starts at administrator registration. A customer-facing form is unverified."
       }
     },
     {
       "id": "D02",
-      "text": "D02 Local customers reached",
-      "type": "istar.Goal",
-      "x": 420,
-      "y": 280,
-      "source": "Producer",
-      "target": "BRFN",
+      "text": "D02 Report a producer concern",
+      "type": "istar.Task",
+      "x": 438,
+      "y": 421,
+      "source": "BRFN",
+      "target": "Producer",
       "customProperties": {
-        "Meaning": "Producers depend on BRFN to reach local customers and expand their market.",
-        "Requirement and BPMN link": "Supports producers reaching customers through Manage listings, availability and surplus offers and Browse and purchase."
+        "Meaning": "BRFN depends on a producer who notices a quality concern to report it with the details they know.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1. A: producer report message (ProducerReport) → Quality concern received (ExternalReport).",
+        "Scope and limits": "An initial report is distinct from the responsible producer’s later evidence response."
       }
     },
     {
       "id": "D03",
-      "text": "D03 Easy product updating",
-      "type": "istar.Quality",
-      "x": 420,
-      "y": 400,
-      "source": "Producer",
-      "target": "BRFN",
+      "text": "D03 Register a quality concern",
+      "type": "istar.Task",
+      "x": 433,
+      "y": 220,
+      "source": "BRFN",
+      "target": "Administrator",
       "customProperties": {
-        "Meaning": "Producers depend on BRFN to make product updates easy so they can keep information current.",
-        "Requirement and BPMN link": "Supports easy product updates during Manage listings, availability and surplus offers."
+        "Meaning": "BRFN depends on the marketplace administrator to register a concern when the administrator is the reporter.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1–FR2. A: Administrator raises concern (AdminStart) → Register concern (RegisterReport) → Create or load incident (OpenIncident).",
+        "Scope and limits": "The administrator can register a concern with incomplete product information. A can record clarification as outstanding."
       }
     },
     {
       "id": "D04",
-      "text": "D04 Paid-order details with ≥48-hour preparation notice",
-      "type": "istar.Resource",
-      "x": 420,
-      "y": 520,
-      "source": "Producer",
-      "target": "BRFN",
+      "text": "D04 Reported concern investigated",
+      "type": "istar.Goal",
+      "x": 905,
+      "y": 493,
+      "source": "Customer",
+      "target": "Investigator",
       "customProperties": {
-        "Meaning": "Producers depend on BRFN for paid-order details with at least 48 hours’ notice, so they have time to prepare the correct orders.",
-        "Requirement and BPMN link": "Supports sending paid-order details before Prepare paid order."
+        "Meaning": "A reporting customer depends on A’s investigator to establish the facts and assess the possible impact of the concern.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR2–FR7. A: Create or load incident (OpenIncident), Identify product and trace orders (Trace), Assess findings and customer impact (Assess).",
+        "Scope and limits": "An incomplete lookup or missing evidence can leave work open. The early no-risk closure policy is unresolved. Possible customer impact can trigger B before confirmation."
       }
     },
     {
       "id": "D05",
-      "text": "D05 Weekly payment received",
-      "type": "istar.Goal",
-      "x": 420,
-      "y": 640,
-      "source": "Producer",
-      "target": "BRFN",
+      "text": "D05 Product and incident evidence",
+      "type": "istar.Resource",
+      "x": 423,
+      "y": 681,
+      "source": "Investigator",
+      "target": "Producer",
       "customProperties": {
-        "Meaning": "Producers depend on BRFN to pay them each week after deducting the agreed commission.",
-        "Requirement and BPMN link": "Supports paying producers each week during Settle producer payments."
+        "Meaning": "A’s investigator depends on the responsible producer for product-specific information and evidence about the incident.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR6. A: Request producer information (SendProducer), producer reply (ProducerReply) and Record producer response and evidence (SaveProducerEvidence).",
+        "Scope and limits": "Assess missing, late or incomplete responses using available evidence. Keep unresolved evidence needs visible."
       }
     },
     {
       "id": "D06",
-      "text": "D06 Settlement records",
+      "text": "D06 Product and purchase records",
       "type": "istar.Resource",
-      "x": 420,
-      "y": 760,
-      "source": "Producer",
+      "x": 565,
+      "y": 548,
+      "source": "Investigator",
       "target": "BRFN",
       "customProperties": {
-        "Meaning": "Producers depend on BRFN for payment records so they can check what they were paid and understand any deductions.",
-        "Requirement and BPMN link": "Supports clear payment records during Settle producer payments."
+        "Meaning": "A’s investigator depends on BRFN for catalogue information and purchase records linking the product to its producer, orders and customers.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR3–FR5, ER9. A: Find affected product (FindProduct), Retrieve responsible producer (FindProducer), Retrieve linked orders (FindOrders).",
+        "Scope and limits": "Catalogue and checkout supply the source records in the enterprise view. Preserve the distinction between a failed lookup and a successful lookup with no matches."
       }
     },
     {
       "id": "D07",
-      "text": "D07 Incident evidence",
-      "type": "istar.Resource",
-      "x": 420,
-      "y": 880,
-      "source": "BRFN",
-      "target": "Producer",
+      "text": "D07 Justified temporary suspension",
+      "type": "istar.Goal",
+      "x": 914,
+      "y": 352,
+      "source": "Customer",
+      "target": "BRFN",
       "customProperties": {
-        "Meaning": "BRFN depends on producers for incident evidence so it can investigate product concerns.",
-        "Requirement and BPMN link": "Supports collecting producer evidence during Manage quality incidents."
+        "Meaning": "An affected customer depends on BRFN to stop further sale temporarily when the issue is confirmed and suspension is appropriate.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR8. A: Decide whether to suspend sale (ApproveRestriction), Suspend affected listings (Restrict), and Record failed restriction and urgent action (RecordRestrictionFailure).",
+        "Scope and limits": "Stakeholder expectation derived from UC3. A suspension affects the catalogue sale status. Record the actual restriction outcome and keep unresolved containment visible. Authority and reinstatement policy remain open. D15 and D16 capture the decision and its inputs."
       }
     },
     {
       "id": "D08",
-      "text": "D08 Recipes, guidance & stories",
+      "text": "D08 Incident findings and linked orders",
       "type": "istar.Resource",
-      "x": 420,
-      "y": 1000,
-      "source": "BRFN",
-      "target": "Producer",
+      "x": 915,
+      "y": 764,
+      "source": "Coordinator",
+      "target": "Investigator",
       "customProperties": {
-        "Meaning": "BRFN depends on producers for optional recipes, guidance and stories to share with the community.",
-        "Requirement and BPMN link": "Supports sharing producer recipes and stories during Publish producer content for customers."
+        "Meaning": "B’s coordinator depends on A’s investigator for the same incident, relevant orders, findings, uncertainties, actual sale status and outstanding work.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR5, FR7–FR9, ER9. A: Save findings and prepare next step (SaveAssessment) and Hand over to B (CallB). B: Load incident and prior contact results (LoadIncident) and group eligible orders (AssessCommunication).",
+        "Scope and limits": "The handover can happen before confirmation if customers may be affected. B uses linked orders to identify recipients. A valid zero-recipient result goes to review. Failed lookup leaves work open."
       }
     },
     {
       "id": "D09",
-      "text": "D09 Published product information",
-      "type": "istar.Resource",
-      "x": 1240,
-      "y": 190,
+      "text": "D09 Affected customers informed",
+      "type": "istar.Goal",
+      "x": 1116,
+      "y": 608,
       "source": "Customer",
-      "target": "BRFN",
+      "target": "Coordinator",
       "customProperties": {
-        "Meaning": "Customers depend on BRFN for published product and availability information so they can make informed choices.",
-        "Requirement and BPMN link": "Supports customers viewing product details during Browse and purchase."
+        "Meaning": "An affected customer depends on B’s coordinator to ensure the right customer receives appropriate information about their affected purchases.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR9–FR11. B: group eligible orders (AssessCommunication), Prepare targeted message (PrepareCommunication), Send notices and save each outcome (SendAndRecord).",
+        "Scope and limits": "Track each recipient and retain the earlier outcomes. A service accepting a send attempt provides evidence of sending. Successful contact requires separate evidence."
       }
     },
     {
       "id": "D10",
-      "text": "D10 Purchases coordinated",
-      "type": "istar.Goal",
-      "x": 1240,
-      "y": 310,
+      "text": "D10 Prompt incident advice",
+      "type": "istar.Quality",
+      "x": 1355,
+      "y": 601,
       "source": "Customer",
-      "target": "BRFN",
+      "target": "Coordinator",
       "customProperties": {
-        "Meaning": "Customers depend on BRFN to coordinate their purchases and each producer’s collection or delivery arrangements.",
-        "Requirement and BPMN link": "Supports ordering from producers during Browse and purchase and Coordinate order and payment."
+        "Meaning": "An affected customer depends on B’s coordinator for timely advice that reflects what is known about the concern.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR7, FR10, ER9. A: Assess findings and customer impact (Assess) and Hand over to B (CallB). B: Prepare targeted message (PrepareCommunication) and send notices (SendAndRecord).",
+        "Scope and limits": "Possible impact can justify advice before confirmation. Timeliness and evidence quality both matter. The brief gives no numerical deadline."
       }
     },
     {
       "id": "D11",
-      "text": "D11 Convenient local purchasing",
-      "type": "istar.Quality",
-      "x": 1240,
-      "y": 430,
+      "text": "D11 Arrange failed-contact follow-up",
+      "type": "istar.Task",
+      "x": 1566,
+      "y": 608,
       "source": "Customer",
-      "target": "BRFN",
+      "target": "Coordinator",
       "customProperties": {
-        "Meaning": "Customers depend on BRFN to make local purchasing convenient and reduce the effort of finding and ordering products.",
-        "Requirement and BPMN link": "Supports making local products easy to find and buy during Browse and purchase."
+        "Meaning": "When follow-up is due after a failed attempt, an affected customer depends on B’s coordinator to arrange an alternative contact method or manual follow-up.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR11–FR12. B: Follow-up due (SendOutcome), Perform or arrange follow-up (FollowUpContact), and Save follow-up and outstanding work (RecordFollowUp).",
+        "Scope and limits": "Keep the outcome and any required work visible. A follow-up attempt does not establish successful contact by itself."
       }
     },
     {
       "id": "D12",
-      "text": "D12 Secure transactions",
-      "type": "istar.Quality",
-      "x": 1240,
-      "y": 550,
-      "source": "Customer",
-      "target": "BRFN",
+      "text": "D12 Incident record for review",
+      "type": "istar.Resource",
+      "x": 1673,
+      "y": 389,
+      "source": "Reviewer",
+      "target": "Coordinator",
       "customProperties": {
-        "Meaning": "Customers depend on BRFN for secure transactions so they can purchase with confidence.",
-        "Requirement and BPMN link": "Supports secure payments during Coordinate order and payment."
+        "Meaning": "The authorised reviewer depends on B’s coordinator for findings, the actual sale status, individual contact outcomes and outstanding work before deciding what happens next.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR11–FR14. B: Load incident and prior contact results (LoadIncident) and Assemble current evidence for review (AssembleReview).",
+        "Scope and limits": "Use the current incident revision and retain unresolved or unverified contact. The reviewer needs the evidence and required actions to be complete before authorising closure."
       }
     },
     {
       "id": "D13",
-      "text": "D13 Affected customers informed",
-      "type": "istar.Goal",
-      "x": 1240,
-      "y": 670,
-      "source": "Customer",
-      "target": "BRFN",
+      "text": "D13 Decide closure or further work",
+      "type": "istar.Task",
+      "x": 923,
+      "y": 95,
+      "source": "BRFN",
+      "target": "Reviewer",
       "customProperties": {
-        "Meaning": "Affected customers depend on BRFN to inform them promptly about an incident and provide relevant advice. Sending a notice does not by itself mean the customer has been informed.",
-        "Requirement and BPMN link": "Supports informing affected customers during Manage quality incidents."
+        "Meaning": "BRFN depends on the authorised reviewer to review the current case and request further work or authorise closure once all required actions are complete.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR13–FR14. B: Decide closure or further work (AuthorisedReview) and Validate authority and save decision (ValidateAndSaveReview). A: Verify B outcome and recorded review (ValidateBOutcome).",
+        "Scope and limits": "The decision belongs to the authorised representative. Closure requires completed required work. Early no-risk closure before escalation remains a separate open policy."
       }
     },
     {
       "id": "D14",
-      "text": "D14 Published community content",
+      "text": "D14 Authorised investigation request",
       "type": "istar.Resource",
-      "x": 1240,
-      "y": 790,
-      "source": "Customer",
-      "target": "BRFN",
+      "x": 915,
+      "y": 884,
+      "source": "Investigator",
+      "target": "Coordinator",
       "customProperties": {
-        "Meaning": "Customers depend on BRFN to publish recipes, guidance and stories so they can learn about local food.",
-        "Requirement and BPMN link": "Supports sharing recipes and stories during Publish producer content for customers."
+        "Meaning": "When further investigation is requested, A’s investigator depends on B’s coordinator for the recorded authorised request tied to the same incident.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR13–FR14. B: Expose result and saved revision to A (PublishBResult). A: Verify B outcome and recorded review (ValidateBOutcome), Load returned incident and requested work (Reload).",
+        "Scope and limits": "Communication-only work stays in B. For a combined request, A completes the linked investigation first and B resumes outstanding communication while preserving earlier contact outcomes."
       }
     },
     {
       "id": "D15",
-      "text": "D15 Confirmed order and fulfilment choices",
-      "type": "istar.Resource",
-      "x": 1240,
-      "y": 910,
+      "text": "D15 Decide whether to suspend sale",
+      "type": "istar.Task",
+      "x": 105,
+      "y": 320,
       "source": "BRFN",
-      "target": "Customer",
+      "target": "ContainmentApprover",
       "customProperties": {
-        "Meaning": "BRFN depends on customers to confirm their basket and the available collection or delivery choices, so it knows what they intend to purchase.",
-        "Requirement and BPMN link": "Supports customer review and confirmation during checkout, after the initial basket request and before payment submission."
+        "Meaning": "BRFN depends on A’s containment approver to decide whether temporary suspension is justified for the affected listing and to record the decision and its reason.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR8. A: Decide whether to suspend sale (ApproveRestriction), Suspension approved? (Suspend), and Suspend affected listings (Restrict).",
+        "Scope and limits": "A requests a decision on the confirmed route. Actual restriction requires a valid approval and identified listing. BRFN records the effective status and leaves failed containment outstanding."
       }
     },
     {
       "id": "D16",
-      "text": "D16 Process submitted payments",
-      "type": "istar.Task",
-      "x": 650,
-      "y": 1150,
-      "source": "BRFN",
-      "target": "Payment",
+      "text": "D16 Risk assessment and listing scope",
+      "type": "istar.Resource",
+      "x": 207,
+      "y": 798,
+      "source": "ContainmentApprover",
+      "target": "Investigator",
       "customProperties": {
-        "Meaning": "BRFN depends on the payment service to process payments and report the result, so BRFN knows whether payment succeeded.",
-        "Requirement and BPMN link": "Supports processing customer payments during Coordinate order and payment."
-      }
-    },
-    {
-      "id": "D17",
-      "text": "D17 Verify claimed certification",
-      "type": "istar.Task",
-      "x": 1080,
-      "y": 1150,
-      "source": "BRFN",
-      "target": "Certification",
-      "customProperties": {
-        "Meaning": "BRFN depends on the certification service to check organic certification when a producer makes a claim.",
-        "Requirement and BPMN link": "Supports checking organic claims during Manage listings, availability and surplus offers."
-      }
-    },
-    {
-      "id": "D18",
-      "text": "D18 Orders ready as agreed",
-      "type": "istar.Goal",
-      "x": 840,
-      "y": 25,
-      "source": "Customer",
-      "target": "Producer",
-      "customProperties": {
-        "Meaning": "Customers depend on producers to have their accepted orders ready for the agreed collection or delivery. This means ready for fulfilment, not necessarily delivered.",
-        "Requirement and BPMN link": "Supports having paid orders ready during Prepare paid order."
+        "Meaning": "A’s containment approver depends on A’s investigator for the risk assessment and the identity and scope of the affected listing before deciding whether to suspend sale.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR7–FR8. A: Find affected product (FindProduct), Assess findings and customer impact (Assess), and Decide whether to suspend sale (ApproveRestriction).",
+        "Scope and limits": "Information need derived from A’s workflow and suspension form. The approver records their decision and reason. If the affected listing cannot be established, containment remains outstanding."
       }
     }
   ],
@@ -309,60 +335,60 @@
       "id": "D01-out",
       "type": "istar.DependencyLink",
       "source": "D01",
-      "target": "Producer"
+      "target": "Customer"
     },
     {
       "id": "D02-in",
       "type": "istar.DependencyLink",
-      "source": "Producer",
+      "source": "BRFN",
       "target": "D02"
     },
     {
       "id": "D02-out",
       "type": "istar.DependencyLink",
       "source": "D02",
-      "target": "BRFN"
+      "target": "Producer"
     },
     {
       "id": "D03-in",
       "type": "istar.DependencyLink",
-      "source": "Producer",
+      "source": "BRFN",
       "target": "D03"
     },
     {
       "id": "D03-out",
       "type": "istar.DependencyLink",
       "source": "D03",
-      "target": "BRFN"
+      "target": "Administrator"
     },
     {
       "id": "D04-in",
       "type": "istar.DependencyLink",
-      "source": "Producer",
+      "source": "Customer",
       "target": "D04"
     },
     {
       "id": "D04-out",
       "type": "istar.DependencyLink",
       "source": "D04",
-      "target": "BRFN"
+      "target": "Investigator"
     },
     {
       "id": "D05-in",
       "type": "istar.DependencyLink",
-      "source": "Producer",
+      "source": "Investigator",
       "target": "D05"
     },
     {
       "id": "D05-out",
       "type": "istar.DependencyLink",
       "source": "D05",
-      "target": "BRFN"
+      "target": "Producer"
     },
     {
       "id": "D06-in",
       "type": "istar.DependencyLink",
-      "source": "Producer",
+      "source": "Investigator",
       "target": "D06"
     },
     {
@@ -374,26 +400,26 @@
     {
       "id": "D07-in",
       "type": "istar.DependencyLink",
-      "source": "BRFN",
+      "source": "Customer",
       "target": "D07"
     },
     {
       "id": "D07-out",
       "type": "istar.DependencyLink",
       "source": "D07",
-      "target": "Producer"
+      "target": "BRFN"
     },
     {
       "id": "D08-in",
       "type": "istar.DependencyLink",
-      "source": "BRFN",
+      "source": "Coordinator",
       "target": "D08"
     },
     {
       "id": "D08-out",
       "type": "istar.DependencyLink",
       "source": "D08",
-      "target": "Producer"
+      "target": "Investigator"
     },
     {
       "id": "D09-in",
@@ -405,7 +431,7 @@
       "id": "D09-out",
       "type": "istar.DependencyLink",
       "source": "D09",
-      "target": "BRFN"
+      "target": "Coordinator"
     },
     {
       "id": "D10-in",
@@ -417,7 +443,7 @@
       "id": "D10-out",
       "type": "istar.DependencyLink",
       "source": "D10",
-      "target": "BRFN"
+      "target": "Coordinator"
     },
     {
       "id": "D11-in",
@@ -429,43 +455,43 @@
       "id": "D11-out",
       "type": "istar.DependencyLink",
       "source": "D11",
-      "target": "BRFN"
+      "target": "Coordinator"
     },
     {
       "id": "D12-in",
       "type": "istar.DependencyLink",
-      "source": "Customer",
+      "source": "Reviewer",
       "target": "D12"
     },
     {
       "id": "D12-out",
       "type": "istar.DependencyLink",
       "source": "D12",
-      "target": "BRFN"
+      "target": "Coordinator"
     },
     {
       "id": "D13-in",
       "type": "istar.DependencyLink",
-      "source": "Customer",
+      "source": "BRFN",
       "target": "D13"
     },
     {
       "id": "D13-out",
       "type": "istar.DependencyLink",
       "source": "D13",
-      "target": "BRFN"
+      "target": "Reviewer"
     },
     {
       "id": "D14-in",
       "type": "istar.DependencyLink",
-      "source": "Customer",
+      "source": "Investigator",
       "target": "D14"
     },
     {
       "id": "D14-out",
       "type": "istar.DependencyLink",
       "source": "D14",
-      "target": "BRFN"
+      "target": "Coordinator"
     },
     {
       "id": "D15-in",
@@ -477,453 +503,436 @@
       "id": "D15-out",
       "type": "istar.DependencyLink",
       "source": "D15",
-      "target": "Customer"
+      "target": "ContainmentApprover"
     },
     {
       "id": "D16-in",
       "type": "istar.DependencyLink",
-      "source": "BRFN",
+      "source": "ContainmentApprover",
       "target": "D16"
     },
     {
       "id": "D16-out",
       "type": "istar.DependencyLink",
       "source": "D16",
-      "target": "Payment"
-    },
-    {
-      "id": "D17-in",
-      "type": "istar.DependencyLink",
-      "source": "BRFN",
-      "target": "D17"
-    },
-    {
-      "id": "D17-out",
-      "type": "istar.DependencyLink",
-      "source": "D17",
-      "target": "Certification"
-    },
-    {
-      "id": "D18-in",
-      "type": "istar.DependencyLink",
-      "source": "Customer",
-      "target": "D18"
-    },
-    {
-      "id": "D18-out",
-      "type": "istar.DependencyLink",
-      "source": "D18",
-      "target": "Producer"
+      "target": "Investigator"
     }
   ],
   "display": {
-    "Producer": {
-      "collapsed": true
-    },
     "BRFN": {
       "collapsed": true
     },
     "Customer": {
       "collapsed": true
     },
-    "Payment": {
+    "Producer": {
       "collapsed": true
     },
-    "Certification": {
+    "Administrator": {
+      "collapsed": true
+    },
+    "Investigator": {
+      "collapsed": true
+    },
+    "Coordinator": {
+      "collapsed": true
+    },
+    "Reviewer": {
       "collapsed": true
     },
     "D01": {
-      "width": 240,
-      "height": 60
+      "width": 260,
+      "height": 52
     },
     "D01-in": {
       "vertices": [
         {
-          "x": 780,
-          "y": 190.0
+          "x": 797,
+          "y": 288
         }
       ]
     },
     "D01-out": {
       "vertices": [
         {
-          "x": 300,
-          "y": 190.0
+          "x": 1278,
+          "y": 287
         }
       ]
     },
     "D02": {
-      "width": 240,
-      "height": 60
+      "width": 213,
+      "height": 52
     },
     "D02-in": {
       "vertices": [
         {
-          "x": 300,
-          "y": 310.0
+          "x": 661,
+          "y": 447
         }
       ]
     },
     "D02-out": {
       "vertices": [
         {
-          "x": 780,
-          "y": 310.0
+          "x": 405,
+          "y": 447
         }
       ]
     },
     "D03": {
-      "width": 240,
-      "height": 75
+      "width": 235,
+      "height": 52
     },
     "D03-in": {
       "vertices": [
         {
-          "x": 300,
-          "y": 437.5
+          "x": 705,
+          "y": 247
         }
       ]
     },
     "D03-out": {
       "vertices": [
         {
-          "x": 780,
-          "y": 437.5
+          "x": 404,
+          "y": 246
         }
       ]
     },
     "D04": {
-      "width": 240,
-      "height": 60
+      "width": 271,
+      "height": 52
     },
     "D04-in": {
       "vertices": [
         {
-          "x": 300,
-          "y": 550.0
+          "x": 1246,
+          "y": 521
         }
       ]
     },
     "D04-out": {
       "vertices": [
         {
-          "x": 780,
-          "y": 550.0
+          "x": 861,
+          "y": 521
+        },
+        {
+          "x": 844,
+          "y": 631
+        },
+        {
+          "x": 782,
+          "y": 730
         }
       ]
     },
     "D05": {
-      "width": 240,
-      "height": 60
+      "width": 210,
+      "height": 52
     },
     "D05-in": {
       "vertices": [
         {
-          "x": 300,
-          "y": 670.0
+          "x": 649,
+          "y": 707
         }
       ]
     },
     "D05-out": {
       "vertices": [
         {
-          "x": 780,
-          "y": 670.0
+          "x": 399,
+          "y": 707
         }
       ]
     },
     "D06": {
-      "width": 240,
-      "height": 60
+      "width": 230,
+      "height": 52
     },
     "D06-in": {
       "vertices": [
         {
-          "x": 300,
-          "y": 790.0
+          "x": 674,
+          "y": 666
         }
       ]
     },
     "D06-out": {
       "vertices": [
         {
-          "x": 780,
-          "y": 790.0
+          "x": 684,
+          "y": 498
         }
       ]
     },
     "D07": {
-      "width": 240,
-      "height": 60
+      "width": 260,
+      "height": 52
     },
     "D07-in": {
       "vertices": [
         {
-          "x": 780,
-          "y": 910.0
+          "x": 1269,
+          "y": 378
         }
       ]
     },
     "D07-out": {
       "vertices": [
         {
-          "x": 300,
-          "y": 910.0
+          "x": 797,
+          "y": 378
         }
       ]
     },
     "D08": {
-      "width": 240,
-      "height": 60
+      "width": 285,
+      "height": 52
     },
     "D08-in": {
       "vertices": [
         {
-          "x": 780,
-          "y": 1030.0
+          "x": 1310,
+          "y": 790
         }
       ]
     },
     "D08-out": {
       "vertices": [
         {
-          "x": 300,
-          "y": 1030.0
+          "x": 790,
+          "y": 790
         }
       ]
     },
     "D09": {
-      "width": 240,
-      "height": 60
+      "width": 220,
+      "height": 52
     },
     "D09-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 220.0
+          "x": 1328,
+          "y": 562
+        },
+        {
+          "x": 1228,
+          "y": 586
         }
       ]
     },
     "D09-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 220.0
+          "x": 1235,
+          "y": 683
+        },
+        {
+          "x": 1360,
+          "y": 729
         }
       ]
     },
     "D10": {
-      "width": 240,
-      "height": 60
+      "width": 190,
+      "height": 66
     },
     "D10-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 340.0
+          "x": 1450,
+          "y": 551
         }
       ]
     },
     "D10-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 340.0
+          "x": 1450,
+          "y": 726
         }
       ]
     },
     "D11": {
-      "width": 240,
-      "height": 75
+      "width": 263,
+      "height": 52
     },
     "D11-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 467.5
+          "x": 1589,
+          "y": 492
+        },
+        {
+          "x": 1705,
+          "y": 565
         }
       ]
     },
     "D11-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 467.5
+          "x": 1701,
+          "y": 704
+        },
+        {
+          "x": 1580,
+          "y": 759
         }
       ]
     },
     "D12": {
       "width": 240,
-      "height": 75
+      "height": 52
     },
     "D12-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 587.5
+          "x": 1629,
+          "y": 241
+        },
+        {
+          "x": 1793,
+          "y": 333
         }
       ]
     },
     "D12-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 587.5
+          "x": 1848,
+          "y": 488
+        },
+        {
+          "x": 1880,
+          "y": 722
+        },
+        {
+          "x": 1750,
+          "y": 799
+        },
+        {
+          "x": 1561,
+          "y": 827
         }
       ]
     },
     "D13": {
-      "width": 240,
-      "height": 60
+      "width": 276,
+      "height": 52
     },
     "D13-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 700.0
+          "x": 752,
+          "y": 241
+        },
+        {
+          "x": 867,
+          "y": 121
         }
       ]
     },
     "D13-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 700.0
+          "x": 1274,
+          "y": 121
         }
       ]
     },
     "D14": {
-      "width": 240,
-      "height": 60
+      "width": 285,
+      "height": 52
     },
     "D14-in": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 820.0
+          "x": 787,
+          "y": 910
         }
       ]
     },
     "D14-out": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 820.0
+          "x": 1312,
+          "y": 910
         }
       ]
     },
+    "ContainmentApprover": {
+      "collapsed": true
+    },
     "D15": {
-      "width": 240,
-      "height": 60
+      "width": 248,
+      "height": 52
     },
     "D15-in": {
       "vertices": [
         {
-          "x": 1110,
-          "y": 940.0
+          "x": 502,
+          "y": 349
+        },
+        {
+          "x": 379,
+          "y": 346
         }
       ]
     },
     "D15-out": {
       "vertices": [
         {
-          "x": 1560,
-          "y": 940.0
+          "x": 72,
+          "y": 355
+        },
+        {
+          "x": 65,
+          "y": 509
         }
       ]
     },
     "D16": {
-      "width": 240,
-      "height": 60
+      "width": 247,
+      "height": 52
     },
     "D16-in": {
       "vertices": [
         {
-          "x": 900,
-          "y": 860
+          "x": 107,
+          "y": 718
         },
         {
-          "x": 900,
-          "y": 1060
+          "x": 178,
+          "y": 824
         }
       ]
     },
-    "D17": {
-      "width": 240,
-      "height": 60
-    },
-    "D17-in": {
+    "D16-out": {
       "vertices": [
         {
-          "x": 970,
-          "y": 860
+          "x": 517,
+          "y": 824
         },
         {
-          "x": 970,
-          "y": 1060
-        }
-      ]
-    },
-    "D18": {
-      "width": 240,
-      "height": 60
-    },
-    "D18-in": {
-      "vertices": [
-        {
-          "x": 1850,
-          "y": 670
-        },
-        {
-          "x": 1900,
-          "y": 400
-        },
-        {
-          "x": 1900,
-          "y": 160
-        },
-        {
-          "x": 1750,
-          "y": 55
-        },
-        {
-          "x": 1200,
-          "y": 55
-        }
-      ]
-    },
-    "D18-out": {
-      "vertices": [
-        {
-          "x": 700,
-          "y": 55
-        },
-        {
-          "x": 210,
-          "y": 55
-        },
-        {
-          "x": 30,
-          "y": 160
-        },
-        {
-          "x": 30,
-          "y": 400
-        },
-        {
-          "x": 60,
-          "y": 670
+          "x": 598,
+          "y": 827
         }
       ]
     }
   },
   "tool": "pistar.2.1.0",
   "istar": "2.0",
-  "saveDate": "Fri, 06 Nov 2026 16:04:01 GMT",
+  "saveDate": "Fri, 20 Nov 2026 15:31:13 GMT",
   "diagram": {
-    "width": 1940,
-    "height": 1460,
-    "name": "BRFN enterprise Strategic Dependency model",
-    "customProperties": {}
+    "width": 1960,
+    "height": 966,
+    "name": "BRFN · UC3 Strategic Dependency",
+    "customProperties": {
+      "Notation key": "iStar 2.0 in piStar. Circle = actor or role. Oval = goal. Hexagon = task. Rectangle = resource. Cloud = quality (softgoal). D-marked links read from depender to dependee through the dependum."
+    }
   }
 }
