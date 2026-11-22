@@ -1,68 +1,92 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_BRfn" targetNamespace="urn:brfn:group40:strategic:overview">
   <bpmn:process id="Process_BRfn" name="BRFN marketplace service" isExecutable="false">
-    <bpmn:documentation>The model shows the Bristol Regional Food Network marketplace within 20 miles of Bristol city centre. The main purchase path runs from customer request to payment and producer preparation for collection or delivery. Catalogue updates, weekly settlement, food-mile reporting, producer content and quality incidents have their own triggers. The notes show where those processes use shared information. See docs/business-analysis.md and docs/functional-scope.md.
-
-Sources: Case Study v2 pp. 1-2, Task 1 Use Cases pp. 1-3, assessment brief pp. 3 and 12, BPMN classroom pp. 28-31, Week 8 slides 4-6 and the Week 11 strategic tutorial. AI assisted the local revision and verification.</bpmn:documentation>
+    <bpmn:documentation>Strategic overview of the Bristol Regional Food Network marketplace within 20 miles of Bristol. It shows the major business stages, their separate triggers and core exchanges. Producer submissions and quality incidents have focused drill-downs. Checkout retains purchase records for settlement and incident tracing. The model notes describe routine exchanges hidden at this level.</bpmn:documentation>
     <bpmn:laneSet id="Responsibilities">
       <bpmn:lane id="Sales" name="Order coordination">
         <bpmn:flowNodeRef>Pay</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>CheckoutStart</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Support" name="Enterprise support">
+      <bpmn:lane id="ProducerPublishing" name="Producer submissions">
         <bpmn:flowNodeRef>Update</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Publish</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Updated</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Week</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Settle</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Settled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ProducerSubmissions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubmissionHandled</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QualityManagement" name="Quality incidents">
         <bpmn:flowNodeRef>Report</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Resolve</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Resolved</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>StoryReceived</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ShareStories</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>StoriesShared</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Support" name="Settlement and reporting">
+        <bpmn:flowNodeRef>Week</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Settle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Settled</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>MilesNeeded</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FoodMiles</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>MilesReported</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:subProcess id="Pay" name="Coordinate order&#10;and payment">
-      <bpmn:documentation>P03-P04 / UC2. Check stock and agree collection or delivery for each producer, allowing at least 48 hours for preparation. The customer reviews and confirms the order before BRFN creates the overall and producer-specific orders and requests payment. Once payment is verified, BRFN confirms the sale, updates stock, records producer allocations and the 5% commission, and sends the paid orders and customer confirmation. The purchase result arrow shows the final outcome. Intermediate review, amendments and payment feedback take place during checkout.
-
-If stock is unavailable, the customer can amend the order. A decline allows a retry. Reconcile an uncertain payment before retrying to avoid a duplicate charge. Checkout ends when the customer knows that the purchase is confirmed or abandoned. Keep the audit records and the links between customers, products and producers for settlement and incident tracing.</bpmn:documentation>
+    <bpmn:task id="Pay" name="Coordinate order&#10;and payment">
+      <bpmn:documentation>P02–P04. The customer can browse or search the catalogue and build a basket from one or more producers before starting checkout. BRFN checks stock. The customer confirms or amends the order and producer-specific fulfilment choices. BRFN then records the order and submits payment securely. On successful payment, confirm the purchase, update stock and save producer allocations and the 5% commission. Payment declines can be retried, and uncertain results are reconciled before another attempt. The customer receives the final outcome. A paid order starts the producer’s preparation for collection or delivery.</bpmn:documentation>
       <bpmn:incoming>CheckoutBegin</bpmn:incoming>
       <bpmn:outgoing>CheckoutEnd</bpmn:outgoing>
-    </bpmn:subProcess>
-    <bpmn:startEvent id="Update" name="Producer update">
-      <bpmn:documentation>ProducerProductUpdate explicitly initiates this catalogue path. The producer independently submits product/availability information. Supporting validation, stock/seasonal rules, conditional certification and service failures remain within Publish; this intake does not initiate community publication.</bpmn:documentation>
-      <bpmn:outgoing>InfoStart</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="Update" name="Submission received">
+      <bpmn:documentation>Receive one producer submission. Its type determines the route inside Handle producer submissions.</bpmn:documentation>
+      <bpmn:outgoing>ProducerReceiveSubmission</bpmn:outgoing>
       <bpmn:messageEventDefinition id="ListingUpdateMessage"/>
     </bpmn:startEvent>
-    <bpmn:subProcess id="Publish" name="Manage listings,&#10;availability &amp; surplus offers">
-      <bpmn:documentation>P01 and P08 / UC1. Check product details, price, stock and seasonal availability when the producer sends an update. Listings include category, origin, harvest date, allergens and best-before details where relevant. Request corrections for incomplete listings and check organic certification when claimed. A missing verification result leaves the claim unresolved. Customers can browse the catalogue and surplus offers. Zero stock stops new orders, and confirmed purchases update inventory. Products can return after replenishment within their season, subject to sale restrictions. Surplus approval and its interaction with the 48-hour rule remain open.</bpmn:documentation>
-      <bpmn:incoming>InfoStart</bpmn:incoming>
-      <bpmn:outgoing>InfoEnd</bpmn:outgoing>
+    <bpmn:subProcess id="ProducerSubmissions" name="Handle producer submissions">
+      <bpmn:documentation>P01, P08 and P09. Process one producer submission. Product or availability updates go to catalogue management, which can include surplus offers. Recipes, guidance and stories go to community publication. The incoming message identifies which route applies. Certification checks apply to relevant listing claims.</bpmn:documentation>
+      <bpmn:incoming>ProducerReceiveSubmission</bpmn:incoming>
+      <bpmn:outgoing>ProducerStageComplete</bpmn:outgoing>
+      <bpmn:startEvent id="SubmissionStart" name="Submission received">
+        <bpmn:outgoing>SubmissionToType</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:exclusiveGateway id="SubmissionType" name="What was submitted?">
+        <bpmn:documentation>Route this submission by its incoming message type. A product or availability change starts the catalogue route. Producer recipes, guidance and stories start the community publication route.</bpmn:documentation>
+        <bpmn:incoming>SubmissionToType</bpmn:incoming>
+        <bpmn:outgoing>SubmissionIsListing</bpmn:outgoing>
+        <bpmn:outgoing>SubmissionIsContent</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="Publish" name="Manage listings,&#10;availability &amp; surplus offers">
+        <bpmn:documentation>P01 and P08 / UC1. Check product details, price, stock and seasonal availability when the producer sends an update. Listings include category, origin, harvest date, allergens and best-before details where relevant. Request corrections for incomplete listings and check organic certification when claimed. A missing verification result leaves the claim unresolved. Customers can browse the catalogue and last-minute discount offers for surplus stock. Zero stock stops new orders, and confirmed purchases update inventory. Products can return after replenishment within their season, subject to sale restrictions. Surplus approval and its interaction with the 48-hour rule remain open.</bpmn:documentation>
+        <bpmn:incoming>SubmissionIsListing</bpmn:incoming>
+        <bpmn:outgoing>CatalogueComplete</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="ShareStories" name="Publish producer content&#10;for customers">
+        <bpmn:documentation>P09. Producers send recipes, storage guidance and farm stories for customers to read at any time. Content publication runs independently of orders and catalogue updates. Moderation ownership is still open. Source: Case Study v2 p. 2.</bpmn:documentation>
+        <bpmn:incoming>SubmissionIsContent</bpmn:incoming>
+        <bpmn:outgoing>ContentComplete</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="CatalogueOutcome" name="Catalogue decision recorded">
+        <bpmn:incoming>CatalogueComplete</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:endEvent id="ContentOutcome" name="Content available to customers">
+        <bpmn:incoming>ContentComplete</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SubmissionToType" sourceRef="SubmissionStart" targetRef="SubmissionType"/>
+      <bpmn:sequenceFlow id="SubmissionIsListing" sourceRef="SubmissionType" targetRef="Publish" name="Product or availability update"/>
+      <bpmn:sequenceFlow id="SubmissionIsContent" sourceRef="SubmissionType" targetRef="ShareStories" name="Recipes, guidance or stories"/>
+      <bpmn:sequenceFlow id="CatalogueComplete" sourceRef="Publish" targetRef="CatalogueOutcome"/>
+      <bpmn:sequenceFlow id="ContentComplete" sourceRef="ShareStories" targetRef="ContentOutcome"/>
     </bpmn:subProcess>
-    <bpmn:endEvent id="Updated" name="Listings&#10;available">
-      <bpmn:incoming>InfoEnd</bpmn:incoming>
-    </bpmn:endEvent>
     <bpmn:startEvent id="Week" name="Weekly">
       <bpmn:outgoing>FinanceStart</bpmn:outgoing>
       <bpmn:timerEventDefinition id="WeeklySchedule">
         <bpmn:timeCycle>R/P1W</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
-    <bpmn:subProcess id="Settle" name="Settle producer payments">
-      <bpmn:documentation>P05. The weekly timer starts settlement using the paid orders and producer allocations saved during checkout. BRFN deducts its 5% commission, distributes net payments and sends statements to producers. Payments and financial records are saved for audit and accounting. The payment or statement goes to the producer independently of order preparation. The unattached note shows where the saved records come from. The case study leaves the weekday and cutoff open.</bpmn:documentation>
+    <bpmn:task id="Settle" name="Settle producer payments">
+      <bpmn:documentation>P05. The weekly timer starts settlement using the paid orders, producer allocations and 5% commission saved during checkout. BRFN deducts the recorded commission, distributes net payments and sends statements to producers. Payments and financial records are saved for audit and accounting. The payment or statement goes to the producer independently of order preparation. The case study leaves the weekday and cutoff open.</bpmn:documentation>
       <bpmn:incoming>FinanceStart</bpmn:incoming>
       <bpmn:outgoing>FinanceEnd</bpmn:outgoing>
-    </bpmn:subProcess>
+    </bpmn:task>
     <bpmn:endEvent id="Settled" name="Payments&#10;recorded">
       <bpmn:incoming>FinanceEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:startEvent id="Report" name="Quality report&#10;received">
+    <bpmn:startEvent id="Report" name="Report received">
       <bpmn:documentation>Customers and producers can submit quality reports. Marketplace staff can also register reports internally. Operational A shows both entry routes.</bpmn:documentation>
       <bpmn:outgoing>SafetyStart</bpmn:outgoing>
       <bpmn:messageEventDefinition id="QualityReportMessage"/>
@@ -73,40 +97,66 @@ If stock is unavailable, the customer can amend the order. A decline allows a re
 B finds affected customers, sends notices, records each outcome and follows up failed contact. The notice can reach a customer outside checkout. An authorised representative reviews the required work before deciding closure or further action. Further investigation returns to A, and further communication stays in B. When both are requested, A investigates first. The same incident and earlier notification results are retained. Missing evidence keeps the relevant work open. Early no-risk closure authority and detailed operating rules are recorded as open in docs/functional-scope.md.</bpmn:documentation>
       <bpmn:incoming>SafetyStart</bpmn:incoming>
       <bpmn:outgoing>SafetyEnd</bpmn:outgoing>
+      <bpmn:startEvent id="IncidentDetailStart" name="Concern received">
+        <bpmn:outgoing>IncidentDetailBegin</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="IncidentInvestigation" name="A · Investigate and contain&#10;where appropriate">
+        <bpmn:documentation>Operational A investigates the concern, traces the relevant product and purchases, and takes proportionate containment action where justified. Further investigation uses the same incident. When the agreed policy permits eligible early review in A, obtain an authorised outcome before closing.</bpmn:documentation>
+        <bpmn:incoming>IncidentDetailBegin</bpmn:incoming>
+        <bpmn:incoming>IncidentMoreWork</bpmn:incoming>
+        <bpmn:incoming>IncidentNewBasis</bpmn:incoming>
+        <bpmn:outgoing>IncidentEvaluate</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="IncidentNextAction" default="IncidentWait" name="Next incident action?">
+        <bpmn:documentation>Use the current incident and authorised decision to select one route. Close after an authorised and verified outcome. Resume any investigation requested by B first, including when communication is also requested. Go to B when customers could be affected or B work or review is due and no previously requested investigation is pending. Keep the case open while the next action needs further information or an agreed decision.</bpmn:documentation>
+        <bpmn:incoming>IncidentEvaluate</bpmn:incoming>
+        <bpmn:incoming>IncidentBDecision</bpmn:incoming>
+        <bpmn:outgoing>IncidentToB</bpmn:outgoing>
+        <bpmn:outgoing>IncidentMoreWork</bpmn:outgoing>
+        <bpmn:outgoing>IncidentWait</bpmn:outgoing>
+        <bpmn:outgoing>IncidentClose</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="IncidentCommunication" name="B · Communicate and obtain&#10;authorised review">
+        <bpmn:documentation>Operational B identifies affected customers, handles communication and follow-up, and obtains an authorised decision. Communication-only work and the resulting review stay in B. Return to the strategic decision when closure is ready or further investigation has been requested. When both investigation and communication are requested, return for investigation first and retain the outstanding communication and previous results on the same incident.</bpmn:documentation>
+        <bpmn:incoming>IncidentToB</bpmn:incoming>
+        <bpmn:outgoing>IncidentBDecision</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="IncidentWaiting" name="Await evidence&#10;or a decision">
+        <bpmn:documentation>Retain unresolved evidence, work or decisions. Resume investigation when there is a recorded basis. Early no-risk closure can be authorised only under an agreed policy. The default demo policy keeps the case open.</bpmn:documentation>
+        <bpmn:incoming>IncidentWait</bpmn:incoming>
+        <bpmn:outgoing>IncidentNewBasis</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="IncidentDetailClosed" name="Incident closed">
+        <bpmn:documentation>Close once the required work is complete and the authorised outcome has been verified. This covers an authorised review in B and any eligible early closure under agreed policy.</bpmn:documentation>
+        <bpmn:incoming>IncidentClose</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="IncidentDetailBegin" sourceRef="IncidentDetailStart" targetRef="IncidentInvestigation"/>
+      <bpmn:sequenceFlow id="IncidentEvaluate" sourceRef="IncidentInvestigation" targetRef="IncidentNextAction"/>
+      <bpmn:sequenceFlow id="IncidentToB" sourceRef="IncidentNextAction" targetRef="IncidentCommunication" name="Contact or review due&#10;No further investigation due">
+        <bpmn:documentation>Continue to B when customers may be affected or further communication or review is due. Complete any requested investigation first.</bpmn:documentation>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="IncidentBDecision" sourceRef="IncidentCommunication" targetRef="IncidentNextAction" name="Closure ready or&#10;investigation requested"/>
+      <bpmn:sequenceFlow id="IncidentMoreWork" sourceRef="IncidentNextAction" targetRef="IncidentInvestigation" name="Further investigation&#10;First if both are due"/>
+      <bpmn:sequenceFlow id="IncidentWait" sourceRef="IncidentNextAction" targetRef="IncidentWaiting" name="Evidence or decision pending"/>
+      <bpmn:sequenceFlow id="IncidentNewBasis" sourceRef="IncidentWaiting" targetRef="IncidentInvestigation" name="Investigation can resume"/>
+      <bpmn:sequenceFlow id="IncidentClose" sourceRef="IncidentNextAction" targetRef="IncidentDetailClosed" name="Work complete and&#10;closure authorised"/>
     </bpmn:subProcess>
     <bpmn:endEvent id="Resolved" name="Incident&#10;closed">
       <bpmn:incoming>SafetyEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="InfoStart" sourceRef="Update" targetRef="Publish"/>
-    <bpmn:sequenceFlow id="InfoEnd" sourceRef="Publish" targetRef="Updated"/>
     <bpmn:sequenceFlow id="FinanceStart" sourceRef="Week" targetRef="Settle"/>
     <bpmn:sequenceFlow id="FinanceEnd" sourceRef="Settle" targetRef="Settled"/>
     <bpmn:sequenceFlow id="SafetyStart" sourceRef="Report" targetRef="Resolve"/>
     <bpmn:sequenceFlow id="SafetyEnd" sourceRef="Resolve" targetRef="Resolved"/>
-    <bpmn:startEvent id="StoryReceived" name="Producer&#10;content">
-      <bpmn:documentation>ProducerCommunityContent explicitly initiates community publication from independent producer recipes, guidance or stories. It does not initiate catalogue validation, purchasing or food-mile reporting.</bpmn:documentation>
-      <bpmn:outgoing>StoryReceivedFlow</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="StoryReceivedMessage"/>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="ShareStories" name="Publish producer content&#10;for customers">
-      <bpmn:documentation>P09. Producers send recipes, storage guidance and farm stories for customers to read at any time. Content publication runs independently of orders and catalogue updates. Moderation ownership is still open. Source: Case Study v2 p. 2.</bpmn:documentation>
-      <bpmn:incoming>StoryReceivedFlow</bpmn:incoming>
-      <bpmn:outgoing>StoriesSharedFlow</bpmn:outgoing>
-    </bpmn:subProcess>
-    <bpmn:endEvent id="StoriesShared" name="Content&#10;published">
-      <bpmn:incoming>StoriesSharedFlow</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="StoryReceivedFlow" sourceRef="StoryReceived" targetRef="ShareStories"/>
-    <bpmn:sequenceFlow id="StoriesSharedFlow" sourceRef="ShareStories" targetRef="StoriesShared"/>
     <bpmn:startEvent id="MilesNeeded" name="Report needed">
       <bpmn:documentation>Assumed on-demand reporting trigger. The case study specifies postcode-based food miles but no initiating actor or schedule. A none start avoids inventing an external sender or a recurring timer.</bpmn:documentation>
       <bpmn:outgoing>MilesNeededFlow</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:subProcess id="FoodMiles" name="Report food miles">
+    <bpmn:task id="FoodMiles" name="Report food miles">
       <bpmn:documentation>P07. BRFN uses postcode distances to report food miles. The model assumes on-demand reporting and uses the farm postcode and a relevant destination as possible inputs. The case study leaves the requester, recipient, schedule and distance method open. Source: Case Study v2 p. 2.</bpmn:documentation>
       <bpmn:incoming>MilesNeededFlow</bpmn:incoming>
       <bpmn:outgoing>MilesReportedFlow</bpmn:outgoing>
-    </bpmn:subProcess>
+    </bpmn:task>
     <bpmn:endEvent id="MilesReported" name="Miles reported">
       <bpmn:incoming>MilesReportedFlow</bpmn:incoming>
     </bpmn:endEvent>
@@ -117,478 +167,445 @@ B finds affected customers, sends notices, records each outcome and follows up f
       <bpmn:messageEventDefinition id="CheckoutStartMessage"/>
     </bpmn:startEvent>
     <bpmn:endEvent id="Confirm" name="Checkout resolved">
-      <bpmn:documentation>Completion of the collapsed checkout stage: either order confirmed and customer/producers notified after successful payment, or informed checkout abandonment/cancellation without a confirmed order. No completion solely because payment is declined, temporarily unavailable or unknown. Does not assert successful delivery.</bpmn:documentation>
+      <bpmn:documentation>Checkout resolves when payment succeeds and the order is confirmed, or when the customer is informed that checkout was cancelled without a confirmed order. Declined, unavailable or uncertain payment requires resolution before checkout ends.</bpmn:documentation>
       <bpmn:incoming>CheckoutEnd</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="CheckoutBegin" sourceRef="CheckoutStart" targetRef="Pay"/>
     <bpmn:sequenceFlow id="CheckoutEnd" sourceRef="Pay" targetRef="Confirm"/>
+    <bpmn:endEvent id="SubmissionHandled" name="Submission handled">
+      <bpmn:incoming>ProducerStageComplete</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="ProducerStageComplete" sourceRef="ProducerSubmissions" targetRef="SubmissionHandled"/>
+    <bpmn:sequenceFlow id="ProducerReceiveSubmission" sourceRef="Update" targetRef="ProducerSubmissions"/>
     <bpmn:textAnnotation id="MarketplaceScope">
       <bpmn:text>Marketplace area: 20-mile radius
 from Bristol city centre.</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="CatalogueDependency">
-      <bpmn:documentation>Catalogue details, available quantities and surplus offers are used when customers browse and when BRFN checks orders.</bpmn:documentation>
-      <bpmn:text>Catalogue availability supports
-browsing and ordering.</bpmn:text>
+    <bpmn:textAnnotation id="BusinessLinks">
+      <bpmn:text>How the processes connect
+Catalogue availability informs checkout.
+Purchase records support incident tracing and weekly settlement.
+Incident containment can restrict what the catalogue offers for sale.</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="CatalogueDependencyLink" sourceRef="Pay" targetRef="CatalogueDependency" associationDirection="None"/>
-    <bpmn:textAnnotation id="SettlementDependency">
-      <bpmn:documentation>Weekly settlement uses the eligible paid orders, producer allocations and commission records saved during checkout.</bpmn:documentation>
-      <bpmn:text>Paid records / producer allocations
-support weekly settlement.</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="IncidentDependency">
-      <bpmn:documentation>Purchase records help trace affected customers. A confirmed quality issue can also lead BRFN to suspend a listing.</bpmn:documentation>
-      <bpmn:text>Purchase records support customer tracing.
-Incident containment may suspend listings.</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="IncidentDependencyLink" sourceRef="Resolve" targetRef="IncidentDependency" associationDirection="None"/>
-  </bpmn:process>
-  <bpmn:process id="Process_Customer" name="Customer" isExecutable="false">
-    <bpmn:startEvent id="Shop" name="Shopping begins">
-      <bpmn:outgoing>Begin</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:subProcess id="Choose" name="Browse and purchase">
-      <bpmn:documentation>P02 / UC2. The customer browses the catalogue, searches for products and reviews available and surplus offers. At checkout they review the order and proposed collection or delivery arrangements, then confirm or amend their choices. The purchase ends when the customer knows it was confirmed or abandoned. Customers can read community content without placing an order.</bpmn:documentation>
-      <bpmn:incoming>Begin</bpmn:incoming>
-      <bpmn:outgoing>PurchaseEnd</bpmn:outgoing>
-    </bpmn:subProcess>
-    <bpmn:sequenceFlow id="Begin" sourceRef="Shop" targetRef="Choose"/>
-    <bpmn:endEvent id="PurchaseOutcome" name="Purchase result known">
-      <bpmn:documentation>The customer knows the confirmed purchase details or knows checkout was abandoned without a confirmed order. This ends purchasing, not producer preparation or delivery.</bpmn:documentation>
-      <bpmn:incoming>PurchaseEnd</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="PurchaseEnd" sourceRef="Choose" targetRef="PurchaseOutcome"/>
-  </bpmn:process>
-  <bpmn:process id="Process_Producer" name="Local food producer" isExecutable="false">
-    <bpmn:task id="Prepare" name="Prepare paid order">
-      <bpmn:documentation>Each responsible producer prepares its own part of the confirmed paid order for agreed collection/delivery. Arrangements provide a minimum 48-hour preparation lead time; this is a scheduling constraint, not an artificial 48-hour timer wait. Completion is readiness, not completed collection or delivery.</bpmn:documentation>
-      <bpmn:incoming>PreparationStart</bpmn:incoming>
-      <bpmn:outgoing>Prepared</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:endEvent id="Ready" name="Ready for collection&#10;or delivery">
-      <bpmn:incoming>Prepared</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Prepared" sourceRef="Prepare" targetRef="Ready"/>
-    <bpmn:startEvent id="PaidOrderReceived" name="Paid order received">
-      <bpmn:documentation>A new producer preparation instance starts only on receipt of its own paid producer-specific order. No preparation is triggered by an unpaid/unknown checkout. Multi-vendor orders initiate the responsible producer instances independently; this is not a multi-instance task marker.</bpmn:documentation>
-      <bpmn:outgoing>PreparationStart</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="PaidOrderReceivedMessage"/>
-    </bpmn:startEvent>
-    <bpmn:sequenceFlow id="PreparationStart" sourceRef="PaidOrderReceived" targetRef="Prepare"/>
-    <bpmn:startEvent id="ProducerInvestigationReceived" name="Investigation request&#10;received">
-      <bpmn:documentation>A BRFN request starts the producer response for an existing incident. The producer includes that incident reference when replying.</bpmn:documentation>
-      <bpmn:outgoing>ProducerInvestigationBegin</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="ProducerInvestigationMessage"/>
-    </bpmn:startEvent>
-    <bpmn:task id="ProvideIncidentInformation" name="Provide incident&#10;information">
-      <bpmn:documentation>The producer collects the requested details and passes them back to BRFN with the incident reference. A handles the investigation and any missing evidence.</bpmn:documentation>
-      <bpmn:incoming>ProducerInvestigationBegin</bpmn:incoming>
-      <bpmn:outgoing>ProducerInvestigationComplete</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:endEvent id="ProducerInformationSent" name="Information sent">
-      <bpmn:documentation>The producer has sent their response. BRFN uses it to continue investigating the incident.</bpmn:documentation>
-      <bpmn:incoming>ProducerInvestigationComplete</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="ProducerInvestigationBegin" sourceRef="ProducerInvestigationReceived" targetRef="ProvideIncidentInformation"/>
-    <bpmn:sequenceFlow id="ProducerInvestigationComplete" sourceRef="ProvideIncidentInformation" targetRef="ProducerInformationSent"/>
   </bpmn:process>
   <bpmn:collaboration id="BRFN">
-    <bpmn:participant id="Network" name="Bristol Regional Food Network" processRef="Process_BRfn"/>
+    <bpmn:participant id="Network" name="BRFN" processRef="Process_BRfn">
+      <bpmn:documentation>Bristol Regional Food Network</bpmn:documentation>
+    </bpmn:participant>
     <bpmn:participant id="Payment" name="Payment service"/>
     <bpmn:participant id="Cert" name="Certification service"/>
-    <bpmn:participant id="Customer" name="Customer" processRef="Process_Customer">
-      <bpmn:documentation>Customers browse/search and purchase; they can access published catalogue/surplus and producer community content without purchasing, report quality concerns, and receive targeted incident notices independently of active checkout. Report sender variations and passive information access are documented rather than drawn as a message for each feature.</bpmn:documentation>
+    <bpmn:participant id="Customer" name="Customer">
+      <bpmn:documentation>Customers browse and place orders, receive their final purchase result, report quality concerns and can receive incident notices.</bpmn:documentation>
     </bpmn:participant>
-    <bpmn:participant id="Producer" name="Local food producer" processRef="Process_Producer">
-      <bpmn:documentation>This participant independently submits product/availability updates and community content; prepares each paid order; responds to an investigation request through the explicit three-node producer path; and receives weekly settlements/statements. The two submission messages are sourced at the participant boundary to keep their responsibilities visible without extra producer submission activities. No compulsory sequence links these responsibilities.</bpmn:documentation>
+    <bpmn:participant id="Producer" name="Local food producer">
+      <bpmn:documentation>Producers submit listing updates or community content, prepare paid orders for agreed collection or delivery, provide evidence for incidents and receive weekly settlements.</bpmn:documentation>
     </bpmn:participant>
     <bpmn:messageFlow id="RequestPayment" sourceRef="Pay" targetRef="Payment" name="Payment request"/>
     <bpmn:messageFlow id="PaymentResult" sourceRef="Payment" targetRef="Pay" name="Payment result"/>
-    <bpmn:messageFlow id="CertRequest" sourceRef="Publish" targetRef="Cert" name="Certification claim"/>
-    <bpmn:messageFlow id="Basket" sourceRef="Choose" targetRef="CheckoutStart" name="Purchase request"/>
-    <bpmn:messageFlow id="Released" sourceRef="Pay" targetRef="PaidOrderReceived" name="Paid order"/>
-    <bpmn:messageFlow id="PurchaseReviewOutcome" sourceRef="Pay" targetRef="Choose" name="Purchase result"/>
-    <bpmn:messageFlow id="SettlementOutcome" sourceRef="Settle" targetRef="Producer" name="Weekly payment /&#10;statement"/>
+    <bpmn:messageFlow id="Basket" sourceRef="Customer" targetRef="CheckoutStart" name="Purchase request"/>
+    <bpmn:messageFlow id="Released" sourceRef="Pay" targetRef="Producer" name="Paid order">
+      <bpmn:documentation>Only a confirmed paid order is sent to the responsible producer. The producer prepares it for agreed collection or delivery, with at least 48 hours for preparation.</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="SettlementOutcome" sourceRef="Settle" targetRef="Producer" name="Weekly payment or statement"/>
     <bpmn:messageFlow id="AffectedCustomerNotice" sourceRef="Resolve" targetRef="Customer" name="Affected-customer notice"/>
-    <bpmn:messageFlow id="CertResult" sourceRef="Cert" targetRef="Publish" name="Verification result">
-      <bpmn:documentation>Return from the external or simulated certification service to catalogue management when certification is claimed. Interpret verification failure/unavailability within the collapsed stage; do not treat missing/failed verification as success. The existence of this request/result pair does not require certification for every listing.</bpmn:documentation>
+    <bpmn:messageFlow id="CertResult" sourceRef="Cert" targetRef="ProducerSubmissions" name="Listing verification result">
+      <bpmn:documentation>Return the verification outcome to the catalogue route. If verification is unavailable, retain the claim as unresolved. The community content route has no certification check.</bpmn:documentation>
     </bpmn:messageFlow>
-    <bpmn:messageFlow id="InvestigationRequest" sourceRef="Resolve" targetRef="ProducerInvestigationReceived" name="Investigation request">
-      <bpmn:documentation>UC3: BRFN incident management sends a request to the responsible producer. The explicit producer message start now activates ProvideIncidentInformation, independently of paid-order preparation. Correlation/evidence policies remain supporting detail.</bpmn:documentation>
+    <bpmn:messageFlow id="ProducerInformation" sourceRef="Producer" targetRef="Resolve" name="Incident evidence">
+      <bpmn:documentation>Evidence supplied in response to a request for the existing case. The investigation stage specifies the request and the correlation to the same incident.</bpmn:documentation>
     </bpmn:messageFlow>
-    <bpmn:messageFlow id="ProducerInformation" sourceRef="ProvideIncidentInformation" targetRef="Resolve" name="Producer information">
-      <bpmn:documentation>UC3: ProvideIncidentInformation sends the producer response back to the existing Resolve incident stage. This is not a new report or case. Producer Information sent marks the producer response completion, not marketplace incident closure. Subsequent investigation, containment, potential-impact A-to-B handover, communication and authorised further action remain encapsulated.</bpmn:documentation>
+    <bpmn:messageFlow id="ProducerProductUpdate" sourceRef="Producer" targetRef="Update" name="Producer submission">
+      <bpmn:documentation>The producer supplies either a product or availability update or community content. The message identifies the submission type for the decision inside the larger stage.</bpmn:documentation>
     </bpmn:messageFlow>
-    <bpmn:messageFlow id="ProducerProductUpdate" sourceRef="Producer" targetRef="Update" name="Product / availability update">
-      <bpmn:documentation>UC1 and Case Study v2. Independent producer product, stock and seasonal-availability submission to the catalogue message start Update. Its source at the producer pool identifies the responsible actor without adding a producer submission workflow. It is independent of paid preparation, community publication and producer incident response.</bpmn:documentation>
-    </bpmn:messageFlow>
-    <bpmn:messageFlow id="ProducerCommunityContent" sourceRef="Producer" targetRef="StoryReceived" name="Recipes, guidance or farm stories">
-      <bpmn:documentation>Case Study v2 p.2. Independent producer recipes, storage guidance or farm stories go to the community-publication message start StoryReceived. They are not bundled with a product/stock update. No paid-order preparation or purchase is required. Publication makes content accessible to customers; no compulsory push or reading step is prescribed.</bpmn:documentation>
+    <bpmn:messageFlow id="StrategicQualityReport" sourceRef="Customer" targetRef="Report" name="Quality report">
+      <bpmn:documentation>Customer reporting illustrates the incident trigger in the overview. Producers and marketplace administrators can also report concerns, as shown in Operational A.</bpmn:documentation>
     </bpmn:messageFlow>
   </bpmn:collaboration>
   <bpmndi:BPMNDiagram id="StrategicOverview">
     <bpmndi:BPMNPlane id="Plane" bpmnElement="BRFN">
       <bpmndi:BPMNShape id="Shape_Customer" bpmnElement="Customer" isHorizontal="true">
-        <dc:Bounds x="20.0" y="30.0" width="520" height="145"/>
+        <dc:Bounds x="-15" y="155" width="174" height="510"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Producer" bpmnElement="Producer" isHorizontal="true">
-        <dc:Bounds x="1050.0" y="30.0" width="490" height="275"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Network" bpmnElement="Network" isHorizontal="true">
-        <dc:Bounds x="20.0" y="440.0" width="1520" height="580"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Sales" bpmnElement="Sales" isHorizontal="true">
-        <dc:Bounds x="50.0" y="440.0" width="1490" height="185"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Support" bpmnElement="Support" isHorizontal="true">
-        <dc:Bounds x="50.0" y="625.0" width="1490" height="395"/>
+        <dc:Bounds x="1410" y="130" width="190" height="668"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Payment" bpmnElement="Payment" isHorizontal="true">
-        <dc:Bounds x="680.0" y="40.0" width="220" height="60"/>
+        <dc:Bounds x="1160" y="210" width="182" height="58"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Cert" bpmnElement="Cert" isHorizontal="true">
-        <dc:Bounds x="1170" y="1080" width="235" height="55"/>
+        <dc:Bounds x="1160" y="402" width="182" height="57"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Shop" bpmnElement="Shop">
-        <dc:Bounds x="80" y="90" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="45" y="132" width="100" height="34"/>
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Shape_Network" bpmnElement="Network" isHorizontal="true">
+        <dc:Bounds x="270" y="130" width="830" height="795"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Choose" bpmnElement="Choose" isExpanded="false" bioc:fill="#edf3f7">
-        <dc:Bounds x="180.0" y="65.0" width="200" height="80"/>
+      <bpmndi:BPMNShape id="Shape_Sales" bpmnElement="Sales" isHorizontal="true">
+        <dc:Bounds x="300" y="130" width="800" height="185"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_PurchaseOutcome" bpmnElement="PurchaseOutcome">
-        <dc:Bounds x="455.0" y="90.0" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="410" y="52" width="120" height="34"/>
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Shape_ProducerPublishing" bpmnElement="ProducerPublishing" isHorizontal="true">
+        <dc:Bounds x="300" y="315" width="800" height="165"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_PaidOrderReceived" bpmnElement="PaidOrderReceived">
-        <dc:Bounds x="1100.0" y="90.0" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1085" y="132" width="100" height="36"/>
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Shape_QualityManagement" bpmnElement="QualityManagement" isHorizontal="true">
+        <dc:Bounds x="300" y="480" width="800" height="185"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Prepare" bpmnElement="Prepare" bioc:fill="#edf3f7">
-        <dc:Bounds x="1180.0" y="65.0" width="200" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Ready" bpmnElement="Ready">
-        <dc:Bounds x="1450.0" y="90.0" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1395.0" y="132.0" width="140" height="34"/>
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Shape_Support" bpmnElement="Support" isHorizontal="true">
+        <dc:Bounds x="300" y="665" width="800" height="260"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_CheckoutStart" bpmnElement="CheckoutStart">
-        <dc:Bounds x="610.0" y="492.0" width="32" height="32"/>
+        <dc:Bounds x="380" y="213" width="34" height="34"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="575.0" y="534.0" width="100" height="38"/>
+          <dc:Bounds x="340" y="253" width="114" height="23"/>
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Pay" bpmnElement="Pay" isExpanded="false" bioc:fill="#edf3f7">
-        <dc:Bounds x="680.0" y="470.0" width="240" height="75"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Confirm" bpmnElement="Confirm">
-        <dc:Bounds x="980.0" y="492.0" width="32" height="32"/>
+        <dc:Bounds x="836" y="211" width="38" height="38"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="950.0" y="534.0" width="100" height="38"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Report" bpmnElement="Report">
-        <dc:Bounds x="115.0" y="709.0" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="90.0" y="769.0" width="100" height="38"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Resolve" bpmnElement="Resolve" isExpanded="false" bioc:fill="#f4f6f2">
-        <dc:Bounds x="205.0" y="680.0" width="235" height="90"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Resolved" bpmnElement="Resolved">
-        <dc:Bounds x="490.0" y="709.0" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="465" y="660" width="95" height="40"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_StoryReceived" bpmnElement="StoryReceived">
-        <dc:Bounds x="790" y="709" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="750" y="760" width="110" height="38"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_ShareStories" bpmnElement="ShareStories" isExpanded="false" bioc:fill="#f4f6f2">
-        <dc:Bounds x="880" y="680" width="235" height="90"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_StoriesShared" bpmnElement="StoriesShared">
-        <dc:Bounds x="1165" y="709" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1126" y="750" width="110" height="38"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Week" bpmnElement="Week">
-        <dc:Bounds x="600" y="879" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="575" y="932" width="80" height="30"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Settle" bpmnElement="Settle" isExpanded="false" bioc:fill="#f4f6f2">
-        <dc:Bounds x="680" y="850" width="235" height="90"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Settled" bpmnElement="Settled">
-        <dc:Bounds x="965" y="879" width="32" height="32"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="940" y="950" width="110" height="38"/>
+          <dc:Bounds x="810" y="255" width="120" height="24"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Update" bpmnElement="Update">
-        <dc:Bounds x="1460" y="879" width="32" height="32"/>
+        <dc:Bounds x="380" y="388" width="34" height="34"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1420" y="950" width="110" height="38"/>
+          <dc:Bounds x="336" y="428" width="122" height="24"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Publish" bpmnElement="Publish" isExpanded="false" bioc:fill="#f4f6f2">
-        <dc:Bounds x="1170" y="850" width="235" height="90"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Updated" bpmnElement="Updated">
-        <dc:Bounds x="1080" y="879" width="32" height="32"/>
+      <bpmndi:BPMNShape id="Shape_SubmissionHandled" bpmnElement="SubmissionHandled">
+        <dc:Bounds x="836" y="386" width="38" height="38"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1050" y="950" width="110" height="38"/>
+          <dc:Bounds x="797" y="359" width="115" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Report" bpmnElement="Report">
+        <dc:Bounds x="380" y="553" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="342" y="593" width="110" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Resolved" bpmnElement="Resolved">
+        <dc:Bounds x="836" y="551" width="38" height="38"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="807" y="594" width="96" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Week" bpmnElement="Week">
+        <dc:Bounds x="380" y="723" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="764" width="70" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Settled" bpmnElement="Settled">
+        <dc:Bounds x="836" y="721" width="38" height="38"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="804" y="765" width="105" height="24"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_MilesNeeded" bpmnElement="MilesNeeded">
-        <dc:Bounds x="115.0" y="899.0" width="32" height="32"/>
+        <dc:Bounds x="380" y="846" width="34" height="34"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="85.0" y="959.0" width="100" height="30"/>
+          <dc:Bounds x="341" y="887" width="116" height="22"/>
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_FoodMiles" bpmnElement="FoodMiles" isExpanded="false" bioc:fill="#f4f6f2">
-        <dc:Bounds x="205.0" y="870.0" width="235" height="90"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_MilesReported" bpmnElement="MilesReported">
-        <dc:Bounds x="490.0" y="899.0" width="32" height="32"/>
+        <dc:Bounds x="836" y="844" width="38" height="38"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="455.0" y="959.0" width="110" height="38"/>
+          <dc:Bounds x="805" y="887" width="102" height="22"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Edge_Begin" bpmnElement="Begin">
-        <di:waypoint x="112" y="106"/>
-        <di:waypoint x="180" y="106"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_PurchaseEnd" bpmnElement="PurchaseEnd">
-        <di:waypoint x="380" y="106"/>
-        <di:waypoint x="455" y="106"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_PreparationStart" bpmnElement="PreparationStart">
-        <di:waypoint x="1132" y="106"/>
-        <di:waypoint x="1180" y="106"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Prepared" bpmnElement="Prepared">
-        <di:waypoint x="1380" y="106"/>
-        <di:waypoint x="1450" y="106"/>
-      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Pay" bpmnElement="Pay" bioc:fill="#edf4f8">
+        <dc:Bounds x="480" y="190" width="270" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ProducerSubmissions" bpmnElement="ProducerSubmissions" isExpanded="false" bioc:fill="#eaf2eb">
+        <dc:Bounds x="480" y="365" width="270" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Resolve" bpmnElement="Resolve" isExpanded="false" bioc:fill="#fff2de">
+        <dc:Bounds x="480" y="530" width="270" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Settle" bpmnElement="Settle" bioc:fill="#f3f6f2">
+        <dc:Bounds x="480" y="700" width="270" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_FoodMiles" bpmnElement="FoodMiles" bioc:fill="#f3f6f2">
+        <dc:Bounds x="480" y="823" width="270" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_MarketplaceScope" bpmnElement="MarketplaceScope">
+        <dc:Bounds x="315" y="43" width="229" height="51"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_BusinessLinks" bpmnElement="BusinessLinks">
+        <dc:Bounds x="584" y="43" width="470" height="75"/>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_CheckoutBegin" bpmnElement="CheckoutBegin">
-        <di:waypoint x="642" y="508.0"/>
-        <di:waypoint x="680" y="508.0"/>
+        <di:waypoint x="414" y="230"/>
+        <di:waypoint x="480" y="230"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_CheckoutEnd" bpmnElement="CheckoutEnd">
-        <di:waypoint x="920" y="508.0"/>
-        <di:waypoint x="980" y="508.0"/>
+        <di:waypoint x="750" y="230"/>
+        <di:waypoint x="836" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ProducerReceiveSubmission" bpmnElement="ProducerReceiveSubmission">
+        <di:waypoint x="414" y="405"/>
+        <di:waypoint x="480" y="405"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ProducerStageComplete" bpmnElement="ProducerStageComplete">
+        <di:waypoint x="750" y="405"/>
+        <di:waypoint x="836" y="405"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_SafetyStart" bpmnElement="SafetyStart">
-        <di:waypoint x="147" y="725.0"/>
-        <di:waypoint x="205" y="725.0"/>
+        <di:waypoint x="414" y="570"/>
+        <di:waypoint x="480" y="570"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_SafetyEnd" bpmnElement="SafetyEnd">
-        <di:waypoint x="440" y="725.0"/>
-        <di:waypoint x="490" y="725.0"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_StoryReceivedFlow" bpmnElement="StoryReceivedFlow">
-        <di:waypoint x="822" y="725"/>
-        <di:waypoint x="880" y="725"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_StoriesSharedFlow" bpmnElement="StoriesSharedFlow">
-        <di:waypoint x="1115" y="725"/>
-        <di:waypoint x="1165" y="725"/>
+        <di:waypoint x="750" y="570"/>
+        <di:waypoint x="836" y="570"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_FinanceStart" bpmnElement="FinanceStart">
-        <di:waypoint x="632" y="895"/>
-        <di:waypoint x="680" y="895"/>
+        <di:waypoint x="414" y="740"/>
+        <di:waypoint x="480" y="740"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_FinanceEnd" bpmnElement="FinanceEnd">
-        <di:waypoint x="915" y="895"/>
-        <di:waypoint x="965" y="895"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_InfoStart" bpmnElement="InfoStart">
-        <di:waypoint x="1460" y="895"/>
-        <di:waypoint x="1405" y="895"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_InfoEnd" bpmnElement="InfoEnd">
-        <di:waypoint x="1170" y="895"/>
-        <di:waypoint x="1112" y="895"/>
+        <di:waypoint x="750" y="740"/>
+        <di:waypoint x="836" y="740"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_MilesNeededFlow" bpmnElement="MilesNeededFlow">
-        <di:waypoint x="147" y="915"/>
-        <di:waypoint x="205" y="915"/>
+        <di:waypoint x="414" y="863"/>
+        <di:waypoint x="480" y="863"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_MilesReportedFlow" bpmnElement="MilesReportedFlow">
-        <di:waypoint x="440" y="915"/>
-        <di:waypoint x="490" y="915"/>
+        <di:waypoint x="750" y="863"/>
+        <di:waypoint x="836" y="863"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Basket" bpmnElement="Basket">
-        <di:waypoint x="320" y="145"/>
-        <di:waypoint x="320" y="265"/>
-        <di:waypoint x="626" y="265"/>
-        <di:waypoint x="626" y="492"/>
+        <di:waypoint x="159" y="164"/>
+        <di:waypoint x="397" y="164"/>
+        <di:waypoint x="397" y="213"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="370" y="275" width="150" height="24"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_PurchaseReviewOutcome" bpmnElement="PurchaseReviewOutcome">
-        <di:waypoint x="700" y="470"/>
-        <di:waypoint x="700" y="215"/>
-        <di:waypoint x="350" y="215"/>
-        <di:waypoint x="350" y="145"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="425" y="185" width="150" height="24"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Released" bpmnElement="Released">
-        <di:waypoint x="920" y="480"/>
-        <di:waypoint x="980" y="480"/>
-        <di:waypoint x="980" y="70"/>
-        <di:waypoint x="1116" y="70"/>
-        <di:waypoint x="1116" y="90"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="875" y="350" width="95" height="24"/>
+          <dc:Bounds x="175" y="125" width="85" height="34"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_RequestPayment" bpmnElement="RequestPayment">
-        <di:waypoint x="730" y="470"/>
-        <di:waypoint x="730" y="100"/>
+        <di:waypoint x="720" y="270"/>
+        <di:waypoint x="720" y="296"/>
+        <di:waypoint x="1120" y="296"/>
+        <di:waypoint x="1120" y="252"/>
+        <di:waypoint x="1160" y="252"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="565" y="112" width="150" height="30"/>
+          <dc:Bounds x="935" y="271" width="120" height="22"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_PaymentResult" bpmnElement="PaymentResult">
-        <di:waypoint x="840" y="100"/>
-        <di:waypoint x="840" y="470"/>
+        <di:waypoint x="1160" y="231"/>
+        <di:waypoint x="1050" y="231"/>
+        <di:waypoint x="1050" y="198"/>
+        <di:waypoint x="750" y="198"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="835" y="112" width="140" height="30"/>
+          <dc:Bounds x="895" y="174" width="120" height="23"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_AffectedCustomerNotice" bpmnElement="AffectedCustomerNotice">
-        <di:waypoint x="205" y="700"/>
-        <di:waypoint x="180" y="700"/>
-        <di:waypoint x="180" y="635"/>
-        <di:waypoint x="110" y="635"/>
-        <di:waypoint x="110" y="175"/>
+      <bpmndi:BPMNEdge id="Edge_Released" bpmnElement="Released">
+        <di:waypoint x="638" y="190"/>
+        <di:waypoint x="638" y="151"/>
+        <di:waypoint x="1410" y="151"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="120" y="575" width="200" height="24"/>
+          <dc:Bounds x="1200" y="155" width="82" height="22"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_SettlementOutcome" bpmnElement="SettlementOutcome">
-        <di:waypoint x="800" y="850"/>
-        <di:waypoint x="800" y="810"/>
-        <di:waypoint x="1430" y="810"/>
-        <di:waypoint x="1430" y="305"/>
+      <bpmndi:BPMNEdge id="Edge_ProducerProductUpdate" bpmnElement="ProducerProductUpdate">
+        <di:waypoint x="1410" y="337"/>
+        <di:waypoint x="397" y="337"/>
+        <di:waypoint x="397" y="388"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1230" y="770" width="170" height="38"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_CertRequest" bpmnElement="CertRequest">
-        <di:waypoint x="1240" y="940"/>
-        <di:waypoint x="1240" y="1080"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1050" y="1030" width="175" height="24"/>
+          <dc:Bounds x="1174" y="343" width="170" height="22"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_CertResult" bpmnElement="CertResult">
-        <di:waypoint x="1320" y="1080"/>
-        <di:waypoint x="1320" y="940"/>
+        <di:waypoint x="1160" y="437"/>
+        <di:waypoint x="750" y="437"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1330" y="1030" width="175" height="24"/>
+          <dc:Bounds x="903" y="410" width="137" height="23"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Shape_MarketplaceScope" bpmnElement="MarketplaceScope">
-        <dc:Bounds x="175" y="474" width="280" height="52"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_CatalogueDependency" bpmnElement="CatalogueDependency">
-        <dc:Bounds x="680" y="555" width="300" height="45"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Edge_CatalogueDependencyLink" bpmnElement="CatalogueDependencyLink">
-        <di:waypoint x="710" y="545"/>
-        <di:waypoint x="710" y="555"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Shape_SettlementDependency" bpmnElement="SettlementDependency">
-        <dc:Bounds x="650" y="965" width="280" height="50"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_IncidentDependency" bpmnElement="IncidentDependency">
-        <dc:Bounds x="205" y="795" width="370" height="60"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Edge_IncidentDependencyLink" bpmnElement="IncidentDependencyLink">
-        <di:waypoint x="320" y="770"/>
-        <di:waypoint x="320" y="795"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_InvestigationRequest" bpmnElement="InvestigationRequest">
-        <di:waypoint x="260" y="680"/>
-        <di:waypoint x="260" y="610"/>
-        <di:waypoint x="1055" y="610"/>
-        <di:waypoint x="1055" y="285"/>
-        <di:waypoint x="1116" y="285"/>
-        <di:waypoint x="1116" y="252"/>
+      <bpmndi:BPMNEdge id="Edge_StrategicQualityReport" bpmnElement="StrategicQualityReport">
+        <di:waypoint x="159" y="493"/>
+        <di:waypoint x="397" y="493"/>
+        <di:waypoint x="397" y="553"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="330" y="585" width="220" height="24"/>
+          <dc:Bounds x="175" y="467" width="85" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AffectedCustomerNotice" bpmnElement="AffectedCustomerNotice">
+        <di:waypoint x="612" y="610"/>
+        <di:waypoint x="612" y="635"/>
+        <di:waypoint x="159" y="635"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="639" width="136" height="23"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_ProducerInformation" bpmnElement="ProducerInformation">
-        <di:waypoint x="1340" y="275"/>
-        <di:waypoint x="1375" y="275"/>
-        <di:waypoint x="1375" y="635"/>
-        <di:waypoint x="350" y="635"/>
-        <di:waypoint x="350" y="680"/>
+        <di:waypoint x="1410" y="519"/>
+        <di:waypoint x="796" y="519"/>
+        <di:waypoint x="796" y="539"/>
+        <di:waypoint x="750" y="539"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="300" y="645" width="230" height="24"/>
+          <dc:Bounds x="918" y="490" width="146" height="23"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Shape_ProducerInvestigationReceived" bpmnElement="ProducerInvestigationReceived">
-        <dc:Bounds x="1100" y="220" width="32" height="32"/>
+      <bpmndi:BPMNEdge id="Edge_SettlementOutcome" bpmnElement="SettlementOutcome">
+        <di:waypoint x="750" y="711"/>
+        <di:waypoint x="791" y="711"/>
+        <di:waypoint x="791" y="685"/>
+        <di:waypoint x="1410" y="685"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1085" y="175" width="140" height="38"/>
+          <dc:Bounds x="1174" y="691" width="177" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="StrategicProducerSubmissionDetail">
+    <bpmndi:BPMNPlane id="StrategicProducerSubmissionDetailPlane" bpmnElement="ProducerSubmissions">
+      <bpmndi:BPMNShape id="Shape_SubmissionStart" bpmnElement="SubmissionStart">
+        <dc:Bounds x="65" y="247" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="30" y="291" width="106" height="23"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_ProvideIncidentInformation" bpmnElement="ProvideIncidentInformation" bioc:fill="#edf3f7">
-        <dc:Bounds x="1190" y="200" width="190" height="75"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_ProducerInformationSent" bpmnElement="ProducerInformationSent">
-        <dc:Bounds x="1430" y="220" width="32" height="32"/>
+      <bpmndi:BPMNShape id="Shape_SubmissionType" bpmnElement="SubmissionType">
+        <dc:Bounds x="220" y="240" width="50" height="50"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1400" y="264" width="140" height="32"/>
+          <dc:Bounds x="121" y="217" width="108" height="28"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Edge_ProducerInvestigationBegin" bpmnElement="ProducerInvestigationBegin">
-        <di:waypoint x="1132" y="236"/>
-        <di:waypoint x="1190" y="236"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_ProducerInvestigationComplete" bpmnElement="ProducerInvestigationComplete">
-        <di:waypoint x="1380" y="236"/>
-        <di:waypoint x="1430" y="236"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_ProducerProductUpdate" bpmnElement="ProducerProductUpdate">
-        <di:waypoint x="1470" y="305"/>
-        <di:waypoint x="1470" y="800"/>
-        <di:waypoint x="1476" y="800"/>
-        <di:waypoint x="1476" y="879"/>
+      <bpmndi:BPMNShape id="Shape_Publish" bpmnElement="Publish" bioc:fill="#eaf2eb">
+        <dc:Bounds x="425" y="132" width="254" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ShareStories" bpmnElement="ShareStories" bioc:fill="#eaf2eb">
+        <dc:Bounds x="425" y="326" width="254" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CatalogueOutcome" bpmnElement="CatalogueOutcome">
+        <dc:Bounds x="793" y="154" width="36" height="36"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1480" y="350" width="130" height="55"/>
+          <dc:Bounds x="742" y="199" width="140" height="31"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ContentOutcome" bpmnElement="ContentOutcome">
+        <dc:Bounds x="793" y="348" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="740" y="393" width="145" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_SubmissionToType" bpmnElement="SubmissionToType">
+        <di:waypoint x="101" y="265"/>
+        <di:waypoint x="220" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SubmissionIsListing" bpmnElement="SubmissionIsListing">
+        <di:waypoint x="245" y="240"/>
+        <di:waypoint x="245" y="172"/>
+        <di:waypoint x="425" y="172"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="263" y="132" width="148" height="34"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_ProducerCommunityContent" bpmnElement="ProducerCommunityContent">
-        <di:waypoint x="1400" y="305"/>
-        <di:waypoint x="1400" y="665"/>
-        <di:waypoint x="806" y="665"/>
-        <di:waypoint x="806" y="709"/>
+      <bpmndi:BPMNEdge id="Edge_SubmissionIsContent" bpmnElement="SubmissionIsContent">
+        <di:waypoint x="245" y="290"/>
+        <di:waypoint x="245" y="366"/>
+        <di:waypoint x="425" y="366"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1150" y="675" width="260" height="24"/>
+          <dc:Bounds x="258" y="339" width="155" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_CatalogueComplete" bpmnElement="CatalogueComplete">
+        <di:waypoint x="679" y="172"/>
+        <di:waypoint x="793" y="172"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_ContentComplete" bpmnElement="ContentComplete">
+        <di:waypoint x="679" y="366"/>
+        <di:waypoint x="793" y="366"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="StrategicQualityIncidentDetail">
+    <bpmndi:BPMNPlane id="StrategicQualityIncidentDetailPlane" bpmnElement="Resolve">
+      <bpmndi:BPMNShape id="Shape_IncidentDetailStart" bpmnElement="IncidentDetailStart">
+        <dc:Bounds x="85" y="302" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="49" y="346" width="108" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IncidentInvestigation" bpmnElement="IncidentInvestigation" bioc:fill="#fff2de">
+        <dc:Bounds x="210" y="280" width="245" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IncidentNextAction" bpmnElement="IncidentNextAction">
+        <dc:Bounds x="535" y="295" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="442" y="263" width="112" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IncidentCommunication" bpmnElement="IncidentCommunication" bioc:fill="#edf4f8">
+        <dc:Bounds x="760" y="280" width="245" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IncidentDetailClosed" bpmnElement="IncidentDetailClosed">
+        <dc:Bounds x="676" y="217" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="637" y="193" width="108" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IncidentWaiting" bpmnElement="IncidentWaiting" bioc:fill="#f3f6f2">
+        <dc:Bounds x="700" y="478" width="225" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_IncidentDetailBegin" bpmnElement="IncidentDetailBegin">
+        <di:waypoint x="121" y="320"/>
+        <di:waypoint x="210" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentEvaluate" bpmnElement="IncidentEvaluate">
+        <di:waypoint x="455" y="320"/>
+        <di:waypoint x="535" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentToB" bpmnElement="IncidentToB">
+        <di:waypoint x="585" y="320"/>
+        <di:waypoint x="760" y="320"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="587" y="327" width="171" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentClose" bpmnElement="IncidentClose">
+        <di:waypoint x="573" y="308"/>
+        <di:waypoint x="620" y="308"/>
+        <di:waypoint x="620" y="235"/>
+        <di:waypoint x="676" y="235"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="632" y="258" width="127" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentBDecision" bpmnElement="IncidentBDecision">
+        <di:waypoint x="883" y="280"/>
+        <di:waypoint x="883" y="179"/>
+        <di:waypoint x="560" y="179"/>
+        <di:waypoint x="560" y="295"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="654" y="138" width="170" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentMoreWork" bpmnElement="IncidentMoreWork">
+        <di:waypoint x="548" y="333"/>
+        <di:waypoint x="505" y="333"/>
+        <di:waypoint x="505" y="463"/>
+        <di:waypoint x="335" y="463"/>
+        <di:waypoint x="335" y="360"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="343" y="420" width="159" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentWait" bpmnElement="IncidentWait">
+        <di:waypoint x="560" y="345"/>
+        <di:waypoint x="560" y="520"/>
+        <di:waypoint x="700" y="520"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="573" y="491" width="124" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_IncidentNewBasis" bpmnElement="IncidentNewBasis">
+        <di:waypoint x="812" y="562"/>
+        <di:waypoint x="812" y="597"/>
+        <di:waypoint x="261" y="597"/>
+        <di:waypoint x="261" y="360"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="388" y="553" width="132" height="36"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
