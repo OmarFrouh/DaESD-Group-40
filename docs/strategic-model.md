@@ -17,39 +17,38 @@ Hakim developed the SD and Isam developed the SR. Omar and Hakim work on operati
 
 ## What the current diagram shows
 
-The BRFN pool has two lanes: **Order coordination** and **Enterprise support**. Customers and local producers have their own pools. Payment and certification services are shown as external participants. Dashed message flows show exchanges between pools. Solid sequence flows stay within a participant’s process.
+The BRFN pool groups work into **Order coordination**, **Producer submissions**, **Quality incidents**, and **Settlement and reporting**. The overview shows the key exchanges with customers, producers, and the payment and certification services. The collapsed stages provide more detail on producer submissions and quality incidents.
 
 | Process | What is shown | Requirements |
 | --- | --- | --- |
-| P01 and P08 | A producer update starts **Manage listings, availability & surplus offers**. Certification claims and verification results go to and from the certification service. | ER2, ER3, ER5, ER9, ER11, ER13 |
-| P02 and P03–P04 | **Browse and purchase** sends a purchase request to **Coordinate order and payment**. BRFN exchanges messages with the payment service, returns the purchase result to the customer and sends the paid order to the producer. The producer’s path ends when the order is ready for collection or delivery. | ER3–ER7, ER9, ER14 |
+| P01, P08 and P09 | **Handle producer submissions** receives a listing update or a community submission. Open the stage to see the exclusive gateway. Certification applies to relevant listing claims. | ER2, ER3, ER5, ER9, ER11–ER13 |
+| P02 and P03–P04 | The customer browses before sending the purchase request that starts **Coordinate order and payment**. The overview shows the payment request and result and the paid order sent to the producer. The stage notes cover the customer outcome and producer preparation. | ER3–ER7, ER9, ER14 |
 | P05 | A weekly timer starts **Settle producer payments**. The producer receives a payment or statement, and the BRFN path ends with payments recorded. | ER7, ER8, ER14 |
-| P06 | **Quality report received** starts **Manage quality incidents**. BRFN requests information from the producer, receives the response and can send an affected-customer notice. The path ends at **Incident closed**. | FR1–FR14, supporting ER9 |
+| P06 | **Report received** starts **Manage quality incidents**. The overview shows a quality report, producer evidence and an affected-customer notice. Open the stage to see how A and B act on the same incident and when it can close. | FR1–FR14, supporting ER9 |
 | P07 | **Report needed** starts **Report food miles**. The model leaves the requester and schedule open. | ER10 |
-| P09 | A producer sends recipes, guidance or farm stories. BRFN publishes the content for customers. | ER12 |
 
 Process and requirement IDs come from the [business analysis](business-analysis.md). The case covers a 20-mile radius from Bristol city centre. The preparation lead time is at least 48 hours and constrains the order arrangements.
 
-The checkout notes distinguish the initial purchase request from the later customer confirmation. BRFN creates the order records before submitting payment. Only successful payment leads to order confirmation, stock changes and release to the producer. The diagram ends at readiness for collection or delivery.
+The checkout notes distinguish the initial purchase request from the later customer confirmation. BRFN creates the order records before submitting payment. Successful payment leads to order confirmation, stock changes and release to the producer for preparation.
 
-Catalogue availability supports browsing and checkout. Paid order records support weekly settlements and incident tracing. Containment may restrict further sales. These are information relationships. The weekly timer and incident report each start their own work.
+The **How the processes connect** note shows how catalogue availability informs checkout, how purchase records support weekly settlement and incident tracing, and how incident containment can temporarily restrict catalogue availability.
 
 ## P06 responsibilities and open decisions
 
-Only P06 is selected for detailed implementation. The [functional scope](functional-scope.md) defines the following responsibilities inside the collapsed activity:
+P06 is the selected area for operational implementation. Open **Manage quality incidents** to see the strategic handoff and decision. The [functional scope](functional-scope.md) and the two operational models carry the detailed work:
 
-- **A: investigation and appropriate product containment (FR1-FR8).** Accept customer, producer or administrator reports; record the incident; identify product, producer and orders; obtain producer evidence; assess risk and possible customer impact; support no-risk closure subject to agreed authority; temporarily suspend further sale for a confirmed issue where appropriate.
-- **B: customer communication and authorised resolution (FR9-FR14).** Identify affected recipients, send appropriate notices, record each outcome including failures, support alternative/manual follow-up and coordinate authorised review after required actions. The authorised representative decides closure or further action.
+- **[A: investigation and appropriate product containment](../models/operational-a.bpmn) (FR1–FR8).** Accept customer, producer or administrator reports; record the incident; identify product, producer and orders; obtain producer evidence; assess risk and possible customer impact; support no-risk closure subject to agreed authority; temporarily suspend further sale for a confirmed issue where appropriate.
+- **[B: customer communication and authorised resolution](../models/operational-b.bpmn) (FR9–FR14).** Identify affected recipients, send appropriate notices, record each outcome including failures, support alternative/manual follow-up and coordinate authorised review after required actions. The authorised representative decides closure or further action.
 
-A passes to B when customers could be affected; confirmed risk is not a prerequisite. Further investigation returns to A; communication remains in B. If both are requested, investigate first and return to B for outstanding communication and review. Preserve the same incident history and completed notification results; returns do not automatically resend notices. Missing evidence or failed lookups are not no-risk findings. A later no-risk finding does not bypass outstanding work or required review. These routes are encapsulated, not explicitly drawn on the strategic canvas.
+A passes to B when customers could be affected; confirmed risk is not a prerequisite. Further investigation returns to A; communication remains in B. If both are requested, investigate first and return to B for outstanding communication and review. Preserve the same incident history and completed notification results; returns do not automatically resend notices. Missing evidence or failed lookups are not no-risk findings. A later no-risk finding does not bypass outstanding work or required review. The drill-down routes the case according to its next required action. The separate operational models show task-level policy, approvals, exceptions and recovery.
 
 Staff assignments and permissions, suspension criteria, early no-risk closure/review authority, affected-order status filters, response deadlines, failed-contact policies, and reinstatement remain unresolved. The [operational traceability notes](operational-traceability.md) record the tested technical handover. The current local tests use seeded orders and simulated notifications. Their use in the assessed demo is still open. P07's inputs, recipient and timing; P08's authorship, approval and relationship to preparation lead time; and P09's moderation responsibility also remain unspecified. No additional notification, logistics, mapping or payout provider is assumed.
 
 ## Review and follow-up
 
-The strategic review is recorded in the [10 November stand-up notes](meeting-notes.md#follow-up-recorded-10-november-2026). The diagram now shows the 20-mile radius from Bristol city centre. The settlement documentation identifies the unattached note and explains how independently timed settlement uses paid order records. The quality report documentation identifies the senders. Operational A shows the customer and producer messages and the separate administrator start.
+The strategic review is recorded in the [10 November stand-up notes](meeting-notes.md#follow-up-recorded-10-november-2026). The overview shows the 20-mile radius and the links between business processes. The quality report documentation identifies the senders. Operational A shows the customer and producer messages and the separate administrator start.
 
-Most links on the strategic diagram are between participants. The catalogue, settlement and incident notes describe shared information used by independently started processes.
+The weekly timer and on-demand reporting stay separate. They have different triggers and outcomes.
 
 ## Sprint 1 review history
 

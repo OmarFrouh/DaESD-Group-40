@@ -1,5 +1,7 @@
 # Strategic Dependency model: dependency table
 
+This table records the earlier enterprise SD and refers to the [strategic BPMN at that stage](https://github.com/OmarFrouh/DaESD-Group-40/blob/6ce2210b04754e04c2629b5b3e9e6eab145d80fe/models/strategic.bpmn). The [current SD](../models/strategic-sd.txt) covers UC3. The [strategic model notes](strategic-model.md) map the simplified enterprise view to the process inventory and the UC3 operational models.
+
 Read each row as **Depender depends on Dependee for Dependum**.
 
 **Types:** G = Goal; T = Task; R = Resource; Q = Quality (softgoal).
