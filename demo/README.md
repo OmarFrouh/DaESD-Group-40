@@ -4,18 +4,18 @@ Operational A records the complaint, investigates it and decides whether to susp
 
 ## Start Camunda
 
-Use Camunda 8 Run 8.10.9, Python 3.11+ and Node.js 24+. These commands use macOS Terminal on an Apple silicon Mac. Download the Camunda 8 Run ZIP for your machine and adjust the archive name or location if needed. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
+Use Camunda 8 Run 8.10.9 and Node.js 24+. These commands use macOS Terminal on an Apple silicon Mac. Download the Camunda 8 Run ZIP for your machine and adjust the archive name or location if needed. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
 
 From the repository root, make a fresh practice folder and extract Camunda into it. The local configuration enables Basic authentication for the demo account. Git ignores the practice folder.
 
 ```zsh
 REPO_DIR="$PWD"
-PRACTICE_DIR="$REPO_DIR/demo/b/.local/demo-practice"
+PRACTICE_DIR="$REPO_DIR/demo/.local/demo-practice"
 
-mkdir -p "$REPO_DIR/demo/b/.local"
+mkdir -p "$REPO_DIR/demo/.local"
 mkdir "$PRACTICE_DIR" &&
 unzip -q "$HOME/Downloads/camunda8-run-8.10.9-darwin-aarch64.zip" -d "$PRACTICE_DIR" &&
-cp demo/b/runtime/camunda-local.yaml "$PRACTICE_DIR/c8run-8.10.9/practice.yaml"
+cp demo/runtime/camunda-local.yaml "$PRACTICE_DIR/c8run-8.10.9/practice.yaml"
 ```
 
 ```zsh
@@ -41,12 +41,11 @@ export CAMUNDA_BASIC_AUTH_PASSWORD=demo
 export BRFN_DB_PATH="$PRACTICE_DIR/brfn-demo.sqlite"
 EOF
 
-source "$PRACTICE_DIR/workers.env"
-(cd demo/b && npm ci && npm run build && npm run db:init -- --profile catalog) &&
-python3 -B demo/init_a_storage.py "$BRFN_DB_PATH"
+source "$PRACTICE_DIR/workers.env" &&
+(cd demo && npm ci && npm run build && npm run db:init -- --profile catalog && npm run db:init:a)
 ```
 
-Wait for **Functionality A storage is ready**. For the demo, `PROD-01` starts available for sale and belongs to `SUP-01`. The [seed](b/database/seed.sql) gives it three fulfilled orders.
+Wait for **Functionality A storage is ready**. For the demo, `PROD-01` starts available for sale and belongs to `SUP-01`. The [seed](database/seed.sql) gives it three fulfilled orders.
 
 | Orders | Customer | Product |
 | --- | --- | --- |
@@ -54,67 +53,62 @@ Wait for **Functionality A storage is ready**. For the demo, `PROD-01` starts av
 | `ORD-03` | `CUS-02` | `PROD-01` |
 | `ORD-04` | `CUS-03` | `PROD-OTHER` |
 
-Send [A](../models/operational-a.bpmn), [B](../models/operational-b.bpmn), and all [A Forms](forms) and [B Forms](b/forms) in one deployment. The check confirms both models and 23 Forms, then puts A's deployed definition key in the settings file.
+Send [A](../models/operational-a.bpmn), [B](../models/operational-b.bpmn), and all [A Forms](a/forms) and [B Forms](b/forms) in one deployment. The check confirms both models and 23 Forms, then puts A's deployed definition key in the settings file.
 
 ```zsh
 resources=()
-for file in models/operational-{a,b}.bpmn demo/forms/*.form demo/b/forms/*.form; do
+for file in models/operational-{a,b}.bpmn demo/a/forms/*.form demo/b/forms/*.form; do
   resources+=(-F "resources=@$file")
 done
 
 curl -fsS -u demo:demo "${resources[@]}" "$CAMUNDA_REST_ADDRESS/deployments" \
   > "$PRACTICE_DIR/deployment.json" &&
-python3 - "$PRACTICE_DIR" <<'PY'
-import json
-import sys
-from pathlib import Path
+node --input-type=module - "$PRACTICE_DIR" <<'JS'
+import { appendFileSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-folder = Path(sys.argv[1])
-items = json.loads((folder / "deployment.json").read_text())["deployments"]
-keys = {}
-for item in items:
-    process = item.get("processDefinition")
-    if process:
-        keys[process["processDefinitionId"]] = process["processDefinitionKey"]
-
-if set(keys) != {"BRFN_FunctionalityA", "BRFN_FunctionalityB"}:
-    raise SystemExit("Expected both A and B in the deployment.")
-if sum(bool(item.get("form")) for item in items) != 23:
-    raise SystemExit("Expected 23 Forms in the deployment.")
-
-with (folder / "workers.env").open("a") as settings:
-    key = keys["BRFN_FunctionalityA"]
-    settings.write(f"export A_DEFINITION_KEY={key}\n")
-print(f"Deployed A, B and 23 Forms. A definition key: {key}")
-PY
+const folder = process.argv[2];
+const { deployments } = JSON.parse(readFileSync(join(folder, 'deployment.json'), 'utf8'));
+const processes = deployments.flatMap(item => item.processDefinition ? [item.processDefinition] : []);
+const a = processes.find(item => item.processDefinitionId === 'BRFN_FunctionalityA');
+const b = processes.find(item => item.processDefinitionId === 'BRFN_FunctionalityB');
+if (processes.length !== 2 || !a || !b || !/^\d+$/.test(a.processDefinitionKey)) {
+  throw new Error('Expected both A and B in the deployment.');
+}
+if (deployments.filter(item => item.form).length !== 23) {
+  throw new Error('Expected 23 Forms in the deployment.');
+}
+appendFileSync(join(folder, 'workers.env'), `export A_DEFINITION_KEY=${a.processDefinitionKey}\n`);
+console.log(`Deployed A, B and 23 Forms. A definition key: ${a.processDefinitionKey}`);
+JS
 ```
 
 ## Start the workers
 
 Open two more Terminal tabs at the repository root. Keep the setup tab for publishing the fictional producer reply. The workers do the automatic tasks, such as looking up orders or recording a notice outcome.
 
-In the **A worker** tab, load the settings and start the Python worker for the deployed version of A.
+In the **A worker** tab, load the settings and start the TypeScript worker for the deployed version of A.
 
 ```zsh
-source demo/b/.local/demo-practice/workers.env
-python3 -B demo/run_a_worker.py --definition-key "$A_DEFINITION_KEY"
+source demo/.local/demo-practice/workers.env &&
+(cd demo && npm run workers:a -- --definition-key "$A_DEFINITION_KEY")
 ```
 
 In the **B worker** tab, load the same settings and start the TypeScript workers with the demo policies.
 
 ```zsh
-source demo/b/.local/demo-practice/workers.env
+source demo/.local/demo-practice/workers.env
 export BRFN_NOTIFICATION_POLICY_PATH=runtime/notification-accepted-demo.json
 export BRFN_REVIEW_POLICY_PATH=runtime/review-accepted-demo.json
 export BRFN_NOTIFICATION_SCENARIO=accept-all
-(cd demo/b && npm run workers:all)
+(cd demo && npm run workers:b)
 ```
 
 A prints **A worker watching definition**. B lists seven subscribed job types. Keep both tabs running. The `accept-all` setting makes the simulator accept each send. Delivery and successful contact require separate evidence.
 
 ## Run one complaint
 
-In Tasklist, use **☰ → Processes → Functionality A → Start process**. If **Register concern** does not open automatically, find it under **☰ → Tasks**. Use **Assign to me** on each task when needed, fill in the Form and click **Complete Task**.
+In Tasklist, open **Processes** and click **Start process** on the **Functionality A** card. On a fresh setup, select **Continue** if Tasklist shows an introduction. If **Register concern** does not open automatically, find it under **Tasks**. Use **Assign to me** on each task when needed, fill in the Form and click **Complete Task**.
 
 ### A. Investigate and suspend the listing
 
@@ -129,7 +123,8 @@ In Tasklist, use **☰ → Processes → Functionality A → Start process**. If
 Publish the reply when A is waiting. Use the same report reference entered in **Register concern**. The script finds that report's saved request and sends the matching message to Camunda.
 
 ```zsh
-python3 -B demo/publish_demo_reply.py DEMO-A-01
+source demo/.local/demo-practice/workers.env &&
+(cd demo && npm run a:producer-reply -- DEMO-A-01)
 ```
 
 In Operate, open **Processes** and click A's **Process Instance Key**. Collapse **Filter** if the key is hidden. **Instance History** shows the completed steps and the active step. Once A reaches **Hand over to B**, click that box, then **Details → Called Process Instance** to open B. Compare the `incidentId` in both instances under **Variables**. A starts B automatically.
@@ -158,6 +153,5 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 Run the component checks from the repository root:
 
 ```zsh
-(cd demo/b && npm test)
-BRFN_B_DATABASE_DIR="$PWD/demo/b/database" python3 -B -m unittest discover -s demo -v
+(cd demo && npm test)
 ```

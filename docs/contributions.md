@@ -71,6 +71,6 @@ The strategic review was completed on 10 November. Hakim’s SD merged in [PR #3
 | --- | --- |
 | Omar and Hakim | [Operational A](../models/operational-a.bpmn), A Forms and workers. The two pair on the investigation and B handover. |
 | Isam | [Operational B](../models/operational-b.bpmn) and its three Forms. The BPMN and Forms match his first B handover. |
-| Riyad | B workers, [shared SQLite](../demo/b/database/README.md), simulated notifications, targeted repeat notices and the demo sending policy. |
+| Riyad | B workers, [shared SQLite](../demo/database/README.md), simulated notifications, targeted repeat notices and the demo sending policy. |
 
 The integrated build and [test evidence](operational-traceability.md) were published in [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37). The group rehearsal and peer checks are still due.
