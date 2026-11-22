@@ -14,7 +14,7 @@ The enterprise [business analysis](business-analysis.md) places UC3 under P06. T
 | FR12. Follow up failed notices | D11 | B-G6, B-T9, B-T10, B-T20 | B uses `FollowUpContact` and `RecordFollowUp` to track alternative or manual contact and keep unresolved work open. |
 | FR13–FR14. Review, close or request further action | D12–D14 | B-T1, B-T12, B-T16–B-T19, A-T5 | B uses `AssembleReview`, `AuthorisedReview` and `ValidateAndSaveReview`. Communication-only work stays in B. A uses `ValidateBOutcome` to check the saved result and `Reload` to carry further investigation back to the same incident. |
 
-The [A worker](../demo/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../demo/functionality_a.py). The [B workers](../demo/b/workers/functionality-b/src) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) lists the Forms and shared SQLite configuration.
+The [A worker](../demo/a/workers/run-a-worker.ts) handles the automated A steps using [A’s workflow logic](../demo/a/workers/functionality-a.ts). The [B workers](../demo/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) lists the Forms and shared SQLite configuration.
 
 ## Handover
 
@@ -34,6 +34,12 @@ Camunda 8 Run 8.10.9 deployed both BPMNs with 23 Forms. The A suite passed 19 te
 With the original worker, withholding the completion audit record for 17 seconds sent the notice to recovery. In the final targeted case, the same delay was applied to the notice and authorised review. Each job retried once and completed using the matching audit record. An earlier delayed run passed B’s checks but timed out while A waited for its return job. A fresh run completed the return and closure.
 
 The 15 November runs used two demo policies that allow accepted sending. [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) records the tested A/B build and results. The traceability table above describes the later model revisions.
+
+## Sprint 3 TypeScript and setup checks
+
+Both workers run from `demo/` and use the same SQLite file. A and B have their own folders for Forms and worker code. All 120 component tests passed. The four joint Camunda cases reproduced the earlier outcomes, including the targeted repeat notice to CUS-02 and blocked closure when required follow-up remained open.
+
+From a fresh Camunda 8 Run 8.10.9 setup, we deployed both workflows with all 23 Forms and ran the confirmed case through Tasklist. Operate showed B receive the same incident and A verify the returned decision before closing it. SQLite recorded one case, two accepted simulated sends and an authorised review. [Combined tests](https://omarfrouh.atlassian.net/browse/DESD40-39) · [Setup checks](https://omarfrouh.atlassian.net/browse/DESD40-41)
 
 ## Open implementation decisions
 
