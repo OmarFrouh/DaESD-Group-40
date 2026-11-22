@@ -1,6 +1,6 @@
 # Strategic enterprise model
 
-These notes describe the [strategic BPMN](../models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad revised the model first](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), then [Hakim updated it on main](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). Omar completed the strategic review. [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) tracks the remaining fixes and implementation decisions.
+These notes describe the [strategic BPMN](../models/strategic.bpmn). The tutor asked us to make the connections between processes clearer after the [PR #30 version](https://github.com/OmarFrouh/DaESD-Group-40/blob/05a2f5160aa0e77ac2d26ea72c172541743f0ad6/models/strategic.bpmn). [Riyad made an earlier revision](https://github.com/OmarFrouh/DaESD-Group-40/commit/9fba41101f5b79ea03065005b78ccb5fda216dcb), followed by [Hakim’s update](https://github.com/OmarFrouh/DaESD-Group-40/commit/e6defce67e60caf97f2601135f5a34a349ed1908). [S2-01](https://omarfrouh.atlassian.net/browse/DESD40-19) tracks the remaining fixes and implementation decisions.
 
 ## Development responsibilities
 
@@ -46,7 +46,7 @@ Staff assignments and permissions, suspension criteria, early no-risk closure/re
 
 ## Review and follow-up
 
-The strategic review is recorded in the [10 November stand-up notes](meeting-notes.md#follow-up-recorded-10-november-2026). The overview shows the 20-mile radius and the links between business processes. The quality report documentation identifies the senders. Operational A shows the customer and producer messages and the separate administrator start.
+Omar and Hakim developed the 22 November revision together for [PR #39](https://github.com/OmarFrouh/DaESD-Group-40/pull/39). Omar reviewed this revision. The [10 November stand-up notes](meeting-notes.md#follow-up-recorded-10-november-2026) record the earlier review. The overview shows the 20-mile radius and the links between business processes. The quality report documentation identifies the senders. Operational A shows the customer and producer messages and the separate administrator start.
 
 The weekly timer and on-demand reporting stay separate. They have different triggers and outcomes.
 

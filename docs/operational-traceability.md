@@ -2,19 +2,19 @@
 
 The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. [SD](../models/strategic-sd.txt) records who depends on whom, [SR](../models/strategic-sr.txt) records why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn).
 
-| Requirement | SD / SR | Operational model and evidence |
-| --- | --- | --- |
-| FR1–FR2. Report and record a concern | D07, A-T2, R01 | A `ExternalReport` or administrator `RegisterReport` → `OpenIncident`. One saved incident and report per reference. |
-| FR3–FR5 and ER9. Trace product, producer and orders | D07, A-T2, R01 | A `FindProduct`, `FindProducer`, `FindOrders`. Distinguish a successful empty lookup from a lookup failure. B uses those linked orders to identify recipients. |
-| FR6. Request producer evidence | D07, A-T1 | A `EvidenceReview`, `SendProducer`, `ProducerReply`, `SaveProducerEvidence_Operation`. The reply joins the same saved request. |
-| FR7. Assess risk, escalate or review no-risk closure | D07, A-T1, A-T3 | A `Assess`, `SaveAssessment`, `CallB`, `EarlyReview`. Possible customer impact can trigger B before confirmation. An eligible early no-risk case stays open under the default policy. |
-| FR8. Restrict sales where appropriate | A-T3 | A `ApproveRestriction`, `Restrict`, `RecordRestrictionFailure`. The shared database holds the decision and actual sale status. |
-| FR9. Identify affected recipients | D13, B-T1 | B `AssessCommunication` groups eligible order links by customer. `RecordNoRecipients` saves a valid zero result and goes to review. |
-| FR10–FR11. Send appropriate notices and record outcomes | D13, B-T4, B-T5 | B `PrepareCommunication`, `SendAndRecord`. Each attempt records the customer, their order references and the result. Simulator acceptance records sending. B-T7 requires separate evidence of successful contact. |
-| FR12. Follow up failed notice | D13, B-T6, B-G3 | B `FollowUpContact`, `RecordFollowUp`. The mixed case targets the failed recipient and keeps unresolved work open. |
-| FR13–FR14. Authorised review and closure or further action | D13 supports the evidence, B-T3, B-G1 | B `AssembleReview`, `AuthorisedReview`, `ValidateAndSaveReview`. A `ValidateBOutcome` checks the saved decision. `Reload` carries further investigation back to the same incident. |
+| Requirement | Current SD | Current SR | Operational model |
+| --- | --- | --- | --- |
+| FR1–FR2. Report and record a concern | D01–D04 | A-T1 | In A, customer and producer messages enter through `ExternalReport`. The administrator uses `RegisterReport`. `OpenIncident` creates or loads the incident. |
+| FR3–FR5 and ER9. Trace product, producer and orders | D06, D08 | A-R1, A-T15 | A uses `FindProduct`, `FindProducer` and `FindOrders`. An empty result and a failed lookup are recorded separately. |
+| FR6. Request producer evidence | D05 | A-T2, A-R2, A-T13, A-T14 | A uses `EvidenceReview`, `SendProducer`, `ProducerReply` and `SaveProducerEvidence_Operation` to manage the request and retain evidence or outstanding work. |
+| FR7. Assess risk, escalate or review no-risk closure | D04, D08, D10 | A-T3, A-T4, A-T10–A-T12 | A routes through `Assess`, `SaveAssessment` and `CallB` when customers could be affected. `EarlyReview` is available under an agreed policy. The default leaves an eligible no-risk case open for review. |
+| FR8. Restrict sales where appropriate | D07, D15, D16 | A-T6–A-T9 | A uses `ApproveRestriction`, `Restrict` and `RecordRestrictionFailure` to record the decision, listing scope and actual sale status. |
+| FR9. Identify affected recipients | D08, D09 | B-T2, B-T3, B-R1 | B uses `AssessCommunication` to group eligible order links by customer. `RecordNoRecipients` saves a valid zero result for review. |
+| FR10–FR11. Send notices and record outcomes | D09, D10, D12 | B-T4–B-T7, B-T11 | B uses `PrepareCommunication` and `SendAndRecord` to prepare targeted notices and save each outcome. Simulator acceptance records sending. B-T11 describes the separate check for successful contact evidence. |
+| FR12. Follow up failed notices | D11 | B-G6, B-T9, B-T10, B-T20 | B uses `FollowUpContact` and `RecordFollowUp` to track alternative or manual contact and keep unresolved work open. |
+| FR13–FR14. Review, close or request further action | D12–D14 | B-T1, B-T12, B-T16–B-T19, A-T5 | B uses `AssembleReview`, `AuthorisedReview` and `ValidateAndSaveReview`. Communication-only work stays in B. A uses `ValidateBOutcome` to check the saved result and `Reload` to carry further investigation back to the same incident. |
 
-A's [worker](../demo/functionality_a.py) handles intake, lookup, evidence, containment and return verification. The B [workers](../demo/b/workers/functionality-b/src) handle recipient selection, notification, follow-up and review. [Setup](../demo/README.md) lists the deployed Forms, shared SQLite file and rehearsal steps.
+The [A worker](../demo/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../demo/functionality_a.py). The [B workers](../demo/b/workers/functionality-b/src) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) lists the Forms and shared SQLite configuration.
 
 ## Handover
 
@@ -33,10 +33,11 @@ Camunda 8 Run 8.10.9 deployed both BPMNs with 23 Forms. The A suite passed 19 te
 
 With the original worker, withholding the completion audit record for 17 seconds sent the notice to recovery. In the final targeted case, the same delay was applied to the notice and authorised review. Each job retried once and completed using the matching audit record. An earlier delayed run passed B’s checks but timed out while A waited for its return job. A fresh run completed the return and closure.
 
-These checks use the two fictional accepted-sending policies. [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) merged the tested A/B build and these results. The [Monday plan](meeting-notes.md#monday-demo-plan) uses one confirmed case. The group Tasklist and Operate rehearsal is still due.
+The 15 November runs used two demo policies that allow accepted sending. [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) records the tested A/B build and results. The traceability table above describes the later model revisions.
 
-## Open decisions for the assessed demo
+## Open implementation decisions
 
 - Confirm use of the fictional catalog/orders and simulated notification service.
 - Agree how to record that suspension was unnecessary. One option is a decision tied to the product, with the authorised actor, reason and actual sale status. The current confirmed-case policy requires saved suspension evidence before closing. Keep the early no-risk policy and eligibility for other fulfilment statuses explicit in the demo.
-- Complete the group Tasklist/Operate rehearsal and record peer checks before closing the related Jira work. [Traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) · [Review](https://omarfrouh.atlassian.net/browse/DESD40-33)
+
+See [traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) and [demo review](https://omarfrouh.atlassian.net/browse/DESD40-33) in Jira for task status.
