@@ -11,7 +11,7 @@
   <bpmn:error id="ProducerSendError" name="PRODUCER_REQUEST_FAILED" errorCode="PRODUCER_REQUEST_FAILED" />
   <bpmn:error id="RestrictionError" name="RESTRICTION_FAILED" errorCode="RESTRICTION_FAILED" />
   <bpmn:process id="BRFN_FunctionalityA" name="Functionality A | Investigate and contain a quality concern" isExecutable="true">
-    <bpmn:documentation>Operational model for UC3 Functionality A (FR1–FR8, supporting ER9). Strategic trace: P06 Resolve. i* trace: SD D01–D08, D10 and D13–D16; SR A-T1–A-T3/R01. A owns investigation and appropriate temporary containment. B owns affected-customer communication and authorised review for escalated cases. An early no-risk case stays open unless an agreed policy selects review in A or B. The executable configuration uses linked Camunda Forms, job workers, persisted incident state, a producer-reply demo adapter and a configured B process. Customer and producer intake is modelled as an incoming report message. The demo uses seeded data and simulated transport.</bpmn:documentation>
+    <bpmn:documentation>Operational model for UC3 Functionality A (FR1–FR8, supporting ER9). Strategic trace: P06 Resolve. i* trace: SD D01–D08, D10 and D13–D16; SR A-G1 and A-G5. A owns investigation and appropriate temporary containment. B owns affected-customer communication and authorised review for escalated cases. An early no-risk case stays open unless an agreed policy selects review in A or B. The executable configuration uses linked Camunda Forms, job workers, persisted incident state, a producer-reply demo adapter and a configured B process. Customer and producer intake is modelled as an incoming report message. The demo uses seeded data and simulated transport.</bpmn:documentation>
     <bpmn:laneSet id="BRFN_FunctionalityA_Lanes">
       <bpmn:lane id="AdministratorIntake" name="Marketplace administrator">
         <bpmn:flowNodeRef>AdminStart</bpmn:flowNodeRef>
@@ -64,7 +64,7 @@
       <bpmn:outgoing>M02</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="RegisterReport" name="Register concern">
-      <bpmn:documentation>FR1; SD D03; SR A-T2. Fields: concern, reporterRole=administrator, reportId, productReference if known, supportingEvidence. Missing product details do not reject the report.</bpmn:documentation>
+      <bpmn:documentation>FR1; SD/SR D03; SR A-T1. Fields: concern, reporterRole=administrator, reportId, productReference if known, supportingEvidence. Missing product details do not reject the report.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_RegisterReport" bindingType="deployment" />
@@ -78,7 +78,7 @@
       <bpmn:outgoing>M04</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="OpenIncident" name="Create or load&#10;incident">
-      <bpmn:documentation>FR2; A-T2/R01. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
+      <bpmn:documentation>FR2; SR A-T1. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentId" target="incidentId" />
@@ -135,7 +135,7 @@
         </bpmn:lane>
       </bpmn:laneSet>
       <bpmn:serviceTask id="OpenIncident_Operation" name="Create or load&#10;incident">
-        <bpmn:documentation>FR2; A-T2/R01. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Load functionalityBProcessId from deployment configuration, independently of the report payload.</bpmn:documentation>
+        <bpmn:documentation>FR2; SR A-T1. For a new report use reportId as an idempotency key. For a supplied incidentId load and append the report; never reset history. Enforce a single active owner. B returns bypass this task. Return incidentId, incidentRevision and preserved state; initialise explicit false/empty defaults only for a genuinely new incident. Load functionalityBProcessId from deployment configuration, independently of the report payload.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-incident-open" retries="1" />
         </bpmn:extensionElements>
@@ -173,7 +173,7 @@
       <bpmn:sequenceFlow id="OpenIncident_Finish" sourceRef="OpenIncident_Operation" targetRef="OpenIncident_Done" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Trace" name="Identify product&#10;and trace orders">
-      <bpmn:documentation>FR3-FR5, ER9; SD D06 and D08; SR A-T2/R01. Open the traceability detail view. Always return explicit statuses: failed is not notFound or noMatches. No automatic retry inside this subprocess.</bpmn:documentation>
+      <bpmn:documentation>FR3-FR5, ER9; SD/SR D06 and D08; SR A-T15 and A-R1. Open the traceability detail view. Always return explicit statuses: failed is not notFound or noMatches. No automatic retry inside this subprocess.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= productStatus" target="productStatus" />
@@ -366,7 +366,7 @@
       <bpmn:sequenceFlow id="T18" sourceRef="OrderMatches" targetRef="LookupProblem" name="Invalid result" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Evidence" name="Review urgency /&#10;seek producer&#10;evidence">
-      <bpmn:documentation>FR6–FR7; SD D05; SR A-T1/D07. A first possible-impact escalation skips optional dispatch and waiting, retaining outstanding producer work. The overview message arrows summarise the request and reply inside this subprocess.</bpmn:documentation>
+      <bpmn:documentation>FR6–FR7; SD/SR D05; SR A-T2, A-T13, A-T14 and A-R2. A first possible-impact escalation skips optional dispatch and waiting, retaining outstanding producer work. The overview message arrows summarise the request and reply inside this subprocess.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentRevision" target="incidentRevision" />
@@ -413,7 +413,7 @@
         <bpmn:outgoing>E01</bpmn:outgoing>
       </bpmn:startEvent>
       <bpmn:userTask id="EvidenceReview" name="Review urgency and&#10;evidence needed">
-        <bpmn:documentation>FR6–FR7, SR A-T1. Assess urgency before dispatch or waiting. For the first possible-impact escalation, record any deferred producer contact as outstanding and proceed. After B requests investigation, reuse an open request unless new questions justify another. Missing evidence alone cannot support a no-risk finding.</bpmn:documentation>
+        <bpmn:documentation>FR6–FR7; SR A-T2. Assess urgency before dispatch or waiting. For the first possible-impact escalation, record any deferred producer contact as outstanding and proceed. After B requests investigation, reuse an open request unless new questions justify another. Missing evidence alone cannot support a no-risk finding.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
           <zeebe:formDefinition formId="BRFN_A_EvidenceReview" bindingType="deployment" />
@@ -488,7 +488,7 @@
         <bpmn:sequenceFlow id="SaveRequest_Finish" sourceRef="SaveRequest_Operation" targetRef="SaveRequest_Done" />
       </bpmn:subProcess>
       <bpmn:sendTask id="SendProducer" name="Request producer&#10;information">
-        <bpmn:documentation>FR6; SD D05; SR D07. Send the persisted request to the identified producer; include incidentId/requestId/correlation key. A bounded transport attempt returns producerRequestStatus=sent on transport acceptance or throws PRODUCER_REQUEST_FAILED with status failed. Acceptance is not a producer reply. The transport deduplicates by requestId.</bpmn:documentation>
+        <bpmn:documentation>FR6; SD/SR D05; SR A-T2. Send the persisted request to the identified producer; include incidentId/requestId/correlation key. A bounded transport attempt returns producerRequestStatus=sent on transport acceptance or throws PRODUCER_REQUEST_FAILED with status failed. Acceptance is not a producer reply. The transport deduplicates by requestId.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-producer-request-send" retries="1" />
         </bpmn:extensionElements>
@@ -697,7 +697,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:association id="EvidencePolicy_Link" sourceRef="ReviewProducerWait" targetRef="EvidencePolicy" associationDirection="None" />
     </bpmn:subProcess>
     <bpmn:userTask id="Assess" name="Assess findings and&#10;customer impact">
-      <bpmn:documentation>FR7; SD D04, D08 and D16; SR A-T1/A-T3. Fields: riskFinding=confirmed|noRisk|undetermined, customerImpactPossible boolean, findings, evidenceReferences, uncertainties, outstandingActions. Require evidence and reasoning for noRisk; an absent reply, failed lookup or zero orders is never sufficient by itself. Reassess after new evidence. Preserve all B-owned communication results and review obligations.</bpmn:documentation>
+      <bpmn:documentation>FR7; SD/SR D04, D08 and D16; SR A-T3 and A-T6. Fields: riskFinding=confirmed|noRisk|undetermined, customerImpactPossible boolean, findings, evidenceReferences, uncertainties, outstandingActions. Require evidence and reasoning for noRisk; an absent reply, failed lookup or zero orders is never sufficient by itself. Reassess after new evidence. Preserve all B-owned communication results and review obligations.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_Assess" bindingType="deployment" />
@@ -711,7 +711,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="ApproveRestriction" name="Decide whether to&#10;suspend sale">
-      <bpmn:documentation>FR8; SD D07 and D15–D16; SR A-T3. Record the decision, reason, approving identity and affected listing scope. The listing worker checks the recorded approval and target before changing sale status. If the target is unresolved, retain outstanding containment work. Exact approval roles and suspension criteria remain for agreement.</bpmn:documentation>
+      <bpmn:documentation>FR8; SD/SR D07 and D15–D16. Record the decision, reason, approving identity and affected listing scope. The listing worker checks the recorded approval and target before changing sale status. If the target is unresolved, retain outstanding containment work. Exact approval roles and suspension criteria remain for agreement.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="BRFN_A_ApproveRestriction" bindingType="deployment" />
@@ -759,7 +759,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M17</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="SaveAssessment" name="Save findings and&#10;prepare next step">
-      <bpmn:documentation>FR7/R01. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot.</bpmn:documentation>
+      <bpmn:documentation>FR7; SR A-T4. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentRevision" target="incidentRevision" />
@@ -787,7 +787,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         </bpmn:lane>
       </bpmn:laneSet>
       <bpmn:serviceTask id="SaveAssessment_Operation" name="Save findings and&#10;prepare next step">
-        <bpmn:documentation>FR7/R01. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot. Return explicit Boolean flags, the policy and eligibility, and the new incident revision.</bpmn:documentation>
+        <bpmn:documentation>FR7; SR A-T4. Save findings, evidence gaps, actual sale status and open work against the current incident revision. Preserve B review, communication and return obligations. Prepare communicationAndReview for possible impact or outstanding communication, otherwise reviewOnly for a required review. Read earlyNoRiskClosurePolicy from agreed deployment configuration: reviewInA, reviewInB or pending. Mark earlyClosureEligible only for a reasoned noRisk finding with no possible customer impact, outstanding investigation or B obligations. While policy is pending, retain the policy decision as outstanding work. Preserve notification results in the handover snapshot. Return explicit Boolean flags, the policy and eligibility, and the new incident revision.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="brfn-incident-save-assessment" retries="1" />
         </bpmn:extensionElements>
@@ -919,7 +919,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:sequenceFlow id="F07" sourceRef="RecoverFollowUpDecision" targetRef="CommitFollowUp" name="Staff retry" />
     </bpmn:subProcess>
     <bpmn:callActivity id="CallB" name="Hand over to B">
-      <bpmn:documentation>SD D08 and D10. B receives incidentId, incidentRevision, handoverMode and the handover snapshot. B retains completed notification results and handles communication-only work internally. B returns the same incident reference and revision, and either a recorded authorised closure or a request for further investigation. When both investigation and communication are required, A investigates first and returns the updated case. The deployment supplies functionalityBProcessId through incident initialisation.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D08 and D10; SR A-T10. B receives incidentId, incidentRevision, handoverMode and the handover snapshot. B retains completed notification results and handles communication-only work internally. B returns the same incident reference and revision, and either a recorded authorised closure or a request for further investigation. When both investigation and communication are required, A investigates first and returns the updated case. The deployment supplies functionalityBProcessId through incident initialisation.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:calledElement processId="= functionalityBProcessId" propagateAllParentVariables="false" propagateAllChildVariables="false" />
         <zeebe:ioMapping>
@@ -941,7 +941,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M25</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:subProcess id="Reload" name="Load returned incident&#10;and requested work">
-      <bpmn:documentation>SD D14. Require existing incidentId and a valid review request. NEVER create or clear an incident. Load current revision/history, retain completed communication and outstanding communication/review obligations; set returnToBRequired=true. If action=both, perform requested investigation before returning to B. Requested work is recorded by EvidenceReview; carry unfinished items forward explicitly. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D14; SR A-T5 and A-R3. Require existing incidentId and a valid review request. NEVER create or clear an incident. Load current revision/history, retain completed communication and outstanding communication/review obligations; set returnToBRequired=true. If action=both, perform requested investigation before returning to B. Requested work is recorded by EvidenceReview; carry unfinished items forward explicitly. Storage failure and staff-authorised retry are detailed inside this embedded subprocess; normal completion returns only after this operation succeeds.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= incidentId" target="incidentId" />
@@ -1108,7 +1108,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M27" sourceRef="Reload" targetRef="ResumeAfterB" name="Same incident" />
     <bpmn:sequenceFlow id="M34" sourceRef="ResumeInvestigation" targetRef="Trace" />
     <bpmn:subProcess id="EarlyReview" name="Review early no-risk&#10;closure in A">
-      <bpmn:documentation>FR7. Available only under an agreed policy permitting review in A. An authorised representative checks the no-risk finding and outstanding work. A deferred or rejected decision returns to open investigation.</bpmn:documentation>
+      <bpmn:documentation>FR7; SR A-T12. Available only under an agreed policy permitting review in A. An authorised representative checks the no-risk finding and outstanding work. A deferred or rejected decision returns to open investigation.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="= earlyClosureStatus" target="earlyClosureStatus" />
@@ -1189,7 +1189,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M43" sourceRef="EarlyReviewResult" targetRef="EarlyReviewDeferred" name="Still open" />
     <bpmn:sequenceFlow id="M44" sourceRef="ResumeOpenInvestigation" targetRef="FollowUp" />
     <bpmn:serviceTask id="ValidateBOutcome" name="Verify B outcome&#10;and recorded review">
-      <bpmn:documentation>SD D13–D14. Verify the B response against the persisted record for the same incident and returned revision. Check the recorded review ID, reviewer authority and required-action completion before returning bOutcome=closed, closureVerified=true and verifiedReviewId. For further work, validate the recorded request and return investigate or both. Return invalid for missing, stale or inconsistent results. If staff supplies a corrected record reference, fetch and check it against the same incident. An unavailable verification service leaves the case active as a Camunda incident.</bpmn:documentation>
+      <bpmn:documentation>SD/SR D13–D14. Verify the B response against the persisted record for the same incident and returned revision. Check the recorded review ID, reviewer authority and required-action completion before returning bOutcome=closed, closureVerified=true and verifiedReviewId. For further work, validate the recorded request and return investigate or both. Return invalid for missing, stale or inconsistent results. If staff supplies a corrected record reference, fetch and check it against the same incident. An unavailable verification service leaves the case active as a Camunda incident.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="brfn-incident-verify-b-outcome" retries="3" />
         <zeebe:ioMapping>

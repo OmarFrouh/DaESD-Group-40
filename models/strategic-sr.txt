@@ -1,1042 +1,857 @@
 {
   "actors": [
     {
-      "id": "Producer",
-      "text": "Local food producer",
-      "type": "istar.Role",
-      "x": 60,
-      "y": 290,
-      "nodes": [
-        {
-          "id": "PR-SELL-G",
-          "type": "istar.Goal",
-          "text": "Products offered to local customers",
-          "x": 80,
-          "y": 385,
-          "customProperties": {
-            "Rationale": "Use BRFN as a route to local buyers.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "PR-SELL-T",
-          "type": "istar.Task",
-          "text": "Offer products through BRFN",
-          "x": 80,
-          "y": 465,
-          "customProperties": {
-            "Rationale": "Requires offering up-to-date products through the marketplace and a route to local customers.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "PR-LIST",
-          "type": "istar.Task",
-          "text": "Submit listing and availability data",
-          "x": 70,
-          "y": 550,
-          "customProperties": {
-            "Rationale": "Supply current product, pricing and stock facts and update seasonal availability.",
-            "Strategic BPMN": "ProducerProductUpdate"
-          }
-        },
-        {
-          "id": "PR-REACH",
-          "type": "istar.Goal",
-          "text": "Local customers reached",
-          "x": 83,
-          "y": 643,
-          "customProperties": {
-            "Rationale": "Producer seeks access to local buyers through BRFN.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "PR-EASE",
-          "type": "istar.Quality",
-          "text": "Easy product updating",
-          "x": 80,
-          "y": 749,
-          "customProperties": {
-            "Rationale": "Producer wants to maintain listings with limited training or technical effort.",
-            "Strategic BPMN": "Publish"
-          }
-        },
-        {
-          "id": "PR-ORDER-DETAILS",
-          "type": "istar.Resource",
-          "text": "Paid details with at least 48 hours notice",
-          "x": 73,
-          "y": 1027,
-          "customProperties": {
-            "Rationale": "Producer needs confirmed paid quantities and agreed fulfilment arrangements with the minimum lead time.",
-            "Strategic BPMN": "Released, Prepare"
-          }
-        },
-        {
-          "id": "PR-PREPARE",
-          "type": "istar.Task",
-          "text": "Prepare accepted paid order",
-          "x": 81,
-          "y": 1126,
-          "customProperties": {
-            "Rationale": "Each producer prepares its own part for the agreed collection or delivery.",
-            "Strategic BPMN": "Prepare"
-          }
-        },
-        {
-          "id": "PR-READY",
-          "type": "istar.Goal",
-          "text": "Order ready under agreed arrangements",
-          "x": 73,
-          "y": 2620,
-          "customProperties": {
-            "Rationale": "Actual readiness for the agreed collection or delivery. Fulfilment completion is outside the strategic BPMN endpoint.",
-            "Strategic BPMN": "Prepare, Ready"
-          }
-        },
-        {
-          "id": "PR-EARN-G",
-          "type": "istar.Goal",
-          "text": "Producer income settled and reconciled",
-          "x": 74,
-          "y": 1202,
-          "customProperties": {
-            "Rationale": "Receiving payment and accounting for the settlement are separate needs.",
-            "Strategic BPMN": "Settle"
-          }
-        },
-        {
-          "id": "PR-EARN-T",
-          "type": "istar.Task",
-          "text": "Account for producer income",
-          "x": 76,
-          "y": 1285,
-          "customProperties": {
-            "Rationale": "Requires the weekly payment outcome and the information needed for reconciliation.",
-            "Strategic BPMN": "Settle"
-          }
-        },
-        {
-          "id": "PR-PAID",
-          "type": "istar.Goal",
-          "text": "Weekly payment received",
-          "x": 74,
-          "y": 1376,
-          "customProperties": {
-            "Rationale": "Producer depends on BRFN to receive weekly net payment.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "PR-RECONCILE",
-          "type": "istar.Task",
-          "text": "Reconcile producer settlement",
-          "x": 75,
-          "y": 1575,
-          "customProperties": {
-            "Rationale": "Use settlement records to support accounting and tax reporting.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "PR-STATEMENT",
-          "type": "istar.Resource",
-          "text": "Settlement records",
-          "x": 76,
-          "y": 1476,
-          "customProperties": {
-            "Rationale": "Separate resource needed for producer reconciliation.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "PR-INCIDENT-G",
-          "type": "istar.Goal",
-          "text": "Relevant incident information supplied",
-          "x": 72,
-          "y": 1685,
-          "customProperties": {
-            "Rationale": "Provide information about the incident and implicated product where available.",
-            "Strategic BPMN": "ProvideIncidentInformation"
-          }
-        },
-        {
-          "id": "PR-INCIDENT",
-          "type": "istar.Task",
-          "text": "Provide incident information",
-          "x": 78,
-          "y": 1800,
-          "customProperties": {
-            "Rationale": "Answer the investigation request with available facts for the identified incident.",
-            "Strategic BPMN": "InvestigationRequest, ProvideIncidentInformation, ProducerInformation"
-          }
-        },
-        {
-          "id": "PR-STORY-G",
-          "type": "istar.Goal",
-          "text": "Producer knowledge shared with community",
-          "x": 74,
-          "y": 2067,
-          "customProperties": {
-            "Rationale": "Make producer knowledge available through voluntary participation.",
-            "Strategic BPMN": "ShareStories"
-          }
-        },
-        {
-          "id": "PR-STORY",
-          "type": "istar.Task",
-          "text": "Share recipes, guidance and farm stories",
-          "x": 77,
-          "y": 2415,
-          "customProperties": {
-            "Rationale": "Optional independent content contribution.",
-            "Strategic BPMN": "ProducerCommunityContent, ShareStories"
-          }
-        }
-      ],
-      "customProperties": {
-        "Boundary": "Collective role of local SME suppliers; forty instances are not forty actor symbols."
-      }
-    },
-    {
       "id": "BRFN",
-      "text": "BRFN organisation",
+      "text": "BRFN",
       "type": "istar.Agent",
-      "x": 676,
-      "y": 226,
-      "nodes": [
-        {
-          "id": "BR-CAT-G",
-          "type": "istar.Goal",
-          "text": "Catalogue information kept usable",
-          "x": 1450,
-          "y": 325,
-          "customProperties": {
-            "Rationale": "Producers can offer products and customers can make informed selections.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "BR-CAT-T",
-          "type": "istar.Task",
-          "text": "Maintain the published catalogue",
-          "x": 1445,
-          "y": 430,
-          "customProperties": {
-            "Rationale": "Required responsibilities are intake, validation and publication. Verification of certification is conditional.",
-            "Strategic BPMN": "Publish"
-          }
-        },
-        {
-          "id": "BR-CAT-VALIDATE",
-          "type": "istar.Task",
-          "text": "Validate listing and availability data",
-          "x": 688,
-          "y": 537,
-          "customProperties": {
-            "Rationale": "Use producer facts on prices, seasonal stock, origin, allergens, dates and any certification claim. Request corrections for invalid information.",
-            "Strategic BPMN": "Publish, ProducerProductUpdate"
-          }
-        },
-        {
-          "id": "BR-CAT-UPDATE",
-          "type": "istar.Task",
-          "text": "Support simple producer updates",
-          "x": 1030,
-          "y": 593,
-          "customProperties": {
-            "Rationale": "Provide an update mechanism usable without extensive technical knowledge or training.",
-            "Strategic BPMN": "Publish"
-          }
-        },
-        {
-          "id": "BR-CAT-PUBLISH",
-          "type": "istar.Task",
-          "text": "Publish product information and eligible surplus offers",
-          "x": 1465,
-          "y": 575,
-          "customProperties": {
-            "Rationale": "Keep catalogue information browsable, apply stock and season limits and publish supported surplus offers. The authorisation policy for surplus and its compatibility with the 48-hour rule remain open.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "BR-CAT-REACH",
-          "type": "istar.Goal",
-          "text": "Local customers reached",
-          "x": 690,
-          "y": 643,
-          "customProperties": {
-            "Rationale": "Publishing marketplace listings and eligible surplus offers supports market reach. It does not establish a volume of sales.",
-            "Strategic BPMN": "Publish, Choose, Pay"
-          }
-        },
-        {
-          "id": "BR-CAT-EASE",
-          "type": "istar.Quality",
-          "text": "Easy product updating",
-          "x": 691,
-          "y": 749,
-          "customProperties": {
-            "Rationale": "Usability expectation for producer listing and availability updates. Criteria remain qualitative.",
-            "Strategic BPMN": "Publish"
-          }
-        },
-        {
-          "id": "BR-CAT-DISCOVERY",
-          "type": "istar.Task",
-          "text": "Present browsable catalogue information",
-          "x": 2255,
-          "y": 544,
-          "customProperties": {
-            "Rationale": "Customers can search or browse published products, availability and relevant safety or certification details.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "BR-CERT-T",
-          "type": "istar.Task",
-          "text": "Request verification when certification is claimed",
-          "x": 1022,
-          "y": 321,
-          "customProperties": {
-            "Rationale": "Send the claim to the verification service only if certification is claimed. Unavailable or inconclusive results do not establish verification.",
-            "Strategic BPMN": "Publish, CertRequest, CertResult"
-          }
-        },
-        {
-          "id": "BR-CERT-G",
-          "type": "istar.Goal",
-          "text": "Claimed certification checked",
-          "x": 1043,
-          "y": 433,
-          "customProperties": {
-            "Rationale": "This outcome applies only to listings with a certification claim. The verification result informs listing validation.",
-            "Strategic BPMN": "Publish, CertResult"
-          }
-        },
-        {
-          "id": "BR-ORDER-G",
-          "type": "istar.Goal",
-          "text": "Purchases coordinated",
-          "x": 2255,
-          "y": 907,
-          "customProperties": {
-            "Rationale": "Customer-facing outcome for single- or multi-producer checkout. Success includes a verified paid order with supplier-specific arrangements.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "BR-ORDER-T",
-          "type": "istar.Task",
-          "text": "Coordinate checkout and payment",
-          "x": 1585,
-          "y": 901,
-          "customProperties": {
-            "Rationale": "This decomposition describes successful coordination. Stock amendments, declines, recovery and informed abandonment remain part of the documented checkout process.",
-            "Strategic BPMN": "Pay"
-          }
-        },
-        {
-          "id": "BR-ORDER-ARRANGE",
-          "type": "istar.Task",
-          "text": "Check stock and agree supplier arrangements",
-          "x": 1110,
-          "y": 1040,
-          "customProperties": {
-            "Rationale": "Check current quantities and agree supplier-specific collection or delivery with the minimum preparation lead time.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "BR-ORDER-CONFIRM",
-          "type": "istar.Task",
-          "text": "Use confirmed basket and fulfilment choices",
-          "x": 2255,
-          "y": 810,
-          "customProperties": {
-            "Rationale": "The customer confirms products, quantities and arrangements presented by BRFN.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "BR-ORDER-RECORD",
-          "type": "istar.Task",
-          "text": "Create order and producer records before payment",
-          "x": 1360,
-          "y": 1056,
-          "customProperties": {
-            "Rationale": "Create marketplace and producer-specific order elements after customer confirmation and before payment submission.",
-            "Strategic BPMN": "Pay"
-          }
-        },
-        {
-          "id": "BR-PAY",
-          "type": "istar.Task",
-          "text": "Handle submitted payment and resolve its status",
-          "x": 1890,
-          "y": 1045,
-          "customProperties": {
-            "Rationale": "Use the payment service for processing. Uncertain or missing results require reconciliation before retry. Only verified success permits confirmation and producer release.",
-            "Strategic BPMN": "Pay, RequestPayment, PaymentResult"
-          }
-        },
-        {
-          "id": "BR-ORDER-RELEASE",
-          "type": "istar.Task",
-          "text": "Release paid order with at least 48 hours notice",
-          "x": 686,
-          "y": 1027,
-          "customProperties": {
-            "Rationale": "Release producer-specific paid details only after verified success. The notice is a minimum preparation lead time under agreed supplier arrangements.",
-            "Strategic BPMN": "Pay, Released, Prepare"
-          }
-        },
-        {
-          "id": "BR-ORDER-AUDIT",
-          "type": "istar.Task",
-          "text": "Retain allocations, commission and trace links",
-          "x": 1610,
-          "y": 1067,
-          "customProperties": {
-            "Rationale": "Apply the 5% commission, record per-producer allocations and retain links between purchases, customers, products and producers.",
-            "Strategic BPMN": "Pay, Settle, Resolve"
-          }
-        },
-        {
-          "id": "BR-ORDER-EASE",
-          "type": "istar.Quality",
-          "text": "Convenient local purchasing",
-          "x": 2260,
-          "y": 699,
-          "customProperties": {
-            "Rationale": "Efficient discovery and coordinated local purchasing reduce effort across multiple producers.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "BR-PAY-SECURITY",
-          "type": "istar.Quality",
-          "text": "Secure transactions",
-          "x": 2260,
-          "y": 1102,
-          "customProperties": {
-            "Rationale": "BRFN remains responsible for secure transaction handling and appropriate financial records when processing is delegated.",
-            "Strategic BPMN": "Pay, Settle"
-          }
-        },
-        {
-          "id": "BR-SETTLE-G",
-          "type": "istar.Goal",
-          "text": "Weekly net producer payments issued",
-          "x": 689,
-          "y": 1295,
-          "customProperties": {
-            "Rationale": "Weekly producer payments use eligible allocations and the network commission. Settlement is independently triggered.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "BR-SETTLE-T",
-          "type": "istar.Task",
-          "text": "Settle producer payments weekly",
-          "x": 1000,
-          "y": 1295,
-          "customProperties": {
-            "Rationale": "Distribute net amounts and retain a statement and accounting trail.",
-            "Strategic BPMN": "Settle"
-          }
-        },
-        {
-          "id": "BR-SETTLE-NET",
-          "type": "istar.Task",
-          "text": "Distribute net producer amounts",
-          "x": 985,
-          "y": 1420,
-          "customProperties": {
-            "Rationale": "Use eligible paid allocations and account for the 5% network commission.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "BR-SETTLE-STATEMENT",
-          "type": "istar.Task",
-          "text": "Produce settlement statements and audit trail",
-          "x": 688,
-          "y": 1450,
-          "customProperties": {
-            "Rationale": "Make settlement information available to producers and retain records suitable for accounting and tax reporting.",
-            "Strategic BPMN": "Settle, SettlementOutcome"
-          }
-        },
-        {
-          "id": "BR-SETTLE-ALLOCATIONS",
-          "type": "istar.Resource",
-          "text": "Eligible paid allocations and commission records",
-          "x": 1285,
-          "y": 1420,
-          "customProperties": {
-            "Rationale": "Checkout retains these records. Settlement uses the eligible records on its independent weekly trigger.",
-            "Strategic BPMN": "Pay, Settle"
-          }
-        },
-        {
-          "id": "A-G1",
-          "type": "istar.Goal",
-          "text": "Concern assessed and containment addressed",
-          "x": 927,
-          "y": 1488,
-          "customProperties": {
-            "Rationale": "P06 Resolve. Requirements FR1–FR8.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "A-T0",
-          "type": "istar.Task",
-          "text": "Investigate concern and address containment",
-          "x": 940,
-          "y": 1586,
-          "customProperties": {
-            "Rationale": "The work below is required to handle the concern. Any sale restriction depends on the findings.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "A-T1",
-          "type": "istar.Task",
-          "text": "Seek producer evidence and assess findings",
-          "x": 690,
-          "y": 1715,
-          "customProperties": {
-            "Rationale": "Request evidence from the responsible producer. Missing evidence leaves investigation work open. FR6–FR7.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "A-T2",
-          "type": "istar.Task",
-          "text": "Record report and trace product, producer and linked orders",
-          "x": 999,
-          "y": 1715,
-          "customProperties": {
-            "Rationale": "FR1–FR5. The producer, customer or marketplace administrator may report.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "A-T3",
-          "type": "istar.Task",
-          "text": "Record findings and apply any justified sale restriction",
-          "x": 1301,
-          "y": 1715,
-          "customProperties": {
-            "Rationale": "Temporarily suspend further sales if the issue is confirmed and suspension is appropriate. FR7–FR8. Authority and review requirements for an early no-risk closure before escalation remain open. Escalated incidents follow the authorised review in B.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "R01",
-          "type": "istar.Resource",
-          "text": "Shared incident record and purchase links",
-          "x": 1290,
-          "y": 1865,
-          "customProperties": {
-            "Rationale": "A supplies findings, relevant links, uncertainties, sale status and remaining work. B uses the same record.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-G1",
-          "type": "istar.Goal",
-          "text": "Closure or further action decided by an authorised BRFN representative",
-          "x": 1906,
-          "y": 1488,
-          "customProperties": {
-            "Rationale": "For an escalated incident, only an authorised BRFN marketplace representative can decide closure. Closure requires completion of the required work and an authorised review decision. The representative can request more work. FR13–FR14.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T0",
-          "type": "istar.Task",
-          "text": "Coordinate escalated incident response",
-          "x": 1906,
-          "y": 1586,
-          "customProperties": {
-            "Rationale": "Triggered by possible customer impact. A and B can exchange updates through the same incident record.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T1",
-          "type": "istar.Task",
-          "text": "Trace affected customers",
-          "x": 1641,
-          "y": 1715,
-          "customProperties": {
-            "Rationale": "Use relevant order links. Unresolved lookups remain open. FR9.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T2",
-          "type": "istar.Task",
-          "text": "Manage notification and required follow-up",
-          "x": 1940,
-          "y": 1715,
-          "customProperties": {
-            "Rationale": "Send appropriate notices, record and assess the outcome per recipient, then account for any follow-up required by the outcome and policy. Preserve completed results and keep unknown or unresolved outcomes visible. FR10–FR12.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T3",
-          "type": "istar.Task",
-          "text": "Authorised BRFN representative reviews outcomes and decides closure or further action",
-          "x": 2272,
-          "y": 1707,
-          "customProperties": {
-            "Rationale": "Use the recorded contact outcomes for each recipient, including unanswered, pending and unresolved outcomes, alongside the investigation and containment findings. The authorised BRFN marketplace representative decides whether to close the escalated incident or request further action. Closure requires the required work to be complete under the agreed policy. Keep any required work open and visible. Further investigation returns to A. Further contact stays in B. Early no-risk closure authority remains open. FR13–FR14.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T4",
-          "type": "istar.Task",
-          "text": "Assess and record the contact outcome per recipient",
-          "x": 1848,
-          "y": 1858,
-          "customProperties": {
-            "Rationale": "Record the evidence-supported outcome for each initial or follow-up contact. Distinguish sent or accepted, evidenced success, recorded failure, and an unknown or pending result. Preserve completed results on return. FR11–FR12.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T5",
-          "type": "istar.Task",
-          "text": "Send notice to affected customers",
-          "x": 1568,
-          "y": 1858,
-          "customProperties": {
-            "Rationale": "Send advice that reflects suspected or confirmed findings only when affected customers are identified. A completed lookup with zero recipients proceeds to review without sending. A send or service acceptance is an attempt. Successful contact needs evidence appropriate to the channel. FR10–FR11.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T6",
-          "type": "istar.Task",
-          "text": "Follow up manually or via another channel after failure. Record outcome and keep further work open.",
-          "x": 2056,
-          "y": 2048,
-          "customProperties": {
-            "Rationale": "Follow up only where the initial attempt has a recorded failure and policy requires follow-up. Complete this follow-up task only after recording the outcome for the recipient and keeping any work still required open. Record an unanswered call as unanswered. A completed attempt does not establish successful contact or readiness for closure. FR12.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-G2",
-          "type": "istar.Goal",
-          "text": "Affected customers informed",
-          "x": 2301,
-          "y": 1937,
-          "customProperties": {
-            "Rationale": "Satisfy D13 only when available evidence supports successful contact. Evidence can come from initial or follow-up contact. Sending or acceptance alone does not establish success. FR10–FR12.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-S1",
-          "type": "istar.Quality",
-          "text": "Prompt customer communication",
-          "x": 1568,
-          "y": 2048,
-          "customProperties": {
-            "Rationale": "Speed is a qualitative consideration. The initial notice can reach recipients promptly. Additional manual handling can add elapsed time after a failed attempt. No timing target has been agreed.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "BR-STORY-G",
-          "type": "istar.Goal",
-          "text": "Community content accessible",
-          "x": 1475,
-          "y": 2355,
-          "customProperties": {
-            "Rationale": "Give the community access to seasonal recipes, storage guidance and farm stories independently of checkout.",
-            "Strategic BPMN": "ShareStories"
-          }
-        },
-        {
-          "id": "BR-STORY-IN",
-          "type": "istar.Task",
-          "text": "Receive optional producer content",
-          "x": 688,
-          "y": 2415,
-          "customProperties": {
-            "Rationale": "Producer submissions are voluntary. The marketplace publishes supplied content independently of listing changes and purchases.",
-            "Strategic BPMN": "ProducerCommunityContent, ShareStories"
-          }
-        },
-        {
-          "id": "BR-STORY-T",
-          "type": "istar.Task",
-          "text": "Publish producer content for customers",
-          "x": 2255,
-          "y": 2410,
-          "customProperties": {
-            "Rationale": "Make producer recipes, storage guidance and stories available to customers and the community.",
-            "Strategic BPMN": "ShareStories"
-          }
-        },
-        {
-          "id": "BR-STORY-COORD",
-          "type": "istar.Task",
-          "text": "Manage community publication",
-          "x": 1440,
-          "y": 2460,
-          "customProperties": {
-            "Rationale": "Uses producer-supplied material where available and makes it accessible to customers.",
-            "Strategic BPMN": "ShareStories"
-          }
-        },
-        {
-          "id": "BR-MILES-G",
-          "type": "istar.Goal",
-          "text": "Food miles information available",
-          "x": 1690,
-          "y": 2540,
-          "customProperties": {
-            "Rationale": "Support sustainability reporting with postcode-based distances.",
-            "Strategic BPMN": "FoodMiles"
-          }
-        },
-        {
-          "id": "BR-MILES-T",
-          "type": "istar.Task",
-          "text": "Calculate and report postcode-based food miles",
-          "x": 1690,
-          "y": 2630,
-          "customProperties": {
-            "Rationale": "Use relevant postcode information. A particular calculation provider or schedule remains a design decision.",
-            "Strategic BPMN": "FoodMiles"
-          }
-        },
-        {
-          "id": "BR-MILES-R",
-          "type": "istar.Resource",
-          "text": "Relevant postcode information",
-          "x": 1980,
-          "y": 2630,
-          "customProperties": {
-            "Rationale": "Input for postcode-based distance calculation. Exact data sources remain to be agreed.",
-            "Strategic BPMN": "FoodMiles"
-          }
-        },
-        {
-          "id": "B-G3",
-          "type": "istar.Goal",
-          "text": "Required follow-up accounted for",
-          "x": 2137,
-          "y": 1858,
-          "customProperties": {
-            "Rationale": "Account for follow-up per recipient. A known outcome with no follow-up due or a required follow-up with a recorded outcome can satisfy this goal. Keep unresolved outcomes and further required work open and visible to the authorised reviewer.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-G4",
-          "type": "istar.Goal",
-          "text": "Known outcome with no follow-up due",
-          "x": 1865,
-          "y": 1966,
-          "customProperties": {
-            "Rationale": "Applies where the assessed outcome and policy show that follow-up is unnecessary. An unknown outcome alone does not satisfy this goal.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-R1",
-          "type": "istar.Resource",
-          "text": "Recorded initial contact failure",
-          "x": 1806,
-          "y": 2155,
-          "customProperties": {
-            "Rationale": "The evidence-supported failure recorded for the recipient by B-T4. B-T6 requires this resource and applicable follow-up policy. A pending or unknown result is not automatically a failure.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-T7",
-          "type": "istar.Task",
-          "text": "Confirm successful contact from evidence",
-          "x": 2301,
-          "y": 2048,
-          "customProperties": {
-            "Rationale": "Check the recorded evidence from the initial or follow-up attempt. Mark the customer informed only when the evidence supports the outcome. Do not infer delivery, reading or receipt beyond what the evidence establishes. FR10–FR12.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-R2",
-          "type": "istar.Resource",
-          "text": "Evidence of successful contact",
-          "x": 2301,
-          "y": 2180,
-          "customProperties": {
-            "Rationale": "Use evidence appropriate to the channel and agreed policy. A record that the notice was sent or accepted by a service is insufficient on its own.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-S2",
-          "type": "istar.Quality",
-          "text": "Reach of customer communication",
-          "x": 2042,
-          "y": 2180,
-          "customProperties": {
-            "Rationale": "Alternative or manual contact can reach recipients the initial notice missed. The effect is qualitative and depends on successful contact.",
-            "Strategic BPMN": "Resolve"
-          }
-        },
-        {
-          "id": "B-R3",
-          "type": "istar.Resource",
-          "text": "Recorded contact outcomes and outstanding work, including unresolved contact",
-          "x": 2285,
-          "y": 1577,
-          "customProperties": {
-            "Rationale": "Per-recipient initial and follow-up outcomes, including failures, unanswered calls and unresolved contact, plus any work that remains open. The authorised reviewer uses this record to decide closure or further action. FR11–FR14.",
-            "Strategic BPMN": "Resolve"
-          }
-        }
-      ],
+      "x": 1300,
+      "y": 150,
+      "nodes": [],
       "customProperties": {
-        "Boundary": "Bristol Regional Food Network marketplace organisation: its staff, authorised representatives and supporting marketplace software. It is not the software alone. A/B and the two BPMN lanes remain inside this boundary."
+        "Role name": "BRFN marketplace organisation",
+        "Meaning": "Receives reports, maintains product and purchase records, coordinates restrictions and requires an authorised final decision."
       }
     },
     {
       "id": "Customer",
       "text": "Customer",
       "type": "istar.Role",
-      "x": 2830,
-      "y": 315,
-      "nodes": [
-        {
-          "id": "CU-BUY-G",
-          "type": "istar.Goal",
-          "text": "Local food purchase arranged",
-          "x": 2860,
-          "y": 410,
-          "customProperties": {
-            "Rationale": "Find suitable products, agree the purchase and arrange readiness for collection or delivery.",
-            "Strategic BPMN": "Choose, Pay, Prepare"
-          }
-        },
-        {
-          "id": "CU-BUY-T",
-          "type": "istar.Task",
-          "text": "Buy local food through BRFN",
-          "x": 2850,
-          "y": 488,
-          "customProperties": {
-            "Rationale": "Includes choosing products, confirming arrangements, submitting payment and relying on BRFN for a coordinated purchase.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "CU-CATALOGUE",
-          "type": "istar.Resource",
-          "text": "Published product information",
-          "x": 2845,
-          "y": 567,
-          "customProperties": {
-            "Rationale": "Current product and safety facts support an informed selection.",
-            "Strategic BPMN": "Publish, Choose"
-          }
-        },
-        {
-          "id": "CU-CHOOSE",
-          "type": "istar.Task",
-          "text": "Browse and choose products",
-          "x": 2844,
-          "y": 650,
-          "customProperties": {
-            "Rationale": "Use the published catalogue to find suitable products.",
-            "Strategic BPMN": "Choose"
-          }
-        },
-        {
-          "id": "CU-EASE",
-          "type": "istar.Quality",
-          "text": "Convenient local purchasing",
-          "x": 2840,
-          "y": 745,
-          "customProperties": {
-            "Rationale": "Accessible discovery and efficient multi-supplier arrangements.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "CU-CONFIRM",
-          "type": "istar.Task",
-          "text": "Confirm reviewed order and fulfilment choices",
-          "x": 2840,
-          "y": 842,
-          "customProperties": {
-            "Rationale": "Customer reviews BRFN’s proposed arrangements and confirms or amends the selections.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "CU-COORD",
-          "type": "istar.Goal",
-          "text": "Purchases coordinated",
-          "x": 2848,
-          "y": 937,
-          "customProperties": {
-            "Rationale": "Customer depends on BRFN to coordinate the marketplace purchase.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "CU-PAY",
-          "type": "istar.Task",
-          "text": "Submit payment for the order",
-          "x": 2840,
-          "y": 1032,
-          "customProperties": {
-            "Rationale": "Customer participates in payment and responds to any decline or recovery feedback.",
-            "Strategic BPMN": "Choose, Pay"
-          }
-        },
-        {
-          "id": "CU-SECURE",
-          "type": "istar.Quality",
-          "text": "Secure transactions",
-          "x": 2841,
-          "y": 1126,
-          "customProperties": {
-            "Rationale": "Security expectation of the customer when transacting with BRFN.",
-            "Strategic BPMN": "Pay, Settle"
-          }
-        },
-        {
-          "id": "CU-READY",
-          "type": "istar.Goal",
-          "text": "Order ready under agreed arrangements",
-          "x": 2840,
-          "y": 2620,
-          "customProperties": {
-            "Rationale": "Customer relies on producer readiness for the agreed collection or delivery.",
-            "Strategic BPMN": "Prepare, Ready"
-          }
-        },
-        {
-          "id": "CU-INCIDENT",
-          "type": "istar.Goal",
-          "text": "Informed if my purchase is affected",
-          "x": 2840,
-          "y": 1940,
-          "customProperties": {
-            "Rationale": "Receive appropriate information about a possible or confirmed concern affecting the order.",
-            "Strategic BPMN": "Resolve, AffectedCustomerNotice"
-          }
-        },
-        {
-          "id": "CU-STORY-R",
-          "type": "istar.Resource",
-          "text": "Published community content",
-          "x": 2840,
-          "y": 2415,
-          "customProperties": {
-            "Rationale": "Content can be accessed independently of purchases.",
-            "Strategic BPMN": "ShareStories"
-          }
-        },
-        {
-          "id": "CU-STORY-T",
-          "type": "istar.Task",
-          "text": "Read producer recipes, guidance or stories",
-          "x": 2840,
-          "y": 2500,
-          "customProperties": {
-            "Rationale": "Optional access by the customer or wider community.",
-            "Strategic BPMN": "ShareStories"
-          }
-        }
-      ],
+      "x": 4800,
+      "y": 150,
+      "nodes": [],
       "customProperties": {
-        "Boundary": "Shared buyer role covering families/professionals, community groups and restaurants/cafes; the table records segment-specific expectations."
+        "Role name": "Customer",
+        "Meaning": "A customer may report a concern, have an affected purchase, or both. Each dependency specifies the relevant situation."
       }
     },
     {
-      "id": "Payment",
-      "text": "Payment service",
-      "type": "istar.Actor",
-      "x": 1735,
-      "y": 35,
-      "nodes": [
-        {
-          "id": "PS-G",
-          "type": "istar.Goal",
-          "text": "Payment outcome returned",
-          "x": 1745,
-          "y": 130,
-          "customProperties": {
-            "Rationale": "Return an interpretable payment outcome including unsuccessful results.",
-            "Strategic BPMN": "PaymentResult"
-          }
-        },
-        {
-          "id": "PS-T",
-          "type": "istar.Task",
-          "text": "Process submitted payments",
-          "x": 2320,
-          "y": 130,
-          "customProperties": {
-            "Rationale": "Process the submitted transaction and return its outcome. BRFN owns order release and producer allocation rules.",
-            "Strategic BPMN": "RequestPayment, PaymentResult"
-          }
-        }
-      ],
+      "id": "Producer",
+      "text": "Local food producer",
+      "type": "istar.Role",
+      "x": 80,
+      "y": 1100,
+      "nodes": [],
       "customProperties": {
-        "Boundary": "External or simulated payment-processing service, as prescribed by UC2; no specific supplier is selected."
+        "Role name": "Local food producer",
+        "Meaning": "A producer may submit an initial report. The responsible producer may later provide evidence about a product."
       }
     },
     {
-      "id": "Certification",
-      "text": "Certification service",
-      "type": "istar.Actor",
-      "x": 725,
-      "y": 35,
+      "id": "Administrator",
+      "text": "BRFN admin",
+      "type": "istar.Role",
+      "x": 600,
+      "y": 150,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "Marketplace administrator",
+        "Meaning": "Registers a quality concern in the administrator entry route. Authorised review and approval of containment have separate responsibilities."
+      }
+    },
+    {
+      "id": "Investigator",
+      "text": "A investigator",
+      "type": "istar.Role",
+      "x": 490,
+      "y": 740,
       "nodes": [
         {
-          "id": "CE-G",
+          "id": "A-G1",
           "type": "istar.Goal",
-          "text": "Certification verification result returned",
-          "x": 735,
-          "y": 130,
+          "text": "Concern assessed and justified next action established",
+          "x": 1230,
+          "y": 820,
           "customProperties": {
-            "Rationale": "Return a result for the claim submitted by BRFN.",
-            "Strategic BPMN": "CertResult"
+            "Rationale": "Investigate the reported concern, establish the available facts and make the next action defensible. D04 is the reporting customer expectation.",
+            "BPMN anchors": "OpenIncident_Operation; Trace; Assess"
           }
         },
         {
-          "id": "CE-T",
-          "type": "istar.Task",
-          "text": "Verify claimed certification",
-          "x": 1267,
-          "y": 130,
+          "id": "A-G2",
+          "type": "istar.Goal",
+          "text": "Incident recorded; traceability checked and gaps recorded",
+          "x": 670,
+          "y": 1050,
           "customProperties": {
-            "Rationale": "Verify a submitted claim and return its result. A specific provider is unspecified.",
-            "Strategic BPMN": "CertRequest, CertResult"
+            "Rationale": "Retain the incident, check product/producer/order traceability and explicitly record any unresolved links. A failed lookup does not block assessment of urgency from available facts.",
+            "BPMN anchors": "RegisterReport; FindProduct; FindProducer; FindOrders"
+          }
+        },
+        {
+          "id": "A-G3",
+          "type": "istar.Goal",
+          "text": "Assessment supported by available facts",
+          "x": 1230,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Producer input and marketplace records support assessment; gaps must remain explicit.",
+            "BPMN anchors": "EvidenceReview; SendProducer; Assess"
+          }
+        },
+        {
+          "id": "A-G4",
+          "type": "istar.Goal",
+          "text": "Findings and justified next action recorded",
+          "x": 1950,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Record findings, uncertainty, actual containment status and outstanding actions for the same incident.",
+            "BPMN anchors": "SaveAssessment_Operation; CallB"
+          }
+        },
+        {
+          "id": "A-T1",
+          "type": "istar.Task",
+          "text": "Record concern and create or load incident",
+          "x": 500,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Accept any permitted reporter and retain the concern even when product information is incomplete.",
+            "BPMN anchors": "RegisterReport; OpenIncident_Operation",
+            "Condition": "Missing product details require clarification; they do not justify discarding the report."
+          }
+        },
+        {
+          "id": "A-T2",
+          "type": "istar.Task",
+          "text": "Decide whether to request, reuse or defer producer evidence",
+          "x": 1160,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Review urgency and evidence needs. Decide whether to request producer information now, reuse relevant existing evidence, or defer a new request while customers could be affected. Record the decision and outstanding evidence needs.",
+            "BPMN anchors": "EvidenceReview; SendProducer; Assess",
+            "Condition": "This AND child requires an evidence-handling decision, not mandatory producer contact or a reply. Urgent assessment and B handover may proceed with recorded gaps."
+          }
+        },
+        {
+          "id": "A-T3",
+          "type": "istar.Task",
+          "text": "Assess available evidence and possible customer impact",
+          "x": 1260,
+          "y": 1740,
+          "customProperties": {
+            "Rationale": "Assess the facts that are available, explicitly recording evidence gaps and possible customer impact. Producer silence does not establish no risk.",
+            "BPMN anchors": "Assess",
+            "Condition": "May reach an undetermined assessment and an open-work plan. Possible impact can trigger B without a producer reply or confirmation."
+          }
+        },
+        {
+          "id": "A-T4",
+          "type": "istar.Task",
+          "text": "Record findings, actual sale status and justified next step",
+          "x": 2050,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Record findings and linked orders for D08, including uncertainty, effective containment status and the justified next route.",
+            "BPMN anchors": "SaveAssessment_Operation; CallB; RecordRestrictionFailure",
+            "Condition": "A does not acquire the approver or final reviewer authority."
+          }
+        },
+        {
+          "id": "A-R1",
+          "type": "istar.Resource",
+          "text": "Product and purchase records",
+          "x": 440,
+          "y": 1650,
+          "customProperties": {
+            "Rationale": "D06 supplies marketplace records used for product, producer and order traceability.",
+            "BPMN anchors": "FindProduct; FindProducer; FindOrders"
+          }
+        },
+        {
+          "id": "A-R2",
+          "type": "istar.Resource",
+          "text": "Product and incident evidence",
+          "x": 1630,
+          "y": 1740,
+          "customProperties": {
+            "Rationale": "D05 supplies evidence from the responsible producer. Record a missing response separately.",
+            "BPMN anchors": "SaveProducerEvidence_Operation; Assess",
+            "Condition": "Required only for reviewing supplied producer evidence. An absent response is handled by A-T14 rather than made a prerequisite for all assessment."
+          }
+        },
+        {
+          "id": "A-G5",
+          "type": "istar.Goal",
+          "text": "Required investigation continuation addressed",
+          "x": 810,
+          "y": 3300,
+          "customProperties": {
+            "Rationale": "If authorised further investigation is requested, carry out the requested work on the same incident.",
+            "BPMN anchors": "Reload_Operation; ReviewFollowUp",
+            "Condition": "Conditional cluster; it is not required for every incident."
+          }
+        },
+        {
+          "id": "A-T5",
+          "type": "istar.Task",
+          "text": "Resume authorised investigation on the same incident",
+          "x": 1100,
+          "y": 3530,
+          "customProperties": {
+            "Rationale": "Use the saved authorised request from B, retain previous evidence and investigate before B resumes communication in a combined request.",
+            "BPMN anchors": "ValidateBOutcome; Reload_Operation; ReviewFollowUp",
+            "Condition": "Only when further investigation is authorised."
+          }
+        },
+        {
+          "id": "A-R3",
+          "type": "istar.Resource",
+          "text": "Authorised investigation request",
+          "x": 650,
+          "y": 3740,
+          "customProperties": {
+            "Rationale": "D14 supplies the saved authorised request for the same incident.",
+            "BPMN anchors": "ValidateBOutcome; Reload_Operation"
+          }
+        },
+        {
+          "id": "A-T6",
+          "type": "istar.Task",
+          "text": "Provide assessment and listing scope for containment decision",
+          "x": 1700,
+          "y": 2440,
+          "customProperties": {
+            "Rationale": "Support D16 with risk assessment and an identified listing. The A approver owns the suspension decision through D15.",
+            "BPMN anchors": "Assess; ApproveRestriction",
+            "Condition": "Confirmed concern; appropriate suspension; valid listing; approval before restriction."
+          }
+        },
+        {
+          "id": "A-Q1",
+          "type": "istar.Quality",
+          "text": "Evidence-based assessment",
+          "x": 1900,
+          "y": 3580,
+          "customProperties": {
+            "Rationale": "Qualitative assessment standard; no numeric evidence threshold is agreed.",
+            "BPMN anchors": "Assess"
+          }
+        },
+        {
+          "id": "A-T15",
+          "type": "istar.Task",
+          "text": "Check product, producer and order links; record gaps",
+          "x": 850,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Check the available traceability information and record successful links, missing identity or failed lookups without treating failure as zero matches.",
+            "BPMN anchors": "FindProduct; FindProducer; FindOrders; ClarifyProduct; LookupProblem",
+            "Condition": "Successful tracing is not a prerequisite for urgency assessment or possible-impact handover. Keep unresolved links visible."
+          }
+        },
+        {
+          "id": "A-G8",
+          "type": "istar.Goal",
+          "text": "Evidence basis and outstanding needs recorded",
+          "x": 1660,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Account for relevant available or reused evidence and for missing or deliberately deferred evidence, preserving the reason and outstanding needs.",
+            "BPMN anchors": "SaveProducerEvidence_Operation; SaveEvidenceGaps_Operation"
+          }
+        },
+        {
+          "id": "A-T13",
+          "type": "istar.Task",
+          "text": "Review available or reused producer evidence",
+          "x": 1510,
+          "y": 1520,
+          "customProperties": {
+            "Rationale": "Review relevant producer evidence already available for this incident, including reused evidence, and document remaining gaps.",
+            "BPMN anchors": "SaveProducerEvidence_Operation; Assess",
+            "Condition": "Applies when relevant evidence is available; no new producer request is implied."
+          }
+        },
+        {
+          "id": "A-T14",
+          "type": "istar.Task",
+          "text": "Record deferred or missing evidence and next step",
+          "x": 1850,
+          "y": 1520,
+          "customProperties": {
+            "Rationale": "Record unavailable evidence or the reason for deferring a new request, and retain the next evidence-review step.",
+            "BPMN anchors": "SaveEvidenceGaps_Operation; ReviewFollowUp",
+            "Condition": "Possible customer impact may justify deferral. Neither missing nor deferred evidence establishes no risk."
+          }
+        },
+        {
+          "id": "A-R5",
+          "type": "istar.Resource",
+          "text": "Available facts, requests and recorded gaps",
+          "x": 1150,
+          "y": 1960,
+          "customProperties": {
+            "Rationale": "The current working record contains available facts, prior evidence, traceability-check results, failed lookups, evidence decisions and outstanding gaps. It supports assessment even when an expected record or producer reply is unavailable.",
+            "BPMN anchors": "SaveEvidenceGaps_Operation; Assess"
+          }
+        },
+        {
+          "id": "A-G6",
+          "type": "istar.Goal",
+          "text": "Containment decision and actual status accounted for",
+          "x": 1880,
+          "y": 1950,
+          "customProperties": {
+            "Rationale": "Establish what containment is appropriate and record what actually happened. Accounting for failed containment does not achieve D07.",
+            "BPMN anchors": "ApproveRestriction; Restrict; RecordRestrictionFailure"
+          }
+        },
+        {
+          "id": "A-T7",
+          "type": "istar.Task",
+          "text": "Coordinate approved suspension and record verified outcome",
+          "x": 2070,
+          "y": 2440,
+          "customProperties": {
+            "Rationale": "Provide the evidence and listing scope, coordinate the A approver decision under D15, and record the verified outcome of automation applying the restriction. The authorised person decides; the Restrict service applies it.",
+            "BPMN anchors": "ApproveRestriction; Restrict; SaveAssessment_Operation",
+            "Condition": "Confirmed concern; appropriate authorised decision; valid listing scope. Record actual effective status. Failed or pending application remains open through A-T9. The investigator does not approve or personally apply suspension."
+          }
+        },
+        {
+          "id": "A-R4",
+          "type": "istar.Resource",
+          "text": "Recorded valid suspension approval and listing scope",
+          "x": 2070,
+          "y": 2670,
+          "customProperties": {
+            "Rationale": "The authorised A approver decides whether suspension is appropriate. Marketplace automation applies the approved restriction. The investigator coordinates the decision and records the verified outcome, without acquiring approval or implementation authority.",
+            "BPMN anchors": "ApproveRestriction; Restrict"
+          }
+        },
+        {
+          "id": "A-T8",
+          "type": "istar.Task",
+          "text": "Record why suspension is not appropriate",
+          "x": 1370,
+          "y": 2200,
+          "customProperties": {
+            "Rationale": "Record the assessment and reason when the current case does not justify a sale restriction.",
+            "BPMN anchors": "ApproveRestriction; SaveAssessment_Operation",
+            "Condition": "Applies either when the issue is unconfirmed and the approval task is bypassed, or when the issue is confirmed and the authorised approver decides suspension is unnecessary. Record the basis and actual sale status; keep unresolved risk, evidence or containment work visible. A missing or pending decision on a confirmed issue is not a no-suspension decision."
+          }
+        },
+        {
+          "id": "A-T9",
+          "type": "istar.Task",
+          "text": "Keep pending or failed containment open for urgent action",
+          "x": 2100,
+          "y": 2200,
+          "customProperties": {
+            "Rationale": "Record pending approval, missing listing scope or failed restriction and retain the required containment work.",
+            "BPMN anchors": "RecordRestrictionFailure; SaveAssessment_Operation",
+            "Condition": "This route does not establish that further sales have stopped."
+          }
+        },
+        {
+          "id": "A-G7",
+          "type": "istar.Goal",
+          "text": "Justified next route established",
+          "x": 950,
+          "y": 2490,
+          "customProperties": {
+            "Rationale": "Select a justified handover, open investigation or policy-compliant no-risk closure route.",
+            "BPMN anchors": "SaveAssessment_Operation; CallB; DecideEarlyClosure"
+          }
+        },
+        {
+          "id": "A-T10",
+          "type": "istar.Task",
+          "text": "Hand over findings when customers could be affected",
+          "x": 900,
+          "y": 2750,
+          "customProperties": {
+            "Rationale": "Pass the same incident, linked orders, uncertainty, sale status and outstanding work to B.",
+            "BPMN anchors": "SaveAssessment_Operation; CallB",
+            "Condition": "Possible impact is sufficient; confirmation is not required. Return after further investigation whenever communication or review remains."
+          }
+        },
+        {
+          "id": "A-T11",
+          "type": "istar.Task",
+          "text": "Keep investigation open and obtain clarification or evidence",
+          "x": 500,
+          "y": 2750,
+          "customProperties": {
+            "Rationale": "Retain the report and outstanding lookup, product or evidence work and record the basis needed to resume.",
+            "BPMN anchors": "ClarifyProduct; LookupProblem; ReviewFollowUp; CommitFollowUp",
+            "Condition": "Do not infer no risk from missing information."
+          }
+        },
+        {
+          "id": "A-T12",
+          "type": "istar.Task",
+          "text": "Coordinate early review and record verified outcome",
+          "x": 1300,
+          "y": 2750,
+          "customProperties": {
+            "Rationale": "Provide the no-risk assessment for an authorised early-review decision if the eventual policy permits it; record the outcome verified/persisted by automation. The investigator does not acquire closure authority.",
+            "BPMN anchors": "DecideEarlyClosure; PersistEarlyClosure",
+            "Condition": "Early no-risk closure policy remains unresolved. The authorised person decides, automation verifies/persists, and required work/review must be complete. Until authority and policy are agreed, retain the open route."
+          }
+        },
+        {
+          "id": "A-R6",
+          "type": "istar.Resource",
+          "text": "Verified early-closure decision under agreed policy",
+          "x": 1310,
+          "y": 2990,
+          "customProperties": {
+            "Rationale": "Evidence required before applying early no-risk closure. No new approver or agreed policy is assumed.",
+            "BPMN anchors": "DecideEarlyClosure; PersistEarlyClosure"
           }
         }
       ],
       "customProperties": {
-        "Boundary": "External or simulated organic-certification verification service, used conditionally when a claim is made; not a regulator actor."
+        "Role name": "Functionality A investigator",
+        "Meaning": "The BRFN investigation responsibility in A. It uses records and evidence, assesses the concern and supplies findings and linked orders to B. Staffing and permissions remain open."
+      }
+    },
+    {
+      "id": "Coordinator",
+      "text": "B coordinator",
+      "type": "istar.Role",
+      "x": 3090,
+      "y": 740,
+      "nodes": [
+        {
+          "id": "B-G1",
+          "type": "istar.Goal",
+          "text": "Customer communication and authorised resolution coordinated",
+          "x": 3920,
+          "y": 820,
+          "customProperties": {
+            "Rationale": "Coordinate recipient identification, applicable communication, evidence preparation and the saved authorised review outcome. Further-work outcomes keep the case open; this goal does not promise closure.",
+            "BPMN anchors": "AssessCommunication; AssembleReview; ValidateAndSaveReview; PublishBResult"
+          }
+        },
+        {
+          "id": "B-G2",
+          "type": "istar.Goal",
+          "text": "Recipient scope established",
+          "x": 3150,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Use A findings and linked orders to establish eligible recipients, preserving all affected purchase links.",
+            "BPMN anchors": "AssessCommunication"
+          }
+        },
+        {
+          "id": "B-G3",
+          "type": "istar.Goal",
+          "text": "Applicable communication work accounted for",
+          "x": 3670,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Account for applicable communication through one of four supported alternatives: valid zero recipients; required new notices/updates; due follow-up without a new notice; or reuse of prior outcomes when nothing further is due.",
+            "BPMN anchors": "AssessCommunication; RecordNoRecipients; SendAndRecord; FollowUpContact",
+            "Condition": "Accounting for outstanding work is not the same as successful contact or completion of every required action."
+          }
+        },
+        {
+          "id": "B-T1",
+          "type": "istar.Task",
+          "text": "Assemble current evidence and outstanding work for review",
+          "x": 4250,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Provide the current incident, actual restriction status, per-recipient outcomes and required work through D12.",
+            "BPMN anchors": "LoadIncident; AssembleReview",
+            "Condition": "The authorised reviewer owns closure or further work (D13)."
+          }
+        },
+        {
+          "id": "B-T2",
+          "type": "istar.Task",
+          "text": "Identify eligible recipients from linked orders",
+          "x": 3150,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "D08 provides A findings, uncertainty, orders and actual sale status. A failed lookup is distinct from zero recipients.",
+            "BPMN anchors": "LoadIncident; AssessCommunication"
+          }
+        },
+        {
+          "id": "B-T3",
+          "type": "istar.Task",
+          "text": "Record a valid zero-recipient result",
+          "x": 3500,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Review is still required when a successful scope check finds no eligible recipients.",
+            "BPMN anchors": "RecordNoRecipients",
+            "Condition": "Only after a successful lookup with zero eligible recipients."
+          }
+        },
+        {
+          "id": "B-T4",
+          "type": "istar.Task",
+          "text": "Coordinate required new notices or updates",
+          "x": 3920,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "For recipients requiring a new notice or update, select the advice basis, send/record the notice and account for any resulting follow-up obligation.",
+            "BPMN anchors": "PrepareCommunication; SendAndRecord; FollowUpContact",
+            "Condition": "Use this alternative only when a new notice or update is required. Existing-attempt follow-up with no new notice due uses B-T20 instead."
+          }
+        },
+        {
+          "id": "B-R1",
+          "type": "istar.Resource",
+          "text": "Incident findings and linked orders",
+          "x": 3110,
+          "y": 1520,
+          "customProperties": {
+            "Rationale": "D08 is the input B needs from A. Preserve the same incident and earlier contact history.",
+            "BPMN anchors": "LoadIncident; AssessCommunication"
+          }
+        },
+        {
+          "id": "B-G4",
+          "type": "istar.Goal",
+          "text": "Appropriate advice basis selected",
+          "x": 3520,
+          "y": 1830,
+          "customProperties": {
+            "Rationale": "Choose advice reflecting the facts and urgency; communicate uncertainty when advising before confirmation.",
+            "BPMN anchors": "PrepareCommunication",
+            "Condition": "Alternatives are modelling choices for this situation, not an invented mandatory delay."
+          }
+        },
+        {
+          "id": "B-T5",
+          "type": "istar.Task",
+          "text": "Send required notices and retain per-recipient outcomes",
+          "x": 3950,
+          "y": 1830,
+          "customProperties": {
+            "Rationale": "Send only required notices or updates and record each result while retaining prior outcomes and every affected order link.",
+            "BPMN anchors": "SendAndRecord",
+            "Condition": "A return to B does not automatically resend every notice. Service acceptance alone is not successful contact."
+          }
+        },
+        {
+          "id": "B-G5",
+          "type": "istar.Goal",
+          "text": "Follow-up obligation addressed",
+          "x": 4380,
+          "y": 1830,
+          "customProperties": {
+            "Rationale": "If follow-up is due, arrange an allowed means and retain the result and any remaining work.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp"
+          }
+        },
+        {
+          "id": "B-T6",
+          "type": "istar.Task",
+          "text": "Prepare early advice from known facts and uncertainty",
+          "x": 3270,
+          "y": 2070,
+          "customProperties": {
+            "Rationale": "Prepare appropriate advice before confirmation where possible customer impact and urgency justify it; B-T5 performs required sending.",
+            "BPMN anchors": "PrepareCommunication",
+            "Condition": "Use when the available facts and urgency justify advice; do not state unconfirmed risk as fact."
+          }
+        },
+        {
+          "id": "B-T7",
+          "type": "istar.Task",
+          "text": "Prepare advice from updated evidence",
+          "x": 3610,
+          "y": 2070,
+          "customProperties": {
+            "Rationale": "Use further investigation findings to prepare appropriate advice. Obtaining those findings may improve confidence and delay advice.",
+            "BPMN anchors": "PrepareCommunication; AuthorisedReview",
+            "Condition": "Proposed alternative, not a mandatory wait. Do not delay appropriate early advice merely to await confirmation."
+          }
+        },
+        {
+          "id": "B-T8",
+          "type": "istar.Task",
+          "text": "Record that no follow-up is currently due",
+          "x": 4150,
+          "y": 2070,
+          "customProperties": {
+            "Rationale": "Make a no-follow-up outcome explicit rather than adding follow-up for every recipient.",
+            "BPMN anchors": "SendAndRecord; RecordFollowUp",
+            "Condition": "Only when the current outcome and applicable policy require no follow-up."
+          }
+        },
+        {
+          "id": "B-G6",
+          "type": "istar.Goal",
+          "text": "Due failed-contact follow-up arranged and recorded",
+          "x": 4500,
+          "y": 2070,
+          "customProperties": {
+            "Rationale": "Apply this intention only to recorded failed contact for which follow-up is due. Both means may be used if necessary.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp",
+            "Condition": "Arranging follow-up is distinct from proving successful contact."
+          }
+        },
+        {
+          "id": "B-T9",
+          "type": "istar.Task",
+          "text": "Use an alternative communication method and record result",
+          "x": 4300,
+          "y": 2320,
+          "customProperties": {
+            "Rationale": "An alternative method may reach a recipient missed by the initial notice. Preserve the attempt, result and outstanding work.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp",
+            "Condition": "Failed initial contact and follow-up due."
+          }
+        },
+        {
+          "id": "B-T10",
+          "type": "istar.Task",
+          "text": "Arrange manual follow-up and record result",
+          "x": 4680,
+          "y": 2320,
+          "customProperties": {
+            "Rationale": "Manual follow-up is an alternative means allowed by UC3. An unanswered call remains an unsuccessful attempt.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp",
+            "Condition": "Failed initial contact and follow-up due."
+          }
+        },
+        {
+          "id": "B-R2",
+          "type": "istar.Resource",
+          "text": "Contact outcomes and outstanding work",
+          "x": 3970,
+          "y": 2810,
+          "customProperties": {
+            "Rationale": "Retain per-recipient outcomes, follow-up evidence and unresolved communication for D12.",
+            "BPMN anchors": "SendAndRecord; RecordFollowUp; AssembleReview"
+          }
+        },
+        {
+          "id": "B-G7",
+          "type": "istar.Goal",
+          "text": "Affected customers informed",
+          "x": 3510,
+          "y": 3210,
+          "customProperties": {
+            "Rationale": "D09 is satisfied only where the appropriate contact evidence supports that affected customers were informed.",
+            "BPMN anchors": "SendAndRecord; RecordFollowUp",
+            "Condition": "This outcome is separate from recording attempts or assembling a review record."
+          }
+        },
+        {
+          "id": "B-T11",
+          "type": "istar.Task",
+          "text": "Check successful contact evidence for all required recipients",
+          "x": 3750,
+          "y": 3470,
+          "customProperties": {
+            "Rationale": "Check the correct recipient set and each recorded outcome. Record unresolved or unverified contact without declaring those customers informed.",
+            "BPMN anchors": "SendAndRecord; RecordFollowUp; AssembleReview",
+            "Condition": "B-G7 also requires appropriate contact itself. The evidence/completion policy remains open; reading must not be assumed."
+          }
+        },
+        {
+          "id": "B-T12",
+          "type": "istar.Task",
+          "text": "Forward saved authorised investigation request to A",
+          "x": 4800,
+          "y": 2120,
+          "customProperties": {
+            "Rationale": "Supply D14 when the reviewer requests investigation. Communication-only work stays in B; for combined work A investigates before B resumes outstanding communication.",
+            "BPMN anchors": "PublishBResult",
+            "Condition": "Saved authorised investigation-only or combined request. Preserve both actions for combined work: A investigates first, then B resumes outstanding communication/review using the same incident and contact history."
+          }
+        },
+        {
+          "id": "B-Q1",
+          "type": "istar.Quality",
+          "text": "Prompt incident advice",
+          "x": 3380,
+          "y": 2370,
+          "customProperties": {
+            "Rationale": "D10 is the customer expectation for timely incident advice; no numeric deadline is specified.",
+            "BPMN anchors": "PrepareCommunication; SendAndRecord"
+          }
+        },
+        {
+          "id": "B-Q2",
+          "type": "istar.Quality",
+          "text": "Confidence in advice",
+          "x": 3740,
+          "y": 2370,
+          "customProperties": {
+            "Rationale": "Proposed quality used to explain the effect of additional evidence; it is not an extra SD dependency.",
+            "BPMN anchors": "PrepareCommunication"
+          }
+        },
+        {
+          "id": "B-T13",
+          "type": "istar.Task",
+          "text": "Reuse prior outcomes when no further contact is due",
+          "x": 3500,
+          "y": 1560,
+          "customProperties": {
+            "Rationale": "Use existing recipient/order links and contact history after a return or review. Do not resend completed notices without a new communication need.",
+            "BPMN anchors": "LoadIncident; AssessCommunication",
+            "Condition": "Valid recipient scope and prior outcomes; no outstanding notice, update or follow-up due."
+          }
+        },
+        {
+          "id": "B-G8",
+          "type": "istar.Goal",
+          "text": "Appropriate contact achieved per recipient",
+          "x": 3330,
+          "y": 3470,
+          "customProperties": {
+            "Rationale": "Apply the initial/follow-up alternatives separately for each required recipient. Different recipients may succeed through different means.",
+            "BPMN anchors": "SendAndRecord; RecordFollowUp",
+            "Condition": "B-G7 is not satisfied for the required population until every required recipient is accounted for under the agreed evidence standard."
+          }
+        },
+        {
+          "id": "B-T14",
+          "type": "istar.Task",
+          "text": "Complete appropriate initial contact with success evidence",
+          "x": 3110,
+          "y": 3720,
+          "customProperties": {
+            "Rationale": "Achieve appropriate contact through an initial notice, with evidence sufficient under the eventual agreed policy.",
+            "BPMN anchors": "SendAndRecord",
+            "Condition": "A send attempt or service acceptance without sufficient contact evidence does not complete this task."
+          }
+        },
+        {
+          "id": "B-T15",
+          "type": "istar.Task",
+          "text": "Complete appropriate follow-up contact with success evidence",
+          "x": 3500,
+          "y": 3720,
+          "customProperties": {
+            "Rationale": "Achieve appropriate contact through alternative or manual follow-up and retain its evidence.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp",
+            "Condition": "An unanswered call or an arrangement for later follow-up is not successful contact."
+          }
+        },
+        {
+          "id": "B-G9",
+          "type": "istar.Goal",
+          "text": "Authorised review outcome obtained and applied",
+          "x": 4830,
+          "y": 1050,
+          "customProperties": {
+            "Rationale": "Coordinate the authorised representative decision and apply only its saved, validated outcome. D13 keeps decision authority with the reviewer.",
+            "BPMN anchors": "AuthorisedReview; ValidateAndSaveReview; PublishBResult"
+          }
+        },
+        {
+          "id": "B-T16",
+          "type": "istar.Task",
+          "text": "Obtain and validate authorised review decision",
+          "x": 4680,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Arrange review of current evidence by the authorised representative, verify authority and save the outcome. The coordinator does not make the decision.",
+            "BPMN anchors": "AssembleReview; AuthorisedReview; ValidateAndSaveReview",
+            "Condition": "Closure requires completed required actions. Visible unresolved work supports a further-work request, not silent closure."
+          }
+        },
+        {
+          "id": "B-T17",
+          "type": "istar.Task",
+          "text": "Record and apply saved authorised outcome",
+          "x": 5060,
+          "y": 1300,
+          "customProperties": {
+            "Rationale": "Retain the decision, reason, required actions and revision; apply the route supported by the saved authorised decision.",
+            "BPMN anchors": "ValidateAndSaveReview; PublishBResult",
+            "Condition": "Only a valid saved decision is applied. Unverified or failed saves leave the incident open."
+          }
+        },
+        {
+          "id": "B-R3",
+          "type": "istar.Resource",
+          "text": "Saved authorised decision, reason and required actions",
+          "x": 5080,
+          "y": 2940,
+          "customProperties": {
+            "Rationale": "The stored review outcome needed to apply the decision. This refines internal coordination around D13 without creating a new external dependency.",
+            "BPMN anchors": "ValidateAndSaveReview; PublishBResult"
+          }
+        },
+        {
+          "id": "B-T18",
+          "type": "istar.Task",
+          "text": "Resume outstanding communication within B",
+          "x": 5050,
+          "y": 2360,
+          "customProperties": {
+            "Rationale": "Communication-only further work remains in B and uses existing history to identify the work still due.",
+            "BPMN anchors": "LoadIncident; AssessCommunication; AuthorisedReview; ValidateAndSaveReview",
+            "Condition": "Only when the saved authorised decision requests communication work; do not repeat all notices."
+          }
+        },
+        {
+          "id": "B-T19",
+          "type": "istar.Task",
+          "text": "Record authorised closure after required work is complete",
+          "x": 5080,
+          "y": 2670,
+          "customProperties": {
+            "Rationale": "Apply closure only with the saved authorised decision and completion of required investigation, containment, communication and review actions.",
+            "BPMN anchors": "AuthorisedReview; ValidateAndSaveReview; PublishBResult",
+            "Condition": "Any unresolved required action blocks closure unless its treatment has been resolved under an agreed policy."
+          }
+        },
+        {
+          "id": "B-Q3",
+          "type": "istar.Quality",
+          "text": "Reach of affected customers",
+          "x": 4370,
+          "y": 2600,
+          "customProperties": {
+            "Rationale": "Proposed quality expressing the benefit of follow-up reaching people missed by the initial attempt.",
+            "BPMN anchors": "FollowUpContact; RecordFollowUp"
+          }
+        },
+        {
+          "id": "B-T20",
+          "type": "istar.Task",
+          "text": "Handle outstanding follow-up when no new notice is due",
+          "x": 4110,
+          "y": 1560,
+          "customProperties": {
+            "Rationale": "Use the existing attempt and outcomes to handle due alternative/manual follow-up directly, without preparing or sending another initial notice. Preserve prior successful outcomes and all affected order links.",
+            "Condition": "A prior attempt exists, follow-up is outstanding and no new notice/update is due. This alternative does not require B-T5. Arranging or recording follow-up is not proof of successful contact.",
+            "BPMN anchors": "AssessCommunication; FollowUpContact; RecordFollowUp"
+          }
+        }
+      ],
+      "customProperties": {
+        "Role name": "Functionality B communication and review coordination",
+        "Meaning": "The BRFN coordination responsibility in B. It arranges customer contact and follow-up, assembles review material and routes the authorised outcome. Staffing and permissions remain open."
+      }
+    },
+    {
+      "id": "Reviewer",
+      "text": "Authorised reviewer",
+      "type": "istar.Role",
+      "x": 5700,
+      "y": 1800,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "Authorised marketplace representative",
+        "Meaning": "Reviews the incident and decides whether it can close or needs more work after considering the evidence and actions. This is distinct from registering the concern or arranging notices."
+      }
+    },
+    {
+      "id": "ContainmentApprover",
+      "text": "A approver",
+      "type": "istar.Role",
+      "x": 80,
+      "y": 2420,
+      "nodes": [],
+      "customProperties": {
+        "Role name": "A containment approver",
+        "Meaning": "The proposed authorised responsibility in Functionality A that decides whether the identified listing should be suspended. BRFN staff assignments, criteria and permissions remain open."
       }
     }
   ],
@@ -1044,1644 +859,2047 @@
   "dependencies": [
     {
       "id": "D01",
-      "text": "D01 Listing & availability data",
-      "type": "istar.Resource",
-      "x": 407,
-      "y": 542,
-      "source": "BR-CAT-VALIDATE",
-      "target": "PR-LIST",
+      "text": "D01 Report a customer concern",
+      "type": "istar.Task",
+      "x": 2700,
+      "y": 180,
+      "source": "BRFN",
+      "target": "Customer",
       "customProperties": {
-        "Source justification": "C pp1-2; U p1; BA ER2/3/5/9/11",
-        "BPMN stage": "Publish; ProducerProductUpdate",
-        "Interpretation and constraints": "Product descriptions, prices, quantity/seasonal availability, origin, harvest, allergens, best-before and claimed certification information. Includes surplus/discount facts when offered. Customer-product-producer links are retained internally by BRFN; no new traceability provider.",
-        "If unfulfilled": "Without reliable source facts, catalogue availability, informed purchases and later tracing are weakened.",
-        "Direction check": "BRFN organisation depends on Local food producer for listing & availability data.",
-        "SR endpoints": "Validate listing and availability data → Submit listing and availability data"
+        "Meaning": "BRFN depends on a customer who notices a quality concern to report it with the details they know.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1. A: customer report message (CustomerReport) → Quality concern received (ExternalReport).",
+        "Scope and limits": "The customer pool sends a report message. The documented demo starts at administrator registration. A customer-facing form is unverified.",
+        "SD actors": "BRFN depends on Customer",
+        "SR endpoints": "BRFN -> Customer"
       }
     },
     {
       "id": "D02",
-      "text": "D02 Local customers reached",
-      "type": "istar.Goal",
-      "x": 407,
-      "y": 644,
-      "source": "PR-REACH",
-      "target": "BR-CAT-REACH",
+      "text": "D02 Report a producer concern",
+      "type": "istar.Task",
+      "x": 600,
+      "y": 430,
+      "source": "BRFN",
+      "target": "Producer",
       "customProperties": {
-        "Source justification": "C p1 producer market-reach problem; BA ST-01/05",
-        "BPMN stage": "Publish; Choose; Pay",
-        "Interpretation and constraints": "Strategic market-access outcome supported by ordinary listings and surplus promotion. It does not promise a volume of sales or replace community education with a sales objective.",
-        "If unfulfilled": "Producers remain dependent on limited farm-gate/market channels.",
-        "Direction check": "Local food producer depends on BRFN organisation for local customers reached.",
-        "SR endpoints": "Local customers reached → Local customers reached"
+        "Meaning": "BRFN depends on a producer who notices a quality concern to report it with the details they know.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1. A: producer report message (ProducerReport) → Quality concern received (ExternalReport).",
+        "Scope and limits": "An initial report is distinct from the responsible producer’s later evidence response.",
+        "SD actors": "BRFN depends on Producer",
+        "SR endpoints": "BRFN -> Producer"
       }
     },
     {
       "id": "D03",
-      "text": "D03 Easy product updating",
-      "type": "istar.Quality",
-      "x": 407,
-      "y": 750,
-      "source": "PR-EASE",
-      "target": "BR-CAT-EASE",
+      "text": "D03 Register a quality concern",
+      "type": "istar.Task",
+      "x": 950,
+      "y": 150,
+      "source": "BRFN",
+      "target": "Administrator",
       "customProperties": {
-        "Source justification": "C p1; BA ER13",
-        "BPMN stage": "Publish",
-        "Interpretation and constraints": "The update mechanism should be intuitive without extensive technical knowledge or training. No numeric usability score is invented.",
-        "If unfulfilled": "Varied technical capability becomes a barrier to participation and current inventory.",
-        "Direction check": "Local food producer depends on BRFN organisation for easy product updating.",
-        "SR endpoints": "Easy product updating → Easy product updating"
+        "Meaning": "BRFN depends on the marketplace administrator to register a concern when the administrator is the reporter.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR1–FR2. A: Administrator raises concern (AdminStart) → Register concern (RegisterReport) → Create or load incident (OpenIncident).",
+        "Scope and limits": "The administrator can register a concern with incomplete product information. A can record clarification as outstanding.",
+        "SD actors": "BRFN depends on Administrator",
+        "SR endpoints": "BRFN -> Administrator"
       }
     },
     {
       "id": "D04",
-      "text": "D04 Paid-order details with ≥48-hour preparation notice",
-      "type": "istar.Resource",
-      "x": 407,
-      "y": 1025,
-      "source": "PR-ORDER-DETAILS",
-      "target": "BR-ORDER-RELEASE",
+      "text": "D04 Reported concern investigated",
+      "type": "istar.Goal",
+      "x": 2700,
+      "y": 620,
+      "source": "Customer",
+      "target": "A-G1",
       "customProperties": {
-        "Source justification": "C pp1-2; U p2; BA ER3/6",
-        "BPMN stage": "Pay; Released; Prepare",
-        "Interpretation and constraints": "Producer-specific confirmed paid orders, quantities and agreed collection/delivery commitments; minimum 48-hour preparation notice. Successful payment permits release. This reliance runs opposite to the BPMN message.",
-        "If unfulfilled": "The producer cannot plan or prepare its correct share in time.",
-        "Direction check": "Local food producer depends on BRFN organisation for paid-order details with ≥48-hour preparation notice.",
-        "SR endpoints": "Paid details with at least 48 hours notice → Release paid order with at least 48 hours notice"
+        "Meaning": "A reporting customer depends on A’s investigator to establish the facts and assess the possible impact of the concern.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR2–FR7. A: Create or load incident (OpenIncident), Identify product and trace orders (Trace), Assess findings and customer impact (Assess).",
+        "Scope and limits": "An incomplete lookup or missing evidence can leave work open. The early no-risk closure policy is unresolved. Possible customer impact can trigger B before confirmation.",
+        "SD actors": "Customer depends on Investigator",
+        "SR endpoints": "Customer -> A-G1"
       }
     },
     {
       "id": "D05",
-      "text": "D05 Weekly payment received",
-      "type": "istar.Goal",
-      "x": 407,
-      "y": 1335,
-      "source": "PR-PAID",
-      "target": "BR-SETTLE-G",
+      "text": "D05 Product and incident evidence",
+      "type": "istar.Resource",
+      "x": 80,
+      "y": 1650,
+      "source": "A-R2",
+      "target": "Producer",
       "customProperties": {
-        "Source justification": "C p2; BA ER7/8",
-        "BPMN stage": "Pay; Settle; SettlementOutcome",
-        "Interpretation and constraints": "Weekly producer net payment accounts for BRFN 5% commission and eligible allocations. Outcome dependency; no invented weekday, cutoff or payout provider.",
-        "If unfulfilled": "Producer cash flow and confidence in participation suffer.",
-        "Direction check": "Local food producer depends on BRFN organisation for weekly payment received.",
-        "SR endpoints": "Weekly payment received → Weekly net producer payments issued"
+        "Meaning": "A’s investigator depends on the responsible producer for product-specific information and evidence about the incident.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR6. A: Request producer information (SendProducer), producer reply (ProducerReply) and Record producer response and evidence (SaveProducerEvidence).",
+        "Scope and limits": "Assess missing, late or incomplete responses using available evidence. Keep unresolved evidence needs visible.",
+        "SD actors": "Investigator depends on Producer",
+        "SR endpoints": "A-R2 -> Producer"
       }
     },
     {
       "id": "D06",
-      "text": "D06 Settlement records",
+      "text": "D06 Product and purchase records",
       "type": "istar.Resource",
-      "x": 407,
-      "y": 1460,
-      "source": "PR-STATEMENT",
-      "target": "BR-SETTLE-STATEMENT",
+      "x": 490,
+      "y": 620,
+      "source": "A-R1",
+      "target": "BRFN",
       "customProperties": {
-        "Source justification": "C p2; BA ER8",
-        "BPMN stage": "Settle; SettlementOutcome",
-        "Interpretation and constraints": "Transparent audit/statement information suitable for accounting and tax reporting. Distinct from actually receiving payment in D05.",
-        "If unfulfilled": "The producer cannot explain, reconcile or account for its allocations and deductions.",
-        "Direction check": "Local food producer depends on BRFN organisation for settlement records.",
-        "SR endpoints": "Settlement records → Produce settlement statements and audit trail"
+        "Meaning": "A’s investigator depends on BRFN for catalogue information and purchase records linking the product to its producer, orders and customers.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR3–FR5, ER9. A: Find affected product (FindProduct), Retrieve responsible producer (FindProducer), Retrieve linked orders (FindOrders).",
+        "Scope and limits": "Catalogue and checkout supply the source records in the enterprise view. Preserve the distinction between a failed lookup and a successful lookup with no matches.",
+        "SD actors": "Investigator depends on BRFN",
+        "SR endpoints": "A-R1 -> BRFN"
       }
     },
     {
       "id": "D07",
-      "text": "D07 Incident evidence",
-      "type": "istar.Resource",
-      "x": 407,
-      "y": 1729,
-      "source": "A-T1",
-      "target": "PR-INCIDENT",
+      "text": "D07 Justified temporary suspension",
+      "type": "istar.Goal",
+      "x": 2700,
+      "y": 370,
+      "source": "Customer",
+      "target": "BRFN",
       "customProperties": {
-        "Source justification": "U p3; BA FR6; FS A sections 3-7",
-        "BPMN stage": "Resolve; InvestigationRequest; ProvideIncidentInformation; ProducerInformation",
-        "Interpretation and constraints": "Further product/incident information from the responsible producer, correlated to the existing incident. Missing evidence is not a no-risk finding.",
-        "If unfulfilled": "Investigation, appropriate containment and advice may remain uncertain or delayed.",
-        "Direction check": "BRFN organisation depends on Local food producer for incident evidence.",
-        "SR endpoints": "Seek producer evidence and assess findings → Provide incident information"
+        "Meaning": "An affected customer depends on BRFN to stop further sale temporarily when the issue is confirmed and suspension is appropriate.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR8. A: Decide whether to suspend sale (ApproveRestriction), Suspend affected listings (Restrict), and Record failed restriction and urgent action (RecordRestrictionFailure).",
+        "Scope and limits": "Stakeholder expectation derived from UC3. A suspension affects the catalogue sale status. Record the actual restriction outcome and keep unresolved containment visible. Authority and reinstatement policy remain open. D15 and D16 capture the decision and its inputs.",
+        "SD actors": "Customer depends on BRFN",
+        "SR endpoints": "Customer -> BRFN"
       }
     },
     {
       "id": "D08",
-      "text": "D08 Recipes, guidance & stories",
+      "text": "D08 Incident findings and linked orders",
       "type": "istar.Resource",
-      "x": 407,
-      "y": 2415,
-      "source": "BR-STORY-IN",
-      "target": "PR-STORY",
+      "x": 2610,
+      "y": 1590,
+      "source": "B-R1",
+      "target": "A-T4",
       "customProperties": {
-        "Source justification": "C p2; BA ER12",
-        "BPMN stage": "ShareStories; ProducerCommunityContent",
-        "Interpretation and constraints": "Independent producer-authored seasonal recipes, storage guidance and farm stories. Contribution is optional per producer and unrelated to paid preparation/listing submission; publication capability depends on supplied content.",
-        "If unfulfilled": "BRFN has less producer-specific material for community education and connection.",
-        "Direction check": "BRFN organisation depends on Local food producer for recipes, guidance & stories.",
-        "SR endpoints": "Receive optional producer content → Share recipes, guidance and farm stories"
+        "Meaning": "B’s coordinator depends on A’s investigator for the same incident, relevant orders, findings, uncertainties, actual sale status and outstanding work.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR5, FR7–FR9, ER9. A: Save findings and prepare next step (SaveAssessment) and Hand over to B (CallB). B: Load incident and prior contact results (LoadIncident) and group eligible orders (AssessCommunication).",
+        "Scope and limits": "The handover can happen before confirmation if customers may be affected. B uses linked orders to identify recipients. A valid zero-recipient result goes to review. Failed lookup leaves work open.",
+        "SD actors": "Coordinator depends on Investigator",
+        "SR endpoints": "B-R1 -> A-T4"
       }
     },
     {
       "id": "D09",
-      "text": "D09 Published product information",
-      "type": "istar.Resource",
-      "x": 2555,
-      "y": 555,
-      "source": "CU-CATALOGUE",
-      "target": "BR-CAT-DISCOVERY",
+      "text": "D09 Affected customers informed",
+      "type": "istar.Goal",
+      "x": 5530,
+      "y": 3790,
+      "source": "Customer",
+      "target": "B-G7",
       "customProperties": {
-        "Source justification": "C p2; U p1/2; BA ER4/5/9/11",
-        "BPMN stage": "Publish; Choose",
-        "Interpretation and constraints": "Browsable/searchable catalogue facts, current availability, supplier identity and relevant safety/certification facts; surplus offers when present. BRFN publishes/validates producer source facts from D01.",
-        "If unfulfilled": "Customers cannot make informed local purchasing and fulfilment choices.",
-        "Direction check": "Customer depends on BRFN organisation for published product information.",
-        "SR endpoints": "Published product information → Present browsable catalogue information"
+        "Meaning": "An affected customer depends on B’s coordinator to ensure the right customer receives appropriate information about their affected purchases.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR9–FR11. B: group eligible orders (AssessCommunication), Prepare targeted message (PrepareCommunication), Send notices and save each outcome (SendAndRecord).",
+        "Scope and limits": "Track each recipient and retain the earlier outcomes. A service accepting a send attempt provides evidence of sending. Successful contact requires separate evidence.",
+        "SD actors": "Customer depends on Coordinator",
+        "SR endpoints": "Customer -> B-G7"
       }
     },
     {
       "id": "D10",
-      "text": "D10 Purchases coordinated",
-      "type": "istar.Goal",
-      "x": 2555,
-      "y": 923,
-      "source": "CU-COORD",
-      "target": "BR-ORDER-G",
+      "text": "D10 Prompt incident advice",
+      "type": "istar.Quality",
+      "x": 5530,
+      "y": 2450,
+      "source": "Customer",
+      "target": "B-Q1",
       "customProperties": {
-        "Source justification": "C p2; U p2; BA ER6/7",
-        "BPMN stage": "Choose; Pay",
-        "Interpretation and constraints": "Coherent single-/multi-vendor purchasing with clear individual supplier responsibilities and collection/delivery arrangements. Payment declines/outages are not successful purchases.",
-        "If unfulfilled": "The customer must coordinate multiple suppliers separately or cannot complete the intended purchase.",
-        "Direction check": "Customer depends on BRFN organisation for purchases coordinated.",
-        "SR endpoints": "Purchases coordinated → Purchases coordinated"
+        "Meaning": "An affected customer depends on B’s coordinator for timely advice that reflects what is known about the concern.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR7, FR10, ER9. A: Assess findings and customer impact (Assess) and Hand over to B (CallB). B: Prepare targeted message (PrepareCommunication) and send notices (SendAndRecord).",
+        "Scope and limits": "Possible impact can justify advice before confirmation. Timeliness and evidence quality both matter. The brief gives no numerical deadline.",
+        "SD actors": "Customer depends on Coordinator",
+        "SR endpoints": "Customer -> B-Q1"
       }
     },
     {
       "id": "D11",
-      "text": "D11 Convenient local purchasing",
-      "type": "istar.Quality",
-      "x": 2555,
-      "y": 717,
-      "source": "CU-EASE",
-      "target": "BR-ORDER-EASE",
+      "text": "D11 Arrange failed-contact follow-up",
+      "type": "istar.Task",
+      "x": 5530,
+      "y": 1100,
+      "source": "Customer",
+      "target": "B-G6",
       "customProperties": {
-        "Source justification": "C p1 customer segments; C p2; BA ST-02/03/04",
-        "BPMN stage": "Choose; Pay",
-        "Interpretation and constraints": "Interpretation of limited opening hours, efficient discovery and reduced multi-supplier administration. D10 states the outcome; this states how usable/convenient it should be. Reliable supply for institutional buyers also constrains D18.",
-        "If unfulfilled": "The original time/access/administration barriers remain despite technical availability.",
-        "Direction check": "Customer depends on BRFN organisation for convenient local purchasing.",
-        "SR endpoints": "Convenient local purchasing → Convenient local purchasing"
+        "Meaning": "When follow-up is due after a failed attempt, an affected customer depends on B’s coordinator to arrange an alternative contact method or manual follow-up.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR11–FR12. B: Follow-up due (SendOutcome), Perform or arrange follow-up (FollowUpContact), and Save follow-up and outstanding work (RecordFollowUp).",
+        "Scope and limits": "Keep the outcome and any required work visible. A follow-up attempt does not establish successful contact by itself.",
+        "SD actors": "Customer depends on Coordinator",
+        "SR endpoints": "Customer -> B-G6"
       }
     },
     {
       "id": "D12",
-      "text": "D12 Secure transactions",
-      "type": "istar.Quality",
-      "x": 2555,
-      "y": 1114,
-      "source": "CU-SECURE",
-      "target": "BR-PAY-SECURITY",
+      "text": "D12 Incident record for review",
+      "type": "istar.Resource",
+      "x": 5530,
+      "y": 1640,
+      "source": "Reviewer",
+      "target": "B-T1",
       "customProperties": {
-        "Source justification": "C p2; BA ER7/14",
-        "BPMN stage": "Pay; Settle",
-        "Interpretation and constraints": "Required security is allocated to the customer expectation of BRFN. Outsourcing processing does not remove organisational responsibility. No claim of verified legal compliance.",
-        "If unfulfilled": "Customers and participation are exposed to transaction/data risks.",
-        "Direction check": "Customer depends on BRFN organisation for secure transactions.",
-        "SR endpoints": "Secure transactions → Secure transactions"
+        "Meaning": "The authorised reviewer depends on B’s coordinator for findings, the actual sale status, individual contact outcomes and outstanding work before deciding what happens next.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR11–FR14. B: Load incident and prior contact results (LoadIncident) and Assemble current evidence for review (AssembleReview).",
+        "Scope and limits": "Use the current incident revision and retain unresolved or unverified contact. The reviewer needs the evidence and required actions to be complete before authorising closure.",
+        "SD actors": "Reviewer depends on Coordinator",
+        "SR endpoints": "Reviewer -> B-T1"
       }
     },
     {
       "id": "D13",
-      "text": "D13 Affected customers informed",
-      "type": "istar.Goal",
-      "x": 2555,
-      "y": 1942,
-      "source": "CU-INCIDENT",
-      "target": "B-G2",
+      "text": "D13 Decide closure or further work",
+      "type": "istar.Task",
+      "x": 5500,
+      "y": 450,
+      "source": "BRFN",
+      "target": "Reviewer",
       "customProperties": {
-        "Source justification": "C p2; U p3; BA FR9-14; FS B",
-        "BPMN stage": "Resolve; AffectedCustomerNotice",
-        "Interpretation and constraints": "Applies to affected customers, not every user or every reporter. Advice must reflect suspected/confirmed knowledge and be rapid; no fabricated deadline. Tracing, failed-contact follow-up and authorised review remain internal A/B work; sending is not proof of receipt.",
-        "If unfulfilled": "Potentially affected people may lack timely, relevant information and further contact may remain outstanding.",
-        "Direction check": "Customer depends on BRFN organisation for affected customers informed.",
-        "SR endpoints": "Informed if my purchase is affected → Affected customers informed"
+        "Meaning": "BRFN depends on the authorised reviewer to review the current case and request further work or authorise closure once all required actions are complete.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR13–FR14. B: Decide closure or further work (AuthorisedReview) and Validate authority and save decision (ValidateAndSaveReview). A: Verify B outcome and recorded review (ValidateBOutcome).",
+        "Scope and limits": "The decision belongs to the authorised representative. Closure requires completed required work. Early no-risk closure before escalation remains a separate open policy.",
+        "SD actors": "BRFN depends on Reviewer",
+        "SR endpoints": "BRFN -> Reviewer"
       }
     },
     {
       "id": "D14",
-      "text": "D14 Published community content",
+      "text": "D14 Authorised investigation request",
       "type": "istar.Resource",
-      "x": 2555,
-      "y": 2415,
-      "source": "CU-STORY-R",
-      "target": "BR-STORY-T",
+      "x": 2610,
+      "y": 3730,
+      "source": "A-R3",
+      "target": "B-T12",
       "customProperties": {
-        "Source justification": "C p2; BA ER12; BPMN customer/content documentation",
-        "BPMN stage": "ShareStories; Choose (optional access)",
-        "Interpretation and constraints": "Customers/community can access producer recipes, storage guidance and stories without purchasing. D08 supplies raw producer material; D14 concerns accessible published material. No compulsory reading or push notification.",
-        "If unfulfilled": "Local food education and community connection are reduced.",
-        "Direction check": "Customer depends on BRFN organisation for published community content.",
-        "SR endpoints": "Published community content → Publish producer content for customers"
+        "Meaning": "When further investigation is requested, A’s investigator depends on B’s coordinator for the recorded authorised request tied to the same incident.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR13–FR14. B: Expose result and saved revision to A (PublishBResult). A: Verify B outcome and recorded review (ValidateBOutcome), Load returned incident and requested work (Reload).",
+        "Scope and limits": "Communication-only work stays in B. For a combined request, A completes the linked investigation first and B resumes outstanding communication while preserving earlier contact outcomes.",
+        "SD actors": "Investigator depends on Coordinator",
+        "SR endpoints": "A-R3 -> B-T12"
       }
     },
     {
       "id": "D15",
-      "text": "D15 Confirmed order and fulfilment choices",
-      "type": "istar.Resource",
-      "x": 2555,
-      "y": 823,
-      "source": "BR-ORDER-CONFIRM",
-      "target": "CU-CONFIRM",
+      "text": "D15 Decide whether to suspend sale",
+      "type": "istar.Task",
+      "x": 70,
+      "y": 500,
+      "source": "BRFN",
+      "target": "ContainmentApprover",
       "customProperties": {
-        "Source justification": "U p2; BA ER6; BA ST-05",
-        "BPMN stage": "Choose; Pay",
-        "Interpretation and constraints": "Customer-confirmed basket products and quantities, and acceptance of the relevant collection/delivery arrangements presented by BRFN. Under UC2, BRFN identifies those arrangements, the customer reviews/confirms the purchase, and BRFN itself then creates the marketplace/producer order records before payment submission. This resource is information supplied by the customer, not instructions sent to the customer; it does not mean an already paid order or a guarantee of revenue. No unsupported personal-data fields or unlimited fulfilment options are assumed.",
-        "If unfulfilled": "BRFN cannot establish the intended purchase and producer-specific commitments.",
-        "Direction check": "BRFN organisation depends on Customer for confirmed order and fulfilment choices.",
-        "SR endpoints": "Use confirmed basket and fulfilment choices → Confirm reviewed order and fulfilment choices"
+        "Meaning": "BRFN depends on A’s containment approver to decide whether temporary suspension is justified for the affected listing and to record the decision and its reason.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR8. A: Decide whether to suspend sale (ApproveRestriction), Suspension approved? (Suspend), and Suspend affected listings (Restrict).",
+        "Scope and limits": "A requests a decision on the confirmed route. Actual restriction requires a valid approval and identified listing. BRFN records the effective status and leaves failed containment outstanding.",
+        "SD actors": "BRFN depends on ContainmentApprover",
+        "SR endpoints": "BRFN -> ContainmentApprover"
       }
     },
     {
       "id": "D16",
-      "text": "D16 Process submitted payments",
-      "type": "istar.Task",
-      "x": 2140,
-      "y": 232,
-      "source": "BR-PAY",
-      "target": "PS-T",
+      "text": "D16 Risk assessment and listing scope",
+      "type": "istar.Resource",
+      "x": 80,
+      "y": 2650,
+      "source": "ContainmentApprover",
+      "target": "A-T6",
       "customProperties": {
-        "Source justification": "U p2; C p2; BA ER7",
-        "BPMN stage": "Pay; RequestPayment; PaymentResult",
-        "Interpretation and constraints": "Prescribed processing and an interpretable outcome through the external/simulated service. Declines/unavailability remain possible; allocation/commission policy stays with BRFN.",
-        "If unfulfilled": "BRFN cannot establish payment success and must retain the unresolved/retry situation rather than release paid orders.",
-        "Direction check": "BRFN organisation depends on Payment service for process submitted payments.",
-        "SR endpoints": "Handle submitted payment and resolve its status → Process submitted payments"
-      }
-    },
-    {
-      "id": "D17",
-      "text": "D17 Verify claimed certification",
-      "type": "istar.Task",
-      "x": 1068,
-      "y": 232,
-      "source": "BR-CERT-T",
-      "target": "CE-T",
-      "customProperties": {
-        "Source justification": "U p1; BA ER9",
-        "BPMN stage": "Publish; CertRequest; CertResult",
-        "Interpretation and constraints": "Check an organic-certification claim and return its result only when claimed. Failure/unavailability is not approval; no check on every listing is asserted.",
-        "If unfulfilled": "Claim validation remains unresolved; BRFN cannot treat missing verification as success.",
-        "Direction check": "BRFN organisation depends on Certification service for verify claimed certification.",
-        "SR endpoints": "Request verification when certification is claimed → Verify claimed certification"
-      }
-    },
-    {
-      "id": "D18",
-      "text": "D18 Orders ready as agreed",
-      "type": "istar.Goal",
-      "x": 1500,
-      "y": 2792,
-      "source": "CU-READY",
-      "target": "PR-READY",
-      "customProperties": {
-        "Source justification": "C p2; U p2; BA ER6; BPMN Prepare",
-        "BPMN stage": "Prepare; Ready",
-        "Interpretation and constraints": "Customer depends on Producer for actual readiness of the accepted paid order under agreed supplier-specific collection/delivery arrangements. BRFN coordinates the purchase and releases each producer order after successful payment; D10 and D04 support this reliance. This SD dependency does not assert direct customer-producer communication, bypass the marketplace, or establish completed delivery. Dependable supply matters particularly to institutional buyers.",
-        "If unfulfilled": "Coordination/payment alone do not provide the food the customer needs.",
-        "Direction check": "Customer depends on Local food producer for orders ready as agreed.",
-        "SR endpoints": "Order ready under agreed arrangements → Order ready under agreed arrangements"
+        "Meaning": "A’s containment approver depends on A’s investigator for the risk assessment and the identity and scope of the affected listing before deciding whether to suspend sale.",
+        "Requirement and BPMN link": "P06 Manage quality incidents. FR7–FR8. A: Find affected product (FindProduct), Assess findings and customer impact (Assess), and Decide whether to suspend sale (ApproveRestriction).",
+        "Scope and limits": "Information need derived from A’s workflow and suspension form. The approver records their decision and reason. If the affected listing cannot be established, containment remains outstanding.",
+        "SD actors": "ContainmentApprover depends on Investigator",
+        "SR endpoints": "ContainmentApprover -> A-T6"
       }
     }
   ],
   "links": [
     {
-      "id": "L-BR-CAT-T-BR-CAT-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-CAT-T",
-      "target": "BR-CAT-G"
-    },
-    {
-      "id": "L-BR-CAT-VALIDATE-BR-CAT-T-AndRefinement",
+      "id": "L-A-G2-A-G1-AndRefinement",
       "type": "istar.AndRefinementLink",
-      "source": "BR-CAT-VALIDATE",
-      "target": "BR-CAT-T"
-    },
-    {
-      "id": "L-BR-CAT-UPDATE-BR-CAT-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-CAT-UPDATE",
-      "target": "BR-CAT-T"
-    },
-    {
-      "id": "L-BR-CAT-PUBLISH-BR-CAT-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-CAT-PUBLISH",
-      "target": "BR-CAT-T"
-    },
-    {
-      "id": "L-BR-CAT-PUBLISH-BR-CAT-REACH-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-CAT-PUBLISH",
-      "target": "BR-CAT-REACH"
-    },
-    {
-      "id": "L-BR-CERT-T-BR-CERT-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-CERT-T",
-      "target": "BR-CERT-G"
-    },
-    {
-      "id": "L-BR-CAT-UPDATE-BR-CAT-EASE-Contribution",
-      "type": "istar.ContributionLink",
-      "source": "BR-CAT-UPDATE",
-      "target": "BR-CAT-EASE",
-      "label": "help",
-      "customProperties": {
-        "Rationale": "An update mechanism designed for producers with varied technical skills can improve ease of updating."
-      }
-    },
-    {
-      "id": "L-BR-ORDER-T-BR-ORDER-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-ORDER-T",
-      "target": "BR-ORDER-G"
-    },
-    {
-      "id": "L-BR-ORDER-ARRANGE-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-ORDER-ARRANGE",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-ORDER-CONFIRM-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-ORDER-CONFIRM",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-ORDER-RECORD-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-ORDER-RECORD",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-PAY-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-PAY",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-ORDER-RELEASE-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-ORDER-RELEASE",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-ORDER-AUDIT-BR-ORDER-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-ORDER-AUDIT",
-      "target": "BR-ORDER-T"
-    },
-    {
-      "id": "L-BR-CAT-DISCOVERY-BR-ORDER-EASE-Contribution",
-      "type": "istar.ContributionLink",
-      "source": "BR-CAT-DISCOVERY",
-      "target": "BR-ORDER-EASE",
-      "label": "help",
-      "customProperties": {
-        "Rationale": "Browsable product information can reduce search effort."
-      }
-    },
-    {
-      "id": "L-BR-PAY-SECURITY-BR-PAY-Qualification",
-      "type": "istar.QualificationLink",
-      "source": "BR-PAY-SECURITY",
-      "target": "BR-PAY"
-    },
-    {
-      "id": "L-BR-SETTLE-T-BR-SETTLE-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-SETTLE-T",
-      "target": "BR-SETTLE-G"
-    },
-    {
-      "id": "L-BR-SETTLE-NET-BR-SETTLE-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-SETTLE-NET",
-      "target": "BR-SETTLE-T"
-    },
-    {
-      "id": "L-BR-SETTLE-STATEMENT-BR-SETTLE-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "BR-SETTLE-STATEMENT",
-      "target": "BR-SETTLE-T"
-    },
-    {
-      "id": "L-BR-SETTLE-ALLOCATIONS-BR-SETTLE-NET-NeededBy",
-      "type": "istar.NeededByLink",
-      "source": "BR-SETTLE-ALLOCATIONS",
-      "target": "BR-SETTLE-NET"
-    },
-    {
-      "id": "L-A-T0-A-G1-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "A-T0",
+      "source": "A-G2",
       "target": "A-G1"
     },
     {
-      "id": "L-A-T1-A-T0-AndRefinement",
+      "id": "L-A-G3-A-G1-AndRefinement",
       "type": "istar.AndRefinementLink",
-      "source": "A-T1",
-      "target": "A-T0"
+      "source": "A-G3",
+      "target": "A-G1"
     },
     {
-      "id": "L-A-T2-A-T0-AndRefinement",
+      "id": "L-A-G4-A-G1-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "A-G4",
+      "target": "A-G1"
+    },
+    {
+      "id": "L-A-T2-A-G3-AndRefinement",
       "type": "istar.AndRefinementLink",
       "source": "A-T2",
-      "target": "A-T0"
+      "target": "A-G3"
     },
     {
-      "id": "L-A-T3-A-T0-AndRefinement",
+      "id": "L-A-T3-A-G3-AndRefinement",
       "type": "istar.AndRefinementLink",
       "source": "A-T3",
-      "target": "A-T0"
+      "target": "A-G3"
     },
     {
-      "id": "L-B-T0-B-G1-OrRefinement",
+      "id": "L-A-T4-A-G4-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "B-T0",
+      "source": "A-T4",
+      "target": "A-G4"
+    },
+    {
+      "id": "L-A-T5-A-G5-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "A-T5",
+      "target": "A-G5"
+    },
+    {
+      "id": "L-A-R3-A-T5-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "A-R3",
+      "target": "A-T5"
+    },
+    {
+      "id": "L-A-T3-A-Q1-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "A-T3",
+      "target": "A-Q1",
+      "label": "help",
+      "customProperties": {
+        "Rationale": "Available evidence and explicit gaps support a defensible assessment."
+      }
+    },
+    {
+      "id": "L-A-R1-A-T6-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "A-R1",
+      "target": "A-T6",
+      "customProperties": {
+        "Rationale": "Listing scope is needed to support a containment decision."
+      }
+    },
+    {
+      "id": "L-B-G2-B-G1-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G2",
       "target": "B-G1"
     },
     {
-      "id": "L-B-T1-B-T0-AndRefinement",
+      "id": "L-B-G3-B-G1-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G3",
+      "target": "B-G1"
+    },
+    {
+      "id": "L-B-T1-B-G1-AndRefinement",
       "type": "istar.AndRefinementLink",
       "source": "B-T1",
-      "target": "B-T0"
+      "target": "B-G1"
     },
     {
-      "id": "L-B-T2-B-T0-AndRefinement",
-      "type": "istar.AndRefinementLink",
+      "id": "L-B-T2-B-G2-OrRefinement",
+      "type": "istar.OrRefinementLink",
       "source": "B-T2",
-      "target": "B-T0"
+      "target": "B-G2"
     },
     {
-      "id": "L-B-T3-B-T0-AndRefinement",
-      "type": "istar.AndRefinementLink",
+      "id": "L-B-T3-B-G3-OrRefinement",
+      "type": "istar.OrRefinementLink",
       "source": "B-T3",
-      "target": "B-T0"
+      "target": "B-G3"
     },
     {
-      "id": "L-B-T4-B-T2-AndRefinement",
-      "type": "istar.AndRefinementLink",
+      "id": "L-B-T4-B-G3-OrRefinement",
+      "type": "istar.OrRefinementLink",
       "source": "B-T4",
-      "target": "B-T2"
+      "target": "B-G3"
     },
     {
-      "id": "L-B-T5-B-T2-AndRefinement",
+      "id": "L-B-G4-B-T4-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G4",
+      "target": "B-T4"
+    },
+    {
+      "id": "L-B-T5-B-T4-AndRefinement",
       "type": "istar.AndRefinementLink",
       "source": "B-T5",
+      "target": "B-T4"
+    },
+    {
+      "id": "L-B-G5-B-T4-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G5",
+      "target": "B-T4"
+    },
+    {
+      "id": "L-B-R1-B-T2-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "B-R1",
       "target": "B-T2"
     },
     {
-      "id": "L-R01-A-T3-NeededBy",
+      "id": "L-B-R1-B-T5-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "R01",
-      "target": "A-T3"
+      "source": "B-R1",
+      "target": "B-T5"
     },
     {
-      "id": "L-R01-B-T1-NeededBy",
+      "id": "L-B-T6-B-G4-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T6",
+      "target": "B-G4"
+    },
+    {
+      "id": "L-B-T7-B-G4-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T7",
+      "target": "B-G4"
+    },
+    {
+      "id": "L-B-T8-B-G5-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T8",
+      "target": "B-G5"
+    },
+    {
+      "id": "L-B-G6-B-G5-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-G6",
+      "target": "B-G5"
+    },
+    {
+      "id": "L-B-T9-B-G6-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T9",
+      "target": "B-G6"
+    },
+    {
+      "id": "L-B-T10-B-G6-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T10",
+      "target": "B-G6"
+    },
+    {
+      "id": "L-B-R2-B-T1-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "R01",
+      "source": "B-R2",
       "target": "B-T1"
     },
     {
-      "id": "L-B-T5-B-S1-Contribution",
-      "type": "istar.ContributionLink",
-      "source": "B-T5",
-      "target": "B-S1",
-      "label": "help",
-      "customProperties": {
-        "Rationale": "A direct initial notice can support prompt communication."
-      }
+      "id": "L-B-R2-B-T11-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "B-R2",
+      "target": "B-T11"
     },
     {
-      "id": "L-B-T6-B-S1-Contribution",
+      "id": "L-B-T6-B-Q1-Contribution",
       "type": "istar.ContributionLink",
       "source": "B-T6",
-      "target": "B-S1",
-      "label": "hurt",
+      "target": "B-Q1",
+      "label": "help",
       "customProperties": {
-        "Rationale": "Manual or alternative follow-up can add time after an initial contact failure."
+        "Rationale": "Early advice may reduce the time before affected customers receive appropriate guidance."
       }
     },
     {
-      "id": "L-BR-STORY-COORD-BR-STORY-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "BR-STORY-COORD",
-      "target": "BR-STORY-G"
+      "id": "L-B-T7-B-Q1-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T7",
+      "target": "B-Q1",
+      "label": "hurt",
+      "customProperties": {
+        "Rationale": "Waiting for additional evidence can delay advice."
+      }
     },
     {
-      "id": "L-BR-STORY-IN-BR-STORY-COORD-AndRefinement",
+      "id": "L-B-T7-B-Q2-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T7",
+      "target": "B-Q2",
+      "label": "help",
+      "customProperties": {
+        "Rationale": "Relevant additional evidence may improve confidence in later advice."
+      }
+    },
+    {
+      "id": "L-B-T9-B-Q1-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T9",
+      "target": "B-Q1",
+      "label": "hurt",
+      "customProperties": {
+        "Rationale": "Arranging another contact method may add time."
+      }
+    },
+    {
+      "id": "L-B-T10-B-Q1-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T10",
+      "target": "B-Q1",
+      "label": "hurt",
+      "customProperties": {
+        "Rationale": "Manual contact can take additional time."
+      }
+    },
+    {
+      "id": "L-A-T1-A-G2-AndRefinement",
       "type": "istar.AndRefinementLink",
-      "source": "BR-STORY-IN",
-      "target": "BR-STORY-COORD"
+      "source": "A-T1",
+      "target": "A-G2"
     },
     {
-      "id": "L-BR-STORY-T-BR-STORY-COORD-AndRefinement",
+      "id": "L-A-T15-A-G2-AndRefinement",
       "type": "istar.AndRefinementLink",
-      "source": "BR-STORY-T",
-      "target": "BR-STORY-COORD"
+      "source": "A-T15",
+      "target": "A-G2"
     },
     {
-      "id": "L-BR-MILES-T-BR-MILES-G-OrRefinement",
+      "id": "L-A-G8-A-G3-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "A-G8",
+      "target": "A-G3"
+    },
+    {
+      "id": "L-A-T13-A-G8-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "BR-MILES-T",
-      "target": "BR-MILES-G"
+      "source": "A-T13",
+      "target": "A-G8"
     },
     {
-      "id": "L-BR-MILES-R-BR-MILES-T-NeededBy",
+      "id": "L-A-T14-A-G8-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "A-T14",
+      "target": "A-G8"
+    },
+    {
+      "id": "L-A-R2-A-T13-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "BR-MILES-R",
-      "target": "BR-MILES-T"
+      "source": "A-R2",
+      "target": "A-T13"
     },
     {
-      "id": "L-PR-SELL-T-PR-SELL-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "PR-SELL-T",
-      "target": "PR-SELL-G"
-    },
-    {
-      "id": "L-PR-LIST-PR-SELL-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "PR-LIST",
-      "target": "PR-SELL-T"
-    },
-    {
-      "id": "L-PR-REACH-PR-SELL-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "PR-REACH",
-      "target": "PR-SELL-T"
-    },
-    {
-      "id": "L-PR-EASE-PR-LIST-Qualification",
-      "type": "istar.QualificationLink",
-      "source": "PR-EASE",
-      "target": "PR-LIST"
-    },
-    {
-      "id": "L-PR-ORDER-DETAILS-PR-PREPARE-NeededBy",
+      "id": "L-A-R5-A-T3-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "PR-ORDER-DETAILS",
-      "target": "PR-PREPARE"
+      "source": "A-R5",
+      "target": "A-T3"
     },
     {
-      "id": "L-PR-PREPARE-PR-READY-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "PR-PREPARE",
-      "target": "PR-READY"
-    },
-    {
-      "id": "L-PR-EARN-T-PR-EARN-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "PR-EARN-T",
-      "target": "PR-EARN-G"
-    },
-    {
-      "id": "L-PR-PAID-PR-EARN-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "PR-PAID",
-      "target": "PR-EARN-T"
-    },
-    {
-      "id": "L-PR-RECONCILE-PR-EARN-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "PR-RECONCILE",
-      "target": "PR-EARN-T"
-    },
-    {
-      "id": "L-PR-STATEMENT-PR-RECONCILE-NeededBy",
+      "id": "L-A-R5-A-T4-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "PR-STATEMENT",
-      "target": "PR-RECONCILE"
+      "source": "A-R5",
+      "target": "A-T4"
     },
     {
-      "id": "L-PR-INCIDENT-PR-INCIDENT-G-OrRefinement",
+      "id": "L-A-T7-A-G6-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "PR-INCIDENT",
-      "target": "PR-INCIDENT-G"
+      "source": "A-T7",
+      "target": "A-G6"
     },
     {
-      "id": "L-PR-STORY-PR-STORY-G-OrRefinement",
+      "id": "L-A-T8-A-G6-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "PR-STORY",
-      "target": "PR-STORY-G"
+      "source": "A-T8",
+      "target": "A-G6"
     },
     {
-      "id": "L-CU-BUY-T-CU-BUY-G-OrRefinement",
+      "id": "L-A-T9-A-G6-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "CU-BUY-T",
-      "target": "CU-BUY-G"
+      "source": "A-T9",
+      "target": "A-G6"
     },
     {
-      "id": "L-CU-CHOOSE-CU-BUY-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "CU-CHOOSE",
-      "target": "CU-BUY-T"
-    },
-    {
-      "id": "L-CU-CONFIRM-CU-BUY-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "CU-CONFIRM",
-      "target": "CU-BUY-T"
-    },
-    {
-      "id": "L-CU-COORD-CU-BUY-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "CU-COORD",
-      "target": "CU-BUY-T"
-    },
-    {
-      "id": "L-CU-PAY-CU-BUY-T-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "CU-PAY",
-      "target": "CU-BUY-T"
-    },
-    {
-      "id": "L-CU-CATALOGUE-CU-CHOOSE-NeededBy",
+      "id": "L-A-R4-A-T7-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "CU-CATALOGUE",
-      "target": "CU-CHOOSE"
+      "source": "A-R4",
+      "target": "A-T7"
     },
     {
-      "id": "L-CU-EASE-CU-CHOOSE-Qualification",
-      "type": "istar.QualificationLink",
-      "source": "CU-EASE",
-      "target": "CU-CHOOSE"
+      "id": "L-A-T10-A-G7-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "A-T10",
+      "target": "A-G7"
     },
     {
-      "id": "L-CU-SECURE-CU-PAY-Qualification",
-      "type": "istar.QualificationLink",
-      "source": "CU-SECURE",
-      "target": "CU-PAY"
+      "id": "L-A-T11-A-G7-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "A-T11",
+      "target": "A-G7"
     },
     {
-      "id": "L-CU-STORY-R-CU-STORY-T-NeededBy",
+      "id": "L-A-T12-A-G7-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "A-T12",
+      "target": "A-G7"
+    },
+    {
+      "id": "L-A-R6-A-T12-NeededBy",
       "type": "istar.NeededByLink",
-      "source": "CU-STORY-R",
-      "target": "CU-STORY-T"
+      "source": "A-R6",
+      "target": "A-T12"
     },
     {
-      "id": "L-CE-T-CE-G-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "CE-T",
-      "target": "CE-G"
+      "id": "L-A-G6-A-T4-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "A-G6",
+      "target": "A-T4"
     },
     {
-      "id": "L-PS-T-PS-G-OrRefinement",
+      "id": "L-A-G7-A-T4-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "A-G7",
+      "target": "A-T4"
+    },
+    {
+      "id": "L-B-T13-B-G3-OrRefinement",
       "type": "istar.OrRefinementLink",
-      "source": "PS-T",
-      "target": "PS-G"
+      "source": "B-T13",
+      "target": "B-G3"
+    },
+    {
+      "id": "L-B-R2-B-T13-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "B-R2",
+      "target": "B-T13"
+    },
+    {
+      "id": "L-B-G2-B-G7-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G2",
+      "target": "B-G7"
+    },
+    {
+      "id": "L-B-G8-B-G7-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G8",
+      "target": "B-G7"
+    },
+    {
+      "id": "L-B-T11-B-G7-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-T11",
+      "target": "B-G7"
+    },
+    {
+      "id": "L-B-T14-B-G8-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T14",
+      "target": "B-G8"
+    },
+    {
+      "id": "L-B-T15-B-G8-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T15",
+      "target": "B-G8"
+    },
+    {
+      "id": "L-B-G9-B-G1-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-G9",
+      "target": "B-G1"
+    },
+    {
+      "id": "L-B-T16-B-G9-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-T16",
+      "target": "B-G9"
+    },
+    {
+      "id": "L-B-T17-B-G9-AndRefinement",
+      "type": "istar.AndRefinementLink",
+      "source": "B-T17",
+      "target": "B-G9"
+    },
+    {
+      "id": "L-B-T12-B-T17-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T12",
+      "target": "B-T17"
+    },
+    {
+      "id": "L-B-T18-B-T17-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T18",
+      "target": "B-T17"
+    },
+    {
+      "id": "L-B-T19-B-T17-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T19",
+      "target": "B-T17"
+    },
+    {
+      "id": "L-B-R3-B-T17-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "B-R3",
+      "target": "B-T17"
+    },
+    {
+      "id": "L-B-T9-B-Q3-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T9",
+      "target": "B-Q3",
+      "label": "help",
+      "customProperties": {
+        "Rationale": "Follow-up can reach a customer missed by the initial attempt; this benefit balances possible delay."
+      }
+    },
+    {
+      "id": "L-B-T10-B-Q3-Contribution",
+      "type": "istar.ContributionLink",
+      "source": "B-T10",
+      "target": "B-Q3",
+      "label": "help",
+      "customProperties": {
+        "Rationale": "Follow-up can reach a customer missed by the initial attempt; this benefit balances possible delay."
+      }
     },
     {
       "id": "D01-in",
       "type": "istar.DependencyLink",
-      "source": "BR-CAT-VALIDATE",
+      "source": "BRFN",
       "target": "D01"
     },
     {
       "id": "D01-out",
       "type": "istar.DependencyLink",
       "source": "D01",
-      "target": "PR-LIST"
+      "target": "Customer"
     },
     {
       "id": "D02-in",
       "type": "istar.DependencyLink",
-      "source": "PR-REACH",
+      "source": "BRFN",
       "target": "D02"
     },
     {
       "id": "D02-out",
       "type": "istar.DependencyLink",
       "source": "D02",
-      "target": "BR-CAT-REACH"
+      "target": "Producer"
     },
     {
       "id": "D03-in",
       "type": "istar.DependencyLink",
-      "source": "PR-EASE",
+      "source": "BRFN",
       "target": "D03"
     },
     {
       "id": "D03-out",
       "type": "istar.DependencyLink",
       "source": "D03",
-      "target": "BR-CAT-EASE"
+      "target": "Administrator"
     },
     {
       "id": "D04-in",
       "type": "istar.DependencyLink",
-      "source": "PR-ORDER-DETAILS",
+      "source": "Customer",
       "target": "D04"
     },
     {
       "id": "D04-out",
       "type": "istar.DependencyLink",
       "source": "D04",
-      "target": "BR-ORDER-RELEASE"
+      "target": "A-G1"
     },
     {
       "id": "D05-in",
       "type": "istar.DependencyLink",
-      "source": "PR-PAID",
+      "source": "A-R2",
       "target": "D05"
     },
     {
       "id": "D05-out",
       "type": "istar.DependencyLink",
       "source": "D05",
-      "target": "BR-SETTLE-G"
+      "target": "Producer"
     },
     {
       "id": "D06-in",
       "type": "istar.DependencyLink",
-      "source": "PR-STATEMENT",
+      "source": "A-R1",
       "target": "D06"
     },
     {
       "id": "D06-out",
       "type": "istar.DependencyLink",
       "source": "D06",
-      "target": "BR-SETTLE-STATEMENT"
+      "target": "BRFN"
     },
     {
       "id": "D07-in",
       "type": "istar.DependencyLink",
-      "source": "A-T1",
+      "source": "Customer",
       "target": "D07"
     },
     {
       "id": "D07-out",
       "type": "istar.DependencyLink",
       "source": "D07",
-      "target": "PR-INCIDENT"
+      "target": "BRFN"
     },
     {
       "id": "D08-in",
       "type": "istar.DependencyLink",
-      "source": "BR-STORY-IN",
+      "source": "B-R1",
       "target": "D08"
     },
     {
       "id": "D08-out",
       "type": "istar.DependencyLink",
       "source": "D08",
-      "target": "PR-STORY"
+      "target": "A-T4"
     },
     {
       "id": "D09-in",
       "type": "istar.DependencyLink",
-      "source": "CU-CATALOGUE",
+      "source": "Customer",
       "target": "D09"
     },
     {
       "id": "D09-out",
       "type": "istar.DependencyLink",
       "source": "D09",
-      "target": "BR-CAT-DISCOVERY"
+      "target": "B-G7"
     },
     {
       "id": "D10-in",
       "type": "istar.DependencyLink",
-      "source": "CU-COORD",
+      "source": "Customer",
       "target": "D10"
     },
     {
       "id": "D10-out",
       "type": "istar.DependencyLink",
       "source": "D10",
-      "target": "BR-ORDER-G"
+      "target": "B-Q1"
     },
     {
       "id": "D11-in",
       "type": "istar.DependencyLink",
-      "source": "CU-EASE",
+      "source": "Customer",
       "target": "D11"
     },
     {
       "id": "D11-out",
       "type": "istar.DependencyLink",
       "source": "D11",
-      "target": "BR-ORDER-EASE"
+      "target": "B-G6"
     },
     {
       "id": "D12-in",
       "type": "istar.DependencyLink",
-      "source": "CU-SECURE",
+      "source": "Reviewer",
       "target": "D12"
     },
     {
       "id": "D12-out",
       "type": "istar.DependencyLink",
       "source": "D12",
-      "target": "BR-PAY-SECURITY"
+      "target": "B-T1"
     },
     {
       "id": "D13-in",
       "type": "istar.DependencyLink",
-      "source": "CU-INCIDENT",
+      "source": "BRFN",
       "target": "D13"
     },
     {
       "id": "D13-out",
       "type": "istar.DependencyLink",
       "source": "D13",
-      "target": "B-G2"
+      "target": "Reviewer"
     },
     {
       "id": "D14-in",
       "type": "istar.DependencyLink",
-      "source": "CU-STORY-R",
+      "source": "A-R3",
       "target": "D14"
     },
     {
       "id": "D14-out",
       "type": "istar.DependencyLink",
       "source": "D14",
-      "target": "BR-STORY-T"
+      "target": "B-T12"
     },
     {
       "id": "D15-in",
       "type": "istar.DependencyLink",
-      "source": "BR-ORDER-CONFIRM",
+      "source": "BRFN",
       "target": "D15"
     },
     {
       "id": "D15-out",
       "type": "istar.DependencyLink",
       "source": "D15",
-      "target": "CU-CONFIRM"
+      "target": "ContainmentApprover"
     },
     {
       "id": "D16-in",
       "type": "istar.DependencyLink",
-      "source": "BR-PAY",
+      "source": "ContainmentApprover",
       "target": "D16"
     },
     {
       "id": "D16-out",
       "type": "istar.DependencyLink",
       "source": "D16",
-      "target": "PS-T"
+      "target": "A-T6"
     },
     {
-      "id": "D17-in",
-      "type": "istar.DependencyLink",
-      "source": "BR-CERT-T",
-      "target": "D17"
-    },
-    {
-      "id": "D17-out",
-      "type": "istar.DependencyLink",
-      "source": "D17",
-      "target": "CE-T"
-    },
-    {
-      "id": "D18-in",
-      "type": "istar.DependencyLink",
-      "source": "CU-READY",
-      "target": "D18"
-    },
-    {
-      "id": "D18-out",
-      "type": "istar.DependencyLink",
-      "source": "D18",
-      "target": "PR-READY"
-    },
-    {
-      "id": "L-B-G3-B-T2-AndRefinement",
-      "type": "istar.AndRefinementLink",
-      "source": "B-G3",
-      "target": "B-T2"
-    },
-    {
-      "id": "L-B-G4-B-G3-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "B-G4",
-      "target": "B-G3"
-    },
-    {
-      "id": "L-B-T6-B-G3-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "B-T6",
-      "target": "B-G3",
+      "id": "L-A-R5-A-T15-NeededBy",
+      "type": "istar.NeededByLink",
+      "source": "A-R5",
+      "target": "A-T15",
       "customProperties": {
-        "Rationale": "This means applies only for a recipient with a recorded initial contact failure where policy requires follow-up."
+        "Rationale": "Checking traceability uses the current facts and recorded lookup status, not a hard prerequisite that all product/purchase records were retrieved successfully."
       }
     },
     {
-      "id": "L-B-R1-B-T6-NeededBy",
-      "type": "istar.NeededByLink",
-      "source": "B-R1",
-      "target": "B-T6"
+      "id": "L-B-T20-B-G3-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-T20",
+      "target": "B-G3",
+      "customProperties": {
+        "Rationale": "A due follow-up-only route is an alternative to a new notice, a valid zero-recipient result or reuse with no contact due."
+      }
     },
     {
-      "id": "L-B-R2-B-T7-NeededBy",
+      "id": "L-B-G6-B-T20-OrRefinement",
+      "type": "istar.OrRefinementLink",
+      "source": "B-G6",
+      "target": "B-T20",
+      "customProperties": {
+        "Rationale": "The existing alternative/manual follow-up rationale fulfils the follow-up-only handling task without requiring a new initial notice."
+      }
+    },
+    {
+      "id": "L-B-R2-B-T20-NeededBy",
       "type": "istar.NeededByLink",
       "source": "B-R2",
-      "target": "B-T7"
-    },
-    {
-      "id": "L-B-T7-B-G2-OrRefinement",
-      "type": "istar.OrRefinementLink",
-      "source": "B-T7",
-      "target": "B-G2"
-    },
-    {
-      "id": "L-B-T6-B-S2-Contribution",
-      "type": "istar.ContributionLink",
-      "source": "B-T6",
-      "target": "B-S2",
+      "target": "B-T20",
       "customProperties": {
-        "Rationale": "Follow-up can reach a customer the initial notice missed, at the cost of extra time."
-      },
-      "label": "help"
-    },
-    {
-      "id": "L-B-R3-B-T3-NeededBy",
-      "type": "istar.NeededByLink",
-      "source": "B-R3",
-      "target": "B-T3",
-      "customProperties": {
-        "Rationale": "Review requires the recorded outcomes and visibility of unresolved contact and outstanding work."
+        "Rationale": "The prior attempt and outstanding recipient outcomes establish the follow-up-only work due."
       }
     }
   ],
   "display": {
-    "BR-CAT-G": {
-      "width": 272,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-T": {
-      "width": 280,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-VALIDATE": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-UPDATE": {
-      "width": 228,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-PUBLISH": {
-      "width": 250,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-REACH": {
-      "width": 230,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-EASE": {
-      "width": 230,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CAT-DISCOVERY": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CERT-T": {
-      "width": 230,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-CERT-G": {
-      "width": 202,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-G": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-T": {
-      "width": 262,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-ARRANGE": {
-      "width": 225,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-CONFIRM": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-RECORD": {
-      "width": 218,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-PAY": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-RELEASE": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-AUDIT": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-ORDER-EASE": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-PAY-SECURITY": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-SETTLE-G": {
-      "width": 228,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-SETTLE-T": {
-      "width": 238,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-SETTLE-NET": {
-      "width": 215,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-SETTLE-STATEMENT": {
-      "width": 231,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-SETTLE-ALLOCATIONS": {
-      "width": 248,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "A-G1": {
-      "width": 355,
-      "height": 62,
-      "backgroundColor": "#CCFACD"
-    },
-    "A-T0": {
-      "width": 332,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "A-T1": {
-      "width": 244,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "A-T2": {
-      "width": 238,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "A-T3": {
-      "width": 253,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "R01": {
-      "width": 246,
-      "height": 67,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-G1": {
-      "width": 339,
-      "height": 74,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T0": {
-      "width": 339,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T1": {
-      "width": 238,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T2": {
-      "width": 266,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T3": {
-      "width": 263,
-      "height": 92,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T4": {
-      "width": 259,
-      "height": 73,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T5": {
-      "width": 245,
-      "height": 73,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T6": {
-      "width": 229,
-      "height": 108,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-G2": {
-      "width": 233,
-      "height": 68,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-S1": {
-      "width": 244,
-      "height": 83,
-      "backgroundColor": "#CCFACD"
-    },
-    "L-R01-B-T1-NeededBy": {
-      "vertices": [
-        {
-          "x": 1550,
-          "y": 1899
-        },
-        {
-          "x": 1550,
-          "y": 1822
-        },
-        {
-          "x": 1735,
-          "y": 1822
-        }
-      ]
-    },
-    "BR-STORY-G": {
-      "width": 250,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-STORY-IN": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-STORY-T": {
-      "width": 255,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-STORY-COORD": {
-      "width": 275,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-MILES-G": {
-      "width": 252,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-MILES-T": {
-      "width": 252,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "BR-MILES-R": {
-      "width": 228,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-SELL-G": {
-      "width": 245,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-SELL-T": {
-      "width": 245,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-LIST": {
-      "width": 239,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-REACH": {
-      "width": 220,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-EASE": {
-      "width": 224,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-ORDER-DETAILS": {
-      "width": 237,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-PREPARE": {
-      "width": 223,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-READY": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "L-PR-PREPARE-PR-READY-OrRefinement": {
-      "vertices": [
-        {
-          "x": 46,
-          "y": 1175
-        },
-        {
-          "x": 46,
-          "y": 2597
-        }
-      ]
-    },
-    "PR-EARN-G": {
-      "width": 235,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-EARN-T": {
-      "width": 232,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-PAID": {
-      "width": 234,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-RECONCILE": {
-      "width": 233,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-STATEMENT": {
-      "width": 231,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-INCIDENT-G": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-INCIDENT": {
-      "width": 228,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-STORY-G": {
-      "width": 238,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PR-STORY": {
-      "width": 232,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-BUY-G": {
-      "width": 233,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-BUY-T": {
-      "width": 250,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-CATALOGUE": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-CHOOSE": {
-      "width": 240,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-EASE": {
-      "width": 246,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-CONFIRM": {
-      "width": 250,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-COORD": {
-      "width": 233,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-PAY": {
-      "width": 246,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-SECURE": {
-      "width": 246,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-READY": {
-      "width": 246,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "L-CU-CONFIRM-CU-BUY-T-AndRefinement": {
-      "vertices": [
-        {
-          "x": 3220,
-          "y": 874
-        },
-        {
-          "x": 3220,
-          "y": 520
-        }
-      ]
-    },
-    "L-CU-COORD-CU-BUY-T-AndRefinement": {
-      "vertices": [
-        {
-          "x": 3231,
-          "y": 969
-        },
-        {
-          "x": 3231,
-          "y": 520
-        }
-      ]
-    },
-    "L-CU-PAY-CU-BUY-T-AndRefinement": {
-      "vertices": [
-        {
-          "x": 3242,
-          "y": 1064
-        },
-        {
-          "x": 3242,
-          "y": 520
-        }
-      ]
-    },
-    "CU-INCIDENT": {
-      "width": 250,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-STORY-R": {
-      "width": 248,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CU-STORY-T": {
-      "width": 248,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CE-G": {
-      "width": 238,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "CE-T": {
-      "width": 224,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PS-G": {
-      "width": 223,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "PS-T": {
-      "width": 223,
-      "height": 64,
-      "backgroundColor": "#CCFACD"
-    },
-    "D01": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D02": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D03": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D04": {
-      "width": 235,
-      "height": 67,
-      "backgroundColor": "#CCFACD"
-    },
-    "D05": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D06": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D07": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D08": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D09": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D10": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D11": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D12": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D13": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D14": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D15": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D16": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D16-in": {
-      "vertices": [
-        {
-          "x": 2010,
-          "y": 940
-        },
-        {
-          "x": 2010,
-          "y": 325
-        }
-      ]
-    },
-    "D17": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D18": {
-      "width": 235,
-      "height": 58,
-      "backgroundColor": "#CCFACD"
-    },
-    "D18-in": {
-      "vertices": [
-        {
-          "x": 2963,
-          "y": 2822
-        },
-        {
-          "x": 1760,
-          "y": 2822
-        }
-      ]
-    },
-    "D18-out": {
-      "vertices": [
-        {
-          "x": 1310,
-          "y": 2822
-        },
-        {
-          "x": 190,
-          "y": 2822
-        }
-      ]
-    },
-    "B-G3": {
-      "width": 245,
-      "height": 73,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-G4": {
-      "width": 230,
-      "height": 66,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-R1": {
-      "width": 213,
-      "height": 71,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-T7": {
-      "width": 233,
-      "height": 83,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-R2": {
-      "width": 233,
-      "height": 70,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-S2": {
-      "width": 242,
-      "height": 76,
-      "backgroundColor": "#CCFACD"
-    },
-    "B-R3": {
-      "width": 250,
-      "height": 81,
-      "backgroundColor": "#CCFACD"
-    },
-    "Producer": {
-      "backgroundColor": "#CCFACD"
-    },
     "BRFN": {
-      "backgroundColor": "#CCFACD"
+      "collapsed": true
     },
     "Customer": {
-      "backgroundColor": "#CCFACD"
+      "collapsed": true
     },
-    "Payment": {
-      "backgroundColor": "#CCFACD"
+    "Producer": {
+      "collapsed": true
     },
-    "Certification": {
-      "backgroundColor": "#CCFACD"
+    "Administrator": {
+      "collapsed": true
+    },
+    "Investigator": {
+      "collapsed": false
+    },
+    "Coordinator": {
+      "collapsed": false
+    },
+    "Reviewer": {
+      "collapsed": true
+    },
+    "ContainmentApprover": {
+      "collapsed": true
+    },
+    "A-G1": {
+      "width": 360,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-G2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-G3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-G4": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-T1": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T4": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-R1": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "A-R2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "A-G5": {
+      "width": 320,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-T5": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-R3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "A-T6": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-Q1": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#EFE4F8"
+    },
+    "L-A-R1-A-T3-NeededBy": {
+      "vertices": [
+        {
+          "x": 600,
+          "y": 1690
+        },
+        {
+          "x": 1110,
+          "y": 1690
+        }
+      ]
+    },
+    "B-G1": {
+      "width": 390,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-G2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-G3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T1": {
+      "width": 270,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T4": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-R1": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "B-G4": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T5": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-G5": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T6": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T7": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T8": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-G6": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T9": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T10": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-R2": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "B-G7": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T11": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T12": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-Q1": {
+      "width": 230,
+      "height": 76,
+      "backgroundColor": "#EFE4F8"
+    },
+    "B-Q2": {
+      "width": 220,
+      "height": 76,
+      "backgroundColor": "#EFE4F8"
+    },
+    "A-T15": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-G8": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-T13": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T14": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-R5": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "A-G6": {
+      "width": 320,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-T7": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-R4": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "A-T8": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T9": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-G7": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "A-T10": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T11": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-T12": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "A-R6": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "B-T13": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-G8": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T14": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T15": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-G9": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "B-T16": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T17": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-R3": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "B-T18": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-T19": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "B-Q3": {
+      "width": 250,
+      "height": 76,
+      "backgroundColor": "#EFE4F8"
+    },
+    "L-A-T3-A-G3-AndRefinement": {
+      "vertices": [
+        {
+          "x": 1460,
+          "y": 1680
+        },
+        {
+          "x": 1460,
+          "y": 1220
+        },
+        {
+          "x": 1460,
+          "y": 1120
+        }
+      ]
+    },
+    "L-A-T3-A-Q1-Contribution": {
+      "vertices": [
+        {
+          "x": 1650,
+          "y": 1870
+        },
+        {
+          "x": 1650,
+          "y": 3600
+        }
+      ]
+    },
+    "L-A-R1-A-T6-NeededBy": {
+      "vertices": [
+        {
+          "x": 740,
+          "y": 1850
+        },
+        {
+          "x": 1640,
+          "y": 1850
+        },
+        {
+          "x": 1640,
+          "y": 2480
+        }
+      ]
+    },
+    "L-B-R1-B-T5-NeededBy": {
+      "vertices": [
+        {
+          "x": 3220,
+          "y": 1710
+        },
+        {
+          "x": 4075,
+          "y": 1710
+        }
+      ]
+    },
+    "L-B-R2-B-T1-NeededBy": {
+      "vertices": [
+        {
+          "x": 5410,
+          "y": 2848
+        },
+        {
+          "x": 5410,
+          "y": 1180
+        },
+        {
+          "x": 4385,
+          "y": 1180
+        }
+      ]
+    },
+    "L-B-T7-B-Q1-Contribution": {
+      "vertices": [
+        {
+          "x": 3650,
+          "y": 2220
+        },
+        {
+          "x": 3490,
+          "y": 2270
+        }
+      ]
+    },
+    "L-B-T9-B-Q1-Contribution": {
+      "vertices": [
+        {
+          "x": 4290,
+          "y": 2510
+        },
+        {
+          "x": 3630,
+          "y": 2510
+        }
+      ]
+    },
+    "L-B-T10-B-Q1-Contribution": {
+      "vertices": [
+        {
+          "x": 4920,
+          "y": 2540
+        },
+        {
+          "x": 3630,
+          "y": 2540
+        }
+      ]
+    },
+    "L-A-R5-A-T4-NeededBy": {
+      "vertices": [
+        {
+          "x": 1450,
+          "y": 2040
+        },
+        {
+          "x": 2320,
+          "y": 2040
+        },
+        {
+          "x": 2320,
+          "y": 1430
+        }
+      ]
+    },
+    "L-A-T7-A-G6-OrRefinement": {
+      "vertices": [
+        {
+          "x": 2040,
+          "y": 2360
+        },
+        {
+          "x": 2040,
+          "y": 2110
+        },
+        {
+          "x": 2040,
+          "y": 2060
+        }
+      ]
+    },
+    "L-A-G7-A-T4-AndRefinement": {
+      "vertices": [
+        {
+          "x": 2380,
+          "y": 2528
+        },
+        {
+          "x": 2380,
+          "y": 1400
+        }
+      ]
+    },
+    "L-B-T13-B-G3-OrRefinement": {
+      "vertices": [
+        {
+          "x": 3420,
+          "y": 1500
+        },
+        {
+          "x": 3420,
+          "y": 1180
+        },
+        {
+          "x": 3750,
+          "y": 1180
+        }
+      ]
+    },
+    "L-B-R2-B-T13-NeededBy": {
+      "vertices": [
+        {
+          "x": 3045,
+          "y": 2848
+        },
+        {
+          "x": 3045,
+          "y": 1650
+        },
+        {
+          "x": 3470,
+          "y": 1650
+        }
+      ]
+    },
+    "L-B-G2-B-G7-AndRefinement": {
+      "vertices": [
+        {
+          "x": 3055,
+          "y": 1088
+        },
+        {
+          "x": 3055,
+          "y": 3248
+        }
+      ]
+    },
+    "L-B-T12-B-T17-OrRefinement": {
+      "vertices": [
+        {
+          "x": 5360,
+          "y": 2158
+        },
+        {
+          "x": 5360,
+          "y": 1420
+        }
+      ]
+    },
+    "L-B-T18-B-T17-OrRefinement": {
+      "vertices": [
+        {
+          "x": 5370,
+          "y": 2398
+        },
+        {
+          "x": 5370,
+          "y": 1440
+        }
+      ]
+    },
+    "L-B-T19-B-T17-OrRefinement": {
+      "vertices": [
+        {
+          "x": 5380,
+          "y": 2708
+        },
+        {
+          "x": 5380,
+          "y": 1460
+        }
+      ]
+    },
+    "L-B-R3-B-T17-NeededBy": {
+      "vertices": [
+        {
+          "x": 5425,
+          "y": 2980
+        },
+        {
+          "x": 5425,
+          "y": 1340
+        }
+      ]
+    },
+    "D01": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D01-in": {
+      "vertices": [
+        {
+          "x": 1700,
+          "y": 218
+        }
+      ]
+    },
+    "D01-out": {
+      "vertices": [
+        {
+          "x": 4500,
+          "y": 218
+        }
+      ]
+    },
+    "D02": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D02-in": {
+      "vertices": [
+        {
+          "x": 1320,
+          "y": 468
+        }
+      ]
+    },
+    "D02-out": {
+      "vertices": [
+        {
+          "x": 400,
+          "y": 468
+        },
+        {
+          "x": 250,
+          "y": 960
+        }
+      ]
+    },
+    "D03": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D04": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "D04-in": {
+      "vertices": [
+        {
+          "x": 4760,
+          "y": 658
+        }
+      ]
+    },
+    "D04-out": {
+      "vertices": [
+        {
+          "x": 2450,
+          "y": 658
+        },
+        {
+          "x": 2450,
+          "y": 858
+        }
+      ]
+    },
+    "D05": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D05-in": {
+      "vertices": [
+        {
+          "x": 1755,
+          "y": 1890
+        },
+        {
+          "x": 400,
+          "y": 1890
+        },
+        {
+          "x": 400,
+          "y": 1688
+        }
+      ]
+    },
+    "D05-out": {
+      "vertices": [
+        {
+          "x": 240,
+          "y": 1260
+        }
+      ]
+    },
+    "D06": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D06-in": {
+      "vertices": [
+        {
+          "x": 390,
+          "y": 1500
+        },
+        {
+          "x": 390,
+          "y": 658
+        }
+      ]
+    },
+    "D06-out": {
+      "vertices": [
+        {
+          "x": 1300,
+          "y": 570
+        }
+      ]
+    },
+    "D07": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "D07-in": {
+      "vertices": [
+        {
+          "x": 4600,
+          "y": 408
+        }
+      ]
+    },
+    "D07-out": {
+      "vertices": [
+        {
+          "x": 1700,
+          "y": 408
+        }
+      ]
+    },
+    "D08": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D08-in": {
+      "vertices": [
+        {
+          "x": 2950,
+          "y": 1558
+        }
+      ]
+    },
+    "D08-out": {
+      "vertices": [
+        {
+          "x": 2470,
+          "y": 1628
+        },
+        {
+          "x": 2470,
+          "y": 1338
+        }
+      ]
+    },
+    "D09": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E1F1E7"
+    },
+    "D09-in": {
+      "vertices": [
+        {
+          "x": 5900,
+          "y": 320
+        },
+        {
+          "x": 5920,
+          "y": 700
+        },
+        {
+          "x": 5920,
+          "y": 3828
+        }
+      ]
+    },
+    "D09-out": {
+      "vertices": [
+        {
+          "x": 5480,
+          "y": 4100
+        },
+        {
+          "x": 3000,
+          "y": 4100
+        },
+        {
+          "x": 3000,
+          "y": 3248
+        }
+      ]
+    },
+    "D10": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#EFE4F8"
+    },
+    "D10-in": {
+      "vertices": [
+        {
+          "x": 5880,
+          "y": 750
+        },
+        {
+          "x": 5880,
+          "y": 2488
+        }
+      ]
+    },
+    "D10-out": {
+      "vertices": [
+        {
+          "x": 5450,
+          "y": 2488
+        },
+        {
+          "x": 5450,
+          "y": 4040
+        },
+        {
+          "x": 3010,
+          "y": 4040
+        },
+        {
+          "x": 3010,
+          "y": 2408
+        }
+      ]
+    },
+    "D11": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D11-in": {
+      "vertices": [
+        {
+          "x": 5830,
+          "y": 800
+        }
+      ]
+    },
+    "D11-out": {
+      "vertices": [
+        {
+          "x": 5460,
+          "y": 1138
+        },
+        {
+          "x": 5460,
+          "y": 2108
+        }
+      ]
+    },
+    "D12": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D12-out": {
+      "vertices": [
+        {
+          "x": 5470,
+          "y": 1678
+        },
+        {
+          "x": 5470,
+          "y": 1220
+        },
+        {
+          "x": 4385,
+          "y": 1220
+        }
+      ]
+    },
+    "D13": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D13-in": {
+      "vertices": [
+        {
+          "x": 1700,
+          "y": 320
+        },
+        {
+          "x": 5600,
+          "y": 320
+        }
+      ]
+    },
+    "D13-out": {
+      "vertices": [
+        {
+          "x": 5950,
+          "y": 600
+        },
+        {
+          "x": 5950,
+          "y": 1865
+        }
+      ]
+    },
+    "D14": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D14-in": {
+      "vertices": [
+        {
+          "x": 1040,
+          "y": 3860
+        },
+        {
+          "x": 2600,
+          "y": 3860
+        }
+      ]
+    },
+    "D14-out": {
+      "vertices": [
+        {
+          "x": 2960,
+          "y": 3768
+        },
+        {
+          "x": 2960,
+          "y": 4070
+        },
+        {
+          "x": 5000,
+          "y": 4070
+        }
+      ]
+    },
+    "D15": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "D15-in": {
+      "vertices": [
+        {
+          "x": 1300,
+          "y": 360
+        },
+        {
+          "x": 200,
+          "y": 360
+        }
+      ]
+    },
+    "D15-out": {
+      "vertices": [
+        {
+          "x": 35,
+          "y": 700
+        },
+        {
+          "x": 35,
+          "y": 2300
+        },
+        {
+          "x": 110,
+          "y": 2300
+        }
+      ]
+    },
+    "D16": {
+      "width": 290,
+      "height": 76,
+      "backgroundColor": "#FFF1D5"
+    },
+    "D16-out": {
+      "vertices": [
+        {
+          "x": 270,
+          "y": 2890
+        },
+        {
+          "x": 1640,
+          "y": 2890
+        },
+        {
+          "x": 1640,
+          "y": 2478
+        }
+      ]
+    },
+    "L-A-R5-A-T15-NeededBy": {
+      "vertices": [
+        {
+          "x": 800,
+          "y": 2040
+        },
+        {
+          "x": 800,
+          "y": 1450
+        }
+      ]
+    },
+    "B-T20": {
+      "width": 280,
+      "height": 76,
+      "backgroundColor": "#E4EFFB"
+    },
+    "L-B-T20-B-G3-OrRefinement": {
+      "vertices": [
+        {
+          "x": 4480,
+          "y": 1510
+        },
+        {
+          "x": 4480,
+          "y": 1180
+        },
+        {
+          "x": 3870,
+          "y": 1180
+        }
+      ]
+    },
+    "L-B-G6-B-T20-OrRefinement": {
+      "vertices": [
+        {
+          "x": 4720,
+          "y": 1970
+        },
+        {
+          "x": 4720,
+          "y": 1690
+        },
+        {
+          "x": 4250,
+          "y": 1690
+        }
+      ]
+    },
+    "L-B-R2-B-T20-NeededBy": {
+      "vertices": [
+        {
+          "x": 5420,
+          "y": 2848
+        },
+        {
+          "x": 5420,
+          "y": 1660
+        },
+        {
+          "x": 4250,
+          "y": 1660
+        }
+      ]
+    },
+    "L-B-G5-B-T4-AndRefinement": {
+      "vertices": [
+        {
+          "x": 4450,
+          "y": 1740
+        },
+        {
+          "x": 4450,
+          "y": 1460
+        },
+        {
+          "x": 4220,
+          "y": 1460
+        }
+      ]
     }
   },
   "tool": "pistar.2.1.0",
   "istar": "2.0",
-  "saveDate": "Mon, 09 Nov 2026 14:20:03 GMT",
+  "saveDate": "Fri, 20 Nov 2026 18:07:11 GMT",
   "diagram": {
-    "width": 3180,
-    "height": 2910,
-    "name": "BRFN Enterprise Strategic Rationale",
+    "width": 5990,
+    "height": 4210,
+    "name": "BRFN · UC3 Strategic Rationale · Corrected review draft",
     "customProperties": {
-      "Scope": "Enterprise SR expanding all 18 agreed SD dependencies. BRFN opens catalogue, checkout, settlement, quality incidents, community content and food miles. The other four actors show why they depend on others or how they satisfy a dependency.",
-      "Notation": "iStar 2.0 in piStar. AND refinements show required parts, OR refinements show means, Needed-By links connect resources to tasks, qualification associates qualities with their subjects, and D markers show reliance.",
-      "Implementation boundary": "Detailed automation remains UC3 A and B within P06 Resolve. Other activities establish enterprise context.",
-      "Incident handover": "Possible customer impact triggers B. Reuse the incident record when returning to A. Further communication stays with B. Preserve evidence, history and notification outcomes.",
-      "Source baseline": "models/strategic-sd.txt, docs/strategic-dependencies.md, models/strategic.bpmn, docs/business-analysis.md, docs/functional-scope.md and the existing UC3 SR.",
-      "Reading the model": "Actor boundaries can be collapsed with Option-click on a Mac. The model uses spatial groupings without implying execution order.",
-      "Layout revision": "Reserved actor header space and reduced gaps between enterprise topic bands. Exported preview uses an opaque white background.",
-      "Notification evidence": "B-T5 sends the initial notice when there are affected customers. A completed lookup with zero recipients goes to review. B-T4 records evidence per recipient. B-T6 requires a recorded initial failure where follow-up is due. Complete B-T6 after recording its outcome and keeping further required work open. B-T7 confirms successful contact from evidence before counting D13 as satisfied.",
-      "Closure authority": "The authorised BRFN marketplace representative uses recorded contact outcomes and outstanding work, including unresolved contact, to decide closure or further action for escalated incidents. Closure requires the required work to be complete. Authority for early no-risk closure before escalation remains open."
+      "Scope": "UC3 Food Quality Incident and Customer Traceability; P06; Functionalities A and B. Eight actors and D01-D16 preserved from Hakim updated UC3 SD.",
+      "Status": "Review draft. Role allocation, approval criteria, early no-risk closure, eligible order statuses, contact evidence policy and reinstatement remain open.",
+      "Notation": "iStar 2.0. Child-to-parent AND/OR refinements; resource-to-task NeededBy; Help/Hurt to qualities. No sequence-flow meaning.",
+      "Conditional intentions": "Follow-up and continuation clusters apply only when their stated conditions hold. OR means inclusive alternatives, not exclusive gateway routing.",
+      "Review authority": "D15 is containment approval; D13 is final closure/further-work authority. Both stay at actor level as in the supplied SD.",
+      "Evidence": "Acceptance of a send is not successful contact. A valid zero-recipient result still goes to review. Preserve same incident and contact history on return.",
+      "Source": "strategic-sd.txt; proposal-uc3-strategic-rationale-isam.md; Task 1 - Use Cases.pdf p3; local operational A and B snapshots.",
+      "Reading": "Open A investigator and B coordinator only. Six contextual actors remain collapsed. Conditions and BPMN anchors are available as custom properties.",
+      "Latest targeted corrections": "Traceability and evidence decisions account for urgent/deferred routes; A coordinates authorised/automated outcomes; B includes follow-up-only work; all condition fields use Condition; source is strategic-sd.txt.",
+      "Import validation": "User verified that all 104 links loaded in piStar and all 41 Condition values were readable before these two final note/condition corrections. This revision preserves the entire SR structure and all Condition keys; only the A-R4 explanation and A-T8 applicability wording were corrected, with this validation note and save timestamp updated."
     }
   }
 }
