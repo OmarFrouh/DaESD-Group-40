@@ -4,7 +4,6 @@
 !.env.example
 .cache/
 .local/
-node_modules/
-dist/
-*.tsbuildinfo
+__pycache__/
+*.py[cod]
 brfn-demo.sqlite*

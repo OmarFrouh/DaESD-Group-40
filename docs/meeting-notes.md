@@ -143,4 +143,4 @@ For Monday 16 November, we plan to run one fictional confirmed complaint through
 
 If there is time, Riyad shows the saved failed-contact case and explains why it stayed open. We will rehearse the full handover before the assessed review and record the tutor’s feedback afterward. Use of the fictional orders and notification simulator for assessment still needs confirmation.
 
-[Run instructions](../demo/README.md) · [Test evidence](operational-traceability.md) · [Review ticket](https://omarfrouh.atlassian.net/browse/DESD40-33)
+[Current demo launcher and run instructions](../demo/README.md) · [Test evidence](operational-traceability.md) · [Review ticket](https://omarfrouh.atlassian.net/browse/DESD40-33)
