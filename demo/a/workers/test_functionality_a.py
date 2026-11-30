@@ -17,6 +17,46 @@ class FunctionalityATest(unittest.TestCase):
             self.assertTrue(path.is_file(), f"Missing {path}")
             self.db.executescript(path.read_text(encoding="utf-8"))
 
+    def test_request_recovery_can_supply_missing_questions(self):
+        from functionality_a import AWorker, InvalidDecision
+
+        worker = AWorker(self.db)
+        opened = worker.handle("brfn-incident-open", {
+            "reportId": "REPORT-01", "reporterRole": "administrator",
+            "concern": "Fictional issue", "productReference": "PROD-01",
+        }, "open", "case")
+        request = opened | {"productId": "PROD-01", "producerId": "SUP-01", "requestedQuestions": " "}
+        with self.assertRaisesRegex(InvalidDecision, "requestedQuestions"):
+            worker.handle("brfn-evidence-request-save", request, "invalid", "case")
+        result = worker.handle("brfn-evidence-request-save", request | {
+            "correctedRequestedQuestions": "Which batch was affected?",
+        }, "corrected", "case")
+        saved = self.db.execute("SELECT questions FROM evidence_requests WHERE request_id = ?",
+                                (result["requestId"],)).fetchone()
+        self.assertEqual(saved["questions"], "Which batch was affected?")
+
+    def test_reply_prefers_pending_request_and_allows_explicit_replay(self):
+        from functionality_a import AWorker
+        from publish_demo_reply import select_request, store_reply
+
+        AWorker(self.db).handle("brfn-incident-open", {
+            "reportId": "REPORT-01", "reporterRole": "administrator",
+            "concern": "Fictional issue", "productReference": "PROD-01",
+        }, "open", "case")
+        incident = self.db.execute("SELECT incident_id FROM incidents").fetchone()[0]
+        sql = """INSERT INTO evidence_requests
+                 (request_id, incident_id, producer_id, correlation_key, questions, status)
+                 VALUES (?, ?, 'SUP-01', ?, 'Which batch?', ?)"""
+        self.db.execute(sql, ("OLD", incident, "previous", "answered"))
+        self.db.execute(sql, ("NEW", incident, "next", "sent"))
+        store_reply(self.db, "OLD", "REPLY-OLD", "Fictional reply")
+        self.assertEqual(select_request(self.db, "REPORT-01")["request_id"], "NEW")
+        self.assertEqual(select_request(self.db, "REPORT-01", response_id="REPLY-OLD")["request_id"], "OLD")
+        self.db.execute(sql, ("OTHER", incident, "other", "sent"))
+        with self.assertRaisesRegex(ValueError, "NEW, OTHER"):
+            select_request(self.db, "REPORT-01")
+        self.assertEqual(select_request(self.db, "REPORT-01", "OTHER")["request_id"], "OTHER")
+
     def test_seed_traces_three_orders_and_two_distinct_customers(self):
         rows = self.db.execute("""
             SELECT o.order_id, o.customer_id FROM order_items i

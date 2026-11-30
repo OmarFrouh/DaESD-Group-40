@@ -42,7 +42,13 @@
       "id": "Field_requestedQuestions",
       "key": "requestedQuestions",
       "label": "Questions for the producer",
-      "type": "textarea"
+      "type": "textarea",
+      "conditional": {
+        "hide": "= requestNeeded != true"
+      },
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default",

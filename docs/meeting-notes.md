@@ -144,3 +144,7 @@ For Monday 16 November, we plan to run one fictional confirmed complaint through
 If there is time, Riyad shows the saved failed-contact case and explains why it stayed open. We will rehearse the full handover before the assessed review and record the tutor’s feedback afterward. Use of the fictional orders and notification simulator for assessment still needs confirmation.
 
 [Current demo launcher and run instructions](../demo/README.md) · [Test evidence](operational-traceability.md) · [Review ticket](https://omarfrouh.atlassian.net/browse/DESD40-33)
+
+## Sprint 3 baseline after the 30 November merges
+
+[PR #41](https://github.com/OmarFrouh/DaESD-Group-40/pull/41) merged the [combined UC3 SD/SR](../models/strategic_sd-sr.txt). [PR #42](https://github.com/OmarFrouh/DaESD-Group-40/pull/42) moved both workers to Python and added the macOS launchers. The [demo instructions](../demo/README.md) and [test record](operational-traceability.md#sprint-3-python-restart-check) cover the current setup. The [agreed policy record](functional-scope.md#sprint-3-policy-decisions-and-implementation-status) tracks the decisions and their implementation status.

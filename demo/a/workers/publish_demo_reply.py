@@ -4,7 +4,6 @@ import argparse
 import os
 from contextlib import closing
 from pathlib import Path
-from uuid import uuid4
 
 from run_a_worker import DEFAULT_URL, Camunda, open_database
 
@@ -25,6 +24,33 @@ def store_reply(db, request_id, response_id, details):
         raise
 
 
+def select_request(db, report_id, request_id=None, response_id=None):
+    """Select a pending request, or the original request for an explicit replay."""
+    if response_id:
+        original = db.execute("""
+            SELECT e.request_id, e.correlation_key FROM producer_inbox i
+            JOIN evidence_requests e USING (request_id)
+            JOIN a_incident_processes a USING (incident_id)
+            WHERE i.response_id = ? AND a.report_id = ?
+            AND (? IS NULL OR e.request_id = ?)
+        """, (response_id, report_id, request_id, request_id)).fetchone()
+        if original:
+            return original
+    pending = db.execute("""
+        SELECT e.request_id, e.correlation_key
+        FROM evidence_requests e JOIN a_incident_processes a USING (incident_id)
+        WHERE a.report_id = ? AND e.status = 'sent'
+        AND (? IS NULL OR e.request_id = ?)
+        ORDER BY e.request_id
+    """, (report_id, request_id, request_id)).fetchall()
+    if len(pending) == 1:
+        return pending[0]
+    if pending:
+        refs = ", ".join(request["request_id"] for request in pending)
+        raise ValueError(f"Several requests are waiting. Choose a request reference: {refs}")
+    raise ValueError("No sent request is waiting for a reply for that report and request reference.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report_id")
@@ -35,23 +61,19 @@ def main():
     if not os.environ.get("BRFN_DB_PATH"):
         parser.error("Set BRFN_DB_PATH to the initialized SQLite file")
 
-    evidence_ref = args.response_id or f"EVIDENCE-DEMO-{uuid4().hex}"
     details = "Fictional quality inspection confirmed a packaging seal defect on the affected batch."
     with closing(open_database(Path(os.environ["BRFN_DB_PATH"]).resolve())) as db:
-        requests = db.execute("""
-            SELECT e.request_id, e.correlation_key
-            FROM evidence_requests e JOIN a_incident_processes r USING (incident_id)
-            WHERE r.report_id = ? AND e.status IN ('sent', 'answered')
-            AND (? IS NULL OR e.request_id = ?)
-        """, (args.report_id, args.request_id, args.request_id)).fetchall()
-        if len(requests) != 1:
-            parser.error("Expected one matching sent request. Use --request-id if there are several.")
-        store_reply(db, requests[0]["request_id"], evidence_ref, details)
+        try:
+            request = select_request(db, args.report_id, args.request_id, args.response_id)
+        except ValueError as error:
+            parser.error(str(error))
+        evidence_ref = args.response_id or f"EVIDENCE-DEMO-{request['request_id']}"
+        store_reply(db, request["request_id"], evidence_ref, details)
 
     print(f"Saved producer response {evidence_ref}", flush=True)
     result = Camunda(args.url).request("POST", "/messages/publication", {
         "name": "BRFN.ProducerEvidence",
-        "correlationKey": requests[0]["correlation_key"],
+        "correlationKey": request["correlation_key"],
         "messageId": evidence_ref,
         "timeToLive": 30000,
         "variables": {

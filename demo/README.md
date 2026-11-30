@@ -51,7 +51,7 @@ In Tasklist, open **Processes** and click **Start process** on the **Functionali
 | **Assess findings and customer impact** | Set **Risk finding** to **Confirmed**. Tick **Customers may be affected**. For **Findings and reasons**, enter “The producer confirmed a broken seal. Customers who bought the affected product may be affected.” Leave the investigation-requested-by-B box clear. |
 | **Decide whether to suspend sale** | Tick **Approve temporary suspension**. Enter `PROD-01` in **Product reference covered by the decision**. For **Reason for the decision**, enter “Pause sales while affected customers are warned about the confirmed seal defect.” |
 
-On macOS, double-click [Send Producer Reply.command](../Send%20Producer%20Reply.command) when A is waiting. Enter the exact **Report reference** from **Register concern** and press Return. Once the launcher prints **Published**, return to Tasklist and open **Assess findings and customer impact**. Keep the demo worker window open.
+On macOS, double-click [Send Producer Reply.command](../Send%20Producer%20Reply.command) when A is waiting. Enter the exact **Report reference** from **Register concern** and press Return. Once the launcher prints **Published**, return to Tasklist and open **Assess findings and customer impact**. Run both launchers from the same checkout and keep the demo worker window open. If more than one request is waiting, enter the request reference printed by the launcher.
 
 For a manual setup, run `python3 demo/run_demo.py reply DEMO-A-01` with the same report reference and run directory. On Windows use `py -3`.
 
@@ -70,13 +70,14 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 - **Resume a paused case.** Reopen **Start Demo.command**. For a manual setup, run `python3 demo/run_demo.py workers` with the original run directory. Open the existing incident in Tasklist or Operate. When B restarts after **Prepare targeted message**, it can use its saved operation IDs to resume sending. Check `worker-B.log` and the notification history for that incident.
 - **Fresh run.** On macOS, run `./"Start Demo.command" --fresh`. The previous rehearsal stays in its own folder. For a manual setup, use a separate Camunda installation and pass the same `--run-dir PATH` to each Python command.
 - **Report already belongs to a saved case.** Find the original case in Operate, or start a new A case with a unique report reference. Use that exact reference when publishing the producer reply.
+- **Restore storage / retry request save.** If the producer question was missing, enter it under **Corrected questions for the producer**, record what you fixed, then retry. A request needs a question. If you did not request evidence, the question field is hidden.
 - **Record clarification needed.** A could not identify the product. For the straight-through run, use a fresh report reference and `PROD-01`.
 - **Record failed restriction and urgent action.** On the suspension Form, the approval must cover the exact listing, `PROD-01`. The recovery Form records the failure. B can still handle urgent communication, with containment outstanding.
 - **Resolve issue before retrying.** Check the worker output and the active step in Operate. The B worker retries while Camunda catches up with the completion audit record.
 
 ## Other test cases
 
-- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed ./"Start Demo.command" --fresh` from Terminal on macOS. For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open.
+- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed ./"Start Demo.command" --fresh` from Terminal on macOS. For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open. Reopening a rehearsal reuses the simulator scenario and policy settings recorded when its workers first started. For a rehearsal created before this fix, start its workers once with the original settings or use a fresh rehearsal.
 - To test a targeted repeat after changed findings, choose **Investigation then communication** at the first B review. Put `Investigation: Recheck the batch evidence.`, `Communication: Send the updated advice.`, and `Recipients: CUS-02` on separate lines in **Requested work**. When A gets the case back, update the findings and mark the requested investigation complete. On the second B visit, only `CUS-02` should be due a repeat notice. Both original outcomes stay in the case history.
 
 Run the component checks from the repository root:

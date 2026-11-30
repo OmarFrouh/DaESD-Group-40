@@ -1,6 +1,7 @@
 """Exercise deployment, repeat preparation and worker restart using temporary run folders."""
 import io
 import json
+import os
 from contextlib import redirect_stdout
 from pathlib import Path
 import signal
@@ -31,6 +32,22 @@ class LauncherTests(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.run = Path(self.folder.name)
+
+    def test_supervisor_resume_keeps_simulator_configuration(self):
+        config = {"url": run_demo.DEFAULT_URL, "definitions": {}}
+        with patch.dict(os.environ, {
+            "BRFN_NOTIFICATION_SCENARIO": "mixed",
+            "BRFN_NOTIFICATION_POLICY_PATH": "runtime/notification-demo.json",
+            "BRFN_REVIEW_POLICY_PATH": "runtime/review-demo.json",
+        }, clear=True):
+            run_demo.save_simulator_settings(self.run, config)
+        with patch.dict(os.environ, {}, clear=True):
+            reopened = run_demo.load_run(self.run)
+            run_demo.save_simulator_settings(self.run, reopened)
+            env = run_demo.worker_env(self.run, reopened)
+        self.assertEqual(env["BRFN_NOTIFICATION_SCENARIO"], "mixed")
+        self.assertEqual(env["BRFN_NOTIFICATION_POLICY_PATH"], "runtime/notification-demo.json")
+        self.assertEqual(env["BRFN_REVIEW_POLICY_PATH"], "runtime/review-demo.json")
 
     def test_multipart_deployment_handles_null_discriminators(self):
         with patch("camunda.Camunda.request_bytes", return_value=response()) as send:
