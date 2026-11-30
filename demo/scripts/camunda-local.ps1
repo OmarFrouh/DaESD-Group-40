@@ -1,41 +1,47 @@
 param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('install', 'start', 'status', 'stop')]
-    [string]$Action
+    [string]$Action,
+    [string]$Archive,
+    [int]$Port = 18084
 )
 $ErrorActionPreference = 'Stop'
-$projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$cachePath = Join-Path $projectRoot '.local\c8run'
-$secretsPath = Join-Path $projectRoot '.local\c8run-secrets'
-foreach ($directory in @($cachePath, $secretsPath)) {
-    if (-not (Test-Path -LiteralPath $directory)) { New-Item -ItemType Directory -Path $directory | Out-Null }
-}
-# C8 Run 8.10.9 double-quotes JAVACMD in its Windows launcher. NTFS short
-# paths avoid the reproducible batch parse failure when a parent has spaces.
-# Files stay in the repository; no drive mapping or global settings change.
-$fileSystem = New-Object -ComObject Scripting.FileSystemObject
-$env:C8RUN_CACHE_DIR = $fileSystem.GetFolder($cachePath).ShortPath
-$env:C8RUN_SECRETS_DIR = $fileSystem.GetFolder($secretsPath).ShortPath
-if ($env:C8RUN_CACHE_DIR.Contains(' ') -or $env:C8RUN_SECRETS_DIR.Contains(' ')) {
-    throw 'Camunda 8 Run 8.10.9 requires a space-free launch path. NTFS short paths are unavailable for this checkout.'
-}
-$cli = Get-Command 'c8ctl.cmd' -ErrorAction Stop
+$demo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$install = Join-Path $demo '.local\c8run'
 if ($Action -eq 'install') {
-    & $cli.Source cluster install 8.10.9
-    exit $LASTEXITCODE
+    if (-not $Archive) { throw 'Pass -Archive with the Camunda 8 Run 8.10.9 Windows ZIP path.' }
+    if (Test-Path -LiteralPath $install) { throw "Installation already exists at $install." }
+    Expand-Archive -LiteralPath $Archive -DestinationPath $install
+    exit 0
 }
 if ($Action -eq 'status') {
-    Push-Location $projectRoot
-    try { & node --env-file-if-exists=.env dist/b/workers/doctor.js }
-    finally { Pop-Location }
-    exit $LASTEXITCODE
+    $topology = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/v2/topology" -Headers @{
+        Authorization = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('demo:demo'))
+    }
+    $topology | ConvertTo-Json -Depth 8
+    exit 0
 }
-$distribution = Join-Path $env:C8RUN_CACHE_DIR 'c8run-8.10.9'
-$binaries = @(Get-ChildItem -LiteralPath $distribution -Filter 'c8run.exe' -File -Recurse)
-if ($binaries.Count -ne 1) { throw 'Run npm run camunda:install to install the pinned runtime.' }
-$binaryPath = $fileSystem.GetFile($binaries[0].FullName).ShortPath
-$configDirectory = $fileSystem.GetFolder((Join-Path $projectRoot 'runtime')).ShortPath
-# c8ctl 4.3.0 drops --config and --no-browser on cluster start. Invoke the
-# installed c8run binary directly so these flags reach the runtime unchanged.
-& node (Join-Path $PSScriptRoot 'run-camunda.mjs') $binaryPath $Action $configDirectory
-exit $LASTEXITCODE
+$binaries = @(Get-ChildItem -LiteralPath $install -Filter 'c8run.exe' -File -Recurse)
+if ($binaries.Count -ne 1) { throw 'Install the Camunda 8 Run Windows ZIP first.' }
+# Keep the literal NTFS short working directory when launching the bundled JVM.
+$fs = New-Object -ComObject Scripting.FileSystemObject
+$binary = $fs.GetFile($binaries[0].FullName).ShortPath
+$working = [IO.Path]::GetDirectoryName($binary)
+if ($working.Contains(' ')) { throw 'Use a path without spaces when NTFS short names are disabled.' }
+foreach ($child in @('secrets','log','camunda-data')) {
+    [IO.Directory]::CreateDirectory([IO.Path]::Combine($working,$child)) | Out-Null
+}
+$env:C8RUN_SECRETS_DIR = [IO.Path]::Combine($working,'secrets')
+$arguments = $Action
+if ($Action -eq 'start') {
+    Copy-Item -LiteralPath (Join-Path $demo 'runtime\camunda-local.yaml') -Destination (Join-Path $working 'practice.yaml')
+    $arguments = "start --no-browser --disable-connectors --port $Port --config practice.yaml"
+}
+$process = New-Object System.Diagnostics.ProcessStartInfo
+$process.FileName = $binary
+$process.Arguments = $arguments
+$process.WorkingDirectory = $working
+$process.UseShellExecute = $false
+$childProcess = [System.Diagnostics.Process]::Start($process)
+$childProcess.WaitForExit()
+exit $childProcess.ExitCode

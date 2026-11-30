@@ -1,0 +1,147 @@
+"""Run the Functionality A worker against the local Camunda REST API."""
+
+import argparse
+import os
+import signal
+import sqlite3
+import sys
+import time
+from pathlib import Path
+from threading import Event
+
+from functionality_a import AWorker, InvalidDecision
+from init_a_storage import APPLICATION_ID, SHARED_VERSION
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from camunda import Camunda, CamundaError, DEFAULT_URL
+
+
+STORAGE_JOBS = {
+    "brfn-incident-open", "brfn-evidence-request-save", "brfn-evidence-response-save",
+    "brfn-evidence-gaps-save", "brfn-incident-save-assessment",
+    "brfn-followup-decision-save", "brfn-incident-load-return",
+}
+
+
+def complete_job(client, worker, job):
+    job_type = job["type"]
+    key = str(job["jobKey"])
+    process_key = str(job["processInstanceKey"])
+    values = job["variables"]
+    route = f"/jobs/{key}"
+    staff_task = {
+        "brfn-listing-suspend": ("ApproveRestriction", "approvedBy"),
+        "brfn-incident-early-review-save": ("DecideEarlyClosure", "reviewedBy"),
+        "brfn-followup-decision-save": ("ReviewFollowUp", "followUpAuthor"),
+    }.get(job_type)
+    if job_type in {"brfn-incident-verify-b-outcome", "brfn-incident-load-return"}:
+        # These names come only from the completed user task, never from the process payload.
+        values = values | {"reviewedBy": None}
+        if job_type == "brfn-incident-verify-b-outcome" and values.get("correctedBReference"):
+            staff_task = ("ResolveBContract", "reviewedBy")
+        if job_type == "brfn-incident-load-return" and values.get("correctedReloadReference"):
+            staff_task = ("RecoverReload", "reviewedBy")
+    if staff_task:
+        element_id, field = staff_task
+        actor = None
+        for _ in range(8):
+            task = client.task(process_key, element_id, "COMPLETED")
+            if job_type == "brfn-followup-decision-save":
+                recovery = client.task(process_key, "RecoverFollowUpDecision", "COMPLETED")
+                if recovery and (not task or recovery["completionDate"] > task["completionDate"]):
+                    task = recovery
+            if task:
+                if "Authorization" in client.headers:
+                    actor = client.completion_actor(task)
+                if actor:
+                    break
+            time.sleep(0.25)
+        if not actor:
+            client.request("POST", route + "/failure", {
+                "retries": max(0, job["retries"] - 1), "retryBackOff": 1000,
+                "errorMessage": "Waiting for the authenticated staff task completion",
+            })
+            return
+        values = values | {field: actor}
+
+    try:
+        result = worker.handle(job_type, values, key, process_key)
+    except (InvalidDecision, sqlite3.Error) as error:
+        code = None
+        variables = {"recoveryError": str(error)}
+        if job_type in worker.read_only and isinstance(error, sqlite3.Error):
+            code = "LOOKUP_UNAVAILABLE"
+            stage = job_type.removeprefix("brfn-").removesuffix("-lookup")
+            variables.update(failedLookupStage=stage, orderLookupStatus="failed" if stage == "order" else "notRun")
+        elif job_type in STORAGE_JOBS:
+            code = "STORAGE_UNAVAILABLE"
+        elif job_type == "brfn-producer-request-send":
+            code = "PRODUCER_REQUEST_FAILED"
+            variables["producerRequestStatus"] = "failed"
+        elif job_type == "brfn-listing-suspend":
+            code = "RESTRICTION_FAILED"
+            variables["restrictionFailed"] = True
+        if code:
+            client.request("POST", route + "/error", {"errorCode": code, "errorMessage": str(error), "variables": variables})
+        else:
+            retries = max(0, job["retries"] - 1) if isinstance(error, sqlite3.Error) else 0
+            client.request("POST", route + "/failure", {
+                "retries": retries, "retryBackOff": 500, "errorMessage": str(error),
+            })
+        print(f"{process_key} {job_type}: {error}", flush=True)
+        return
+
+    client.request("POST", route + "/completion", {"variables": result})
+    print(f"{process_key} {job_type}: completed", flush=True)
+
+
+def open_database(path):
+    db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, isolation_level=None, timeout=5)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    if (db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID
+        or db.execute("PRAGMA user_version").fetchone()[0] != SHARED_VERSION
+        or not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'a_incident_processes'").fetchone()):
+        db.close()
+        raise ValueError("Set BRFN_DB_PATH to the shared SQLite v2 database with A's tables installed.")
+    return db
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--definition-key", required=True, help="Functionality A deployment to process")
+    parser.add_argument("--url", default=os.environ.get("CAMUNDA_REST_ADDRESS", DEFAULT_URL))
+    parser.add_argument("--b-process-id", default="BRFN_FunctionalityB")
+    parser.add_argument("--early-closure-policy", choices=("pending", "reviewInA", "reviewInB"), default="pending")
+    args = parser.parse_args()
+    if not os.environ.get("BRFN_DB_PATH"):
+        parser.error("Set BRFN_DB_PATH to the initialized SQLite file")
+    if os.environ.get("CAMUNDA_AUTH_STRATEGY") != "BASIC":
+        parser.error("Set CAMUNDA_AUTH_STRATEGY=BASIC to verify authenticated staff task completion")
+
+    client = Camunda(args.url)
+    db = open_database(Path(os.environ["BRFN_DB_PATH"]).resolve())
+    worker = AWorker(db, args.b_process_id, args.early_closure_policy)
+    print(f"A worker watching definition {args.definition_key}", flush=True)
+    stop = Event()
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(signum, lambda *_: stop.set())
+    try:
+        while not stop.is_set():
+            for job_type in worker.handlers:
+                if stop.is_set():
+                    break
+                try:
+                    for job in client.activate(job_type):
+                        if str(job["processDefinitionKey"]) == args.definition_key:
+                            complete_job(client, worker, job)
+                except CamundaError as error:
+                    print(f"{job_type}: {error}", flush=True)
+                    stop.wait(1)
+            stop.wait(0.25)
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()

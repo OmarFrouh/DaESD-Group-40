@@ -1,22 +1,20 @@
 # Functionality B workers
 
-B uses TypeScript, Node 24+ and Camunda 8 Run 8.10.9. Its seven workers load the case, identify affected customers, save a zero-recipient result when relevant, send notices, record follow-up, assemble review evidence and save the authorised decision. A checks the decision before closing the case.
+B uses Python and the shared SQLite database. The seven jobs load the incident, identify affected customers, record a zero-recipient result, send simulated notices, record follow-up, assemble the review and save the authorised decision. A checks the saved decision before closing a joint case.
 
-## Run with A
+Follow the [joint demo setup](../../README.md) to deploy the models and forms and start both workers. The [worker launcher](run_b_workers.py) maps BPMN job types to handlers. The [notification adapter](notification_adapter.py) records the simulated outcomes in SQLite.
 
-The [joint setup](../../README.md) covers deployment, Forms, worker commands and the shared SQLite file. Run the npm commands from `demo/`. Use one B worker process per rehearsal so its subscriptions and simulator settings match the case.
+## Local checks
 
-For the joint rehearsal, use `runtime/notification-accepted-demo.json` and `runtime/review-accepted-demo.json` together. For a test that requires separate contact evidence, use `runtime/notification-demo.json` and `runtime/review-demo.json` together. The worker checks that the policies match at startup. Simulator acceptance records sending. Failed follow-up keeps the case open until the required work is resolved.
+Run these commands from the repository root. For a different Camunda installation, set `CAMUNDA_REST_ADDRESS` to its local API address, including `/v2`.
 
-The notification and review workers check the authenticated completion record for the exact Camunda task. Camunda may index this record after the task completes. The worker retries the current job when the evidence is delayed and moves to recovery if it still cannot verify the completion. The local `demo` account is the rehearsal identity.
+- `python3 demo/run_demo.py test` checks the worker and database logic.
+- `python3 demo/b/workers/doctor.py` checks the local engine, authentication and audit API.
+- `python3 demo/b/workers/probe.py setup` runs a small native task and checks the completion audit.
+- `python3 demo/b/workers/probe.py communication`, `notifications`, `review` or `feedback` runs the named group of B checks. The probe writes its evidence under `demo/.local`.
 
-## Windows launcher
+## Standalone Tasklist check
 
-With `c8ctl` installed, run `npm.cmd run camunda:install` and `npm.cmd run camunda:start` from `demo/`. The launcher downloads Camunda 8 Run 8.10.9 and uses [the local configuration](../../runtime/camunda-local.yaml). After building, `npm.cmd run doctor` checks the Camunda version, authentication, API access and database path. `npm.cmd run camunda:stop` stops the runtime and keeps its history. If the launcher reports a path with spaces, use a checkout path without spaces.
+Use a dedicated local Camunda installation. Export `BRFN_NOTIFICATION_POLICY_PATH=runtime/notification-accepted-demo.json` and `BRFN_REVIEW_POLICY_PATH=runtime/review-accepted-demo.json`. Run `python3 demo/b/workers/standalone_run.py confirmed` or use `no-matches` for a zero-recipient case. Complete the forms in Tasklist and inspect the printed instance in Operate. To resume, run the same script with `resume RUN_ID` and the original settings.
 
-## Tests
-
-- `npm test` builds the workers and checks the contracts, SQLite writes, notification history and authorised review.
-- `npm run worker:probe` checks the local Camunda connection and authenticated task completion.
-- `npm run b:standalone -- confirmed` creates an isolated B case and deploys B with its three Forms. Set the two policy paths before running it. The terminal prints the instance key for Tasklist and Operate. An interrupted run can resume with `npm run b:standalone -- resume RUN_ID`.
-- `npm run workers:feedback:probe` checks B’s feedback paths with a stand-in for A’s saved return work. The [joint Camunda results](../../../docs/operational-traceability.md#local-camunda-checks-15-november-2026) cover both workers together.
+For a simulated send whose outcome is unknown, use `notification_reconcile.py --operation ID --outcome accepted|failed --explanation TEXT` with the original `BRFN_DB_PATH` and notification policy. The explanation becomes part of the simulator journal.

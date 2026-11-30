@@ -14,7 +14,7 @@ The enterprise [business analysis](business-analysis.md) places UC3 under P06. T
 | FR12. Follow up failed notices | D11 | B-G6, B-T9, B-T10, B-T20 | B uses `FollowUpContact` and `RecordFollowUp` to track alternative or manual contact and keep unresolved work open. |
 | FR13–FR14. Review, close or request further action | D12–D14 | B-T1, B-T12, B-T16–B-T19, A-T5 | B uses `AssembleReview`, `AuthorisedReview` and `ValidateAndSaveReview`. Communication-only work stays in B. A uses `ValidateBOutcome` to check the saved result and `Reload` to carry further investigation back to the same incident. |
 
-The [A worker](../demo/a/workers/run-a-worker.ts) handles the automated A steps using [A’s workflow logic](../demo/a/workers/functionality-a.ts). The [B workers](../demo/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) lists the Forms and shared SQLite configuration.
+The [A worker](../demo/a/workers/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../demo/a/workers/functionality_a.py). The [B workers](../demo/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) covers the macOS launcher, forms and shared SQLite configuration.
 
 ## Handover
 
@@ -37,7 +37,7 @@ The 15 November runs used two demo policies that allow accepted sending. [PR #37
 
 ## Sprint 3 TypeScript and setup checks
 
-Both workers run from `demo/` and use the same SQLite file. A and B have their own folders for Forms and worker code. All 120 component tests passed. The four joint Camunda cases reproduced the earlier outcomes, including the targeted repeat notice to CUS-02 and blocked closure when required follow-up remained open.
+The TypeScript workers ran from `demo/` and used the same SQLite file. In that implementation, all 120 component tests passed. The four joint Camunda cases reproduced the earlier outcomes, including the targeted repeat notice to CUS-02 and blocked closure when required follow-up remained open.
 
 From a fresh Camunda 8 Run 8.10.9 setup, we deployed both workflows with all 23 Forms and ran the confirmed case through Tasklist. Operate showed B receive the same incident and A verify the returned decision before closing it. SQLite recorded one case, two accepted simulated sends and an authorised review. [Combined tests](https://omarfrouh.atlassian.net/browse/DESD40-39) · [Setup checks](https://omarfrouh.atlassian.net/browse/DESD40-41)
 
@@ -47,3 +47,17 @@ From a fresh Camunda 8 Run 8.10.9 setup, we deployed both workflows with all 23 
 - Agree how to record that suspension was unnecessary. One option is a decision tied to the product, with the authorised actor, reason and actual sale status. The current confirmed-case policy requires saved suspension evidence before closing. Keep the early no-risk policy and eligibility for other fulfilment statuses explicit in the demo.
 
 See [traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) and [demo review](https://omarfrouh.atlassian.net/browse/DESD40-33) in Jira for task status.
+
+## Sprint 3 Python restart check
+
+On Camunda 8 Run 8.10.9, A handed the incident to B. We stopped B before submitting **Prepare targeted message**. Camunda saved the form and held the case at **Send notices and save each outcome**. No notices were recorded while B was offline.
+
+After restart, B resumed the same case and recorded exactly two simulated sends. The simulator accepted the notice for CUS-01 covering ORD-01 and ORD-02, and the notice for CUS-02 covering ORD-03. The authorised review recorded revision 11. A checked that review and closed the incident at revision 12. The [restart check](../demo/scripts/verify_worker_restart.py) runs this sequence on a dedicated Camunda instance.
+
+In a second run, the simulator accepted CUS-01's notice and failed CUS-02's. Staff recorded unsuccessful follow-up. B declined closure and left the incident open. In a separate combined-return run, B requested further investigation and a new notice for CUS-02. A saved the changed findings on the same incident. B kept both original attempts and sent the updated notice only to CUS-02 for ORD-03. A verified the second review and closed the case.
+
+The zero-recipient run saved its lookup result and reached authorised review without recording a send. A verified the review and closed the case. We also stopped B under the demo supervisor and checked that it started a new B process while A kept running against the same Camunda deployment and SQLite file.
+
+All 71 Python tests passed. The 25 isolated B diagnostics also passed, covering recipient lookup, notice outcomes, interrupted and unknown sends, review authority, stale revisions and work returned for a targeted resend.
+
+The macOS launcher was checked with a fresh Camunda installation, both deployed models and all 23 forms. Reopening it reused the same workers and SQLite file, and Tasklist and Operate responded on the selected port. The earlier rehearsal database remained available in its own folder.
