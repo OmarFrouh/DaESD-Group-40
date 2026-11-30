@@ -8,6 +8,13 @@
       "readonly": true
     },
     {
+      "id": "Field_correctedRequestedQuestions",
+      "key": "correctedRequestedQuestions",
+      "label": "Corrected questions for the producer",
+      "description": "Enter the missing questions if the original request was blank. Leave this field empty if the original questions are correct.",
+      "type": "textarea"
+    },
+    {
       "id": "Field_recoveryNote",
       "key": "recoveryNote",
       "label": "What was fixed or checked before retrying?",

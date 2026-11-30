@@ -1,6 +1,6 @@
 # UC3 operational traceability
 
-The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. [SD](../models/strategic-sd.txt) records who depends on whom, [SR](../models/strategic-sr.txt) records why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn).
+The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. The [combined UC3 SD/SR](../models/strategic_sd-sr.txt) records who depends on whom and why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn).
 
 | Requirement | Current SD | Current SR | Operational model |
 | --- | --- | --- | --- |
@@ -41,10 +41,9 @@ The TypeScript workers ran from `demo/` and used the same SQLite file. In that i
 
 From a fresh Camunda 8 Run 8.10.9 setup, we deployed both workflows with all 23 Forms and ran the confirmed case through Tasklist. Operate showed B receive the same incident and A verify the returned decision before closing it. SQLite recorded one case, two accepted simulated sends and an authorised review. [Combined tests](https://omarfrouh.atlassian.net/browse/DESD40-39) · [Setup checks](https://omarfrouh.atlassian.net/browse/DESD40-41)
 
-## Open implementation decisions
+## Agreed policy and current demo
 
-- Confirm use of the fictional catalog/orders and simulated notification service.
-- Agree how to record that suspension was unnecessary. One option is a decision tied to the product, with the authorised actor, reason and actual sale status. The current confirmed-case policy requires saved suspension evidence before closing. Keep the early no-risk policy and eligibility for other fulfilment statuses explicit in the demo.
+The [Sprint 3 policy record](functional-scope.md#sprint-3-policy-decisions-and-implementation-status) lists the team’s decisions and the work still to implement. The current demo uses fulfilled orders, the existing suspension check and simulated notices. The assessment use of the fictional catalog and notification simulator remains subject to tutor confirmation.
 
 See [traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) and [demo review](https://omarfrouh.atlassian.net/browse/DESD40-33) in Jira for task status.
 
@@ -58,6 +57,12 @@ In a second run, the simulator accepted CUS-01's notice and failed CUS-02's. Sta
 
 The zero-recipient run saved its lookup result and reached authorised review without recording a send. A verified the review and closed the case. We also stopped B under the demo supervisor and checked that it started a new B process while A kept running against the same Camunda deployment and SQLite file.
 
-All 71 Python tests passed. The 25 isolated B diagnostics also passed, covering recipient lookup, notice outcomes, interrupted and unknown sends, review authority, stale revisions and work returned for a targeted resend.
+The Python migration passed 71 tests before the launcher checks. GitHub main after [PR #42](https://github.com/OmarFrouh/DaESD-Group-40/pull/42) passed 74. The 25 isolated B diagnostics also passed, covering recipient lookup, notice outcomes, interrupted and unknown sends, review authority, stale revisions and work returned for a targeted resend.
 
 The macOS launcher was checked with a fresh Camunda installation, both deployed models and all 23 forms. Reopening it reused the same workers and SQLite file, and Tasklist and Operate responded on the selected port. The earlier rehearsal database remained available in its own folder.
+
+### Local follow-up after PRs 41 and 42
+
+The local suite passed 77 Python tests. The new checks cover correcting a blank producer question, selecting a pending request when an earlier request was answered, and retaining simulator settings when a rehearsal is reopened. On Camunda 8 Run 8.10.9, the restart check submitted a blank question through the API, supplied the missing question in recovery, published the reply and continued the same case. B restarted during the notice handover, recorded exactly two simulated sends and saved the authorised decision. A verified closure at revision 12. Run the [restart check](../demo/scripts/verify_worker_restart.py) with `--supervised --recover-blank-questions` on a dedicated Camunda instance.
+
+The ordinary producer reply path also passed a second live A/B restart run. The Camunda setup probe and all 25 isolated B diagnostics passed again.

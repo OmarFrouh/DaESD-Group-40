@@ -66,15 +66,24 @@ def submit(client, process, element, values):
     return task
 
 
-def scenario(client, definitions, db, env, folder, supervised):
+def scenario(client, definitions, db, env, folder, supervised, recover_blank_questions):
     a = client.request("POST", "/process-instances", {"processDefinitionKey": definitions["BRFN_FunctionalityA"]})["processInstanceKey"]
     report = "RESTART-" + uuid4().hex[:10]
     submit(client, a, "RegisterReport", dict(reportId=report, reporterRole="administrator", concern="Fictional packaging defect.",
                                               productReference="PROD-01", supportingEvidence="Fictional batch inspection."))
+    question = "Confirm the seal defect."
     submit(client, a, "EvidenceReview", dict(requestNeeded=True, waitForProducer=True, handoverNow=False,
-                                             customerImpactPossible=False, requestedQuestions="Confirm the seal defect."))
+                                             customerImpactPossible=False,
+                                             requestedQuestions="" if recover_blank_questions else question))
+    if recover_blank_questions:
+        submit(client, a, "RecoverRequest", dict(
+            correctedRequestedQuestions=question, recoveryNote="Supplied missing producer questions.",
+        ))
+
     wait_for("producer reply subscription", lambda: client.task(a, "ReviewProducerWait", "CREATED"))
-    subprocess.run([sys.executable, "-B", str(DEMO / "a/workers/publish_demo_reply.py"), report], env=env, check=True)
+    assert db.execute("SELECT questions FROM evidence_requests WHERE status = 'sent'").fetchone() == (question,)
+    subprocess.run([sys.executable, "-B", str(DEMO / "run_demo.py"), "reply",
+                    "--run-dir", str(folder), report], env=env, check=True)
     submit(client, a, "Assess", dict(riskFinding="confirmed", customerImpactPossible=True,
                                      findings="Producer confirmed the fictional packaging defect.", investigationCompleted=False))
     submit(client, a, "ApproveRestriction", dict(suspensionApproved=True, approvedProductId="PROD-01",
@@ -146,6 +155,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True, help="Dedicated local Camunda REST address, including /v2.")
     parser.add_argument("--supervised", action="store_true", help="On POSIX, suspend then kill B and check that the supervisor replaces it.")
+    parser.add_argument("--recover-blank-questions", action="store_true",
+                        help="Bypass the form validator and check A can recover a blank producer question.")
     args = parser.parse_args()
     if args.supervised and not hasattr(signal, "SIGSTOP"):
         parser.error("The supervised fault injection requires POSIX signals.")
@@ -164,7 +175,7 @@ def main():
     supervisor = worker("run_demo.py", ["workers", "--run-dir", str(folder)], env, folder, "supervisor")
     direct = worker("a/workers/run_a_worker.py", ["--definition-key", definitions["BRFN_FunctionalityA"]], env, folder, "a")
     with closing(sqlite3.connect(folder / "brfn-demo.sqlite")) as db, (supervisor if args.supervised else direct):
-        result = scenario(client, definitions, db, env, folder, args.supervised)
+        result = scenario(client, definitions, db, env, folder, args.supervised, args.recover_blank_questions)
     (folder / "evidence.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

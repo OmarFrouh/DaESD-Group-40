@@ -245,6 +245,9 @@ class AWorker:
         return {"orderLookupStatus": "matched" if links else "noMatches", "orderLinks": links}
 
     def save_request(self, values, case):
+        correction = values.get("correctedRequestedQuestions")
+        if isinstance(correction, str) and correction.strip():
+            values = values | {"requestedQuestions": correction}
         questions = required_text(values, "requestedQuestions")
         producer_id = required_text(values, "producerId")
         if self.lookup_producer(values)["producerId"] != producer_id:

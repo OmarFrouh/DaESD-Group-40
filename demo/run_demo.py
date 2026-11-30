@@ -108,16 +108,28 @@ def verify_definitions(client, definitions):
             raise ValueError(f"Saved definition {key} for {name} does not match this Camunda installation.")
 
 
+SIMULATOR_DEFAULTS = {
+    "BRFN_NOTIFICATION_SCENARIO": "accept-all",
+    "BRFN_NOTIFICATION_POLICY_PATH": "runtime/notification-accepted-demo.json",
+    "BRFN_REVIEW_POLICY_PATH": "runtime/review-accepted-demo.json",
+}
+
+
 def worker_env(directory, config):
+    simulator = config.get("simulator", {})
     return {**os.environ, "PYTHONUNBUFFERED": "1", "CAMUNDA_AUTH_STRATEGY": "BASIC",
             "CAMUNDA_BASIC_AUTH_USERNAME": os.environ.get("CAMUNDA_BASIC_AUTH_USERNAME", "demo"),
             "CAMUNDA_BASIC_AUTH_PASSWORD": os.environ.get("CAMUNDA_BASIC_AUTH_PASSWORD", "demo"),
             "BRFN_DB_PATH": str(directory / "brfn-demo.sqlite"), "CAMUNDA_REST_ADDRESS": config["url"],
-            "BRFN_NOTIFICATION_SCENARIO": os.environ.get("BRFN_NOTIFICATION_SCENARIO", "accept-all"),
-            "BRFN_NOTIFICATION_POLICY_PATH": os.environ.get("BRFN_NOTIFICATION_POLICY_PATH",
-                                                            "runtime/notification-accepted-demo.json"),
-            "BRFN_REVIEW_POLICY_PATH": os.environ.get("BRFN_REVIEW_POLICY_PATH",
-                                                      "runtime/review-accepted-demo.json")}
+            **{key: simulator.get(key, os.environ.get(key, default))
+               for key, default in SIMULATOR_DEFAULTS.items()}}
+
+
+def save_simulator_settings(directory, config):
+    if "simulator" not in config:
+        config["simulator"] = {key: os.environ.get(key, default)
+                               for key, default in SIMULATOR_DEFAULTS.items()}
+        write_json(directory / "run.json", config)
 
 
 def prepare(directory, url):
@@ -180,6 +192,8 @@ def run_workers(directory):
         stopped = True
 
     with run_lock(directory):
+        config = load_run(directory)
+        save_simulator_settings(directory, config)
         previous = {sig: signal.signal(sig, stop) for sig in (signal.SIGTERM, signal.SIGINT)}
         env = worker_env(directory, config)
         starts = {name: 0 for name in commands}
@@ -271,11 +285,11 @@ def main(argv=None):
     elif args.command == "status":
         return status(directory)
     elif args.command == "reply":
-        command = [sys.executable, A / "publish_demo_reply.py", args.report]
+        command = [sys.executable, A / "publish_demo_reply.py"]
         for field in ("request_id", "response_id"):
             if getattr(args, field):
                 command.extend(["--" + field.replace("_", "-"), getattr(args, field)])
-        subprocess.run(command, cwd=DEMO, env=worker_env(directory, load_run(directory)), check=True)
+        subprocess.run([*command, "--", args.report], cwd=DEMO, env=worker_env(directory, load_run(directory)), check=True)
     return 0
 
 

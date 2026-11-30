@@ -151,7 +151,10 @@ def main():
     select.add_argument("--fresh", action="store_true", help="Start a separate empty rehearsal.")
     select.add_argument("--reply", metavar="REPORT", help="Send the fictional producer reply to the current rehearsal.")
     select.add_argument("--status", action="store_true", help="Check the current rehearsal.")
+    parser.add_argument("--request-id", help="Choose a pending request for --reply.")
     args = parser.parse_args()
+    if args.request_id and not args.reply:
+        parser.error("--request-id requires --reply.")
     LAUNCHER.mkdir(parents=True, exist_ok=True)
     command = [sys.executable, "-B", str(DEMO / "run_demo.py")]
     if args.reply or args.status:
@@ -160,7 +163,9 @@ def main():
         directory = current_run()
         options = ["--run-dir", str(directory)]
         if args.reply:
-            return subprocess.call(command + ["reply", args.reply, *options])
+            if args.request_id:
+                options.append("--request-id=" + args.request_id)
+            return subprocess.call(command + ["reply", *options, "--", args.reply])
         return subprocess.call(command + ["status", *options])
 
     worker = None
