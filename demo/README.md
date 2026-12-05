@@ -6,7 +6,7 @@ Operational A records the complaint, investigates it and decides whether to susp
 
 Install Python 3.11 or later and download the Camunda 8 Run **8.10.9** ZIP for your Mac into **Downloads**. Keep the ZIP there for fresh rehearsals. If you store it elsewhere, set `BRFN_CAMUNDA_ARCHIVE` to its path before starting. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
 
-Double-click [Start Demo.command](../Start%20Demo.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys both BPMNs and all 23 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
+Double-click [Start Demo.command](../Start%20Demo.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys both BPMNs and all 24 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
 
 Double-click the same file to reopen the existing rehearsal. For an empty rehearsal, run the following from the repository root.
 

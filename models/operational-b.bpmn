@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_BRFN_FunctionalityB" targetNamespace="https://brfn.example/uc3" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_BRFN_FunctionalityB" targetNamespace="https://brfn.example/uc3" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:process id="BRFN_FunctionalityB" name="Operational B · Customer communication and authorised resolution" isExecutable="true">
-    <bpmn:documentation>Group 40 · DESD40-24 · P06 / ER9 / FR9–FR14. Called from A via a none start. Inputs: incidentId, incidentRevision, handoverMode and handover. Only the validated saved result completes the child. See the Part 1 handover for worker and recovery contracts.</bpmn:documentation>
+    <bpmn:documentation>Group 40 · DESD40-24 · P06 / ER9 / FR9–FR14. i* trace: SD D08–D14; SR B-G1–B-G9. Called from A via a none start. Inputs: incidentId, incidentRevision, handoverMode and handover. Only the validated saved result completes the child. The white-box Affected customers pool (isExecutable=false) shows how affected customers receive product notices and follow-up contacts; BRFN_FunctionalityB remains the sole executable Camunda 8 process. Worker and job contracts: demo/b/workers/README.md. Traceability: docs/operational-traceability.md.</bpmn:documentation>
     <bpmn:laneSet id="BRFN_FunctionalityB_Lanes">
       <bpmn:lane id="B_Automation" name="Marketplace automation">
         <bpmn:flowNodeRef>StartFromA</bpmn:flowNodeRef>
@@ -9,25 +9,18 @@
         <bpmn:flowNodeRef>IncidentLoaded</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>AssessCommunication</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>CommunicationRoute</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToPrepare</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToFollowUpFromPlan</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToReviewFromPlan</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RecordNoRecipients</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ZeroRecorded</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToReviewFromZero</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromLoad</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromPlan</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromZero</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeLoad</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SendAndRecord</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SendOutcome</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToReviewFromSend</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromSend</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RecordFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FollowUpOutcome</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ToReviewFromFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromFollowUp</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ResumeReview</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>AssembleReview</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EvidenceReady</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ValidateAndSaveReview</bpmn:flowNodeRef>
@@ -37,15 +30,17 @@
         <bpmn:flowNodeRef>EndWithSavedResult</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromEvidence</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ToRecoveryFromReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LoadMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SendingDone</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReviewMerge</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="B_Coordinator" name="B coordinator">
-        <bpmn:flowNodeRef>ResumePrepare</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>PrepareCommunication</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ResumeFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FollowUpContact</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeRecovery</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RecoverOpenCase</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RecoveryRetry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FollowUpMerge</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="B_Reviewer" name="Authorised reviewer">
         <bpmn:flowNodeRef>AuthorisedReview</bpmn:flowNodeRef>
@@ -55,15 +50,24 @@
       <bpmn:outgoing>F_StartLoad</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:serviceTask id="LoadIncident" name="Load incident and prior contact results">
-      <bpmn:documentation>Validate the four caller inputs and their types. Load the exact saved incident revision and notification history. Return loaded, invalidInput, missingIncident, stale or failed. Keep the case open on any failed check.</bpmn:documentation>
+      <bpmn:documentation>FR9–FR14; SD D08, D12; SR B-R1, B-T2, B-T13, B-T18. Validate the four caller inputs and their types. Load the exact saved incident revision and notification history. After an acknowledged recovery with a repair note, reload the saved incidentRevision and handover and reset bRecoveryAcknowledged, recoveryNote and prior step outputs. Return loaded, invalidInput, missingIncident, stale or failed. Keep the case open on any failed check.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-load-incident"/>
+        <zeebe:taskDefinition type="brfn-b-load-incident" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bLoad) then bLoad else null" target="bLoad"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; and is defined(bLoad.snapshot.incidentRevision) and bLoad.snapshot.incidentRevision instance of number and floor(bLoad.snapshot.incidentRevision) = bLoad.snapshot.incidentRevision and bLoad.snapshot.incidentRevision &gt; 0 then bLoad.snapshot.incidentRevision else if is defined(incidentRevision) then incidentRevision else null" target="incidentRevision"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; and is defined(bLoad.snapshot.handover) then bLoad.snapshot.handover else if is defined(handover) then handover else null" target="handover"/>
+          <zeebe:output source="= false" target="bRecoveryAcknowledged"/>
+          <zeebe:output source="= null" target="recoveryNote"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bPlan) then bPlan else null" target="bPlan"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bZero) then bZero else null" target="bZero"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bSend) then bSend else null" target="bSend"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bFollowUp) then bFollowUp else null" target="bFollowUp"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bEvidence) then bEvidence else null" target="bEvidence"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; then null else if is defined(bReview) then bReview else null" target="bReview"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>F_StartLoad</bpmn:incoming>
-      <bpmn:incoming>F_Reload</bpmn:incoming>
+      <bpmn:incoming>F_LoadMergeLoad</bpmn:incoming>
       <bpmn:outgoing>F_LoadGate</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="IncidentLoaded" name="Incident loaded?" default="F_LoadRecovery">
@@ -73,9 +77,9 @@
       <bpmn:outgoing>F_LoadRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="AssessCommunication" name="Check outstanding communication and group eligible orders">
-      <bpmn:documentation>Read the saved work and contact history first. Resolve relevant orders against product and producer, group by customer and retain every eligible link. Assess both handover modes, preserve prior successful attempts and build fresh send and follow-up work only where justified.</bpmn:documentation>
+      <bpmn:documentation>FR9, ER9; SD D08–D09; SR B-G2, B-G3, B-T2, B-R1, B-T13, B-T20. Read the saved work and contact history first. Resolve relevant orders against product and producer, group by customer and retain every eligible link. Assess both handover modes, preserve prior successful attempts and build fresh send and follow-up work only where justified.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-assess-communication"/>
+        <zeebe:taskDefinition type="brfn-b-assess-communication" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bPlan) then bPlan else null" target="bPlan"/>
           <zeebe:output source="= if is defined(bPlan.followUpContext) then bPlan.followUpContext else null" target="bFollowUpContext"/>
@@ -93,25 +97,10 @@
       <bpmn:outgoing>F_PlanReview</bpmn:outgoing>
       <bpmn:outgoing>F_PlanRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="ToPrepare" name="Prepare notice">
-      <bpmn:documentation>Continue at the matching Prepare notice link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_PlanPrepare</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToPrepare" name="Prepare notice"/>
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToFollowUpFromPlan" name="Follow up">
-      <bpmn:documentation>Continue at the matching Follow up link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_PlanFollow</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToFollowUpFromPlan" name="Follow up"/>
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToReviewFromPlan" name="Review">
-      <bpmn:documentation>Continue at the matching Review link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_PlanReview</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToReviewFromPlan" name="Review"/>
-    </bpmn:intermediateThrowEvent>
     <bpmn:serviceTask id="RecordNoRecipients" name="Save zero affected recipients">
-      <bpmn:documentation>Persist a successful zero-recipient lookup and its assessment details. Do not send a notice. Increment the shared revision atomically and return saved or a controlled failure.</bpmn:documentation>
+      <bpmn:documentation>FR9; SD D08; SR B-G3, B-T3. Persist a successful zero-recipient lookup and its assessment details. Do not send a notice. Increment the shared revision atomically and return saved or a controlled failure.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-record-no-recipients"/>
+        <zeebe:taskDefinition type="brfn-b-record-no-recipients" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bZero) then bZero else null" target="bZero"/>
           <zeebe:output source="= if bZero.savedRevision instance of number then if bZero.savedRevision &gt; incidentRevision and floor(bZero.savedRevision) = bZero.savedRevision then bZero.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -126,38 +115,28 @@
       <bpmn:outgoing>F_ZeroReview</bpmn:outgoing>
       <bpmn:outgoing>F_ZeroRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="ToReviewFromZero" name="Review">
-      <bpmn:documentation>Continue at the matching Review link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_ZeroReview</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToReviewFromZero" name="Review"/>
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromLoad" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromLoad" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_LoadRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromLoad" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromPlan" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromPlan" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_PlanRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromPlan" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromZero" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromZero" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_ZeroRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromZero" name="Recover"/>
     </bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="ResumeLoad" name="Reload incident">
-      <bpmn:documentation>Receive from the matching Reload incident link in this process.</bpmn:documentation>
+      <bpmn:documentation>Purple link landing point: a repaired case or a communication-only review reloads the incident here.</bpmn:documentation>
       <bpmn:outgoing>F_Reload</bpmn:outgoing>
       <bpmn:linkEventDefinition id="LinkDefinition_ResumeLoad" name="Reload incident"/>
     </bpmn:intermediateCatchEvent>
-    <bpmn:intermediateCatchEvent id="ResumePrepare" name="Prepare notice">
-      <bpmn:documentation>Receive from the matching Prepare notice link in this process.</bpmn:documentation>
-      <bpmn:outgoing>F_Prepare</bpmn:outgoing>
-      <bpmn:linkEventDefinition id="LinkDefinition_ResumePrepare" name="Prepare notice"/>
-    </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="PrepareCommunication" name="Prepare targeted message">
-      <bpmn:documentation>Marketplace operator prepares a notice with the saved concern status, targeted recipients and eligible order links.</bpmn:documentation>
+      <bpmn:documentation>FR10; SD D09–D10; SR B-G4, B-T4, B-T6, B-T7, B-Q1, B-Q2. Marketplace operator prepares a notice with the saved concern status, targeted recipients and eligible order links.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_PrepareCommunication" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -170,17 +149,17 @@
           <zeebe:input source="= if is defined(bPlan.prepareContext.targetOrderRefs) then bPlan.prepareContext.targetOrderRefs else null" target="targetOrderRefs"/>
           <zeebe:input source="= if is defined(bPlan.prepareContext.priorResultsRef) then bPlan.prepareContext.priorResultsRef else null" target="priorResultsRef"/>
           <zeebe:input source="= null" target="messageSummary"/>
-          <zeebe:input source="= null" target="notificationChannel"/>
+          <zeebe:input source="= &quot;email&quot;" target="notificationChannel"/>
           <zeebe:output source="= { messageSummary: if is defined(messageSummary) then messageSummary else null, notificationChannel: if is defined(notificationChannel) then notificationChannel else null }" target="bMessageDraft"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>F_Prepare</bpmn:incoming>
+      <bpmn:incoming>F_PlanPrepare</bpmn:incoming>
       <bpmn:outgoing>F_Send</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="SendAndRecord" name="Send notices and save each outcome">
-      <bpmn:documentation>Validate draft, permission and any agreed approval, then contact the notification provider for each pending recipient. Persist stable attempt IDs and order links, provider acceptance separately from contact evidence. Reconcile partial results on retry.</bpmn:documentation>
+      <bpmn:documentation>FR10–FR11; SD D09–D10; SR B-G7, B-G8, B-T4, B-T5, B-T11, B-T14, B-R2, B-Q1. Validate draft, permission and any agreed approval, then contact the notification provider for each pending recipient. Persist stable attempt IDs and order links, provider acceptance separately from contact evidence. Reconcile partial results on retry.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-send-and-record"/>
+        <zeebe:taskDefinition type="brfn-b-send-and-record" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bSend) then bSend else null" target="bSend"/>
           <zeebe:output source="= if bSend.savedRevision instance of number then if bSend.savedRevision &gt; incidentRevision and floor(bSend.savedRevision) = bSend.savedRevision then bSend.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -197,23 +176,13 @@
       <bpmn:outgoing>F_SendFollow</bpmn:outgoing>
       <bpmn:outgoing>F_SendRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="ToReviewFromSend" name="Review">
-      <bpmn:documentation>Continue at the matching Review link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_SendReview</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToReviewFromSend" name="Review"/>
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromSend" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromSend" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_SendRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromSend" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateCatchEvent id="ResumeFollowUp" name="Follow up">
-      <bpmn:documentation>Receive from the matching Follow up link in this process.</bpmn:documentation>
-      <bpmn:outgoing>F_PlanFollowEnter</bpmn:outgoing>
-      <bpmn:linkEventDefinition id="LinkDefinition_ResumeFollowUp" name="Follow up"/>
-    </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="FollowUpContact" name="Perform or arrange follow-up">
-      <bpmn:documentation>Marketplace operator handles the displayed recipient and prior attempt. Follow-up activity and evidence are recorded separately from provider acceptance.</bpmn:documentation>
+      <bpmn:documentation>FR12; SD D11; SR B-G6, B-T9, B-T10, B-T15, B-T20. Marketplace operator handles the displayed recipient and prior attempt. Follow-up activity and evidence are recorded separately from provider acceptance.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_FollowUpContact" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -232,15 +201,13 @@
           <zeebe:output source="= { followUpAction: if is defined(followUpAction) then followUpAction else null, followUpOutcome: if is defined(followUpOutcome) then followUpOutcome else null, followUpReason: if is defined(followUpReason) then followUpReason else null, followUpEvidenceRef: if is defined(followUpEvidenceRef) then followUpEvidenceRef else null }" target="bFollowUpSubmission"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>F_SendFollow</bpmn:incoming>
-      <bpmn:incoming>F_PlanFollowEnter</bpmn:incoming>
-      <bpmn:incoming>F_FollowMore</bpmn:incoming>
+      <bpmn:incoming>F_FollowMergeContact</bpmn:incoming>
       <bpmn:outgoing>F_FollowRecord</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="RecordFollowUp" name="Save follow-up and outstanding work">
-      <bpmn:documentation>Save the outcome, evidence and remaining action for the current recipient. Supply the next queued recipient or allow review with any unresolved actions visible.</bpmn:documentation>
+      <bpmn:documentation>FR11–FR12; SD D11; SR B-G5, B-G6, B-G8, B-T8, B-T9, B-T10, B-T15, B-T20, B-R2, B-Q3. Save the outcome, evidence and remaining action for the current recipient. Supply the next queued recipient or allow review with any unresolved actions visible.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-record-follow-up"/>
+        <zeebe:taskDefinition type="brfn-b-record-follow-up" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bFollowUp) then bFollowUp else null" target="bFollowUp"/>
           <zeebe:output source="= if bFollowUp.savedRevision instance of number then if bFollowUp.savedRevision &gt; incidentRevision and floor(bFollowUp.savedRevision) = bFollowUp.savedRevision then bFollowUp.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -257,31 +224,20 @@
       <bpmn:outgoing>F_FollowMore</bpmn:outgoing>
       <bpmn:outgoing>F_FollowRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="ToReviewFromFollowUp" name="Review">
-      <bpmn:documentation>Continue at the matching Review link in this process.</bpmn:documentation>
-      <bpmn:incoming>F_FollowReview</bpmn:incoming>
-      <bpmn:linkEventDefinition id="LinkDefinition_ToReviewFromFollowUp" name="Review"/>
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromFollowUp" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromFollowUp" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_FollowRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromFollowUp" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateCatchEvent id="ResumeReview" name="Review">
-      <bpmn:documentation>Receive from the matching Review link in this process.</bpmn:documentation>
-      <bpmn:outgoing>F_ReviewAssemble</bpmn:outgoing>
-      <bpmn:linkEventDefinition id="LinkDefinition_ResumeReview" name="Review"/>
-    </bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="AssembleReview" name="Assemble current evidence for review">
-      <bpmn:documentation>Load findings, actual sale status and containment, affected order references, prior outcomes and remaining actions at the current saved revision. Carry forward any correction feedback and tie the evidence to this review occurrence.</bpmn:documentation>
+      <bpmn:documentation>FR13; SD D12; SR B-G1, B-T1, B-T11, B-T16, B-R2. Load findings, actual sale status and containment, affected order references, prior outcomes and remaining actions at the current saved revision. Carry forward any correction feedback and tie the evidence to this review occurrence.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-assemble-review"/>
+        <zeebe:taskDefinition type="brfn-b-assemble-review" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bEvidence) then bEvidence else null" target="bEvidence"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>F_ReviewAssemble</bpmn:incoming>
-      <bpmn:incoming>F_ReviewCorrection</bpmn:incoming>
+      <bpmn:incoming>F_ReviewMergeAssemble</bpmn:incoming>
       <bpmn:outgoing>F_EvidenceGate</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="EvidenceReady" name="Evidence ready?" default="F_EvidenceRecovery">
@@ -291,7 +247,7 @@
       <bpmn:outgoing>F_EvidenceRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="AuthorisedReview" name="Decide closure or further work">
-      <bpmn:documentation>The authorised marketplace representative chooses closed, communication, investigate or both. The persistence worker verifies authenticated authority and reads current completion evidence.</bpmn:documentation>
+      <bpmn:documentation>FR13–FR14; SD D13; SR B-G9, B-T16, B-T18, B-T19. The authorised marketplace representative chooses closed, communication, investigate or both. The persistence worker verifies authenticated authority and reads current completion evidence.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_AuthorisedReview" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -315,9 +271,9 @@
       <bpmn:outgoing>F_SubmitReview</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="ValidateAndSaveReview" name="Validate authority and save decision">
-      <bpmn:documentation>Validate the Form submission, authenticated completer, current revision and required actions. Persist the authorised decision or further-work request transactionally. Reject incomplete, unauthorised or stale submissions without closing.</bpmn:documentation>
+      <bpmn:documentation>FR13–FR14; SD D13; SR B-G1, B-G9, B-T16, B-T17, B-T18, B-T19, B-R3. Validate the Form submission, authenticated completer, current revision and required actions. Persist the authorised decision or further-work request transactionally. Reject incomplete, unauthorised or stale submissions without closing.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-save-review"/>
+        <zeebe:taskDefinition type="brfn-b-save-review" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bReview) then bReview else null" target="bReview"/>
           <zeebe:output source="= if bReview.savedRevision instance of number then if bReview.savedRevision &gt; incidentRevision and floor(bReview.savedRevision) = bReview.savedRevision then bReview.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -334,13 +290,13 @@
       <bpmn:outgoing>F_ReviewCorrection</bpmn:outgoing>
       <bpmn:outgoing>F_ReviewRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="ReviewCommunicationLoop" name="Reload incident">
-      <bpmn:documentation>Continue at the matching Reload incident link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ReviewCommunicationLoop" name="Go to reload incident">
+      <bpmn:documentation>Purple link: reload the saved incident at Load incident (link name Reload incident).</bpmn:documentation>
       <bpmn:incoming>F_ReviewCommunication</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ReviewCommunicationLoop" name="Reload incident"/>
     </bpmn:intermediateThrowEvent>
     <bpmn:scriptTask id="PublishBResult" name="Expose result and saved revision to A">
-      <bpmn:documentation>Publish only the agreed result fields. The saved incidentRevision is already available at B process scope.</bpmn:documentation>
+      <bpmn:documentation>FR14; SD D14; SR B-G9, B-T12, B-T17, B-R3. Publish only the agreed result fields. The saved incidentRevision is already available at B process scope.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:script expression="= if bReview.result.action = &quot;closed&quot; then { incidentId: incidentId, action: &quot;closed&quot;, authorisedReviewId: bReview.result.authorisedReviewId } else { incidentId: incidentId, action: bReview.result.action, furtherWorkRef: bReview.result.furtherWorkRef }" resultVariable="bPublishedResult"/>
         <zeebe:ioMapping>
@@ -353,84 +309,115 @@
     <bpmn:endEvent id="EndWithSavedResult" name="Saved result returned">
       <bpmn:incoming>F_Return</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromEvidence" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromEvidence" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_EvidenceRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromEvidence" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateThrowEvent id="ToRecoveryFromReview" name="Recover">
-      <bpmn:documentation>Continue at the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="ToRecoveryFromReview" name="Go to recovery">
+      <bpmn:documentation>Red link: jump to the single Recovery landing point in the B coordinator lane (link name Recover).</bpmn:documentation>
       <bpmn:incoming>F_ReviewRecovery</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_ToRecoveryFromReview" name="Recover"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateCatchEvent id="ResumeRecovery" name="Recover">
-      <bpmn:documentation>Receive from the matching Recover link in this process.</bpmn:documentation>
+    <bpmn:intermediateCatchEvent id="ResumeRecovery" name="Recovery (any failed step)">
+      <bpmn:documentation>Red link landing point: every failed, stale or invalid step arrives here (link name Recover).</bpmn:documentation>
       <bpmn:outgoing>F_WaitForRepair</bpmn:outgoing>
       <bpmn:linkEventDefinition id="LinkDefinition_ResumeRecovery" name="Recover"/>
     </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="RecoverOpenCase" name="Resolve issue before retrying">
-      <bpmn:documentation>Marketplace operations and the relevant A or B owner diagnose the incoming path in Operate. Repair the saved data or handover through authorised case support, keeping the same incident identity. Acknowledge only after repair. The process then reloads current records.</bpmn:documentation>
+      <bpmn:documentation>FR9–FR14; SD D08–D14; SR B-G1, B-R1, B-R2. Marketplace operations and the relevant A or B owner diagnose the incoming path in Operate. Repair the saved data or handover through authorised case support, keeping the same incident identity. Record what was fixed in recoveryNote and acknowledge only after repair. The process then reloads current records.</bpmn:documentation>
       <bpmn:extensionElements>
+        <zeebe:formDefinition formId="BRFN_B_RecoverOpenCase" bindingType="deployment"/>
         <zeebe:userTask/>
         <zeebe:ioMapping>
+          <zeebe:input source="= if is defined(incidentId) then incidentId else null" target="incidentId"/>
+          <zeebe:input source="= if is defined(incidentRevision) then incidentRevision else null" target="incidentRevision"/>
+          <zeebe:input source="= if is defined(bLoad.diagnosticCode) then bLoad.diagnosticCode else if is defined(bPlan.diagnosticCode) then bPlan.diagnosticCode else if is defined(bZero.diagnosticCode) then bZero.diagnosticCode else if is defined(bSend.diagnosticCode) then bSend.diagnosticCode else if is defined(bFollowUp.diagnosticCode) then bFollowUp.diagnosticCode else if is defined(bEvidence.diagnosticCode) then bEvidence.diagnosticCode else if is defined(bReview.diagnosticCode) then bReview.diagnosticCode else null" target="diagnosticCode"/>
+          <zeebe:input source="= if is defined(bLoad.diagnosticMessage) then bLoad.diagnosticMessage else if is defined(bPlan.diagnosticMessage) then bPlan.diagnosticMessage else if is defined(bZero.diagnosticMessage) then bZero.diagnosticMessage else if is defined(bSend.diagnosticMessage) then bSend.diagnosticMessage else if is defined(bFollowUp.diagnosticMessage) then bFollowUp.diagnosticMessage else if is defined(bEvidence.diagnosticMessage) then bEvidence.diagnosticMessage else if is defined(bReview.diagnosticMessage) then bReview.diagnosticMessage else null" target="diagnosticMessage"/>
+          <zeebe:input source="= null" target="recoveryNote"/>
           <zeebe:output source="= true" target="bRecoveryAcknowledged"/>
+          <zeebe:output source="= if is defined(recoveryNote) then recoveryNote else null" target="recoveryNote"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>F_WaitForRepair</bpmn:incoming>
       <bpmn:outgoing>F_RepairRetry</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:intermediateThrowEvent id="RecoveryRetry" name="Reload incident">
-      <bpmn:documentation>Continue at the matching Reload incident link in this process.</bpmn:documentation>
+    <bpmn:intermediateThrowEvent id="RecoveryRetry" name="Go to reload incident">
+      <bpmn:documentation>Purple link: reload the saved incident at Load incident (link name Reload incident).</bpmn:documentation>
       <bpmn:incoming>F_RepairRetry</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkDefinition_RecoveryRetry" name="Reload incident"/>
     </bpmn:intermediateThrowEvent>
-    <bpmn:sequenceFlow id="F_StartLoad" sourceRef="StartFromA" targetRef="LoadIncident"/>
+    <bpmn:exclusiveGateway id="LoadMerge">
+      <bpmn:documentation>Merge: the first call from A and every reload of the incident enter Load incident here.</bpmn:documentation>
+      <bpmn:incoming>F_StartLoad</bpmn:incoming>
+      <bpmn:incoming>F_Reload</bpmn:incoming>
+      <bpmn:outgoing>F_LoadMergeLoad</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="FollowUpMerge">
+      <bpmn:documentation>Merge: follow-up work from the lookup, failed or pending sends, and the next queued recipient.</bpmn:documentation>
+      <bpmn:incoming>F_PlanFollow</bpmn:incoming>
+      <bpmn:incoming>F_SendFollow</bpmn:incoming>
+      <bpmn:incoming>F_FollowMore</bpmn:incoming>
+      <bpmn:outgoing>F_FollowMergeContact</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="SendingDone">
+      <bpmn:documentation>Merge: sending finished, follow-up finished or zero recipients saved.</bpmn:documentation>
+      <bpmn:incoming>F_ZeroReview</bpmn:incoming>
+      <bpmn:incoming>F_SendReview</bpmn:incoming>
+      <bpmn:incoming>F_FollowReview</bpmn:incoming>
+      <bpmn:outgoing>F_SendingDoneReview</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="ReviewMerge">
+      <bpmn:documentation>Merge: every path that is ready for the authorised review, including a corrected review decision.</bpmn:documentation>
+      <bpmn:incoming>F_PlanReview</bpmn:incoming>
+      <bpmn:incoming>F_ReviewCorrection</bpmn:incoming>
+      <bpmn:incoming>F_SendingDoneReview</bpmn:incoming>
+      <bpmn:outgoing>F_ReviewMergeAssemble</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="F_StartLoad" sourceRef="StartFromA" targetRef="LoadMerge"/>
     <bpmn:sequenceFlow id="F_LoadGate" sourceRef="LoadIncident" targetRef="IncidentLoaded"/>
     <bpmn:sequenceFlow id="F_LoadReady" sourceRef="IncidentLoaded" targetRef="AssessCommunication" name="Loaded">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= if is defined(bLoad.status) then bLoad.status = "loaded" else false</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_LoadRecovery" sourceRef="IncidentLoaded" targetRef="ToRecoveryFromLoad" name="Missing, stale or failed"/>
     <bpmn:sequenceFlow id="F_AssessGate" sourceRef="AssessCommunication" targetRef="CommunicationRoute"/>
-    <bpmn:sequenceFlow id="F_PlanPrepare" sourceRef="CommunicationRoute" targetRef="ToPrepare" name="New notice due">
+    <bpmn:sequenceFlow id="F_PlanPrepare" sourceRef="CommunicationRoute" targetRef="PrepareCommunication" name="New notice due">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bPlan.route) then bPlan.route = "prepare" else false) and (if bPlan.messageOperationRef instance of string then string length(trim(bPlan.messageOperationRef)) &gt; 0 else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F_PlanFollow" sourceRef="CommunicationRoute" targetRef="ToFollowUpFromPlan" name="Follow-up due">
+    <bpmn:sequenceFlow id="F_PlanFollow" sourceRef="CommunicationRoute" targetRef="FollowUpMerge" name="Follow-up due">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bPlan.route) then bPlan.route = "followUp" else false) and (if bFollowUpContext.recipientRef instance of string then string length(trim(bFollowUpContext.recipientRef)) &gt; 0 else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_PlanZero" sourceRef="CommunicationRoute" targetRef="RecordNoRecipients" name="Zero recipients">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= if is defined(bPlan.route) then bPlan.route = "zeroRecipients" else false</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F_PlanReview" sourceRef="CommunicationRoute" targetRef="ToReviewFromPlan" name="Communication checked">
+    <bpmn:sequenceFlow id="F_PlanReview" sourceRef="CommunicationRoute" targetRef="ReviewMerge" name="Communication checked">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bPlan.route) then bPlan.route = "review" else false) and (bPlan.communicationChecked = true)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_PlanRecovery" sourceRef="CommunicationRoute" targetRef="ToRecoveryFromPlan" name="Lookup failed or invalid"/>
     <bpmn:sequenceFlow id="F_ZeroGate" sourceRef="RecordNoRecipients" targetRef="ZeroRecorded"/>
-    <bpmn:sequenceFlow id="F_ZeroReview" sourceRef="ZeroRecorded" targetRef="ToReviewFromZero" name="Saved">
+    <bpmn:sequenceFlow id="F_ZeroReview" sourceRef="ZeroRecorded" targetRef="SendingDone" name="Saved">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bZero.status) then bZero.status = "saved" else false) and (if bZero.savedRevision instance of number then bZero.savedRevision = incidentRevision and bZero.savedRevision &gt; 0 and floor(bZero.savedRevision) = bZero.savedRevision else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_ZeroRecovery" sourceRef="ZeroRecorded" targetRef="ToRecoveryFromZero" name="Failed or invalid"/>
-    <bpmn:sequenceFlow id="F_Reload" sourceRef="ResumeLoad" targetRef="LoadIncident"/>
-    <bpmn:sequenceFlow id="F_Prepare" sourceRef="ResumePrepare" targetRef="PrepareCommunication"/>
+    <bpmn:sequenceFlow id="F_Reload" sourceRef="ResumeLoad" targetRef="LoadMerge"/>
     <bpmn:sequenceFlow id="F_Send" sourceRef="PrepareCommunication" targetRef="SendAndRecord"/>
     <bpmn:sequenceFlow id="F_SendGate" sourceRef="SendAndRecord" targetRef="SendOutcome"/>
-    <bpmn:sequenceFlow id="F_SendReview" sourceRef="SendOutcome" targetRef="ToReviewFromSend" name="Review">
+    <bpmn:sequenceFlow id="F_SendReview" sourceRef="SendOutcome" targetRef="SendingDone" name="Review">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bSend.route) then bSend.route = "review" else false) and (if bSend.savedRevision instance of number then bSend.savedRevision = incidentRevision and bSend.savedRevision &gt; 0 and floor(bSend.savedRevision) = bSend.savedRevision else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F_SendFollow" sourceRef="SendOutcome" targetRef="FollowUpContact" name="Failed or pending contacts">
+    <bpmn:sequenceFlow id="F_SendFollow" sourceRef="SendOutcome" targetRef="FollowUpMerge" name="Failed or pending contacts">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bSend.route) then bSend.route = "followUp" else false) and (if bSend.savedRevision instance of number then bSend.savedRevision = incidentRevision and bSend.savedRevision &gt; 0 and floor(bSend.savedRevision) = bSend.savedRevision else false) and (if bFollowUpContext.recipientRef instance of string then string length(trim(bFollowUpContext.recipientRef)) &gt; 0 else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_SendRecovery" sourceRef="SendOutcome" targetRef="ToRecoveryFromSend" name="Send or data issue"/>
-    <bpmn:sequenceFlow id="F_PlanFollowEnter" sourceRef="ResumeFollowUp" targetRef="FollowUpContact"/>
     <bpmn:sequenceFlow id="F_FollowRecord" sourceRef="FollowUpContact" targetRef="RecordFollowUp"/>
     <bpmn:sequenceFlow id="F_FollowGate" sourceRef="RecordFollowUp" targetRef="FollowUpOutcome"/>
-    <bpmn:sequenceFlow id="F_FollowReview" sourceRef="FollowUpOutcome" targetRef="ToReviewFromFollowUp" name="Review">
+    <bpmn:sequenceFlow id="F_FollowReview" sourceRef="FollowUpOutcome" targetRef="SendingDone" name="Review">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bFollowUp.route) then bFollowUp.route = "review" else false) and (if bFollowUp.savedRevision instance of number then bFollowUp.savedRevision = incidentRevision and bFollowUp.savedRevision &gt; 0 and floor(bFollowUp.savedRevision) = bFollowUp.savedRevision else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F_FollowMore" sourceRef="FollowUpOutcome" targetRef="FollowUpContact" name="Next queued recipient">
+    <bpmn:sequenceFlow id="F_FollowMore" sourceRef="FollowUpOutcome" targetRef="FollowUpMerge" name="Next queued recipient">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bFollowUp.route) then bFollowUp.route = "more" else false) and (if bFollowUp.savedRevision instance of number then bFollowUp.savedRevision = incidentRevision and bFollowUp.savedRevision &gt; 0 and floor(bFollowUp.savedRevision) = bFollowUp.savedRevision else false) and (if bFollowUpContext.recipientRef instance of string then string length(trim(bFollowUpContext.recipientRef)) &gt; 0 else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_FollowRecovery" sourceRef="FollowUpOutcome" targetRef="ToRecoveryFromFollowUp" name="Failed or invalid"/>
-    <bpmn:sequenceFlow id="F_ReviewAssemble" sourceRef="ResumeReview" targetRef="AssembleReview"/>
     <bpmn:sequenceFlow id="F_EvidenceGate" sourceRef="AssembleReview" targetRef="EvidenceReady"/>
     <bpmn:sequenceFlow id="F_EvidenceForm" sourceRef="EvidenceReady" targetRef="AuthorisedReview" name="Ready">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bEvidence.status) then bEvidence.status = "ready" else false) and (if is defined(bEvidence.reviewedRevision) then bEvidence.reviewedRevision = incidentRevision else false)</bpmn:conditionExpression>
@@ -445,12 +432,19 @@
     <bpmn:sequenceFlow id="F_ReviewCommunication" sourceRef="ReviewOutcome" targetRef="ReviewCommunicationLoop" name="Communication only saved">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= (if is defined(bReview.route) then bReview.route = "communication" else false) and (if is defined(bReviewSubmission.reviewDecision) then bReviewSubmission.reviewDecision = "communication" else false) and (bReview.reviewerAuthorised = true) and (if bReview.savedRevision instance of number and bEvidence.reviewedRevision instance of number then bReview.savedRevision = incidentRevision and bReview.savedRevision &gt; bEvidence.reviewedRevision and floor(bReview.savedRevision) = bReview.savedRevision else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F_ReviewCorrection" sourceRef="ReviewOutcome" targetRef="AssembleReview" name="Correct the review decision">
+    <bpmn:sequenceFlow id="F_ReviewCorrection" sourceRef="ReviewOutcome" targetRef="ReviewMerge" name="Correct the review decision">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= if is defined(bReview.route) then bReview.route = "correct" else false</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="F_ReviewRecovery" sourceRef="ReviewOutcome" targetRef="ToRecoveryFromReview" name="Stale, unauthorised or invalid"/>
     <bpmn:sequenceFlow id="F_WaitForRepair" sourceRef="ResumeRecovery" targetRef="RecoverOpenCase"/>
     <bpmn:sequenceFlow id="F_RepairRetry" sourceRef="RecoverOpenCase" targetRef="RecoveryRetry"/>
+    <bpmn:sequenceFlow id="F_LoadMergeLoad" sourceRef="LoadMerge" targetRef="LoadIncident"/>
+    <bpmn:sequenceFlow id="F_FollowMergeContact" sourceRef="FollowUpMerge" targetRef="FollowUpContact"/>
+    <bpmn:sequenceFlow id="F_SendingDoneReview" sourceRef="SendingDone" targetRef="ReviewMerge"/>
+    <bpmn:sequenceFlow id="F_ReviewMergeAssemble" sourceRef="ReviewMerge" targetRef="AssembleReview"/>
+    <bpmn:textAnnotation id="Note_Legend">
+      <bpmn:text>How to read the jumps: red link events send any failed step to one Recovery point; purple link events reload the incident from the start.</bpmn:text>
+    </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Heading_Intake">
       <bpmn:text>A HANDOVER AND RECIPIENT LOOKUP</bpmn:text>
     </bpmn:textAnnotation>
@@ -464,7 +458,7 @@
       <bpmn:text>OPEN CASE RECOVERY</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Note_Recovery">
-      <bpmn:text>Case stays open. Check the incoming route and worker diagnostics in Operate.</bpmn:text>
+      <bpmn:text>Case stays open. The recovery Form shows the failing step's diagnostic code and message. Repair the saved data, record the repair note, then B reloads the incident.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Note_Provider">
       <bpmn:text>Provider acceptance and evidence of customer contact are recorded separately.</bpmn:text>
@@ -472,523 +466,563 @@
     <bpmn:association id="Association_Recovery" sourceRef="RecoverOpenCase" targetRef="Note_Recovery"/>
     <bpmn:association id="Association_Provider" sourceRef="SendAndRecord" targetRef="Note_Provider"/>
   </bpmn:process>
+  <bpmn:process id="Process_AffectedCustomers" name="Affected customers" isExecutable="false">
+    <bpmn:documentation>External white-box collaboration view for Affected customers. i* trace: SD D09, D10, D11. Models the customer's two interactions with Operational B: (1) receiving a targeted affected-product notice and setting aside or handling the affected product (SD D09, D10); and (2) receiving an alternative or manual follow-up contact when an initial delivery failed or remained unconfirmed (SD D11). Non-executable (isExecutable=false) so Camunda 8 deploys only BRFN_FunctionalityB.</bpmn:documentation>
+    <bpmn:startEvent id="CustB_NoticeReceived" name="Product notice&#10;received">
+      <bpmn:documentation>FR10; SD D09–D10. Triggered when BRFN sends a targeted affected-product notice to an eligible customer.</bpmn:documentation>
+      <bpmn:outgoing>CustB_N1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="CustB_NoticeReceived_MsgDef"/>
+    </bpmn:startEvent>
+    <bpmn:task id="CustB_ReviewAdvice" name="Review advice &amp;&#10;set product aside">
+      <bpmn:documentation>Customer reads the concern status and product guidance and avoids consuming or distributing affected items.</bpmn:documentation>
+      <bpmn:incoming>CustB_N1</bpmn:incoming>
+      <bpmn:outgoing>CustB_N2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="CustB_NoticeDone" name="Advice received">
+      <bpmn:incoming>CustB_N2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="CustB_FollowUpReceived" name="Follow-up contact&#10;received">
+      <bpmn:documentation>FR12; SD D11. Triggered when the B coordinator makes an alternative or manual follow-up contact.</bpmn:documentation>
+      <bpmn:outgoing>CustB_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="CustB_FollowUpReceived_MsgDef"/>
+    </bpmn:startEvent>
+    <bpmn:task id="CustB_HandleFollowUp" name="Receive follow-up &amp;&#10;confirm advice">
+      <bpmn:documentation>Customer receives the follow-up contact and confirms or clarifies the product safety guidance.</bpmn:documentation>
+      <bpmn:incoming>CustB_F1</bpmn:incoming>
+      <bpmn:outgoing>CustB_F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="CustB_FollowUpDone" name="Follow-up&#10;handled">
+      <bpmn:incoming>CustB_F2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="CustB_N1" sourceRef="CustB_NoticeReceived" targetRef="CustB_ReviewAdvice"/>
+    <bpmn:sequenceFlow id="CustB_N2" sourceRef="CustB_ReviewAdvice" targetRef="CustB_NoticeDone"/>
+    <bpmn:sequenceFlow id="CustB_F1" sourceRef="CustB_FollowUpReceived" targetRef="CustB_HandleFollowUp"/>
+    <bpmn:sequenceFlow id="CustB_F2" sourceRef="CustB_HandleFollowUp" targetRef="CustB_FollowUpDone"/>
+  </bpmn:process>
   <bpmn:collaboration id="Collaboration_FunctionalityB">
-    <bpmn:participant id="AffectedCustomers" name="Affected customers"/>
+    <bpmn:participant id="AffectedCustomers" name="Affected customers" processRef="Process_AffectedCustomers"/>
     <bpmn:participant id="BRFN_B" name="BRFN - UC3 Functionality B" processRef="BRFN_FunctionalityB"/>
-    <bpmn:messageFlow id="B_NoticeToCustomer" name="Affected product notice" sourceRef="SendAndRecord" targetRef="AffectedCustomers"/>
-    <bpmn:messageFlow id="B_FollowUpToCustomer" name="Alternative or manual contact (when attempted)" sourceRef="FollowUpContact" targetRef="AffectedCustomers"/>
+    <bpmn:messageFlow id="B_NoticeToCustomer" name="Affected product notice" sourceRef="SendAndRecord" targetRef="CustB_NoticeReceived"/>
+    <bpmn:messageFlow id="B_FollowUpToCustomer" name="Alternative or manual contact (when attempted)" sourceRef="FollowUpContact" targetRef="CustB_FollowUpReceived"/>
   </bpmn:collaboration>
   <bpmndi:BPMNDiagram id="Diagram_BRFN_FunctionalityB">
     <bpmndi:BPMNPlane id="Plane_BRFN_FunctionalityB" bpmnElement="Collaboration_FunctionalityB">
       <bpmndi:BPMNShape id="AffectedCustomers_di" bpmnElement="AffectedCustomers" isHorizontal="true">
-        <dc:Bounds x="1670" y="45" width="890" height="75"/>
+        <dc:Bounds x="1100" y="20" width="960" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_NoticeReceived_di" bpmnElement="CustB_NoticeReceived">
+        <dc:Bounds x="1222" y="77" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1195" y="46" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_ReviewAdvice_di" bpmnElement="CustB_ReviewAdvice">
+        <dc:Bounds x="1300" y="55" width="146" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_NoticeDone_di" bpmnElement="CustB_NoticeDone">
+        <dc:Bounds x="1500" y="77" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1473" y="46" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_FollowUpReceived_di" bpmnElement="CustB_FollowUpReceived">
+        <dc:Bounds x="1622" y="77" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1595" y="46" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_HandleFollowUp_di" bpmnElement="CustB_HandleFollowUp">
+        <dc:Bounds x="1700" y="55" width="152" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_FollowUpDone_di" bpmnElement="CustB_FollowUpDone">
+        <dc:Bounds x="1892" y="77" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1865" y="46" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BRFN_B_di" bpmnElement="BRFN_B" isHorizontal="true">
-        <dc:Bounds x="60" y="220" width="2520" height="1105"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="B_Automation_di" bpmnElement="B_Automation" isHorizontal="true">
-        <dc:Bounds x="90" y="220" width="2490" height="735"/>
+        <dc:Bounds x="60" y="220" width="3110" height="930"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="B_Coordinator_di" bpmnElement="B_Coordinator" isHorizontal="true">
-        <dc:Bounds x="90" y="955" width="2490" height="195"/>
+        <dc:Bounds x="90" y="220" width="3080" height="300"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B_Automation_di" bpmnElement="B_Automation" isHorizontal="true">
+        <dc:Bounds x="90" y="520" width="3080" height="460"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="B_Reviewer_di" bpmnElement="B_Reviewer" isHorizontal="true">
-        <dc:Bounds x="90" y="1150" width="2490" height="175"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Heading_Intake_di" bpmnElement="Heading_Intake">
-        <dc:Bounds x="160" y="248" width="320" height="30"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="StartFromA_di" bpmnElement="StartFromA">
-        <dc:Bounds x="182" y="372" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="143" y="412" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="LoadIncident_di" bpmnElement="LoadIncident" bioc:fill="#e8f1fb">
-        <dc:Bounds x="285" y="352" width="150" height="76"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="IncidentLoaded_di" bpmnElement="IncidentLoaded">
-        <dc:Bounds x="500" y="365" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="448" y="335" width="154" height="17"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="AssessCommunication_di" bpmnElement="AssessCommunication" bioc:fill="#e8f1fb">
-        <dc:Bounds x="620" y="352" width="175" height="76"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="CommunicationRoute_di" bpmnElement="CommunicationRoute">
-        <dc:Bounds x="866" y="365" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="725" y="325" width="150" height="23"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToPrepare_di" bpmnElement="ToPrepare">
-        <dc:Bounds x="1124" y="372" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1085" y="412" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToFollowUpFromPlan_di" bpmnElement="ToFollowUpFromPlan">
-        <dc:Bounds x="1124" y="430" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1085" y="470" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToReviewFromPlan_di" bpmnElement="ToReviewFromPlan">
-        <dc:Bounds x="1124" y="312" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1085" y="352" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="RecordNoRecipients_di" bpmnElement="RecordNoRecipients" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1105" y="492" width="150" height="76"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ZeroRecorded_di" bpmnElement="ZeroRecorded">
-        <dc:Bounds x="1315" y="505" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1276" y="471" width="130" height="18"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToReviewFromZero_di" bpmnElement="ToReviewFromZero">
-        <dc:Bounds x="1522" y="512" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1483" y="552" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromLoad_di" bpmnElement="ToRecoveryFromLoad">
-        <dc:Bounds x="507" y="492" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="468" y="532" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromPlan_di" bpmnElement="ToRecoveryFromPlan">
-        <dc:Bounds x="873" y="492" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="834" y="532" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromZero_di" bpmnElement="ToRecoveryFromZero">
-        <dc:Bounds x="1322" y="577" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1283" y="617" width="114" height="29"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ResumeLoad_di" bpmnElement="ResumeLoad">
-        <dc:Bounds x="220" y="470" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="175" y="511" width="126" height="18"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Heading_Communication_di" bpmnElement="Heading_Communication">
-        <dc:Bounds x="1830" y="248" width="323" height="30"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ResumePrepare_di" bpmnElement="ResumePrepare">
-        <dc:Bounds x="1482" y="1017" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1440" y="1057" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="PrepareCommunication_di" bpmnElement="PrepareCommunication" bioc:fill="#fff7e5">
-        <dc:Bounds x="1605" y="995" width="170" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="SendAndRecord_di" bpmnElement="SendAndRecord" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1705" y="350" width="170" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="SendOutcome_di" bpmnElement="SendOutcome">
-        <dc:Bounds x="2015" y="365" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1968" y="337" width="145" height="21"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToReviewFromSend_di" bpmnElement="ToReviewFromSend">
-        <dc:Bounds x="2252" y="372" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2210" y="412" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromSend_di" bpmnElement="ToRecoveryFromSend">
-        <dc:Bounds x="2022" y="498" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1980" y="538" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ResumeFollowUp_di" bpmnElement="ResumeFollowUp">
-        <dc:Bounds x="1967" y="1017" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1925" y="1057" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="FollowUpContact_di" bpmnElement="FollowUpContact" bioc:fill="#fff7e5">
-        <dc:Bounds x="2102" y="995" width="176" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="RecordFollowUp_di" bpmnElement="RecordFollowUp" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1817" y="610" width="176" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="FollowUpOutcome_di" bpmnElement="FollowUpOutcome">
-        <dc:Bounds x="2120" y="625" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2059" y="597" width="173" height="21"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToReviewFromFollowUp_di" bpmnElement="ToReviewFromFollowUp">
-        <dc:Bounds x="2307" y="632" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2265" y="672" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromFollowUp_di" bpmnElement="ToRecoveryFromFollowUp">
-        <dc:Bounds x="2127" y="767" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2085" y="807" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Heading_Review_di" bpmnElement="Heading_Review">
-        <dc:Bounds x="160" y="661" width="330" height="29"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ResumeReview_di" bpmnElement="ResumeReview">
-        <dc:Bounds x="182" y="787" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="140" y="827" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="AssembleReview_di" bpmnElement="AssembleReview" bioc:fill="#e8f1fb">
-        <dc:Bounds x="304" y="765" width="172" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EvidenceReady_di" bpmnElement="EvidenceReady">
-        <dc:Bounds x="535" y="780" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="488" y="752" width="145" height="21"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="AuthorisedReview_di" bpmnElement="AuthorisedReview" bioc:fill="#fff7e5">
-        <dc:Bounds x="762" y="1192" width="176" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ValidateAndSaveReview_di" bpmnElement="ValidateAndSaveReview" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1002" y="765" width="176" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ReviewOutcome_di" bpmnElement="ReviewOutcome">
-        <dc:Bounds x="1225" y="780" width="50" height="50"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1270" y="756" width="142" height="20"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ReviewCommunicationLoop_di" bpmnElement="ReviewCommunicationLoop">
-        <dc:Bounds x="1432" y="713" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1385" y="682" width="130" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="PublishBResult_di" bpmnElement="PublishBResult" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1375" y="765" width="170" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndWithSavedResult_di" bpmnElement="EndWithSavedResult">
-        <dc:Bounds x="1587" y="787" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1539" y="827" width="133" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromEvidence_di" bpmnElement="ToRecoveryFromEvidence">
-        <dc:Bounds x="542" y="889" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="500" y="929" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ToRecoveryFromReview_di" bpmnElement="ToRecoveryFromReview">
-        <dc:Bounds x="1432" y="887" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1390" y="927" width="120" height="25"/>
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="90" y="980" width="3080" height="170"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Heading_Recovery_di" bpmnElement="Heading_Recovery">
-        <dc:Bounds x="160" y="969" width="247" height="24"/>
+        <dc:Bounds x="110" y="232" width="260" height="24"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ResumeRecovery_di" bpmnElement="ResumeRecovery">
-        <dc:Bounds x="182" y="1017" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="140" y="1057" width="120" height="25"/>
+      <bpmndi:BPMNShape id="Note_Legend_di" bpmnElement="Note_Legend">
+        <dc:Bounds x="560" y="236" width="290" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ResumeRecovery_di" bpmnElement="ResumeRecovery" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="152" y="282" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="125" y="321" width="90" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="RecoverOpenCase_di" bpmnElement="RecoverOpenCase" bioc:fill="#fff7e5">
-        <dc:Bounds x="283" y="995" width="174" height="80"/>
+      <bpmndi:BPMNShape id="RecoverOpenCase_di" bpmnElement="RecoverOpenCase" bioc:fill="#fff7e5" color:background-color="#fff7e5">
+        <dc:Bounds x="230" y="260" width="160" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="RecoveryRetry_di" bpmnElement="RecoveryRetry">
-        <dc:Bounds x="559" y="1017" width="36" height="36"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="515" y="1057" width="124" height="25"/>
+      <bpmndi:BPMNShape id="RecoveryRetry_di" bpmnElement="RecoveryRetry" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="432" y="282" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
+          <dc:Bounds x="405" y="321" width="90" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Note_Recovery_di" bpmnElement="Note_Recovery">
-        <dc:Bounds x="339" y="1097" width="358" height="40"/>
+        <dc:Bounds x="230" y="370" width="340" height="56"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PrepareCommunication_di" bpmnElement="PrepareCommunication" bioc:fill="#fff7e5" color:background-color="#fff7e5">
+        <dc:Bounds x="980" y="390" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FollowUpMerge_di" bpmnElement="FollowUpMerge">
+        <dc:Bounds x="1475" y="405" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FollowUpContact_di" bpmnElement="FollowUpContact" bioc:fill="#fff7e5" color:background-color="#fff7e5">
+        <dc:Bounds x="1560" y="390" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Heading_Intake_di" bpmnElement="Heading_Intake">
+        <dc:Bounds x="110" y="532" width="300" height="24"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Heading_Communication_di" bpmnElement="Heading_Communication">
+        <dc:Bounds x="1260" y="232" width="300" height="24"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Heading_Review_di" bpmnElement="Heading_Review">
+        <dc:Bounds x="1960" y="532" width="300" height="24"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartFromA_di" bpmnElement="StartFromA">
+        <dc:Bounds x="132" y="682" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="115" y="721" width="70" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LoadMerge_di" bpmnElement="LoadMerge">
+        <dc:Bounds x="205" y="675" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ResumeLoad_di" bpmnElement="ResumeLoad" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="212" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
+          <dc:Bounds x="185" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LoadIncident_di" bpmnElement="LoadIncident" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="300" y="660" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IncidentLoaded_di" bpmnElement="IncidentLoaded">
+        <dc:Bounds x="505" y="675" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="485" y="652" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromLoad_di" bpmnElement="ToRecoveryFromLoad" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="512" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="485" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AssessCommunication_di" bpmnElement="AssessCommunication" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="600" y="660" width="170" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CommunicationRoute_di" bpmnElement="CommunicationRoute">
+        <dc:Bounds x="815" y="675" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="722" y="630" width="100" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromPlan_di" bpmnElement="ToRecoveryFromPlan" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="772" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="745" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendAndRecord_di" bpmnElement="SendAndRecord" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="1120" y="660" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Note_Provider_di" bpmnElement="Note_Provider">
-        <dc:Bounds x="1680" y="499" width="240" height="62"/>
+        <dc:Bounds x="975" y="752" width="135" height="75"/>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendOutcome_di" bpmnElement="SendOutcome">
+        <dc:Bounds x="1325" y="675" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1362" y="648" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromSend_di" bpmnElement="ToRecoveryFromSend" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1332" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="1305" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RecordNoRecipients_di" bpmnElement="RecordNoRecipients" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="940" y="830" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ZeroRecorded_di" bpmnElement="ZeroRecorded">
+        <dc:Bounds x="1145" y="845" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1125" y="898" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromZero_di" bpmnElement="ToRecoveryFromZero" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1152" y="772" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="1192" y="783" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RecordFollowUp_di" bpmnElement="RecordFollowUp" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="1560" y="550" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FollowUpOutcome_di" bpmnElement="FollowUpOutcome">
+        <dc:Bounds x="1775" y="565" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1724" y="634" width="72" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromFollowUp_di" bpmnElement="ToRecoveryFromFollowUp" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1902" y="572" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="1942" y="583" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendingDone_di" bpmnElement="SendingDone">
+        <dc:Bounds x="1775" y="675" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReviewMerge_di" bpmnElement="ReviewMerge">
+        <dc:Bounds x="1915" y="675" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AssembleReview_di" bpmnElement="AssembleReview" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="2000" y="660" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EvidenceReady_di" bpmnElement="EvidenceReady">
+        <dc:Bounds x="2205" y="675" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2185" y="652" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromEvidence_di" bpmnElement="ToRecoveryFromEvidence" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="2212" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="2185" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ValidateAndSaveReview_di" bpmnElement="ValidateAndSaveReview" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="2500" y="660" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReviewOutcome_di" bpmnElement="ReviewOutcome">
+        <dc:Bounds x="2705" y="675" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2650" y="640" width="75" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToRecoveryFromReview_di" bpmnElement="ToRecoveryFromReview" bioc:fill="#ffebee" color:background-color="#ffebee" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="2712" y="782" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#c62828">
+          <dc:Bounds x="2685" y="821" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReviewCommunicationLoop_di" bpmnElement="ReviewCommunicationLoop" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="2772" y="604" width="36" height="36"/>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
+          <dc:Bounds x="2745" y="578" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PublishBResult_di" bpmnElement="PublishBResult" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="2860" y="660" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndWithSavedResult_di" bpmnElement="EndWithSavedResult">
+        <dc:Bounds x="3082" y="682" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3055" y="721" width="90" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AuthorisedReview_di" bpmnElement="AuthorisedReview" bioc:fill="#fff7e5" color:background-color="#fff7e5">
+        <dc:Bounds x="2280" y="1025" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="CustB_N1_di" bpmnElement="CustB_N1">
+        <di:waypoint x="1258" y="95"/>
+        <di:waypoint x="1300" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N2_di" bpmnElement="CustB_N2">
+        <di:waypoint x="1446" y="95"/>
+        <di:waypoint x="1500" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_F1_di" bpmnElement="CustB_F1">
+        <di:waypoint x="1658" y="95"/>
+        <di:waypoint x="1700" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_F2_di" bpmnElement="CustB_F2">
+        <di:waypoint x="1852" y="95"/>
+        <di:waypoint x="1892" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_WaitForRepair_di" bpmnElement="F_WaitForRepair">
+        <di:waypoint x="188" y="300"/>
+        <di:waypoint x="230" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_RepairRetry_di" bpmnElement="F_RepairRetry">
+        <di:waypoint x="390" y="300"/>
+        <di:waypoint x="432" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_Recovery_di" bpmnElement="Association_Recovery">
+        <di:waypoint x="310" y="340"/>
+        <di:waypoint x="310" y="370"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_Provider_di" bpmnElement="Association_Provider">
+        <di:waypoint x="1130" y="740"/>
+        <di:waypoint x="1110" y="770"/>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_StartLoad_di" bpmnElement="F_StartLoad">
-        <di:waypoint x="218" y="390"/>
-        <di:waypoint x="285" y="390"/>
+        <di:waypoint x="168" y="700"/>
+        <di:waypoint x="205" y="700"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_LoadMergeLoad_di" bpmnElement="F_LoadMergeLoad">
+        <di:waypoint x="255" y="700"/>
+        <di:waypoint x="300" y="700"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Reload_di" bpmnElement="F_Reload">
+        <di:waypoint x="230" y="782"/>
+        <di:waypoint x="230" y="725"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_LoadGate_di" bpmnElement="F_LoadGate">
-        <di:waypoint x="435" y="390"/>
-        <di:waypoint x="500" y="390"/>
+        <di:waypoint x="460" y="700"/>
+        <di:waypoint x="505" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_LoadReady_di" bpmnElement="F_LoadReady">
-        <di:waypoint x="550" y="390"/>
-        <di:waypoint x="620" y="390"/>
+        <di:waypoint x="555" y="700"/>
+        <di:waypoint x="600" y="700"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="551" y="368" width="63" height="18"/>
+          <dc:Bounds x="558" y="684" width="40" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_LoadRecovery_di" bpmnElement="F_LoadRecovery">
-        <di:waypoint x="525" y="415"/>
-        <di:waypoint x="525" y="492"/>
+        <di:waypoint x="530" y="725"/>
+        <di:waypoint x="530" y="782"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="525" y="442" width="126" height="29"/>
+          <dc:Bounds x="450" y="744" width="76" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_AssessGate_di" bpmnElement="F_AssessGate">
-        <di:waypoint x="795" y="390"/>
-        <di:waypoint x="866" y="390"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_PlanPrepare_di" bpmnElement="F_PlanPrepare">
-        <di:waypoint x="916" y="390"/>
-        <di:waypoint x="1124" y="390"/>
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="990" y="364" width="104" height="18"/>
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="770" y="700"/>
+        <di:waypoint x="815" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_PlanFollow_di" bpmnElement="F_PlanFollow">
-        <di:waypoint x="909" y="397"/>
-        <di:waypoint x="997" y="397"/>
-        <di:waypoint x="997" y="448"/>
-        <di:waypoint x="1124" y="448"/>
+        <di:waypoint x="840" y="675"/>
+        <di:waypoint x="840" y="615"/>
+        <di:waypoint x="895" y="615"/>
+        <di:waypoint x="895" y="350"/>
+        <di:waypoint x="1440" y="350"/>
+        <di:waypoint x="1440" y="430"/>
+        <di:waypoint x="1475" y="430"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1001" y="423" width="114" height="22"/>
+          <dc:Bounds x="1000" y="334" width="80" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PlanPrepare_di" bpmnElement="F_PlanPrepare">
+        <di:waypoint x="865" y="700"/>
+        <di:waypoint x="920" y="700"/>
+        <di:waypoint x="920" y="430"/>
+        <di:waypoint x="980" y="430"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="925" y="560" width="70" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_PlanZero_di" bpmnElement="F_PlanZero">
-        <di:waypoint x="899" y="407"/>
-        <di:waypoint x="949" y="407"/>
-        <di:waypoint x="949" y="530"/>
-        <di:waypoint x="1105" y="530"/>
+        <di:waypoint x="852.5" y="712.5"/>
+        <di:waypoint x="880" y="712.5"/>
+        <di:waypoint x="880" y="870"/>
+        <di:waypoint x="940" y="870"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1000" y="503" width="100" height="22"/>
+          <dc:Bounds x="884" y="790" width="85" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_PlanReview_di" bpmnElement="F_PlanReview">
-        <di:waypoint x="891" y="365"/>
-        <di:waypoint x="891" y="330"/>
-        <di:waypoint x="1124" y="330"/>
+        <di:waypoint x="840" y="725"/>
+        <di:waypoint x="840" y="930"/>
+        <di:waypoint x="1940" y="930"/>
+        <di:waypoint x="1940" y="725"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="937" y="309" width="150" height="19"/>
+          <dc:Bounds x="1300" y="936" width="140" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_PlanRecovery_di" bpmnElement="F_PlanRecovery">
-        <di:waypoint x="891" y="415"/>
-        <di:waypoint x="891" y="431"/>
-        <di:waypoint x="843" y="431"/>
-        <di:waypoint x="843" y="510"/>
-        <di:waypoint x="873" y="510"/>
+        <di:waypoint x="827.5" y="712.5"/>
+        <di:waypoint x="790" y="712.5"/>
+        <di:waypoint x="790" y="782"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="732" y="462" width="101" height="34"/>
+          <dc:Bounds x="700" y="748" width="85" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ZeroGate_di" bpmnElement="F_ZeroGate">
-        <di:waypoint x="1255" y="530"/>
-        <di:waypoint x="1315" y="530"/>
+        <di:waypoint x="1100" y="870"/>
+        <di:waypoint x="1145" y="870"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ZeroReview_di" bpmnElement="F_ZeroReview">
-        <di:waypoint x="1365" y="530"/>
-        <di:waypoint x="1522" y="530"/>
+        <di:waypoint x="1195" y="870"/>
+        <di:waypoint x="1800" y="870"/>
+        <di:waypoint x="1800" y="725"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1400" y="505" width="60" height="17"/>
+          <dc:Bounds x="1230" y="854" width="40" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ZeroRecovery_di" bpmnElement="F_ZeroRecovery">
-        <di:waypoint x="1340" y="555"/>
-        <di:waypoint x="1340" y="577"/>
+        <di:waypoint x="1170" y="845"/>
+        <di:waypoint x="1170" y="808"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1351" y="559" width="113" height="18"/>
+          <dc:Bounds x="1176" y="818" width="90" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_Reload_di" bpmnElement="F_Reload">
-        <di:waypoint x="256" y="488"/>
-        <di:waypoint x="358" y="488"/>
-        <di:waypoint x="358" y="428"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_Prepare_di" bpmnElement="F_Prepare">
-        <di:waypoint x="1518" y="1035"/>
-        <di:waypoint x="1605" y="1035"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_Send_di" bpmnElement="F_Send">
-        <di:waypoint x="1668" y="995"/>
-        <di:waypoint x="1668" y="390"/>
-        <di:waypoint x="1705" y="390"/>
+        <di:waypoint x="1140" y="430"/>
+        <di:waypoint x="1200" y="430"/>
+        <di:waypoint x="1200" y="660"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_SendGate_di" bpmnElement="F_SendGate">
-        <di:waypoint x="1875" y="390"/>
-        <di:waypoint x="2015" y="390"/>
+        <di:waypoint x="1280" y="700"/>
+        <di:waypoint x="1325" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_SendReview_di" bpmnElement="F_SendReview">
-        <di:waypoint x="2065" y="390"/>
-        <di:waypoint x="2252" y="390"/>
+        <di:waypoint x="1375" y="700"/>
+        <di:waypoint x="1775" y="700"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2132" y="366" width="76" height="19"/>
+          <dc:Bounds x="1420" y="684" width="40" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_SendFollow_di" bpmnElement="F_SendFollow">
-        <di:waypoint x="2053" y="402"/>
-        <di:waypoint x="2100" y="402"/>
-        <di:waypoint x="2100" y="465"/>
-        <di:waypoint x="2450" y="465"/>
-        <di:waypoint x="2450" y="1035"/>
-        <di:waypoint x="2278" y="1035"/>
+        <di:waypoint x="1350" y="675"/>
+        <di:waypoint x="1350" y="500"/>
+        <di:waypoint x="1500" y="500"/>
+        <di:waypoint x="1500" y="455"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2130" y="443" width="185" height="20"/>
+          <dc:Bounds x="1362" y="468" width="110" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_SendRecovery_di" bpmnElement="F_SendRecovery">
-        <di:waypoint x="2040" y="415"/>
-        <di:waypoint x="2040" y="498"/>
+        <di:waypoint x="1350" y="725"/>
+        <di:waypoint x="1350" y="782"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1936" y="450" width="108" height="31"/>
+          <dc:Bounds x="1356" y="736" width="85" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_PlanFollowEnter_di" bpmnElement="F_PlanFollowEnter">
-        <di:waypoint x="2003" y="1035"/>
-        <di:waypoint x="2102" y="1035"/>
+      <bpmndi:BPMNEdge id="F_FollowMergeContact_di" bpmnElement="F_FollowMergeContact">
+        <di:waypoint x="1525" y="430"/>
+        <di:waypoint x="1560" y="430"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_FollowRecord_di" bpmnElement="F_FollowRecord">
-        <di:waypoint x="2140" y="995"/>
-        <di:waypoint x="2140" y="855"/>
-        <di:waypoint x="1905" y="855"/>
-        <di:waypoint x="1905" y="690"/>
+        <di:waypoint x="1640" y="470"/>
+        <di:waypoint x="1640" y="550"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_FollowGate_di" bpmnElement="F_FollowGate">
-        <di:waypoint x="1993" y="650"/>
-        <di:waypoint x="2120" y="650"/>
+        <di:waypoint x="1720" y="590"/>
+        <di:waypoint x="1775" y="590"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_FollowReview_di" bpmnElement="F_FollowReview">
-        <di:waypoint x="2170" y="650"/>
-        <di:waypoint x="2307" y="650"/>
+        <di:waypoint x="1800" y="615"/>
+        <di:waypoint x="1800" y="675"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2195" y="626" width="70" height="19"/>
+          <dc:Bounds x="1806" y="640" width="40" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_FollowMore_di" bpmnElement="F_FollowMore">
-        <di:waypoint x="2158" y="662"/>
-        <di:waypoint x="2230" y="662"/>
-        <di:waypoint x="2230" y="995"/>
+        <di:waypoint x="1800" y="565"/>
+        <di:waypoint x="1800" y="330"/>
+        <di:waypoint x="1500" y="330"/>
+        <di:waypoint x="1500" y="405"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2236" y="867" width="123" height="21"/>
+          <dc:Bounds x="1660" y="300" width="110" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_FollowRecovery_di" bpmnElement="F_FollowRecovery">
-        <di:waypoint x="2145" y="675"/>
-        <di:waypoint x="2145" y="767"/>
+        <di:waypoint x="1825" y="590"/>
+        <di:waypoint x="1902" y="590"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2042" y="715" width="101" height="21"/>
+          <dc:Bounds x="1830" y="598" width="66" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_ReviewAssemble_di" bpmnElement="F_ReviewAssemble">
-        <di:waypoint x="218" y="805"/>
-        <di:waypoint x="304" y="805"/>
+      <bpmndi:BPMNEdge id="F_SendingDoneReview_di" bpmnElement="F_SendingDoneReview">
+        <di:waypoint x="1825" y="700"/>
+        <di:waypoint x="1915" y="700"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_ReviewMergeAssemble_di" bpmnElement="F_ReviewMergeAssemble">
+        <di:waypoint x="1965" y="700"/>
+        <di:waypoint x="2000" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_EvidenceGate_di" bpmnElement="F_EvidenceGate">
-        <di:waypoint x="476" y="805"/>
-        <di:waypoint x="535" y="805"/>
+        <di:waypoint x="2160" y="700"/>
+        <di:waypoint x="2205" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_EvidenceForm_di" bpmnElement="F_EvidenceForm">
-        <di:waypoint x="585" y="805"/>
-        <di:waypoint x="714" y="805"/>
-        <di:waypoint x="714" y="1232"/>
-        <di:waypoint x="762" y="1232"/>
+        <di:waypoint x="2255" y="700"/>
+        <di:waypoint x="2360" y="700"/>
+        <di:waypoint x="2360" y="1025"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="622" y="782" width="59" height="19"/>
+          <dc:Bounds x="2270" y="684" width="40" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_EvidenceRecovery_di" bpmnElement="F_EvidenceRecovery">
-        <di:waypoint x="560" y="830"/>
-        <di:waypoint x="560" y="889"/>
+        <di:waypoint x="2230" y="725"/>
+        <di:waypoint x="2230" y="782"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="462" y="857" width="94" height="20"/>
+          <dc:Bounds x="2236" y="738" width="80" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_SubmitReview_di" bpmnElement="F_SubmitReview">
-        <di:waypoint x="938" y="1232"/>
-        <di:waypoint x="967" y="1232"/>
-        <di:waypoint x="967" y="805"/>
-        <di:waypoint x="1002" y="805"/>
+        <di:waypoint x="2440" y="1065"/>
+        <di:waypoint x="2580" y="1065"/>
+        <di:waypoint x="2580" y="740"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ReviewGate_di" bpmnElement="F_ReviewGate">
-        <di:waypoint x="1178" y="805"/>
-        <di:waypoint x="1225" y="805"/>
+        <di:waypoint x="2660" y="700"/>
+        <di:waypoint x="2705" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ReviewReturn_di" bpmnElement="F_ReviewReturn">
-        <di:waypoint x="1275" y="805"/>
-        <di:waypoint x="1375" y="805"/>
+        <di:waypoint x="2755" y="700"/>
+        <di:waypoint x="2860" y="700"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1277" y="814" width="98" height="38"/>
+          <dc:Bounds x="2762" y="706" width="92" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_Return_di" bpmnElement="F_Return">
-        <di:waypoint x="1545" y="805"/>
-        <di:waypoint x="1587" y="805"/>
+        <di:waypoint x="3020" y="700"/>
+        <di:waypoint x="3082" y="700"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ReviewCommunication_di" bpmnElement="F_ReviewCommunication">
-        <di:waypoint x="1250" y="780"/>
-        <di:waypoint x="1250" y="731"/>
-        <di:waypoint x="1432" y="731"/>
+        <di:waypoint x="2742.5" y="687.5"/>
+        <di:waypoint x="2790" y="687.5"/>
+        <di:waypoint x="2790" y="640"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1259" y="708" width="162" height="19"/>
+          <dc:Bounds x="2812" y="628" width="100" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ReviewCorrection_di" bpmnElement="F_ReviewCorrection">
-        <di:waypoint x="1238" y="792"/>
-        <di:waypoint x="1198" y="792"/>
-        <di:waypoint x="1198" y="696"/>
-        <di:waypoint x="390" y="696"/>
-        <di:waypoint x="390" y="765"/>
+        <di:waypoint x="2730" y="675"/>
+        <di:waypoint x="2730" y="620"/>
+        <di:waypoint x="1940" y="620"/>
+        <di:waypoint x="1940" y="675"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="731" y="675" width="180" height="19"/>
+          <dc:Bounds x="2240" y="586" width="200" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_ReviewRecovery_di" bpmnElement="F_ReviewRecovery">
-        <di:waypoint x="1250" y="830"/>
-        <di:waypoint x="1250" y="905"/>
-        <di:waypoint x="1432" y="905"/>
+        <di:waypoint x="2730" y="725"/>
+        <di:waypoint x="2730" y="782"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1267" y="867" width="153" height="34"/>
+          <dc:Bounds x="2650" y="744" width="76" height="40"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_WaitForRepair_di" bpmnElement="F_WaitForRepair">
-        <di:waypoint x="218" y="1035"/>
-        <di:waypoint x="283" y="1035"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_RepairRetry_di" bpmnElement="F_RepairRetry">
-        <di:waypoint x="457" y="1035"/>
-        <di:waypoint x="559" y="1035"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_Recovery_di" bpmnElement="Association_Recovery">
-        <di:waypoint x="370" y="1075"/>
-        <di:waypoint x="370" y="1097"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_Provider_di" bpmnElement="Association_Provider">
-        <di:waypoint x="1790" y="430"/>
-        <di:waypoint x="1790" y="499"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_NoticeToCustomer_di" bpmnElement="B_NoticeToCustomer">
-        <di:waypoint x="1790" y="350"/>
-        <di:waypoint x="1790" y="120"/>
+        <di:waypoint x="1240" y="660"/>
+        <di:waypoint x="1240" y="113"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1800" y="159" width="135" height="21"/>
+          <dc:Bounds x="1246" y="180" width="90" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_FollowUpToCustomer_di" bpmnElement="B_FollowUpToCustomer">
-        <di:waypoint x="2278" y="1064"/>
-        <di:waypoint x="2520" y="1064"/>
-        <di:waypoint x="2520" y="120"/>
+        <di:waypoint x="1640" y="390"/>
+        <di:waypoint x="1640" y="113"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2305" y="159" width="199" height="36"/>
+          <dc:Bounds x="1646" y="172" width="110" height="40"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>

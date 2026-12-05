@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Resolve issue before retrying\n\nThe case stays open. Check the failing step in Operate, repair the saved data or handover through authorised case support, then record what you fixed."
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_incidentRevision",
+      "key": "incidentRevision",
+      "label": "Saved revision",
+      "type": "number",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_diagnosticCode",
+      "key": "diagnosticCode",
+      "label": "Diagnostic code",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_diagnosticMessage",
+      "key": "diagnosticMessage",
+      "label": "What failed",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_recoveryNote",
+      "key": "recoveryNote",
+      "label": "Repair made",
+      "type": "textarea",
+      "description": "Say what was repaired and by whom. Complete this task only after the repair; B then reloads the saved incident.",
+      "validate": {
+        "required": true,
+        "minLength": 5
+      }
+    }
+  ],
+  "id": "BRFN_B_RecoverOpenCase",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}
