@@ -62,8 +62,6 @@ These checks cover the Sprint 1 versions. The Sprint 2 follow-up is recorded abo
 
 - *Case Study - v2*, Bristol Regional Food Network - Digital Marketplace, pp1-2.
 - *Task 1 - Use Cases*, pp1-3; selected UC3 on p3.
-- Current supplied *UFCFTR-30-3 Task 1 assessment brief* (`UFCFTR-30-3_Task_1_.pdf`), PDF p3 (strategic model requirements) and PDF p12 / printed p14 (Sprint 1 rubric).
+- Current supplied *UFCFTR-30-3 Task 1 assessment brief* (`UFCFTR-30-3 -First Sit - Task 1.pdf`), p. 3 (strategic model requirements), p. 14 (Sprint 1 rubric) and p. 16 (Sprint 3 rubric).
 - Repository [business analysis](business-analysis.md), [functional scope](functional-scope.md) and [decision notes](meeting-notes.md).
 - [OMG BPMN 2.0.2 specification and schemas](https://www.omg.org/spec/BPMN/2.0.2/).
-
-Generative AI assisted with the simplification, XML edits, layout and checks for PR #30. The group reported tutor permission for this use.
