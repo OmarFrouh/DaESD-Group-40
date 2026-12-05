@@ -202,6 +202,57 @@ class FunctionalityATest(unittest.TestCase):
         self.assertEqual(verified["earlyClosureStatus"], "closed")
         self.assertTrue(verified["earlyReviewId"])
 
+    def test_reporter_hears_the_early_no_risk_outcome_once(self):
+        from functionality_a import InvalidDecision
+
+        worker, case = self.ready_for_b("reviewInA", "noRisk")
+        with self.assertRaisesRegex(InvalidDecision, "after an authorised closure"):
+            worker.handle("brfn-reporter-outcome-send", case, "too-early", "a")
+        decision = case | {"earlyReviewDecision": "close", "earlyReviewReason": "Evidence clears the concern",
+                           "reviewedBy": "demo"}
+        case.update(worker.handle("brfn-incident-early-review-save", decision, "52", "a"))
+        sent = worker.handle("brfn-reporter-outcome-send", case, "53", "a")
+        self.assertEqual(sent["reporterOutcome"], "closedNoRiskInA")
+        self.assertEqual(worker.handle("brfn-reporter-outcome-send", case, "53", "a"), sent)
+        self.assertEqual(worker.handle("brfn-reporter-outcome-send", case, "54", "a")["reporterOutcomeRef"],
+                         sent["reporterOutcomeRef"])
+        message = self.db.execute("SELECT * FROM a_outbound_messages WHERE purpose = 'reporterOutcome'").fetchall()
+        self.assertEqual(len(message), 1)
+        body = json.loads(message[0]["body_json"])
+        self.assertEqual((message[0]["recipient_ref"], body["riskFinding"], body["authorisedReviewId"]),
+                         ("R-A", "noRisk", case["earlyReviewId"]))
+        self.assertIn(case["incidentId"], body["followUp"])
+
+    def test_follow_up_report_links_the_earlier_incident(self):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        first = worker.handle("brfn-incident-open", {
+            "reportId": "R-FIRST", "reporterRole": "customer", "concern": "Mould in jar",
+        }, "first", "case-1")
+        self.assertEqual((first["relatedIncidentId"], first["relatedIncidentStatus"]), (None, "none"))
+        follow_up = {"reportId": "R-AGAIN", "reporterRole": "customer", "concern": "Not satisfied with the outcome"}
+        second = worker.handle("brfn-incident-open", follow_up | {"relatedIncidentId": f" {first['incidentId']} "},
+                               "second", "case-2")
+        self.assertNotEqual(second["incidentId"], first["incidentId"])
+        self.assertEqual((second["relatedIncidentId"], second["relatedIncidentStatus"]), (first["incidentId"], "linked"))
+        saved = self.db.execute("SELECT data_json FROM reports WHERE incident_id = ?", (second["incidentId"],)).fetchone()
+        self.assertEqual(json.loads(saved["data_json"])["relatedIncidentId"], first["incidentId"])
+
+    def test_mistyped_earlier_reference_still_records_the_report(self):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        opened = worker.handle("brfn-incident-open", {
+            "reportId": "R-TYPO", "reporterRole": "customer", "concern": "Allergen not declared",
+            "relatedIncidentId": "INC-TYPO",
+        }, "typo", "case-3")
+        self.assertEqual((opened["relatedIncidentId"], opened["relatedIncidentStatus"]), (None, "notFound"))
+        saved = json.loads(self.db.execute("SELECT data_json FROM reports WHERE incident_id = ?",
+                                           (opened["incidentId"],)).fetchone()["data_json"])
+        self.assertEqual(saved["unmatchedIncidentReference"], "INC-TYPO")
+        self.assertNotIn("relatedIncidentId", saved)
+
 
 if __name__ == "__main__":
     unittest.main()

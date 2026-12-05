@@ -52,6 +52,13 @@
       "key": "supportingEvidence",
       "label": "Supporting information",
       "type": "textarea"
+    },
+    {
+      "id": "Field_relatedIncidentId",
+      "key": "relatedIncidentId",
+      "label": "Earlier incident reference, if this is a follow-up",
+      "description": "Use this when the reporter is not satisfied with an earlier outcome. A new linked case is opened and the earlier record stays unchanged.",
+      "type": "textfield"
     }
   ],
   "type": "default",
