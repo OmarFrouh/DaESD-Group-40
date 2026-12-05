@@ -151,6 +151,37 @@ class SharedStorageTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT state FROM incidents").fetchone()[0], "closed")
         self.assertEqual(self.job("brfn-incident-verify-b-outcome", returned, "good"), result)
 
+    def test_reporter_hears_the_outcome_after_b_closure(self):
+        self.db.execute("DELETE FROM order_items WHERE product_id = 'PROD-01'")
+        case = self.ready_for_b()
+        returned = self.b_return(case, "closed", zero=True)
+        with self.assertRaises(InvalidDecision):
+            self.job("brfn-reporter-outcome-send", returned, "before-closure")
+        self.job("brfn-incident-verify-b-outcome", returned, "verify")
+        with self.assertRaises(InvalidDecision):
+            self.job("brfn-reporter-outcome-send", returned, "other-owner", process="b")
+        sent = self.job("brfn-reporter-outcome-send", returned, "reply")
+        self.assertEqual(sent["reporterOutcome"], "closedAfterCustomerCommunication")
+        row = self.db.execute("SELECT * FROM a_outbound_messages WHERE purpose = 'reporterOutcome'").fetchone()
+        body = json.loads(row["body_json"])
+        self.assertEqual((row["recipient_role"], row["recipient_ref"]), ("administrator", "REPORT-SHARED"))
+        self.assertEqual((body["riskFinding"], body["saleStatus"]), ("confirmed", "suspended"))
+        self.assertNotIn("orderLinks", body)
+        # Sending the reply does not change the closed incident that B and A agreed on.
+        self.assertEqual(self.db.execute("SELECT state, revision FROM incidents").fetchone()[:],
+                         ("closed", body["closedRevision"]))
+
+    def test_suspension_sends_one_notice_to_the_producer(self):
+        case = self.ready_for_b()
+        notices = self.db.execute(
+            "SELECT * FROM a_outbound_messages WHERE purpose = 'producerSuspensionNotice'").fetchall()
+        self.assertEqual(len(notices), 1)
+        body = json.loads(notices[0]["body_json"])
+        self.assertEqual((notices[0]["recipient_ref"], body["productId"], body["contactAddress"]),
+                         ("SUP-01", "PROD-01", "producer-sup-01@brfn.example"))
+        self.assertEqual(body["restrictionRef"], case["restrictionEvidence"])
+        self.assertEqual(notices[0]["message_id"], case["producerNoticeRef"])
+
     def test_a_rejects_closure_with_outstanding_work(self):
         case = self.ready_for_b()
         returned = self.b_return(case, "closed", outstanding=["customerCommunication"])

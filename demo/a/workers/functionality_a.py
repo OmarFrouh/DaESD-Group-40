@@ -65,6 +65,7 @@ class AWorker:
             "brfn-incident-load-return": self.load_return,
             "brfn-incident-early-review-save": self.early_review,
             "brfn-incident-verify-b-outcome": self.verify_b_outcome,
+            "brfn-reporter-outcome-send": self.send_reporter_outcome,
         }
         self.read_only = {"brfn-product-lookup", "brfn-producer-lookup", "brfn-order-lookup"}
 
@@ -88,7 +89,8 @@ class AWorker:
             else:
                 if job_type == "brfn-incident-open":
                     result = handler(values, process_key)
-                elif job_type in {"brfn-incident-verify-b-outcome", "brfn-incident-load-return"}:
+                elif job_type in {"brfn-incident-verify-b-outcome", "brfn-incident-load-return",
+                                  "brfn-reporter-outcome-send"}:
                     result = handler(values, process_key)
                 else:
                     if job_type == "brfn-followup-decision-save" and type(values.get("reconciledRevision")) is int:
@@ -163,6 +165,52 @@ class AWorker:
             WHERE incident_id = ? AND source_record_id = ? AND target_record_id = ? AND relation = ?
         """, (incident_id, source, target, relation)).fetchone() is not None
 
+    def send_message(self, incident_id, purpose, subject_ref, role, recipient, body):
+        """Record one simulated outbound message; a repeat for the same subject returns the first."""
+        existing = self.db.execute(
+            "SELECT message_id, incident_id FROM a_outbound_messages WHERE purpose = ? AND subject_ref = ?",
+            (purpose, subject_ref),
+        ).fetchone()
+        if existing:
+            if existing["incident_id"] != incident_id:
+                raise InvalidDecision("The message subject already belongs to another incident")
+            return existing["message_id"]
+        message_id = new_ref("MSG")
+        timestamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        self.db.execute("""
+            INSERT INTO a_outbound_messages (message_id, incident_id, purpose, subject_ref, recipient_role,
+                                             recipient_ref, channel, body_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, 'simulated', ?, ?)
+        """, (message_id, incident_id, purpose, subject_ref, role, recipient, encode(body), timestamp))
+        return message_id
+
+    def send_reporter_outcome(self, values, process_key):
+        """Tell the original reporter how the incident ended, after A has recorded an authorised closure."""
+        case = self.owned_case(values, process_key)
+        if not case or case["state"] != "closed":
+            raise InvalidDecision("Send the reporter outcome only after an authorised closure")
+        closure = self.db.execute("""
+            SELECT change_kind, request_json FROM case_changes WHERE incident_id = ? AND revision = ?
+        """, (case["incident_id"], case["revision"])).fetchone()
+        outcomes = {"earlyClosureVerified": "closedNoRiskInA", "bClosureVerified": "closedAfterCustomerCommunication"}
+        if not closure or closure["change_kind"] not in outcomes:
+            raise InvalidDecision("The latest saved change is not an authorised closure")
+        report = json.loads(self.db.execute("""
+            SELECT data_json FROM reports WHERE incident_id = ? ORDER BY revision LIMIT 1
+        """, (case["incident_id"],)).fetchone()["data_json"])
+        snapshot = json.loads(case["handover_json"])
+        outcome = outcomes[closure["change_kind"]]
+        # The reply covers only this reporter's own concern: no other customers' orders or contact details.
+        message = self.send_message(case["incident_id"], "reporterOutcome", report["reportId"],
+                                    report["reporterRole"], report["reportId"], {
+            "incidentId": case["incident_id"], "reportId": report["reportId"], "outcome": outcome,
+            "riskFinding": snapshot["riskFinding"], "productId": snapshot["productId"],
+            "saleStatus": snapshot["saleStatus"], "closedRevision": case["revision"],
+            "authorisedReviewId": json.loads(closure["request_json"]).get("authorisedReviewId"),
+            "followUp": f"If you are not satisfied, submit a follow-up concern quoting {case['incident_id']}.",
+        })
+        return {"reporterOutcomeRef": message, "reporterOutcome": outcome}
+
     def open_incident(self, values, process_key):
         report_id = required_text(values, "reportId")
         role = required_text(values, "reporterRole")
@@ -181,6 +229,21 @@ class AWorker:
             "productReference": values.get("productReference") or None,
             "supportingEvidence": values.get("supportingEvidence") or None,
         }
+        related = values.get("relatedIncidentId")
+        if related is not None and not isinstance(related, str):
+            raise InvalidDecision("relatedIncidentId must be text")
+        related = (related or "").strip() or None
+        related_status = "none"
+        if related:
+            # A follow-up or escalation opens a new case linked to the earlier one, so the earlier
+            # outcome and its history stay unchanged. A reference that matches no saved incident
+            # must not stop a food-safety report being recorded: keep the text for staff to link.
+            if self.db.execute("SELECT 1 FROM incidents WHERE incident_id = ?", (related,)).fetchone():
+                report["relatedIncidentId"] = related
+                related_status = "linked"
+            else:
+                report["unmatchedIncidentReference"] = related
+                related, related_status = None, "notFound"
         if existing:
             if (existing["process_instance_key"] != process_key or json.loads(existing["data_json"]) != report
                     or existing["revision"] != 1 or existing["state"] != "open"):
@@ -218,6 +281,7 @@ class AWorker:
             "handover": None, "notificationResultsRef": None, "followUpAction": None,
             "followUpReason": None, "followUpDecisionRef": None, "lastFollowUpDecisionRef": None,
             "bResult": None, "functionalityBProcessId": self.b_process_id,
+            "relatedIncidentId": related, "relatedIncidentStatus": related_status,
         }
 
     def lookup_product(self, values):
@@ -355,9 +419,19 @@ class AWorker:
             snapshot["saleStatus"] = "suspended"
         record = {"productId": product_id, "producerId": producer_id, "action": "suspended",
                   "approvedBy": approved_by, "reason": reason}
-        return self.advance(case, "listingSuspended", {"restrictionRef": reference}, handover=snapshot,
-                            records=[(reference, "containment", record, [])]) | {
+        saved = self.advance(case, "listingSuspended", {"restrictionRef": reference}, handover=snapshot,
+                             records=[(reference, "containment", record, [])])
+        contact = self.db.execute("SELECT contact_address FROM a_producer_contacts WHERE producer_id = ?",
+                                  (producer_id,)).fetchone()
+        notice = self.send_message(case["incident_id"], "producerSuspensionNotice", reference, "producer", producer_id, {
+            "incidentId": case["incident_id"], "productId": product_id, "restrictionRef": reference,
+            "saleStatus": "suspended", "reason": reason,
+            "contactAddress": contact["contact_address"] if contact else None,
+            "nextStep": "Hold the affected stock. BRFN may ask for batch evidence.",
+        })
+        return saved | {
             "saleStatus": "suspended", "restrictionEvidence": reference, "restrictionFailed": False,
+            "producerNoticeRef": notice,
         }
 
     def save_assessment(self, values, case):

@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 
 from functionality_a import AWorker, InvalidDecision
-from init_a_storage import APPLICATION_ID, SHARED_VERSION
+from init_a_storage import APPLICATION_ID, DATABASE, SHARED_VERSION
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from camunda import Camunda, CamundaError, DEFAULT_URL
@@ -104,6 +104,9 @@ def open_database(path):
         or not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'a_incident_processes'").fetchone()):
         db.close()
         raise ValueError("Set BRFN_DB_PATH to the shared SQLite v2 database with A's tables installed.")
+    # A's tables are created with IF NOT EXISTS, so this adds tables introduced since a rehearsal
+    # database was prepared (such as a_outbound_messages) and leaves existing data unchanged.
+    db.executescript((DATABASE / "a-schema.sql").read_text(encoding="utf-8"))
     return db
 
 

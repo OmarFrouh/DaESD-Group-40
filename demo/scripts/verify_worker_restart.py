@@ -129,7 +129,12 @@ def scenario(client, definitions, db, env, folder, supervised, recover_blank_que
     assert client.request("GET", "/process-instances/" + b)["state"] == "COMPLETED"
     assert av["incidentId"] == bv["incidentId"] == incident
     assert len(search(client, "process-instances", parentProcessInstanceKey=a)) == 1
-    assert search(client, "element-instances", processInstanceKey=a, elementId="ClosedByB", state="COMPLETED")
+    assert search(client, "element-instances", processInstanceKey=a, elementId="NotifyReporter", state="COMPLETED")
+    assert search(client, "element-instances", processInstanceKey=a, elementId="ClosedReported", state="COMPLETED")
+    assert av["reporterOutcome"] == "closedAfterCustomerCommunication"
+    messages = dict(db.execute("SELECT purpose, message_id FROM a_outbound_messages WHERE incident_id = ?", (incident,)))
+    assert set(messages) == {"reporterOutcome", "producerSuspensionNotice"}
+    assert messages["reporterOutcome"] == av["reporterOutcomeRef"]
     assert search(client, "element-instances", processInstanceKey=b, elementInstanceKey=pending["elementInstanceKey"], state="COMPLETED")
     attempts = [json.loads(row[0]) for row in db.execute("SELECT data_json FROM notification_attempts ORDER BY record_id")]
     attempt_map = {r["customerId"]: sorted(r["orderIds"]) for r in attempts}
