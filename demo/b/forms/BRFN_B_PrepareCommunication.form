@@ -85,6 +85,7 @@
       "key": "notificationChannel",
       "label": "Channel",
       "type": "select",
+      "defaultValue": "email",
       "values": [
         {
           "label": "Email",

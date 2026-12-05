@@ -1,0 +1,66 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Resolve open case issue before retrying"
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_incidentRevision",
+      "key": "incidentRevision",
+      "label": "Saved revision",
+      "type": "number",
+      "readonly": true,
+      "layout": {
+        "row": "Row_incident",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_diagnosticCode",
+      "key": "diagnosticCode",
+      "label": "Diagnostic code",
+      "type": "textfield",
+      "readonly": true,
+      "conditional": {
+        "hide": "= diagnosticCode = null or diagnosticCode = \"\""
+      }
+    },
+    {
+      "id": "Field_diagnosticMessage",
+      "key": "diagnosticMessage",
+      "label": "Reason the operation stopped",
+      "type": "textarea",
+      "readonly": true,
+      "conditional": {
+        "hide": "= diagnosticMessage = null or diagnosticMessage = \"\""
+      }
+    },
+    {
+      "id": "Field_recoveryNote",
+      "key": "recoveryNote",
+      "label": "What was fixed or checked before retrying?",
+      "type": "textarea",
+      "description": "Confirm what was repaired or verified on the saved case before reloading the incident.",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "id": "BRFN_B_RecoverOpenCase",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}

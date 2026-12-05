@@ -120,7 +120,7 @@
       "key": "requestedWork",
       "label": "Requested work",
       "type": "textarea",
-      "description": "Describe the actions still needed. For both, specify the investigation and communication work.",
+      "description": "Describe the actions still needed. For combined work, put each item on its own line, e.g.:\nInvestigation: Recheck the batch evidence.\nCommunication: Send the updated advice.\nRecipients: CUS-02 (or all)",
       "conditional": {
         "hide": "= reviewDecision = null or reviewDecision = \"closed\""
       },

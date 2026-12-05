@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_BRFN_FunctionalityB" targetNamespace="https://brfn.example/uc3" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:process id="BRFN_FunctionalityB" name="Operational B · Customer communication and authorised resolution" isExecutable="true">
-    <bpmn:documentation>Group 40 · DESD40-24 · P06 / ER9 / FR9–FR14. Called from A via a none start. Inputs: incidentId, incidentRevision, handoverMode and handover. Only the validated saved result completes the child. See the Part 1 handover for worker and recovery contracts.</bpmn:documentation>
+    <bpmn:documentation>Group 40 · DESD40-24 · P06 / ER9 / FR9–FR14. i* trace: SD D08–D14; SR B-G1–B-G9. Called from A via a none start. Inputs: incidentId, incidentRevision, handoverMode and handover. Only the validated saved result completes the child. The white-box Affected customers pool (isExecutable=false) shows how affected customers receive product notices and follow-up contacts; BRFN_FunctionalityB remains the sole executable Camunda 8 process. See the Part 1 handover for worker and recovery contracts.</bpmn:documentation>
     <bpmn:laneSet id="BRFN_FunctionalityB_Lanes">
       <bpmn:lane id="B_Automation" name="Marketplace automation">
         <bpmn:flowNodeRef>StartFromA</bpmn:flowNodeRef>
@@ -55,11 +55,14 @@
       <bpmn:outgoing>F_StartLoad</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:serviceTask id="LoadIncident" name="Load incident and prior contact results">
-      <bpmn:documentation>Validate the four caller inputs and their types. Load the exact saved incident revision and notification history. Return loaded, invalidInput, missingIncident, stale or failed. Keep the case open on any failed check.</bpmn:documentation>
+      <bpmn:documentation>FR9–FR14; SD D08, D12; SR B-R1, B-T2, B-T13, B-T18. Validate the four caller inputs and their types. Load the exact saved incident revision and notification history. After an acknowledged recovery with a repair note, reload the saved incidentRevision and handover and reset bRecoveryAcknowledged. Return loaded, invalidInput, missingIncident, stale or failed. Keep the case open on any failed check.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-load-incident"/>
+        <zeebe:taskDefinition type="brfn-b-load-incident" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bLoad) then bLoad else null" target="bLoad"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; and is defined(bLoad.snapshot.incidentRevision) and bLoad.snapshot.incidentRevision instance of number and floor(bLoad.snapshot.incidentRevision) = bLoad.snapshot.incidentRevision and bLoad.snapshot.incidentRevision &gt; 0 then bLoad.snapshot.incidentRevision else if is defined(incidentRevision) then incidentRevision else null" target="incidentRevision"/>
+          <zeebe:output source="= if is defined(bLoad.status) and bLoad.status = &quot;loaded&quot; and is defined(bLoad.snapshot.handover) then bLoad.snapshot.handover else if is defined(handover) then handover else null" target="handover"/>
+          <zeebe:output source="= false" target="bRecoveryAcknowledged"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>F_StartLoad</bpmn:incoming>
@@ -73,9 +76,9 @@
       <bpmn:outgoing>F_LoadRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="AssessCommunication" name="Check outstanding communication and group eligible orders">
-      <bpmn:documentation>Read the saved work and contact history first. Resolve relevant orders against product and producer, group by customer and retain every eligible link. Assess both handover modes, preserve prior successful attempts and build fresh send and follow-up work only where justified.</bpmn:documentation>
+      <bpmn:documentation>FR9, ER9; SD D08–D09; SR B-G2, B-G3, B-T2, B-R1, B-T13, B-T20. Read the saved work and contact history first. Resolve relevant orders against product and producer, group by customer and retain every eligible link. Assess both handover modes, preserve prior successful attempts and build fresh send and follow-up work only where justified.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-assess-communication"/>
+        <zeebe:taskDefinition type="brfn-b-assess-communication" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bPlan) then bPlan else null" target="bPlan"/>
           <zeebe:output source="= if is defined(bPlan.followUpContext) then bPlan.followUpContext else null" target="bFollowUpContext"/>
@@ -109,9 +112,9 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ToReviewFromPlan" name="Review"/>
     </bpmn:intermediateThrowEvent>
     <bpmn:serviceTask id="RecordNoRecipients" name="Save zero affected recipients">
-      <bpmn:documentation>Persist a successful zero-recipient lookup and its assessment details. Do not send a notice. Increment the shared revision atomically and return saved or a controlled failure.</bpmn:documentation>
+      <bpmn:documentation>FR9; SD D08; SR B-G3, B-T3. Persist a successful zero-recipient lookup and its assessment details. Do not send a notice. Increment the shared revision atomically and return saved or a controlled failure.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-record-no-recipients"/>
+        <zeebe:taskDefinition type="brfn-b-record-no-recipients" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bZero) then bZero else null" target="bZero"/>
           <zeebe:output source="= if bZero.savedRevision instance of number then if bZero.savedRevision &gt; incidentRevision and floor(bZero.savedRevision) = bZero.savedRevision then bZero.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -157,7 +160,7 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ResumePrepare" name="Prepare notice"/>
     </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="PrepareCommunication" name="Prepare targeted message">
-      <bpmn:documentation>Marketplace operator prepares a notice with the saved concern status, targeted recipients and eligible order links.</bpmn:documentation>
+      <bpmn:documentation>FR10; SD D09–D10; SR B-G4, B-T4, B-T6, B-T7, B-Q1, B-Q2. Marketplace operator prepares a notice with the saved concern status, targeted recipients and eligible order links.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_PrepareCommunication" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -178,9 +181,9 @@
       <bpmn:outgoing>F_Send</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="SendAndRecord" name="Send notices and save each outcome">
-      <bpmn:documentation>Validate draft, permission and any agreed approval, then contact the notification provider for each pending recipient. Persist stable attempt IDs and order links, provider acceptance separately from contact evidence. Reconcile partial results on retry.</bpmn:documentation>
+      <bpmn:documentation>FR10–FR11; SD D09–D10; SR B-G7, B-G8, B-T4, B-T5, B-T11, B-T14, B-R2, B-Q1. Validate draft, permission and any agreed approval, then contact the notification provider for each pending recipient. Persist stable attempt IDs and order links, provider acceptance separately from contact evidence. Reconcile partial results on retry.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-send-and-record"/>
+        <zeebe:taskDefinition type="brfn-b-send-and-record" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bSend) then bSend else null" target="bSend"/>
           <zeebe:output source="= if bSend.savedRevision instance of number then if bSend.savedRevision &gt; incidentRevision and floor(bSend.savedRevision) = bSend.savedRevision then bSend.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -213,7 +216,7 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ResumeFollowUp" name="Follow up"/>
     </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="FollowUpContact" name="Perform or arrange follow-up">
-      <bpmn:documentation>Marketplace operator handles the displayed recipient and prior attempt. Follow-up activity and evidence are recorded separately from provider acceptance.</bpmn:documentation>
+      <bpmn:documentation>FR12; SD D11; SR B-G6, B-T9, B-T10, B-T15, B-T20. Marketplace operator handles the displayed recipient and prior attempt. Follow-up activity and evidence are recorded separately from provider acceptance.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_FollowUpContact" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -238,9 +241,9 @@
       <bpmn:outgoing>F_FollowRecord</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="RecordFollowUp" name="Save follow-up and outstanding work">
-      <bpmn:documentation>Save the outcome, evidence and remaining action for the current recipient. Supply the next queued recipient or allow review with any unresolved actions visible.</bpmn:documentation>
+      <bpmn:documentation>FR11–FR12; SD D11; SR B-G5, B-G6, B-G8, B-T8, B-T9, B-T10, B-T15, B-T20, B-R2, B-Q3. Save the outcome, evidence and remaining action for the current recipient. Supply the next queued recipient or allow review with any unresolved actions visible.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-record-follow-up"/>
+        <zeebe:taskDefinition type="brfn-b-record-follow-up" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bFollowUp) then bFollowUp else null" target="bFollowUp"/>
           <zeebe:output source="= if bFollowUp.savedRevision instance of number then if bFollowUp.savedRevision &gt; incidentRevision and floor(bFollowUp.savedRevision) = bFollowUp.savedRevision then bFollowUp.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -273,9 +276,9 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ResumeReview" name="Review"/>
     </bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="AssembleReview" name="Assemble current evidence for review">
-      <bpmn:documentation>Load findings, actual sale status and containment, affected order references, prior outcomes and remaining actions at the current saved revision. Carry forward any correction feedback and tie the evidence to this review occurrence.</bpmn:documentation>
+      <bpmn:documentation>FR13; SD D12; SR B-G1, B-T1, B-T11, B-T16, B-R2. Load findings, actual sale status and containment, affected order references, prior outcomes and remaining actions at the current saved revision. Carry forward any correction feedback and tie the evidence to this review occurrence.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-assemble-review"/>
+        <zeebe:taskDefinition type="brfn-b-assemble-review" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bEvidence) then bEvidence else null" target="bEvidence"/>
         </zeebe:ioMapping>
@@ -291,7 +294,7 @@
       <bpmn:outgoing>F_EvidenceRecovery</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="AuthorisedReview" name="Decide closure or further work">
-      <bpmn:documentation>The authorised marketplace representative chooses closed, communication, investigate or both. The persistence worker verifies authenticated authority and reads current completion evidence.</bpmn:documentation>
+      <bpmn:documentation>FR13–FR14; SD D13; SR B-G9, B-T16, B-T18, B-T19. The authorised marketplace representative chooses closed, communication, investigate or both. The persistence worker verifies authenticated authority and reads current completion evidence.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_AuthorisedReview" bindingType="deployment"/>
         <zeebe:userTask/>
@@ -315,9 +318,9 @@
       <bpmn:outgoing>F_SubmitReview</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="ValidateAndSaveReview" name="Validate authority and save decision">
-      <bpmn:documentation>Validate the Form submission, authenticated completer, current revision and required actions. Persist the authorised decision or further-work request transactionally. Reject incomplete, unauthorised or stale submissions without closing.</bpmn:documentation>
+      <bpmn:documentation>FR13–FR14; SD D13; SR B-G1, B-G9, B-T16, B-T17, B-T18, B-T19, B-R3. Validate the Form submission, authenticated completer, current revision and required actions. Persist the authorised decision or further-work request transactionally. Reject incomplete, unauthorised or stale submissions without closing.</bpmn:documentation>
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="brfn-b-save-review"/>
+        <zeebe:taskDefinition type="brfn-b-save-review" retries="3"/>
         <zeebe:ioMapping>
           <zeebe:output source="= if is defined(bReview) then bReview else null" target="bReview"/>
           <zeebe:output source="= if bReview.savedRevision instance of number then if bReview.savedRevision &gt; incidentRevision and floor(bReview.savedRevision) = bReview.savedRevision then bReview.savedRevision else incidentRevision else incidentRevision" target="incidentRevision"/>
@@ -340,7 +343,7 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ReviewCommunicationLoop" name="Reload incident"/>
     </bpmn:intermediateThrowEvent>
     <bpmn:scriptTask id="PublishBResult" name="Expose result and saved revision to A">
-      <bpmn:documentation>Publish only the agreed result fields. The saved incidentRevision is already available at B process scope.</bpmn:documentation>
+      <bpmn:documentation>FR14; SD D14; SR B-G9, B-T12, B-T17, B-R3. Publish only the agreed result fields. The saved incidentRevision is already available at B process scope.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:script expression="= if bReview.result.action = &quot;closed&quot; then { incidentId: incidentId, action: &quot;closed&quot;, authorisedReviewId: bReview.result.authorisedReviewId } else { incidentId: incidentId, action: bReview.result.action, furtherWorkRef: bReview.result.furtherWorkRef }" resultVariable="bPublishedResult"/>
         <zeebe:ioMapping>
@@ -369,11 +372,18 @@
       <bpmn:linkEventDefinition id="LinkDefinition_ResumeRecovery" name="Recover"/>
     </bpmn:intermediateCatchEvent>
     <bpmn:userTask id="RecoverOpenCase" name="Resolve issue before retrying">
-      <bpmn:documentation>Marketplace operations and the relevant A or B owner diagnose the incoming path in Operate. Repair the saved data or handover through authorised case support, keeping the same incident identity. Acknowledge only after repair. The process then reloads current records.</bpmn:documentation>
+      <bpmn:documentation>FR9–FR14; SD D08–D14; SR B-G1, B-R1, B-R2. Marketplace operations and the relevant A or B owner diagnose the incoming path in Operate. Repair the saved data or handover through authorised case support, keeping the same incident identity. Record what was fixed in recoveryNote and acknowledge only after repair. The process then reloads current records.</bpmn:documentation>
       <bpmn:extensionElements>
+        <zeebe:formDefinition formId="BRFN_B_RecoverOpenCase" bindingType="deployment"/>
         <zeebe:userTask/>
         <zeebe:ioMapping>
+          <zeebe:input source="= if is defined(incidentId) then incidentId else null" target="incidentId"/>
+          <zeebe:input source="= if is defined(incidentRevision) then incidentRevision else null" target="incidentRevision"/>
+          <zeebe:input source="= if is defined(bLoad.diagnosticCode) then bLoad.diagnosticCode else if is defined(bPlan.diagnosticCode) then bPlan.diagnosticCode else if is defined(bZero.diagnosticCode) then bZero.diagnosticCode else if is defined(bSend.diagnosticCode) then bSend.diagnosticCode else if is defined(bFollowUp.diagnosticCode) then bFollowUp.diagnosticCode else if is defined(bEvidence.diagnosticCode) then bEvidence.diagnosticCode else if is defined(bReview.diagnosticCode) then bReview.diagnosticCode else null" target="diagnosticCode"/>
+          <zeebe:input source="= if is defined(bLoad.diagnosticMessage) then bLoad.diagnosticMessage else if is defined(bPlan.diagnosticMessage) then bPlan.diagnosticMessage else if is defined(bZero.diagnosticMessage) then bZero.diagnosticMessage else if is defined(bSend.diagnosticMessage) then bSend.diagnosticMessage else if is defined(bFollowUp.diagnosticMessage) then bFollowUp.diagnosticMessage else if is defined(bEvidence.diagnosticMessage) then bEvidence.diagnosticMessage else if is defined(bReview.diagnosticMessage) then bReview.diagnosticMessage else null" target="diagnosticMessage"/>
+          <zeebe:input source="= null" target="recoveryNote"/>
           <zeebe:output source="= true" target="bRecoveryAcknowledged"/>
+          <zeebe:output source="= if is defined(recoveryNote) then recoveryNote else null" target="recoveryNote"/>
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>F_WaitForRepair</bpmn:incoming>
@@ -472,16 +482,79 @@
     <bpmn:association id="Association_Recovery" sourceRef="RecoverOpenCase" targetRef="Note_Recovery"/>
     <bpmn:association id="Association_Provider" sourceRef="SendAndRecord" targetRef="Note_Provider"/>
   </bpmn:process>
+  <bpmn:process id="Process_AffectedCustomers" name="Affected customers" isExecutable="false">
+    <bpmn:documentation>External white-box collaboration view for Affected customers. i* trace: SD D09, D10, D11. Models the customer's two interactions with Operational B: (1) receiving a targeted affected-product notice and setting aside or handling the affected product (SD D09, D10); and (2) receiving an alternative or manual follow-up contact when an initial delivery failed or remained unconfirmed (SD D11). Non-executable (isExecutable=false) so Camunda 8 deploys only BRFN_FunctionalityB.</bpmn:documentation>
+    <bpmn:startEvent id="CustB_NoticeReceived" name="Product notice&#10;received">
+      <bpmn:documentation>FR10; SD D09–D10. Triggered when BRFN sends a targeted affected-product notice to an eligible customer.</bpmn:documentation>
+      <bpmn:outgoing>CustB_N1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="CustB_NoticeReceived_MsgDef"/>
+    </bpmn:startEvent>
+    <bpmn:task id="CustB_ReviewAdvice" name="Review advice &amp;&#10;set product aside">
+      <bpmn:documentation>Customer reads the concern status and product guidance and avoids consuming or distributing affected items.</bpmn:documentation>
+      <bpmn:incoming>CustB_N1</bpmn:incoming>
+      <bpmn:outgoing>CustB_N2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="CustB_NoticeDone" name="Advice received">
+      <bpmn:incoming>CustB_N2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="CustB_FollowUpReceived" name="Follow-up contact&#10;received">
+      <bpmn:documentation>FR12; SD D11. Triggered when the B coordinator makes an alternative or manual follow-up contact.</bpmn:documentation>
+      <bpmn:outgoing>CustB_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="CustB_FollowUpReceived_MsgDef"/>
+    </bpmn:startEvent>
+    <bpmn:task id="CustB_HandleFollowUp" name="Receive follow-up &amp;&#10;confirm advice">
+      <bpmn:documentation>Customer receives the follow-up contact and confirms or clarifies the product safety guidance.</bpmn:documentation>
+      <bpmn:incoming>CustB_F1</bpmn:incoming>
+      <bpmn:outgoing>CustB_F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="CustB_FollowUpDone" name="Follow-up&#10;handled">
+      <bpmn:incoming>CustB_F2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="CustB_N1" sourceRef="CustB_NoticeReceived" targetRef="CustB_ReviewAdvice"/>
+    <bpmn:sequenceFlow id="CustB_N2" sourceRef="CustB_ReviewAdvice" targetRef="CustB_NoticeDone"/>
+    <bpmn:sequenceFlow id="CustB_F1" sourceRef="CustB_FollowUpReceived" targetRef="CustB_HandleFollowUp"/>
+    <bpmn:sequenceFlow id="CustB_F2" sourceRef="CustB_HandleFollowUp" targetRef="CustB_FollowUpDone"/>
+  </bpmn:process>
   <bpmn:collaboration id="Collaboration_FunctionalityB">
-    <bpmn:participant id="AffectedCustomers" name="Affected customers"/>
+    <bpmn:participant id="AffectedCustomers" name="Affected customers" processRef="Process_AffectedCustomers"/>
     <bpmn:participant id="BRFN_B" name="BRFN - UC3 Functionality B" processRef="BRFN_FunctionalityB"/>
-    <bpmn:messageFlow id="B_NoticeToCustomer" name="Affected product notice" sourceRef="SendAndRecord" targetRef="AffectedCustomers"/>
-    <bpmn:messageFlow id="B_FollowUpToCustomer" name="Alternative or manual contact (when attempted)" sourceRef="FollowUpContact" targetRef="AffectedCustomers"/>
+    <bpmn:messageFlow id="B_NoticeToCustomer" name="Affected product notice" sourceRef="SendAndRecord" targetRef="CustB_NoticeReceived"/>
+    <bpmn:messageFlow id="B_FollowUpToCustomer" name="Alternative or manual contact (when attempted)" sourceRef="FollowUpContact" targetRef="CustB_FollowUpReceived"/>
   </bpmn:collaboration>
   <bpmndi:BPMNDiagram id="Diagram_BRFN_FunctionalityB">
     <bpmndi:BPMNPlane id="Plane_BRFN_FunctionalityB" bpmnElement="Collaboration_FunctionalityB">
       <bpmndi:BPMNShape id="AffectedCustomers_di" bpmnElement="AffectedCustomers" isHorizontal="true">
-        <dc:Bounds x="1670" y="45" width="890" height="75"/>
+        <dc:Bounds x="1670" y="10" width="910" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_NoticeReceived_di" bpmnElement="CustB_NoticeReceived">
+        <dc:Bounds x="1772" y="86" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1735" y="46" width="110" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_ReviewAdvice_di" bpmnElement="CustB_ReviewAdvice">
+        <dc:Bounds x="1860" y="64" width="146" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_NoticeDone_di" bpmnElement="CustB_NoticeDone">
+        <dc:Bounds x="2056" y="86" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2024" y="46" width="100" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_FollowUpReceived_di" bpmnElement="CustB_FollowUpReceived">
+        <dc:Bounds x="2192" y="86" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2150" y="46" width="120" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_HandleFollowUp_di" bpmnElement="CustB_HandleFollowUp">
+        <dc:Bounds x="2280" y="64" width="152" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_FollowUpDone_di" bpmnElement="CustB_FollowUpDone">
+        <dc:Bounds x="2482" y="86" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2442" y="46" width="116" height="30"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BRFN_B_di" bpmnElement="BRFN_B" isHorizontal="true">
         <dc:Bounds x="60" y="220" width="2520" height="1105"/>
@@ -976,19 +1049,37 @@
         <di:waypoint x="1790" y="430"/>
         <di:waypoint x="1790" y="499"/>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N1_di" bpmnElement="CustB_N1">
+        <di:waypoint x="1808" y="104"/>
+        <di:waypoint x="1860" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N2_di" bpmnElement="CustB_N2">
+        <di:waypoint x="2006" y="104"/>
+        <di:waypoint x="2056" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_F1_di" bpmnElement="CustB_F1">
+        <di:waypoint x="2228" y="104"/>
+        <di:waypoint x="2280" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_F2_di" bpmnElement="CustB_F2">
+        <di:waypoint x="2432" y="104"/>
+        <di:waypoint x="2482" y="104"/>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_NoticeToCustomer_di" bpmnElement="B_NoticeToCustomer">
         <di:waypoint x="1790" y="350"/>
-        <di:waypoint x="1790" y="120"/>
+        <di:waypoint x="1790" y="122"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1800" y="159" width="135" height="21"/>
+          <dc:Bounds x="1800" y="178" width="140" height="24"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_FollowUpToCustomer_di" bpmnElement="B_FollowUpToCustomer">
         <di:waypoint x="2278" y="1064"/>
         <di:waypoint x="2520" y="1064"/>
-        <di:waypoint x="2520" y="120"/>
+        <di:waypoint x="2520" y="198"/>
+        <di:waypoint x="2210" y="198"/>
+        <di:waypoint x="2210" y="122"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2305" y="159" width="199" height="36"/>
+          <dc:Bounds x="2260" y="165" width="230" height="28"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>

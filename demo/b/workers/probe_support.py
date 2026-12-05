@@ -51,7 +51,7 @@ def resources():
         data = path.read_bytes()
         require(hashlib.sha256(data).hexdigest() == expected.get(path.resolve()), f"Unexpected resource digest: {path}")
         result[path.name] = data
-    require(len(FORMS) == 3, "Expected three B Forms.")
+    require(len(FORMS) == 4, "Expected four B Forms.")
     return result
 
 
