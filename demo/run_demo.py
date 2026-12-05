@@ -73,8 +73,8 @@ def deploy(url):
     returned_forms = {entry["form"]["formId"] for entry in entries if entry.get("form")}
     if (set(definitions) != {"BRFN_FunctionalityA", "BRFN_FunctionalityB"}
             or not all(key.isdecimal() for key in definitions.values())
-            or returned_forms != form_ids or len(form_ids) != 23):
-        raise RuntimeError("Expected definitions for A and B and all 23 Forms in the deployment response.")
+            or returned_forms != form_ids or len(form_ids) != 24):
+        raise RuntimeError("Expected definitions for A and B and all 24 Forms in the deployment response.")
     return definitions
 
 
@@ -164,7 +164,7 @@ def prepare(directory, url):
         if not config["definitions"]:
             config["definitions"] = deploy(config["url"])
             write_json(directory / "run.json", config)
-        print(f"Prepared A, B and 23 Forms. A definition {config['definitions']['BRFN_FunctionalityA']}.")
+        print(f"Prepared A, B and 24 Forms. A definition {config['definitions']['BRFN_FunctionalityA']}.")
         print(f"Database: {database}\nRun settings: {directory / 'run.json'}")
 
 

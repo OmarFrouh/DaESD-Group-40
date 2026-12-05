@@ -56,7 +56,7 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual((method, path), ("POST", "/deployments"))
         self.assertIn(b'filename="operational-a.bpmn"', payload)
         self.assertIn(b'filename="operational-b.bpmn"', payload)
-        self.assertEqual(payload.count(b'name="resources";'), 25)
+        self.assertEqual(payload.count(b'name="resources";'), 26)
         self.assertIn("multipart/form-data; boundary=", content_type)
         self.assertEqual(result, {"BRFN_FunctionalityA": "100", "BRFN_FunctionalityB": "101"})
 

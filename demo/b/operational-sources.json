@@ -10,12 +10,13 @@
           "path": "../../models/operational-b.bpmn",
           "archiveMember": "operational-b-part-1/BRFN_FunctionalityB.bpmn",
           "sha256": "e468233bb5e727ca49ec90ad9adcdef582b022b1070583337b29314a3c658d74",
-          "currentSha256": "bad9e5227386f1eca79e2cc35d3931e7ee19c07ad51b068a495761a7ce780bad"
+          "currentSha256": "b9793a9d9f8867b8cd0bf931c1cb9c25b07b625219e731c97a635b65826d7e6e"
         },
         {
           "path": "forms/BRFN_B_PrepareCommunication.form",
           "archiveMember": "operational-b-part-1/prepare-communication.form",
-          "sha256": "58e922aa433cb798ed19e07e07f43c083e3705e7d4ac1f07171ef77436167b44"
+          "sha256": "58e922aa433cb798ed19e07e07f43c083e3705e7d4ac1f07171ef77436167b44",
+          "currentSha256": "45a42dd810a99f1237bbcdac8b8aa579b520b9d14dcd404254f3447b014577c8"
         },
         {
           "path": "forms/BRFN_B_FollowUpContact.form",
@@ -25,7 +26,13 @@
         {
           "path": "forms/BRFN_B_AuthorisedReview.form",
           "archiveMember": "operational-b-part-1/authorised-review.form",
-          "sha256": "53eb6479953ba1648a1df71091acabb48ad8fa4c086a9e8a9707112abed58d78"
+          "sha256": "53eb6479953ba1648a1df71091acabb48ad8fa4c086a9e8a9707112abed58d78",
+          "currentSha256": "1fc382a7b1b82508b114cb21ea925a1f41143939c4fec0b48115fdf7fc958d60"
+        },
+        {
+          "path": "forms/BRFN_B_RecoverOpenCase.form",
+          "archiveMember": null,
+          "sha256": "9c1745bc8785a1853d5ba0e51726db8aee9a7556f03ebe2f03e661f3bcb7359f"
         }
       ]
     }
