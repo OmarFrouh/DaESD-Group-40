@@ -133,6 +133,8 @@ class CaseReviewTests(unittest.TestCase):
         self.case("review-only", accepted=True)
         request, proof = self.request()
         self.assertEqual(self.worker.review(request, proof)["bReview"]["result"]["action"], "closed")
+        saved = self.store.list_records(self.incident, "reviewDecision")[0]["data"]
+        self.assertTrue(saved["authority"]["groupBusinessPolicyAgreed"])
 
     def test_combined_work(self):
         self.case("review-only")

@@ -3,6 +3,6 @@
   "simulationOnly": true,
   "reviewerIds": ["demo"],
   "closureRule": "confirmedSuspendedWithAcceptedSendingOrSavedZero",
-  "groupBusinessPolicyAgreed": false,
+  "groupBusinessPolicyAgreed": true,
   "caseClosureOwner": "A"
 }

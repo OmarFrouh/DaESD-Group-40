@@ -22,7 +22,7 @@ def parse_demo_policy(value):
         or not all(isinstance(i, str) and i.strip() and i != "*" for i in value["operatorIds"])
         or value.get("messageApproval") != "operatorPreparationForLocalSimulation"
         or value.get("unresolvedFollowUp") != "reviewWithWorkOutstanding"
-        or value.get("groupBusinessPolicyAgreed") is not False
+        or type(value.get("groupBusinessPolicyAgreed")) is not bool
     ):
         raise ValueError("Unsupported local notification rehearsal policy.")
     return deepcopy(value)

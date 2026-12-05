@@ -223,3 +223,47 @@ class CommunicationTests(unittest.TestCase):
             self.assertEqual(
                 workers.load(store.get_incident(caller["incidentId"]))["bLoad"]["diagnosticCode"], code
             )
+
+    def test_recovery_reload_refreshes_revision_and_handover_only_with_acknowledged_note(self):
+        store, caller, workers = self.fixture()
+        repaired_handover = {**caller["handover"], "findings": "Repaired saved findings."}
+        store.save_change(
+            dict(
+                incidentId=caller["incidentId"],
+                expectedRevision=caller["incidentRevision"],
+                owner="A",
+                operationId="repair-case",
+                changeKind="repair",
+                handover=repaired_handover,
+                records=[],
+            )
+        )
+        # Without explicit recovery acknowledgement and a non-blank note, stale revision is still rejected.
+        self.assertEqual(workers.load(caller)["bLoad"]["status"], "stale")
+        self.assertEqual(
+            workers.load({**caller, "bRecoveryAcknowledged": True, "recoveryNote": "   "})["bLoad"]["status"],
+            "stale",
+        )
+        self.assertEqual(
+            workers.load({**caller, "bRecoveryAcknowledged": False, "recoveryNote": "Repaired in SQLite"})["bLoad"]["status"],
+            "stale",
+        )
+        # With both bRecoveryAcknowledged=True and a non-blank recoveryNote, LoadIncident refreshes snapshot.
+        loaded = workers.load({
+            **caller, "bRecoveryAcknowledged": True, "recoveryNote": "Repaired saved findings and synced revision.",
+        })
+        b_load = loaded["bLoad"]
+        self.assertEqual(b_load["status"], "loaded")
+        self.assertEqual(b_load["snapshot"]["incidentRevision"], caller["incidentRevision"] + 1)
+        self.assertEqual(b_load["snapshot"]["handover"]["findings"], "Repaired saved findings.")
+        # Downstream AssessCommunication succeeds with the refreshed revision and handover.
+        refreshed = {
+            **caller,
+            "incidentRevision": b_load["snapshot"]["incidentRevision"],
+            "handover": b_load["snapshot"]["handover"],
+            "bLoad": b_load,
+        }
+        self.assertEqual(workers.assess(refreshed)["bPlan"]["route"], "prepare")
+        # Downstream strict staleness check still catches another intervening change.
+        self.advance(store, refreshed)
+        self.assertEqual(workers.assess(refreshed)["bPlan"]["diagnosticCode"], "staleRevision")
