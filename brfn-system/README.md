@@ -6,15 +6,15 @@ Operational A records the complaint, investigates it and decides whether to susp
 
 Install Python 3.11 or later and download the Camunda 8 Run **8.10.9** ZIP for your Mac into **Downloads**. Keep the ZIP there for fresh rehearsals. If you store it elsewhere, set `BRFN_CAMUNDA_ARCHIVE` to its path before starting. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
 
-Double-click [Start Demo.command](../Start%20Demo.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys both BPMNs and all 24 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
+Double-click [Start BRFN System.command](../Start%20BRFN%20System.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys both BPMNs and all 24 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
 
 Double-click the same file to reopen the existing rehearsal. For an empty rehearsal, run the following from the repository root.
 
 ```sh
-./"Start Demo.command" --fresh
+./"Start BRFN System.command" --fresh
 ```
 
-The launcher stores each rehearsal under `demo/.local/launcher` and prints its port. A fresh rehearsal gets a separate Camunda installation and SQLite file. To check the current rehearsal and worker status, run `./"Start Demo.command" --status`.
+The launcher stores each rehearsal under `brfn-system/.local/launcher` and prints its port. A fresh rehearsal gets a separate Camunda installation and SQLite file. To check the current rehearsal and worker status, run `./"Start BRFN System.command" --status`.
 
 For this demo, `PROD-01` starts available for sale and belongs to `SUP-01`. The [seed](database/seed.sql) gives it three fulfilled orders.
 
@@ -29,10 +29,10 @@ For this demo, `PROD-01` starts available for sale and belongs to `SUP-01`. The 
 On Windows PowerShell, run these from the repository root. Adjust the archive path to match your download.
 
 ```powershell
-.\demo\scripts\camunda-local.ps1 install -Archive "$HOME\Downloads\camunda8-run-8.10.9-windows-x86_64.zip"
-.\demo\scripts\camunda-local.ps1 start
-py -3 demo/run_demo.py prepare
-py -3 demo/run_demo.py workers
+.\brfn-system\scripts\camunda-local.ps1 install -Archive "$HOME\Downloads\camunda8-run-8.10.9-windows-x86_64.zip"
+.\brfn-system\scripts\camunda-local.ps1 start
+py -3 brfn-system/run_demo.py prepare
+py -3 brfn-system/run_demo.py workers
 ```
 
 Open [Tasklist](http://localhost:18084/tasklist) and [Operate](http://localhost:18084/operate). If Camunda is already running on a different port, pass `--url http://127.0.0.1:PORT/v2` to `prepare`. On macOS with a manually started Camunda instance, use `python3` for the same two Python commands.
@@ -53,7 +53,7 @@ In Tasklist, open **Processes** and click **Start process** on the **Functionali
 
 On macOS, double-click [Send Producer Reply.command](../Send%20Producer%20Reply.command) when A is waiting. Enter the exact **Report reference** from **Register concern** and press Return. Once the launcher prints **Published**, return to Tasklist and open **Assess findings and customer impact**. Run both launchers from the same checkout and keep the demo worker window open. If more than one request is waiting, enter the request reference printed by the launcher.
 
-For a manual setup, run `python3 demo/run_demo.py reply DEMO-A-01` with the same report reference and run directory. On Windows use `py -3`.
+For a manual setup, run `python3 brfn-system/run_demo.py reply DEMO-A-01` with the same report reference and run directory. On Windows use `py -3`.
 
 In Operate, open **Processes** and click A's **Process Instance Key**. Collapse **Filter** if the key is hidden. **Instance History** shows the completed steps and the active step. Once A reaches **Hand over to B**, click that box, then **Details → Called Process Instance** to open B. Compare the `incidentId` in both instances under **Variables**. A starts B automatically.
 
@@ -67,8 +67,8 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 
 ## Repeat a run or handle a problem
 
-- **Resume a paused case.** Reopen **Start Demo.command**. For a manual setup, run `python3 demo/run_demo.py workers` with the original run directory. Open the existing incident in Tasklist or Operate. When B restarts after **Prepare targeted message**, it can use its saved operation IDs to resume sending. Check `worker-B.log` and the notification history for that incident.
-- **Fresh run.** On macOS, run `./"Start Demo.command" --fresh`. The previous rehearsal stays in its own folder. For a manual setup, use a separate Camunda installation and pass the same `--run-dir PATH` to each Python command.
+- **Resume a paused case.** Reopen **Start BRFN System.command**. For a manual setup, run `python3 brfn-system/run_demo.py workers` with the original run directory. Open the existing incident in Tasklist or Operate. When B restarts after **Prepare targeted message**, it can use its saved operation IDs to resume sending. Check `worker-B.log` and the notification history for that incident.
+- **Fresh run.** On macOS, run `./"Start BRFN System.command" --fresh`. The previous rehearsal stays in its own folder. For a manual setup, use a separate Camunda installation and pass the same `--run-dir PATH` to each Python command.
 - **Report already belongs to a saved case.** Find the original case in Operate, or start a new A case with a unique report reference. Use that exact reference when publishing the producer reply.
 - **Restore storage / retry request save.** If the producer question was missing, enter it under **Corrected questions for the producer**, record what you fixed, then retry. A request needs a question. If you did not request evidence, the question field is hidden.
 - **Record clarification needed.** A could not identify the product. For the straight-through run, use a fresh report reference and `PROD-01`.
@@ -77,13 +77,13 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 
 ## Other test cases
 
-- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed ./"Start Demo.command" --fresh` from Terminal on macOS. For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open. Reopening a rehearsal reuses the simulator scenario and policy settings recorded when its workers first started. For a rehearsal created before this fix, start its workers once with the original settings or use a fresh rehearsal.
+- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed ./"Start BRFN System.command" --fresh` from Terminal on macOS. For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open. Reopening a rehearsal reuses the simulator scenario and policy settings recorded when its workers first started. For a rehearsal created before this fix, start its workers once with the original settings or use a fresh rehearsal.
 - To test a targeted repeat after changed findings, choose **Investigation then communication** at the first B review. Put `Investigation: Recheck the batch evidence.`, `Communication: Send the updated advice.`, and `Recipients: CUS-02` on separate lines in **Requested work**. When A gets the case back, update the findings and mark the requested investigation complete. On the second B visit, only `CUS-02` should be due a repeat notice. Both original outcomes stay in the case history.
 
 Run the component checks from the repository root:
 
 ```zsh
-python3 demo/run_demo.py test
+python3 brfn-system/run_demo.py test
 ```
 
-The [joint restart check](scripts/verify_worker_restart.py) exercises a B worker restart on a dedicated local Camunda cluster. It drives native tasks and saves the resulting incident history. Run `python3 demo/scripts/verify_worker_restart.py --help` for its options.
+The [joint restart check](scripts/verify_worker_restart.py) exercises a B worker restart on a dedicated local Camunda cluster. It drives native tasks and saves the resulting incident history. Run `python3 brfn-system/scripts/verify_worker_restart.py --help` for its options.

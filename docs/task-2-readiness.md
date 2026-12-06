@@ -11,12 +11,12 @@ The brief says the two automated functionalities "must be integrated into the fi
 | i* SD/SR model | [`models/strategic_sd-sr.txt`](../models/strategic_sd-sr.txt) | Combined UC3 model, dependencies D01–D16 | Requirements baseline; new features cite the dependency they serve |
 | Strategic BPMN | [`models/strategic.bpmn`](../models/strategic.bpmn) | UC3 shown as `Resolve` under P06 | Context for other marketplace processes |
 | Operational and executable BPMN | [`models/operational-a.bpmn`](../models/operational-a.bpmn), [`models/operational-b.bpmn`](../models/operational-b.bpmn) | Two executable processes (`BRFN_FunctionalityA`, `BRFN_FunctionalityB`), plus non-executable customer and producer pools | Deployed unchanged as the incident workflow of the product |
-| Camunda Forms | `demo/a/forms` (20), `demo/b/forms` (4) | 24 Forms bound by `formId`, deployed with the models | Kept as the staff task UI, or replaced by product screens that submit the same field keys |
-| Job workers | `demo/a/workers`, `demo/b/workers` | 15 A and 7 B job types (section 2) | Become the incident service; each job type is a stable contract |
-| Shared case store | [`demo/database/schema.sql`](../demo/database/schema.sql), [`a-schema.sql`](../demo/database/a-schema.sql), [`migrations/`](../demo/database/migrations/) | SQLite, STRICT tables, append-only triggers, revision counter | Schema and invariants move to the product database |
-| Notification journal | [`migrations/002-notification-journal.sql`](../demo/database/migrations/002-notification-journal.sql), `notification_adapter.py`, `notification_reconcile.py` | One operation per send, terminal outcome, reconcile tool | Kept in front of the real provider |
-| Runtime policies | `demo/runtime/*.json` | Reviewer allowlist, closure rules, simulation flags | Replaced by product configuration and roles |
-| Checks | `demo/run_demo.py test`, `demo/b/workers/probe.py`, `demo/scripts/verify_worker_restart.py` | 88 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
+| Camunda Forms | `brfn-system/a/forms` (20), `brfn-system/b/forms` (4) | 24 Forms bound by `formId`, deployed with the models | Kept as the staff task UI, or replaced by product screens that submit the same field keys |
+| Job workers | `brfn-system/a/workers`, `brfn-system/b/workers` | 15 A and 7 B job types (section 2) | Become the incident service; each job type is a stable contract |
+| Shared case store | [`brfn-system/database/schema.sql`](../brfn-system/database/schema.sql), [`a-schema.sql`](../brfn-system/database/a-schema.sql), [`migrations/`](../brfn-system/database/migrations/) | SQLite, STRICT tables, append-only triggers, revision counter | Schema and invariants move to the product database |
+| Notification journal | [`migrations/002-notification-journal.sql`](../brfn-system/database/migrations/002-notification-journal.sql), `notification_adapter.py`, `notification_reconcile.py` | One operation per send, terminal outcome, reconcile tool | Kept in front of the real provider |
+| Runtime policies | `brfn-system/runtime/*.json` | Reviewer allowlist, closure rules, simulation flags | Replaced by product configuration and roles |
+| Checks | `brfn-system/run_demo.py test`, `brfn-system/b/workers/probe.py`, `brfn-system/scripts/verify_worker_restart.py` | 88 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
 
 ## 2. Components and interfaces
 
@@ -39,18 +39,18 @@ The brief says the two automated functionalities "must be integrated into the fi
 | Seeded producers, products, customers and orders | `seed.sql`, `a-seed.sql` | Catalogue and Order services of the marketplace product | A's lookups return the same `orderLinks` shape and lookup status (`matched`, `noMatches`, failed) |
 | Notification provider | `notification_adapter.py` | A real email or SMS provider behind the same adapter | The journal and reconciliation still sit in front of the provider. Acceptance and evidence of contact stay separate |
 | Reporter and producer delivery | `a_outbound_messages` (`channel = 'simulated'`), `publish_demo_reply.py` | The same provider, plus a producer route that suits small producers (email or portal) | One message per purpose and subject. Verified destinations. No promotional content |
-| One `demo` user and an allowlist | `demo/runtime/review-*.json`, `staff` table | An identity provider with roles that match the lanes: investigator, containment approver, B coordinator, authorised reviewer | Separation of duties: whoever records findings cannot approve closure |
-| Local Camunda 8 Run and a SQLite file | `demo/run_demo.py` and `Start Demo.command` (macOS), `demo/scripts/camunda-local.ps1` (Windows), `BRFN_DB_PATH` | Containerised deployment of Camunda, workers and a server database | STRICT constraints, append-only rules and the revision check are preserved in the new schema |
+| One `demo` user and an allowlist | `brfn-system/runtime/review-*.json`, `staff` table | An identity provider with roles that match the lanes: investigator, containment approver, B coordinator, authorised reviewer | Separation of duties: whoever records findings cannot approve closure |
+| Local Camunda 8 Run and a SQLite file | `brfn-system/run_demo.py` and `Start BRFN System.command` (macOS), `brfn-system/scripts/camunda-local.ps1` (Windows), `BRFN_DB_PATH` | Containerised deployment of Camunda, workers and a server database | STRICT constraints, append-only rules and the revision check are preserved in the new schema |
 
 The [LESP evaluation](lesp-evaluation.md) sets the legal and professional constraints on these replacements: batch-level traceability, personal-data minimisation and retention, service messages without promotion, role-based access and WCAG 2.2 checks.
 
 ## 4. Extension points
 
 - **New reporter outcomes.** `send_reporter_outcome` maps the closing change to an outcome (`functionality_a.py:195`). Both current outcomes, `closedNoRiskInA` and `closedAfterCustomerCommunication`, use the same message purpose, `reporterOutcome`, with the outcome inside `body_json`. A new closure path adds one mapping there. The `purpose` check in `a-schema.sql:68` changes only for a new kind of message, as `producerSuspensionNotice` was.
-- **New closure rules.** B's closure rules are named in `review_policy.py` and selected in `demo/runtime/*.json`. Policy 2 uses this to accept an authorised decision not to suspend. Change both files together, because the policy tests read the runtime files.
+- **New closure rules.** B's closure rules are named in `review_policy.py` and selected in `brfn-system/runtime/*.json`. Policy 2 uses this to accept an authorised decision not to suspend. Change both files together, because the policy tests read the runtime files.
 - **New B record data.** Shared records are limited to five kinds per owner (`schema.sql:78-79`). New B data goes inside an existing kind, such as `notificationResults` with a new `assessmentType`, unless the schema and both workers change together.
 - **New channels.** Add a channel behind the adapter. The *Prepare targeted message* submission has a fixed field set (`notification_workers.py:213`, `operator_completion.py:10`), so a channel choice should not add a submitted field to that Form.
-- **Model and Form changes.** B's model and Forms are fingerprinted in `demo/b/operational-sources.json`, and the Form and resource counts are fixed in `run_demo.py`, `probe_support.py` and `test_run_demo.py`. Any change updates them in the same commit.
+- **Model and Form changes.** B's model and Forms are fingerprinted in `brfn-system/b/operational-sources.json`, and the Form and resource counts are fixed in `run_demo.py`, `probe_support.py` and `test_run_demo.py`. Any change updates them in the same commit.
 
 ## 5. Backlog: deferred policies
 

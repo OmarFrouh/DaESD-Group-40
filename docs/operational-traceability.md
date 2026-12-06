@@ -14,7 +14,7 @@ The enterprise [business analysis](business-analysis.md) places UC3 under P06. T
 | FR12. Follow up failed notices | D11 | B-G6, B-T9, B-T10, B-T20 | B uses `FollowUpContact` and `RecordFollowUp` to track alternative or manual contact and keep unresolved work open. |
 | FR13–FR14. Review, close or request further action | D12–D14 | B-T1, B-T12, B-T16–B-T19, A-T5 | B uses `AssembleReview`, `AuthorisedReview` and `ValidateAndSaveReview`. Communication-only work stays in B. A uses `ValidateBOutcome` to check the saved result and `Reload` to carry further investigation back to the same incident. |
 
-The [A worker](../demo/a/workers/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../demo/a/workers/functionality_a.py). The [B workers](../demo/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../demo/README.md) covers the macOS launcher, forms and shared SQLite configuration.
+The [A worker](../brfn-system/a/workers/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../brfn-system/a/workers/functionality_a.py). The [B workers](../brfn-system/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../brfn-system/README.md) covers the macOS launcher, forms and shared SQLite configuration.
 
 ## Handover
 
@@ -51,7 +51,7 @@ See [traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) and [demo r
 
 On Camunda 8 Run 8.10.9, A handed the incident to B. We stopped B before submitting **Prepare targeted message**. Camunda saved the form and held the case at **Send notices and save each outcome**. No notices were recorded while B was offline.
 
-After restart, B resumed the same case and recorded exactly two simulated sends. The simulator accepted the notice for CUS-01 covering ORD-01 and ORD-02, and the notice for CUS-02 covering ORD-03. The authorised review recorded revision 11. A checked that review and closed the incident at revision 12. The [restart check](../demo/scripts/verify_worker_restart.py) runs this sequence on a dedicated Camunda instance.
+After restart, B resumed the same case and recorded exactly two simulated sends. The simulator accepted the notice for CUS-01 covering ORD-01 and ORD-02, and the notice for CUS-02 covering ORD-03. The authorised review recorded revision 11. A checked that review and closed the incident at revision 12. The [restart check](../brfn-system/scripts/verify_worker_restart.py) runs this sequence on a dedicated Camunda instance.
 
 In a second run, the simulator accepted CUS-01's notice and failed CUS-02's. Staff recorded unsuccessful follow-up. B declined closure and left the incident open. In a separate combined-return run, B requested further investigation and a new notice for CUS-02. A saved the changed findings on the same incident. B kept both original attempts and sent the updated notice only to CUS-02 for ORD-03. A verified the second review and closed the case.
 
@@ -63,7 +63,7 @@ The macOS launcher was checked with a fresh Camunda installation, both deployed 
 
 ### Local follow-up after PRs 41 and 42
 
-The local suite passed 77 Python tests. The new checks cover correcting a blank producer question, selecting a pending request when an earlier request was answered, and retaining simulator settings when a rehearsal is reopened. On Camunda 8 Run 8.10.9, the restart check submitted a blank question through the API, supplied the missing question in recovery, published the reply and continued the same case. B restarted during the notice handover, recorded exactly two simulated sends and saved the authorised decision. A verified closure at revision 12. Run the [restart check](../demo/scripts/verify_worker_restart.py) with `--supervised --recover-blank-questions` on a dedicated Camunda instance.
+The local suite passed 77 Python tests. The new checks cover correcting a blank producer question, selecting a pending request when an earlier request was answered, and retaining simulator settings when a rehearsal is reopened. On Camunda 8 Run 8.10.9, the restart check submitted a blank question through the API, supplied the missing question in recovery, published the reply and continued the same case. B restarted during the notice handover, recorded exactly two simulated sends and saved the authorised decision. A verified closure at revision 12. Run the [restart check](../brfn-system/scripts/verify_worker_restart.py) with `--supervised --recover-blank-questions` on a dedicated Camunda instance.
 
 The ordinary producer reply path also passed a second live A/B restart run. The Camunda setup probe and all 25 isolated B diagnostics passed again.
 
@@ -89,7 +89,7 @@ This pre-freeze run used a clean Windows checkout of `d2057f6`, which includes t
 | 7. Recovery repair and reload | Isolated B `2251799813690322` received a stale revision. Completing the recovery Form returned the case to recovery with `staleRevision`. The PR #46 test above separately verified the repaired reload. |
 | 8. B worker restart | The run for path 1 stopped B after targeting and submitted the native Form while B was offline. The queued send had zero attempts. After startup, B completed the same child with exactly two terminal operations. The check used direct stop/start on Windows. |
 
-At `d2057f6`, the freeze gate remained open. Path 2 exercised the opt-in early-closure setting. Paths 3 and 6 reproduced the baseline limits. Path 7 reproduced the baseline recovery loop and verified the repair separately with PR #46. The final Windows results are recorded below. The sprint plan tracks the macOS rerun separately. [B worker guide](../demo/b/workers/README.md#local-checks)
+At `d2057f6`, the freeze gate remained open. Path 2 exercised the opt-in early-closure setting. Paths 3 and 6 reproduced the baseline limits. Path 7 reproduced the baseline recovery loop and verified the repair separately with PR #46. The final Windows results are recorded below. The sprint plan tracks the macOS rerun separately. [B worker guide](../brfn-system/b/workers/README.md#local-checks)
 
 ## Sprint 3 final independent Windows verification, 6 December 2026
 
@@ -97,7 +97,7 @@ A clean checkout of `5df8773` included the [A gateway changes in PR #50](https:/
 
 | Check | Confirmed result |
 | --- | --- |
-| Windows unit suites | 88 passed with `python demo/run_demo.py test` (30 A, 37 B, 12 B review, 9 demo scripts). |
+| Windows unit suites | 88 passed with `python brfn-system/run_demo.py test` (30 A, 37 B, 12 B review, 9 demo scripts). |
 | Engine and native completion | `doctor.py` passed the connection and audit checks. The setup probe verified the audit entry for a native completion by `demo`. |
 | B diagnostic scenarios | 25 of 25 passed (7 communication, 7 notifications, 7 review, 4 feedback). The isolated revisit probes supply a saved A test record. |
 

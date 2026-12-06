@@ -1,4 +1,4 @@
 # Keep the deployment resource checksums stable across operating systems.
 models/*.bpmn text eol=lf
-demo/a/forms/*.form text eol=lf
-demo/b/forms/*.form text eol=lf
+brfn-system/a/forms/*.form text eol=lf
+brfn-system/b/forms/*.form text eol=lf

@@ -7,7 +7,7 @@ while true; do
     if ! IFS= read -r report || [[ ! "$report" =~ [^[:space:]] ]]; then
         exit 0
     fi
-    if python3 -B demo/start_demo.py "--reply=$report"; then
+    if python3 -B brfn-system/start_demo.py "--reply=$report"; then
         sent=true
     else
         printf 'Request reference (only if several are waiting, otherwise press Return): '
@@ -16,7 +16,7 @@ while true; do
         fi
         sent=false
         if [[ "$request" =~ [^[:space:]] ]] &&
-           python3 -B demo/start_demo.py "--reply=$report" "--request-id=$request"; then
+           python3 -B brfn-system/start_demo.py "--reply=$report" "--request-id=$request"; then
             sent=true
         fi
     fi
