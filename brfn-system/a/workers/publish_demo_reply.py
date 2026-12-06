@@ -153,14 +153,13 @@ class ProducerReplyWorker:
         if not request_id:
             raise ValueError("Supply a waiting producer request reference.")
         response_id = (values.get("responseId") or "").strip() if isinstance(values.get("responseId"), str) else ""
-        row = None
-        if response_id:
-            row = self.db.execute("""
-                SELECT e.request_id, e.correlation_key
-                FROM producer_inbox i
-                JOIN evidence_requests e USING (request_id)
-                WHERE i.response_id = ? AND e.request_id = ?
-            """, (response_id, request_id)).fetchone()
+        evidence_ref = response_id or f"EVIDENCE-DEMO-{request_id}"
+        row = self.db.execute("""
+            SELECT e.request_id, e.correlation_key
+            FROM producer_inbox i
+            JOIN evidence_requests e USING (request_id)
+            WHERE i.response_id = ? AND e.request_id = ?
+        """, (evidence_ref, request_id)).fetchone()
         if not row:
             row = self.db.execute("""
                 SELECT request_id, correlation_key
@@ -175,7 +174,7 @@ class ProducerReplyWorker:
             row["request_id"],
             row["correlation_key"],
             values.get("producerEvidence"),
-            response_id or None,
+            evidence_ref,
         )
 
 
@@ -196,21 +195,17 @@ def main():
             request = select_request(db, args.report_id, args.request_id, args.response_id)
         except ValueError as error:
             parser.error(str(error))
-        evidence_ref = args.response_id or f"EVIDENCE-DEMO-{request['request_id']}"
-        store_reply(db, request["request_id"], evidence_ref, DEFAULT_REPLY_DETAILS)
+        result = publish_reply(
+            db,
+            Camunda(args.url),
+            request["request_id"],
+            request["correlation_key"],
+            DEFAULT_REPLY_DETAILS,
+            args.response_id,
+        )
 
-    print(f"Saved producer response {evidence_ref}", flush=True)
-    result = Camunda(args.url).request("POST", "/messages/publication", {
-        "name": "BRFN.ProducerEvidence",
-        "correlationKey": request["correlation_key"],
-        "messageId": evidence_ref,
-        "timeToLive": 30000,
-        "variables": {
-            "responseId": evidence_ref,
-            "producerEvidence": DEFAULT_REPLY_DETAILS,
-        },
-    })
-    print(f"Published {evidence_ref} as Camunda message {result['messageKey']}")
+    print(f"Saved producer response {result['publishedResponseId']}", flush=True)
+    print(f"Published {result['publishedResponseId']} as Camunda message {result['publishedMessageKey']}")
 
 
 if __name__ == "__main__":

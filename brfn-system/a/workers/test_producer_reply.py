@@ -139,6 +139,20 @@ class ProducerReplyTests(unittest.TestCase):
                 "producerEvidence": "Changed text",
             })
 
+    def test_publish_retries_idempotently_with_blank_response_id_after_request_answered(self):
+        _, request_id, _ = self._create_waiting_request()
+        payload = {
+            "requestId": request_id,
+            "producerEvidence": "Confirmed seal defect on retry.",
+            "responseId": "",
+        }
+        first = self.helper.handle("brfn-producer-reply-publish", payload)
+        # Simulate Operational A already consuming the message and marking the request answered.
+        self.db.execute("UPDATE evidence_requests SET status = 'answered' WHERE request_id = ?", (request_id,))
+        second = self.helper.handle("brfn-producer-reply-publish", payload)
+        self.assertEqual(first, second)
+        self.assertEqual(self.client.request.call_count, 2)
+
     def test_publish_rejects_unknown_request_or_blank_details(self):
         with self.assertRaisesRegex(ValueError, "No sent producer evidence request"):
             self.helper.handle("brfn-producer-reply-publish", {

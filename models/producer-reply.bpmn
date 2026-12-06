@@ -4,7 +4,7 @@
     <bpmn:participant id="BRFN_ProducerPortal" name="BRFN - Producer Evidence Reply (Supporting Process)" processRef="BRFN_ProducerReply" />
   </bpmn:collaboration>
   <bpmn:process id="BRFN_ProducerReply" name="BRFN Producer Evidence Reply" isExecutable="true">
-    <bpmn:documentation>Group 40 · Supporting producer-reply helper process for UC3 Functionality A (FR5 / SD D05). Starts from Camunda Tasklist, loads the latest waiting producer evidence request from SQLite, lets the producer (or operator simulating the producer in Task 1) submit a reply through BRFN_ProducerReply.form, saves it to producer_inbox and publishes BRFN.ProducerEvidence so Operational A resumes automatically. In Task 2 this stand-in is replaced by the Producer Portal API.</bpmn:documentation>
+    <bpmn:documentation>Group 40 · Supporting producer-reply helper process for UC3 Functionality A (FR6 / SD D05). Starts from Camunda Tasklist, loads the latest waiting producer evidence request from SQLite, lets the producer (or operator simulating the producer in Task 1) submit a reply through BRFN_ProducerReply.form, saves it to producer_inbox and publishes BRFN.ProducerEvidence so Operational A resumes automatically. In Task 2 this stand-in is replaced by the Producer Portal API.</bpmn:documentation>
     <bpmn:laneSet id="BRFN_ProducerReply_Lanes">
       <bpmn:lane id="ProducerPortal_Automation" name="Marketplace automation">
         <bpmn:flowNodeRef>StartProducerReply</bpmn:flowNodeRef>
@@ -38,7 +38,7 @@
       <bpmn:incoming>PR_NoPending</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="SubmitProducerReply" name="Submit producer evidence reply">
-      <bpmn:documentation>FR5; SD D05. Review the waiting producer evidence request and submit the producer reply to resume Functionality A.</bpmn:documentation>
+      <bpmn:documentation>FR6; SD D05. Review the waiting producer evidence request and submit the producer reply to resume Functionality A.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_ProducerReply" bindingType="deployment" />
         <zeebe:userTask />
@@ -104,13 +104,13 @@
       <bpmndi:BPMNShape id="PendingRequestFound_di" bpmnElement="PendingRequestFound" isMarkerVisible="true">
         <dc:Bounds x="445" y="125" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="498" y="136" width="78" height="27" />
+          <dc:Bounds x="500" y="138" width="84" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="NoPendingRequest_di" bpmnElement="NoPendingRequest">
-        <dc:Bounds x="572" y="82" width="36" height="36" />
+        <dc:Bounds x="622" y="82" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="562" y="125" width="56" height="27" />
+          <dc:Bounds x="612" y="125" width="56" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SubmitProducerReply_di" bpmnElement="SubmitProducerReply" bioc:fill="#fff7e5" color:background-color="#fff7e5">
@@ -136,9 +136,9 @@
       <bpmndi:BPMNEdge id="PR_NoPending_di" bpmnElement="PR_NoPending">
         <di:waypoint x="470" y="125" />
         <di:waypoint x="470" y="100" />
-        <di:waypoint x="572" y="100" />
+        <di:waypoint x="622" y="100" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="480" y="80" width="66" height="14" />
+          <dc:Bounds x="490" y="80" width="66" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="PR_HasPending_di" bpmnElement="PR_HasPending">
