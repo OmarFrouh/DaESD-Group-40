@@ -89,4 +89,27 @@ This pre-freeze run used a clean Windows checkout of `d2057f6`, which includes t
 | 7. Recovery repair and reload | Isolated B `2251799813690322` received a stale revision. Completing the recovery Form returned the case to recovery with `staleRevision`. The PR #46 test above separately verified the repaired reload. |
 | 8. B worker restart | The run for path 1 stopped B after targeting and submitted the native Form while B was offline. The queued send had zero attempts. After startup, B completed the same child with exactly two terminal operations. The check used direct stop/start on Windows. |
 
-The freeze gate is still open. Path 2 exercised the opt-in early-closure setting. Paths 3 and 6 reproduced the baseline limits. Path 7 reproduced the baseline recovery loop and verified the repair separately with PR #46. Re-run the unit suites on Windows and macOS, the B probes and the eight live paths on the final merged revision, including the restart check after the final B edits. Use [the B worker guide](../demo/b/workers/README.md#local-checks).
+At `d2057f6`, the freeze gate remained open. Path 2 exercised the opt-in early-closure setting. Paths 3 and 6 reproduced the baseline limits. Path 7 reproduced the baseline recovery loop and verified the repair separately with PR #46. The final Windows results are recorded below. The sprint plan tracks the macOS rerun separately. [B worker guide](../demo/b/workers/README.md#local-checks)
+
+## Sprint 3 final independent Windows verification, 6 December 2026
+
+A clean checkout of `5df8773` included the [A gateway changes in PR #50](https://github.com/OmarFrouh/DaESD-Group-40/pull/50), the [producer-wait Form fix in PR #51](https://github.com/OmarFrouh/DaESD-Group-40/pull/51) and the [i* and BPMN documentation updates in PR #53](https://github.com/OmarFrouh/DaESD-Group-40/pull/53). A fresh dedicated Camunda 8 Run 8.10.9 instance ran the cases with fictional data and separate SQLite fixtures. Native tasks were completed through the authenticated local API. Results were checked against process state and saved records.
+
+| Check | Confirmed result |
+| --- | --- |
+| Windows unit suites | 88 passed with `python demo/run_demo.py test` (30 A, 37 B, 12 B review, 9 demo scripts). |
+| Engine and native completion | `doctor.py` passed the connection and audit checks. The setup probe verified the audit entry for a native completion by `demo`. |
+| B diagnostic scenarios | 25 of 25 passed (7 communication, 7 notifications, 7 review, 4 feedback). The isolated revisit probes supply a saved A test record. |
+
+| Sprint 3 live path | Observed result on `5df8773` |
+| --- | --- |
+| 1. Confirmed and suspended, with reporter outcome | A `2251799813689226` called B `2251799813689477`. B recorded two simulated acceptances and returned the authorised review at revision 9. A verified it, closed the same incident at revision 10 and saved the reporter outcome and producer suspension notice. |
+| 2. Early closure in A with linked follow-up | A `2251799813689664` closed under the default `reviewInA` policy without calling B and recorded `closedNoRiskInA`. A `2251799813689882` registered a new incident linked to the original, which remained closed. |
+| 3. Confirmed closure without suspension | A `2251799813690008` saved an authorised `notSuspended` decision with a reason for `PROD-01` and its actual status `available`. B `2251799813690250` authorised closure and returned revision 8. A verified the review and closed the case while the listing remained available. |
+| 4. Failed notice and targeted resend | B `2251799813690682` refused closure with CUS-02's failed contact unresolved. A `2251799813690435` saved revised findings linked to the exact `furtherWorkRef`. B `2251799813691155` retained both original attempts and saved one new accepted send to CUS-02 for ORD-03. The same incident remained open with follow-up outstanding. |
+| 5. Successful lookup with zero recipients | A `2251799813691260` saved `noMatches`. B `2251799813691507` saved the zero-recipient assessment and authorised closure. A verified it and closed the case with zero notification attempts. |
+| 6. Missing producer evidence with owner and deadline | The Form for A `2251799813691679` exposed both follow-up fields. Releasing the wait saved the reason, owner `Demo A investigator` and deadline `2026-12-08`. The incident stayed open with `contactProducer` outstanding. |
+| 7. Recovery repair and reload | An isolated B instance `2251799813691909` reported `staleRevision` after receiving revision 3 with a repaired revision 4 already in SQLite. The native recovery task reloaded revision 4 and its handover, cleared the acknowledgement and reached notice preparation. |
+| 8. B worker restart | The send job for B `2251799813689015` was queued with zero attempts while B was offline. After restart, the same instance recorded exactly two terminal operations. A `2251799813688751` verified closure and saved the reporter outcome. |
+
+All eight live paths passed. The six joint case fixtures also passed SQLite integrity and foreign-key checks. The independent Windows verification gate is complete for `5df8773`.
