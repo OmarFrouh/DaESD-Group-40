@@ -5,15 +5,23 @@ from pathlib import Path
 
 from communication_policy import CONTACT_REQUIRED, ACCEPTED_SENDING
 
-RULES = {"local-review-rehearsal-v1": "confirmedSuspendedWithContactEvidenceOrSavedZero",
-         "local-review-accepted-demo-v1": "confirmedSuspendedWithAcceptedSendingOrSavedZero"}
+RULES = {
+    "local-review-rehearsal-v1": {
+        "confirmedSuspendedWithContactEvidenceOrSavedZero",
+        "confirmedContainmentDecidedWithContactEvidenceOrSavedZero",
+    },
+    "local-review-accepted-demo-v1": {
+        "confirmedSuspendedWithAcceptedSendingOrSavedZero",
+        "confirmedContainmentDecidedWithAcceptedSendingOrSavedZero",
+    },
+}
 
 
 def parse_review_policy(value):
     if not isinstance(value, dict):
         raise ValueError("An explicit review policy is required.")
     ids = value.get("reviewerIds")
-    if (value.get("policyId") not in RULES or value.get("closureRule") != RULES[value["policyId"]]
+    if (value.get("policyId") not in RULES or value.get("closureRule") not in RULES[value["policyId"]]
             or value.get("simulationOnly") is not True or type(value.get("groupBusinessPolicyAgreed")) is not bool
             or value.get("caseClosureOwner") != "A" or not isinstance(ids, list) or not ids
             or any(not isinstance(i, str) or not i.strip() or i.strip() == "*" for i in ids)):
@@ -22,7 +30,7 @@ def parse_review_policy(value):
 
 
 def review_completion_rule(policy):
-    return ACCEPTED_SENDING if policy["closureRule"] == RULES["local-review-accepted-demo-v1"] else CONTACT_REQUIRED
+    return ACCEPTED_SENDING if policy["policyId"] == "local-review-accepted-demo-v1" else CONTACT_REQUIRED
 
 
 def assert_matching_policies(notification, review):

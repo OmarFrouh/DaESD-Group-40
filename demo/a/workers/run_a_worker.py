@@ -34,6 +34,15 @@ def complete_job(client, worker, job):
         "brfn-incident-early-review-save": ("DecideEarlyClosure", "reviewedBy"),
         "brfn-followup-decision-save": ("ReviewFollowUp", "followUpAuthor"),
     }.get(job_type)
+    if job_type == "brfn-incident-save-assessment":
+        values = values | {"approvedBy": None}
+        if (
+            values.get("riskFinding") == "confirmed"
+            and values.get("suspensionApproved") is False
+            and values.get("approvedProductId")
+            and values.get("restrictionReason")
+        ):
+            staff_task = ("ApproveRestriction", "approvedBy")
     if job_type in {"brfn-incident-verify-b-outcome", "brfn-incident-load-return"}:
         # These names come only from the completed user task, never from the process payload.
         values = values | {"reviewedBy": None}
@@ -115,7 +124,7 @@ def main():
     parser.add_argument("--definition-key", required=True, help="Functionality A deployment to process")
     parser.add_argument("--url", default=os.environ.get("CAMUNDA_REST_ADDRESS", DEFAULT_URL))
     parser.add_argument("--b-process-id", default="BRFN_FunctionalityB")
-    parser.add_argument("--early-closure-policy", choices=("pending", "reviewInA", "reviewInB"), default="pending")
+    parser.add_argument("--early-closure-policy", choices=("pending", "reviewInA", "reviewInB"), default="reviewInA")
     args = parser.parse_args()
     if not os.environ.get("BRFN_DB_PATH"):
         parser.error("Set BRFN_DB_PATH to the initialized SQLite file")

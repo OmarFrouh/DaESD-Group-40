@@ -253,6 +253,89 @@ class FunctionalityATest(unittest.TestCase):
         self.assertEqual(saved["unmatchedIncidentReference"], "INC-TYPO")
         self.assertNotIn("relatedIncidentId", saved)
 
+    def test_default_early_closure_policy_enables_review_in_a(self):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        self.assertEqual(worker.early_closure_policy, "reviewInA")
+        self.db.execute("INSERT INTO products VALUES ('PROD-CLEAN','SUP-01','Cleared item','available')")
+        report = {"reportId": "R-CLEAN", "reporterRole": "customer", "concern": "Check batch",
+                  "productReference": "PROD-CLEAN", "supportingEvidence": "Lab inspection record"}
+        case = report | worker.handle("brfn-incident-open", report, "70", "clean-a")
+        for key, stage in enumerate(("product", "producer", "order"), 71):
+            case.update(worker.handle(f"brfn-{stage}-lookup", case, str(key), "clean-a"))
+        case.update(worker.handle("brfn-incident-save-assessment", case | {
+            "riskFinding": "noRisk", "findings": "Lab inspection confirmed no risk", "evidenceReferences": [],
+        }, "74", "clean-a"))
+        self.assertTrue(case["earlyClosureEligible"])
+        self.assertEqual(case["earlyNoRiskClosurePolicy"], "reviewInA")
+        closed = worker.handle("brfn-incident-early-review-save", case | {
+            "earlyReviewDecision": "close", "earlyReviewReason": "Cleared by lab record", "reviewedBy": "demo",
+        }, "75", "clean-a")
+        self.assertEqual(closed["earlyClosureStatus"], "closed")
+
+    def test_evidence_gaps_record_producer_follow_up_owner_and_deadline(self):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        opened = worker.handle("brfn-incident-open", {
+            "reportId": "R-GAP", "reporterRole": "customer", "concern": "Allergen query",
+            "productReference": "PROD-01",
+        }, "80", "gap-a")
+        saved = worker.handle("brfn-evidence-gaps-save", opened | {
+            "evidenceGapReason": "Producer has not replied yet",
+            "producerFollowUpOwner": "Omar (A investigator)",
+            "producerFollowUpDeadline": "2026-12-08",
+        }, "81", "gap-a")
+        self.assertIn("contactProducer", saved["outstandingActions"])
+        self.assertEqual(saved["producerFollowUpOwner"], "Omar (A investigator)")
+        self.assertEqual(saved["producerFollowUpDeadline"], "2026-12-08")
+        self.assertTrue(any("Omar (A investigator)" in item and "2026-12-08" in item for item in saved["uncertainties"]))
+        change = json.loads(self.db.execute(
+            "SELECT request_json FROM case_changes WHERE incident_id = ? AND change_kind = 'evidenceGapsSaved'",
+            (opened["incidentId"],),
+        ).fetchone()["request_json"])
+        self.assertEqual(change["producerFollowUpOwner"], "Omar (A investigator)")
+        self.assertEqual(change["producerFollowUpDeadline"], "2026-12-08")
+
+    def test_confirmed_without_suspension_records_authorised_containment_decision(self):
+        from functionality_a import AWorker
+
+        worker = AWorker(self.db)
+        report = {"reportId": "R-NOSUSP", "reporterRole": "administrator", "concern": "Single spoiled jar",
+                  "productReference": "PROD-01", "supportingEvidence": "Isolated transport damage"}
+        case = report | worker.handle("brfn-incident-open", report, "90", "nosusp-a")
+        for key, stage in enumerate(("product", "producer", "order"), 91):
+            case.update(worker.handle(f"brfn-{stage}-lookup", case, str(key), "nosusp-a"))
+        # Unauthorised user or wrong listing does not write a notSuspended containment record.
+        unauth = worker.handle("brfn-incident-save-assessment", case | {
+            "riskFinding": "confirmed", "customerImpactPossible": True,
+            "findings": "Single damaged jar", "evidenceReferences": [],
+            "suspensionApproved": False, "approvedProductId": "PROD-01",
+            "approvedBy": "customer", "restrictionReason": "Isolated jar only",
+        }, "94", "nosusp-a")
+        self.assertEqual(self.db.execute(
+            "SELECT count(*) FROM case_records WHERE incident_id = ? AND kind = 'containment'",
+            (case["incidentId"],),
+        ).fetchone()[0], 0)
+        # Authorised staff decision on exact listing records notSuspended with actual saleStatus.
+        saved = worker.handle("brfn-incident-save-assessment", case | unauth | {
+            "riskFinding": "confirmed", "customerImpactPossible": True,
+            "findings": "Single damaged jar", "evidenceReferences": [],
+            "suspensionApproved": False, "approvedProductId": "PROD-01",
+            "approvedBy": "demo", "restrictionReason": "Single transport-damaged jar; batch cleared.",
+        }, "95", "nosusp-a")
+        self.assertEqual(saved["handover"]["saleStatus"], "available")
+        row = self.db.execute(
+            "SELECT data_json FROM case_records WHERE incident_id = ? AND kind = 'containment'",
+            (case["incidentId"],),
+        ).fetchone()
+        self.assertIsNotNone(row)
+        data = json.loads(row["data_json"])
+        self.assertEqual((data["action"], data["productId"], data["saleStatus"], data["approvedBy"]),
+                         ("notSuspended", "PROD-01", "available", "demo"))
+        self.assertIn("transport-damaged", data["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()
