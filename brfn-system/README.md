@@ -6,7 +6,7 @@ Operational A records the complaint, investigates it and decides whether to susp
 
 Install Python 3.11 or later and download the Camunda 8 Run **8.10.9** ZIP for your Mac into **Downloads**. Keep the ZIP there for fresh rehearsals. If you store it elsewhere, set `BRFN_CAMUNDA_ARCHIVE` to its path before starting. [Camunda 8 Run setup](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
 
-Double-click [Start BRFN System.command](../Start%20BRFN%20System.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys both BPMNs and all 24 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
+Double-click [Start BRFN System.command](../Start%20BRFN%20System.command) from the repository folder. The first launch extracts Camunda, seeds SQLite, and deploys Operational A, Operational B, the supporting Producer Evidence Reply process, and all 25 forms. It starts both Python workers and opens Tasklist and Operate. Sign in as `demo` with password `demo`. Keep the worker terminal open while you rehearse.
 
 Double-click the same file to reopen the existing rehearsal. For an empty rehearsal, run the following from the repository root.
 
@@ -47,13 +47,13 @@ In Tasklist, open **Processes** and click **Start process** on the **Functionali
 | --- | --- |
 | **Register concern** | **Report reference** `DEMO-A-01`. **Reporter role** Marketplace administrator. **What was reported?** A customer reported a possible broken seal on a food package. **Product reference, if known** `PROD-01`. Supporting information can be left blank. |
 | **Review urgency and evidence needed** | Check that the product is `PROD-01` and the producer is `SUP-01`. Tick **Request further information from the producer** and **Wait for the producer reply when appropriate**. Leave the other boxes clear. For **Questions for the producer**, enter “Please check the affected batch for a broken seal.” |
-| **Review producer wait or release with gaps** | Leave this task open. Open the producer reply launcher below. The reply records that the fictional producer confirmed a seal defect. |
+| **Review producer wait or release with gaps** | Leave this task open while the producer replies. Start **BRFN Producer Evidence Reply** in Tasklist (see below) to submit the producer's response and resume A automatically. |
 | **Assess findings and customer impact** | Set **Risk finding** to **Confirmed**. Tick **Customers may be affected**. For **Findings and reasons**, enter “The producer confirmed a broken seal. Customers who bought the affected product may be affected.” Leave the investigation-requested-by-B box clear. |
 | **Decide whether to suspend sale** | Tick **Approve temporary suspension**. Enter `PROD-01` in **Product reference covered by the decision**. For **Reason for the decision**, enter “Pause sales while affected customers are warned about the confirmed seal defect.” |
 
-On macOS, double-click [Send Producer Reply.command](../Send%20Producer%20Reply.command) when A is waiting. Enter the exact **Report reference** from **Register concern** and press Return. Once the launcher prints **Published**, return to Tasklist and open **Assess findings and customer impact**. Run both launchers from the same checkout and keep the demo worker window open. If more than one request is waiting, enter the request reference printed by the launcher.
+When A is waiting for the producer reply, stay in Tasklist, open **Processes**, and click **Start process** on **BRFN Producer Evidence Reply**. Open the **Submit producer evidence reply** task under **Tasks** — it automatically pre-fills the waiting `incidentId`, `reportId`, `producerId`, `requestId` and `requestedQuestions` from SQLite. Review or edit the reply text and click **Complete Task**. The worker saves the reply to `producer_inbox` and publishes `BRFN.ProducerEvidence`, so Operational A resumes automatically at **Assess findings and customer impact**.
 
-For a manual setup, run `python3 brfn-system/run_demo.py reply DEMO-A-01` with the same report reference and run directory. On Windows use `py -3`.
+For automated scripts or CLI use, `python3 brfn-system/run_demo.py reply DEMO-A-01` (or `py -3` on Windows) remains available with the same report reference and run directory.
 
 In Operate, open **Processes** and click A's **Process Instance Key**. Collapse **Filter** if the key is hidden. **Instance History** shows the completed steps and the active step. Once A reaches **Hand over to B**, click that box, then **Details → Called Process Instance** to open B. Compare the `incidentId` in both instances under **Variables**. A starts B automatically.
 

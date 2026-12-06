@@ -61,9 +61,12 @@ def deploy_resources(url, resources):
     return Camunda(url).request_bytes("POST", "/deployments", b"".join(parts), f"multipart/form-data; boundary={boundary}")
 
 
+REQUIRED_DEFINITIONS = {"BRFN_FunctionalityA", "BRFN_FunctionalityB", "BRFN_ProducerReply"}
+
+
 def deploy(url):
     models = DEMO.parent / "models"
-    files = [models / "operational-a.bpmn", models / "operational-b.bpmn",
+    files = [models / "operational-a.bpmn", models / "operational-b.bpmn", models / "producer-reply.bpmn",
              *sorted((DEMO / "a/forms").glob("*.form")), *sorted((DEMO / "b/forms").glob("*.form"))]
     result = deploy_resources(url, {path.name: path.read_bytes() for path in files})
     entries = result.get("deployments", [])
@@ -71,10 +74,10 @@ def deploy(url):
                    for entry in entries if entry.get("processDefinition")}
     form_ids = {json.loads(path.read_text(encoding="utf-8"))["id"] for path in files if path.suffix == ".form"}
     returned_forms = {entry["form"]["formId"] for entry in entries if entry.get("form")}
-    if (set(definitions) != {"BRFN_FunctionalityA", "BRFN_FunctionalityB"}
+    if (set(definitions) != REQUIRED_DEFINITIONS
             or not all(key.isdecimal() for key in definitions.values())
-            or returned_forms != form_ids or len(form_ids) != 24):
-        raise RuntimeError("Expected definitions for A and B and all 24 Forms in the deployment response.")
+            or returned_forms != form_ids or len(form_ids) != 25):
+        raise RuntimeError("Expected definitions for A, B, ProducerReply and all 25 Forms in the deployment response.")
     return definitions
 
 
@@ -86,7 +89,7 @@ def load_run(directory):
     if (not isinstance(config, dict) or not isinstance(config.get("url"), str)
             or not isinstance(config.get("definitions"), dict)):
         raise ValueError(f"Invalid run settings in {path}.")
-    if config["definitions"] and (set(config["definitions"]) != {"BRFN_FunctionalityA", "BRFN_FunctionalityB"}
+    if config["definitions"] and (set(config["definitions"]) != REQUIRED_DEFINITIONS
                                   or not all(isinstance(key, str) and key.isdecimal()
                                              for key in config["definitions"].values())):
         raise ValueError(f"Invalid deployed definition keys in {path}.")
@@ -164,13 +167,15 @@ def prepare(directory, url):
         if not config["definitions"]:
             config["definitions"] = deploy(config["url"])
             write_json(directory / "run.json", config)
-        print(f"Prepared A, B and 24 Forms. A definition {config['definitions']['BRFN_FunctionalityA']}.")
+        print(f"Prepared A, B, ProducerReply and 25 Forms. A definition {config['definitions']['BRFN_FunctionalityA']}.")
         print(f"Database: {database}\nRun settings: {directory / 'run.json'}")
 
 
 def worker_commands(config):
-    return {"A": [sys.executable, A / "run_a_worker.py", "--definition-key", config["definitions"]["BRFN_FunctionalityA"]],
-            "B": [sys.executable, B / "run_b_workers.py"]}
+    a_command = [sys.executable, A / "run_a_worker.py", "--definition-key", config["definitions"]["BRFN_FunctionalityA"]]
+    if "BRFN_ProducerReply" in config["definitions"]:
+        a_command.extend(["--producer-reply-definition-key", config["definitions"]["BRFN_ProducerReply"]])
+    return {"A": a_command, "B": [sys.executable, B / "run_b_workers.py"]}
 
 
 def run_workers(directory):

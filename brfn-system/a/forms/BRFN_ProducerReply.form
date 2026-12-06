@@ -1,0 +1,95 @@
+{
+  "components": [
+    {
+      "id": "Text_title",
+      "type": "text",
+      "text": "## Submit producer evidence reply\n\nComplete this task to record a producer's reply and publish `BRFN.ProducerEvidence` back to Operational A."
+    },
+    {
+      "id": "Field_statusNote",
+      "key": "statusNote",
+      "label": "Pending request status",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_pendingRequestList",
+      "key": "pendingRequestList",
+      "label": "Other waiting requests",
+      "type": "textarea",
+      "readonly": true,
+      "conditional": {
+        "hide": "= pendingCount <= 1"
+      }
+    },
+    {
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "label": "Incident ID",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_case",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_reportId",
+      "key": "reportId",
+      "label": "Report reference",
+      "type": "textfield",
+      "readonly": true,
+      "layout": {
+        "row": "Row_case",
+        "columns": 8
+      }
+    },
+    {
+      "id": "Field_producerId",
+      "key": "producerId",
+      "label": "Producer",
+      "type": "textfield",
+      "readonly": true
+    },
+    {
+      "id": "Field_requestedQuestions",
+      "key": "requestedQuestions",
+      "label": "Investigator questions",
+      "type": "textarea",
+      "readonly": true
+    },
+    {
+      "id": "Field_requestId",
+      "key": "requestId",
+      "label": "Producer request reference",
+      "description": "Pre-filled with the latest waiting request. Change only if replying to a different waiting request listed above.",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "Field_producerEvidence",
+      "key": "producerEvidence",
+      "label": "Producer reply and evidence details",
+      "description": "Record the producer's findings, batch checks or supporting evidence details.",
+      "type": "textarea",
+      "validate": {
+        "required": true,
+        "minLength": 5
+      }
+    },
+    {
+      "id": "Field_responseId",
+      "key": "responseId",
+      "label": "Response reference (optional)",
+      "description": "Leave blank to generate a stable reference automatically, or supply a previous reference to replay it safely.",
+      "type": "textfield"
+    }
+  ],
+  "id": "BRFN_ProducerReply",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 18
+}
