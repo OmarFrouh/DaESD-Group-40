@@ -46,7 +46,7 @@ def initial_handover():
 
 
 class AWorker:
-    def __init__(self, db, b_process_id="BRFN_FunctionalityB", early_closure_policy="pending"):
+    def __init__(self, db, b_process_id="BRFN_FunctionalityB", early_closure_policy="reviewInA"):
         self.db = db
         self.b_process_id = b_process_id
         self.early_closure_policy = early_closure_policy
@@ -388,15 +388,37 @@ class AWorker:
 
     def save_gaps(self, values, case):
         actions = string_list(values, "outstandingActions")
-        if (values.get("evidenceGapReason") or values.get("producerRequestStatus") == "failed") and "contactProducer" not in actions:
+        owner = values.get("producerFollowUpOwner")
+        deadline = values.get("producerFollowUpDeadline")
+        if owner is not None and not isinstance(owner, str):
+            raise InvalidDecision("producerFollowUpOwner must be text")
+        if deadline is not None and not isinstance(deadline, str):
+            raise InvalidDecision("producerFollowUpDeadline must be text")
+        owner = (owner or "").strip() or None
+        deadline = (deadline or "").strip() or None
+        if (values.get("evidenceGapReason") or values.get("producerRequestStatus") == "failed" or owner or deadline) and "contactProducer" not in actions:
             actions = actions + ["contactProducer"]
-        gaps = {"uncertainties": string_list(values, "uncertainties"), "outstandingActions": actions,
-                "reason": values.get("evidenceGapReason")}
+        uncertainties = string_list(values, "uncertainties")
+        if owner or deadline:
+            summary = "Producer follow-up"
+            if owner:
+                summary += f" owner: {owner}"
+            if deadline:
+                summary += f" (deadline: {deadline})"
+            uncertainties = list(dict.fromkeys(uncertainties + [summary]))
+        gaps = {
+            "uncertainties": uncertainties, "outstandingActions": actions,
+            "reason": values.get("evidenceGapReason"),
+            "producerFollowUpOwner": owner, "producerFollowUpDeadline": deadline,
+        }
         snapshot = json.loads(case["handover_json"])
-        snapshot["uncertainties"] = list(dict.fromkeys(snapshot["uncertainties"] + gaps["uncertainties"]))
+        snapshot["uncertainties"] = list(dict.fromkeys(snapshot["uncertainties"] + uncertainties))
         actions = list(dict.fromkeys(snapshot["outstandingActions"] + actions))
         snapshot["outstandingActions"] = actions
-        return self.advance(case, "evidenceGapsSaved", gaps, handover=snapshot) | {"outstandingActions": actions}
+        return self.advance(case, "evidenceGapsSaved", gaps, handover=snapshot) | {
+            "outstandingActions": actions, "uncertainties": snapshot["uncertainties"],
+            "producerFollowUpOwner": owner, "producerFollowUpDeadline": deadline,
+        }
 
     def suspend_listing(self, values, case):
         product_id = required_text(values, "productId")
@@ -523,6 +545,27 @@ class AWorker:
         if completed_work:
             investigation_links.append((completed_work, "fulfilsWork"))
         records = [(new_ref("INVESTIGATION"), "investigation", investigation, investigation_links)]
+        if (
+            risk == "confirmed"
+            and values.get("suspensionApproved") is False
+            and product
+            and values.get("approvedProductId") == product["product_id"]
+            and isinstance(values.get("restrictionReason"), str)
+            and values["restrictionReason"].strip()
+            and isinstance(values.get("approvedBy"), str)
+            and values["approvedBy"].strip()
+        ):
+            approved_by = values["approvedBy"].strip()
+            staff = self.db.execute("SELECT can_suspend FROM staff WHERE username = ?", (approved_by,)).fetchone()
+            if staff and staff["can_suspend"] == 1:
+                records.append((new_ref("CONTAINMENT"), "containment", {
+                    "productId": product["product_id"],
+                    "producerId": product["producer_id"],
+                    "action": "notSuspended",
+                    "saleStatus": product["sale_status"],
+                    "approvedBy": approved_by,
+                    "reason": values["restrictionReason"].strip(),
+                }, []))
         if lookup_status != "notRun":
             records.append((new_ref("LOOKUP"), "lookup", {
                 "productId": handover["productId"], "status": lookup_status, "orderLinks": links,

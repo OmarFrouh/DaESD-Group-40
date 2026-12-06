@@ -45,10 +45,23 @@ def analyse_review(snapshot, feedback="", completion_rule=CONTACT_REQUIRED):
     if risk != "confirmed":
         blockers.append("Cleared-finding closure policy is not agreed." if risk == "noRisk" else "Investigation has not confirmed the finding.")
     containment = records("containment")
-    if handover["saleStatus"] != "suspended" or not any(
-        r["data"].get("action") == "suspended" and r["data"].get("productId") == handover["productId"] for r in containment
-    ):
-        blockers.append("The confirmed-case rehearsal requires a saved suspension matching the actual listing.")
+    suspended = handover["saleStatus"] == "suspended" and any(
+        r["data"].get("action") == "suspended" and r["data"].get("productId") == handover["productId"]
+        for r in containment
+    )
+    no_suspension_recorded = any(
+        r["data"].get("action") == "notSuspended"
+        and r["data"].get("productId") == handover["productId"]
+        and r["data"].get("saleStatus") == snapshot["product"]["saleStatus"]
+        and r["data"].get("saleStatus") == handover["saleStatus"]
+        and isinstance(r["data"].get("reason"), str) and r["data"]["reason"].strip()
+        and isinstance(r["data"].get("approvedBy"), str) and r["data"]["approvedBy"].strip()
+        for r in containment
+    )
+    if not (suspended or no_suspension_recorded):
+        blockers.append(
+            "Confirmed-case closure requires either a saved suspension or an authorised no-suspension decision matching the actual listing and sale status."
+        )
     order_ids = [link["orderId"] for recipient in recipients for link in recipient["orderLinks"]]
     if not recipients:
         complete = any(r["data"].get("assessmentType") == "zeroRecipients" and zero_criteria_match(r["data"].get("criteria"), criteria) for r in results)
