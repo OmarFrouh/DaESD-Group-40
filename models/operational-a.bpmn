@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_FunctionalityA" targetNamespace="urn:brfn:uc3:operational:a" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_FunctionalityA" targetNamespace="urn:brfn:uc3:operational:a" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:message id="ReportMessage" name="BRFN.QualityConcern" />
   <bpmn:message id="EvidenceMessage" name="BRFN.ProducerEvidence">
     <bpmn:extensionElements>
@@ -27,6 +27,7 @@
         <bpmn:flowNodeRef>ResolveBContract</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeAfterFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeOpenInvestigation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FollowUpMerge</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Authoriser" name="Authorised decisions">
         <bpmn:documentation>The A containment approver (SD/SR: A approver) decides temporary suspension. Early no-risk closure in A is available when the worker runs with the reviewInA policy and evidence supports no risk, all required work is complete and the case has not been escalated to B. Closing a confirmed case with a recorded non-suspension justification is agreed (DESD40-59) but not yet implemented.</bpmn:documentation>
@@ -54,6 +55,8 @@
         <bpmn:flowNodeRef>ResumeAfterB</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ValidateBOutcome</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>RouteB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TraceMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ValidateMerge</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="ExternalReport" name="Quality concern&#10;received">
@@ -175,6 +178,12 @@
       <bpmn:sequenceFlow id="OpenIncident_Begin" sourceRef="OpenIncident_Start" targetRef="OpenIncident_Operation" />
       <bpmn:sequenceFlow id="OpenIncident_Finish" sourceRef="OpenIncident_Operation" targetRef="OpenIncident_Done" />
     </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="TraceMerge">
+      <bpmn:documentation>Merge: a new or loaded incident, or a return path that resumes the same investigation.</bpmn:documentation>
+      <bpmn:incoming>M05</bpmn:incoming>
+      <bpmn:incoming>M34</bpmn:incoming>
+      <bpmn:outgoing>M50</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:subProcess id="Trace" name="Identify product&#10;and trace orders">
       <bpmn:documentation>FR3-FR5, ER9; SD/SR D06 and D08; SR A-T15 and A-R1. Open the traceability detail view. Always return explicit statuses: failed is not notFound or noMatches. No automatic retry inside this subprocess.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -193,8 +202,7 @@
           <zeebe:output source="= lookupFailureReason" target="lookupFailureReason" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>M05</bpmn:incoming>
-      <bpmn:incoming>M34</bpmn:incoming>
+      <bpmn:incoming>M50</bpmn:incoming>
       <bpmn:outgoing>M06</bpmn:outgoing>
       <bpmn:laneSet id="Trace_Lanes">
         <bpmn:lane id="TraceStaff" name="A investigator">
@@ -833,6 +841,12 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:outgoing>M20</bpmn:outgoing>
       <bpmn:outgoing>M40</bpmn:outgoing>
     </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="FollowUpMerge">
+      <bpmn:documentation>Merge: a case kept open after assessment, or an early-closure review sent back to investigation.</bpmn:documentation>
+      <bpmn:incoming>M20</bpmn:incoming>
+      <bpmn:incoming>M44</bpmn:incoming>
+      <bpmn:outgoing>M51</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:subProcess id="FollowUp" name="Resolve gaps / plan&#10;next investigation">
       <bpmn:documentation>Incident remains OPEN. This subprocess waits for a staff decision supported by new information, recovered service, changed urgency, or a newly specified investigation step. A non-empty reason and a fresh decision reference are required. Save the decision and retained outstanding work before returning through the ResumeInvestigation link. No automatic timer/retry or case closure is introduced; operational ownership/timing remain provisional.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -847,8 +861,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
           <zeebe:output source="= uncertainties" target="uncertainties" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>M20</bpmn:incoming>
-      <bpmn:incoming>M44</bpmn:incoming>
+      <bpmn:incoming>M51</bpmn:incoming>
       <bpmn:outgoing>M21</bpmn:outgoing>
       <bpmn:laneSet id="FollowUp_Lanes">
         <bpmn:lane id="FollowUpStaff" name="A investigator">
@@ -1096,7 +1109,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M02" sourceRef="AdminStart" targetRef="RegisterReport" />
     <bpmn:sequenceFlow id="M03" sourceRef="RegisterReport" targetRef="IntakeMerge" />
     <bpmn:sequenceFlow id="M04" sourceRef="IntakeMerge" targetRef="OpenIncident" />
-    <bpmn:sequenceFlow id="M05" sourceRef="OpenIncident" targetRef="Trace" />
+    <bpmn:sequenceFlow id="M05" sourceRef="OpenIncident" targetRef="TraceMerge" />
     <bpmn:sequenceFlow id="M06" sourceRef="Trace" targetRef="Evidence" />
     <bpmn:sequenceFlow id="M07" sourceRef="Evidence" targetRef="Assess" />
     <bpmn:sequenceFlow id="M08" sourceRef="Assess" targetRef="Confirmed" />
@@ -1117,9 +1130,9 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M19" sourceRef="RouteB" targetRef="CallB" name="Work for B">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= investigationPending != true and ((customerImpactPossible = true or returnToBRequired = true or reviewRequired = true or communicationRequired = true) or riskFinding = "confirmed" or (riskFinding = "noRisk" and earlyClosureEligible = true and earlyNoRiskClosurePolicy = "reviewInB"))</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="M20" sourceRef="RouteB" targetRef="FollowUp" name="Keep open" />
+    <bpmn:sequenceFlow id="M20" sourceRef="RouteB" targetRef="FollowUpMerge" name="Keep open" />
     <bpmn:sequenceFlow id="M21" sourceRef="FollowUp" targetRef="ResumeAfterFollowUp" />
-    <bpmn:sequenceFlow id="M22" sourceRef="CallB" targetRef="ValidateBOutcome" />
+    <bpmn:sequenceFlow id="M22" sourceRef="CallB" targetRef="ValidateMerge" />
     <bpmn:sequenceFlow id="M23" sourceRef="BResult" targetRef="ClosureMerge" name="Authorised closure">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= bOutcome = "closed" and closureVerified = true and (if (verifiedReviewId instance of string) then matches(verifiedReviewId, "[^\\s]") else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
@@ -1127,9 +1140,9 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= bOutcome = "investigate" or bOutcome = "both"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="M25" sourceRef="BResult" targetRef="ResolveBContract" name="Invalid / incomplete output" />
-    <bpmn:sequenceFlow id="M26" sourceRef="ResolveBContract" targetRef="ValidateBOutcome" name="Recheck recorded outcome" />
+    <bpmn:sequenceFlow id="M26" sourceRef="ResolveBContract" targetRef="ValidateMerge" name="Recheck recorded outcome" />
     <bpmn:sequenceFlow id="M27" sourceRef="Reload" targetRef="ResumeAfterB" name="Same incident" />
-    <bpmn:sequenceFlow id="M34" sourceRef="ResumeInvestigation" targetRef="Trace" />
+    <bpmn:sequenceFlow id="M34" sourceRef="ResumeInvestigation" targetRef="TraceMerge" />
     <bpmn:subProcess id="EarlyReview" name="Review early no-risk&#10;closure in A">
       <bpmn:documentation>FR7; SR A-T12. Available only under an agreed policy permitting review in A. An authorised representative checks the no-risk finding and outstanding work. A deferred or rejected decision returns to open investigation.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -1206,7 +1219,13 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= earlyClosureStatus = "closed" and (if (earlyReviewId instance of string) then matches(earlyReviewId, "[^\\s]") else false)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="M43" sourceRef="EarlyReviewResult" targetRef="EarlyReviewDeferred" name="Still open" />
-    <bpmn:sequenceFlow id="M44" sourceRef="ResumeOpenInvestigation" targetRef="FollowUp" />
+    <bpmn:sequenceFlow id="M44" sourceRef="ResumeOpenInvestigation" targetRef="FollowUpMerge" />
+    <bpmn:exclusiveGateway id="ValidateMerge">
+      <bpmn:documentation>Merge: B's returned outcome, or a recorded outcome that authorised staff asked to recheck.</bpmn:documentation>
+      <bpmn:incoming>M22</bpmn:incoming>
+      <bpmn:incoming>M26</bpmn:incoming>
+      <bpmn:outgoing>M52</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="ValidateBOutcome" name="Verify B outcome&#10;and recorded review">
       <bpmn:documentation>SD/SR D13–D14. Verify the B response against the persisted record for the same incident and returned revision. Check the recorded review ID, reviewer authority and required-action completion before returning bOutcome=closed, closureVerified=true and verifiedReviewId. For further work, validate the recorded request and return investigate or both. Return invalid for missing, stale or inconsistent results. If staff supplies a corrected record reference, fetch and check it against the same incident. An unavailable verification service leaves the case active as a Camunda incident.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -1222,11 +1241,16 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
           <zeebe:output source="= verifiedBRevision" target="verifiedBRevision" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
-      <bpmn:incoming>M22</bpmn:incoming>
-      <bpmn:incoming>M26</bpmn:incoming>
+      <bpmn:incoming>M52</bpmn:incoming>
       <bpmn:outgoing>M45</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sequenceFlow id="M45" sourceRef="ValidateBOutcome" targetRef="BResult" />
+    <bpmn:sequenceFlow id="M50" sourceRef="TraceMerge" targetRef="Trace" />
+    <bpmn:sequenceFlow id="M51" sourceRef="FollowUpMerge" targetRef="FollowUp" />
+    <bpmn:sequenceFlow id="M52" sourceRef="ValidateMerge" targetRef="ValidateBOutcome" />
+    <bpmn:textAnnotation id="Note_LinkLegend">
+      <bpmn:text>Purple link events re-enter the investigation: each 'Open investigation' or 'Resume investigation' jump continues at the landing point with the same name.</bpmn:text>
+    </bpmn:textAnnotation>
     <bpmn:textAnnotation id="MainPolicy">
       <bpmn:text>B receives the same incident and existing notification results.
 Verify the recorded outcome before closure or return to A.</bpmn:text>
@@ -1402,7 +1426,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="560" y="1300" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Trace" bpmnElement="Trace" isExpanded="false">
-        <dc:Bounds x="790" y="1300" width="160" height="82" />
+        <dc:Bounds x="820" y="1300" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Evidence" bpmnElement="Evidence" isExpanded="false">
         <dc:Bounds x="1020" y="800" width="160" height="82" />
@@ -1457,7 +1481,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="2430" y="970" width="160" height="82" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_CallB" bpmnElement="CallB" bioc:fill="#f3f0fa">
-        <dc:Bounds x="2680" y="1300" width="180" height="100" />
+        <dc:Bounds x="2680" y="1300" width="150" height="100" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_BResult" bpmnElement="BResult">
         <dc:Bounds x="3140" y="1325" width="50" height="50" />
@@ -1471,21 +1495,21 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmndi:BPMNShape id="Overview_Shape_ResolveBContract" bpmnElement="ResolveBContract" bioc:fill="#fff7e5">
         <dc:Bounds x="3260" y="970" width="190" height="82" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Overview_Shape_ResumeInvestigation" bpmnElement="ResumeInvestigation">
-        <dc:Bounds x="850" y="1530" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="801" y="1575" width="134" height="42" />
+      <bpmndi:BPMNShape id="Overview_Shape_ResumeInvestigation" bpmnElement="ResumeInvestigation" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="752" y="1530" width="36" height="36" />
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
+          <dc:Bounds x="725" y="1570" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterFollowUp" bpmnElement="ResumeAfterFollowUp">
+      <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterFollowUp" bpmnElement="ResumeAfterFollowUp" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
         <dc:Bounds x="2680" y="993" width="36" height="36" />
-        <bpmndi:BPMNLabel>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
           <dc:Bounds x="2631" y="1038" width="134" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterB" bpmnElement="ResumeAfterB">
+      <bpmndi:BPMNShape id="Overview_Shape_ResumeAfterB" bpmnElement="ResumeAfterB" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
         <dc:Bounds x="3550" y="1523" width="36" height="36" />
-        <bpmndi:BPMNLabel>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
           <dc:Bounds x="3500" y="1568" width="136" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
@@ -1517,12 +1541,12 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M05" bpmnElement="M05">
         <di:waypoint x="720" y="1341" />
-        <di:waypoint x="790" y="1341" />
+        <di:waypoint x="745" y="1341" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M06" bpmnElement="M06">
-        <di:waypoint x="950" y="1341" />
         <di:waypoint x="980" y="1341" />
-        <di:waypoint x="980" y="841" />
+        <di:waypoint x="1000" y="1341" />
+        <di:waypoint x="1000" y="841" />
         <di:waypoint x="1020" y="841" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M07" bpmnElement="M07">
@@ -1609,11 +1633,11 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M20" bpmnElement="M20">
         <di:waypoint x="2572" y="1337" />
-        <di:waypoint x="2572" y="1105" />
-        <di:waypoint x="2510" y="1105" />
-        <di:waypoint x="2510" y="1052" />
+        <di:waypoint x="2572" y="1066" />
+        <di:waypoint x="2375" y="1066" />
+        <di:waypoint x="2375" y="1036" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2466" y="1122" width="94" height="26" />
+          <dc:Bounds x="2500" y="1180" width="66" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M21" bpmnElement="M21">
@@ -1621,8 +1645,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="2680" y="1011" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M22" bpmnElement="M22">
+        <di:waypoint x="2830" y="1350" />
         <di:waypoint x="2860" y="1350" />
-        <di:waypoint x="2910" y="1350" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M23" bpmnElement="M23">
         <di:waypoint x="3190" y="1350" />
@@ -1646,16 +1670,16 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="3475" y="1011" />
         <di:waypoint x="3450" y="1011" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3485" y="1180" width="90" height="27" />
+          <dc:Bounds x="3380" y="1180" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M26" bpmnElement="M26">
         <di:waypoint x="3350" y="1052" />
         <di:waypoint x="3350" y="1273" />
-        <di:waypoint x="3002" y="1273" />
-        <di:waypoint x="3002" y="1308" />
+        <di:waypoint x="2885" y="1273" />
+        <di:waypoint x="2885" y="1325" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3190" y="1247" width="140" height="14" />
+          <dc:Bounds x="3215" y="1240" width="130" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M27" bpmnElement="M27">
@@ -1666,15 +1690,15 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_M34" bpmnElement="M34">
-        <di:waypoint x="868" y="1530" />
-        <di:waypoint x="868" y="1382" />
+        <di:waypoint x="770" y="1530" />
+        <di:waypoint x="770" y="1366" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_MainPolicy_Link" bpmnElement="MainPolicy_Link">
-        <di:waypoint x="2770" y="1400" />
-        <di:waypoint x="2770" y="1630" />
+        <di:waypoint x="2755" y="1400" />
+        <di:waypoint x="2755" y="1630" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_ReturnPolicy_Link" bpmnElement="ReturnPolicy_Link">
-        <di:waypoint x="886" y="1548" />
+        <di:waypoint x="788" y="1548" />
         <di:waypoint x="1200" y="1569" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_HandoverPolicy_Link" bpmnElement="HandoverPolicy_Link">
@@ -1689,23 +1713,23 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReviewResult" bpmnElement="EarlyReviewResult">
         <dc:Bounds x="3060" y="1146" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3005" y="1100" width="150" height="32" />
+          <dc:Bounds x="2930" y="1096" width="110" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReviewDeferred" bpmnElement="EarlyReviewDeferred">
+      <bpmndi:BPMNShape id="Overview_Plane_Shape_EarlyReviewDeferred" bpmnElement="EarlyReviewDeferred" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
         <dc:Bounds x="3067" y="1235" width="36" height="36" />
-        <bpmndi:BPMNLabel>
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
           <dc:Bounds x="3114" y="1224" width="140" height="34" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Overview_Plane_Shape_ResumeOpenInvestigation" bpmnElement="ResumeOpenInvestigation">
-        <dc:Bounds x="2355" y="993" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2318" y="1039" width="110" height="38" />
+      <bpmndi:BPMNShape id="Overview_Plane_Shape_ResumeOpenInvestigation" bpmnElement="ResumeOpenInvestigation" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="2357" y="902" width="36" height="36" />
+        <bpmndi:BPMNLabel color:color="#6a1b9a">
+          <dc:Bounds x="2399" y="906" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Plane_Shape_ValidateBOutcome" bpmnElement="ValidateBOutcome">
-        <dc:Bounds x="2910" y="1308" width="185" height="84" />
+        <dc:Bounds x="2930" y="1308" width="165" height="84" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M40" bpmnElement="M40">
         <di:waypoint x="2585" y="1325" />
@@ -1736,8 +1760,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M44" bpmnElement="M44">
-        <di:waypoint x="2391" y="1011" />
-        <di:waypoint x="2430" y="1011" />
+        <di:waypoint x="2375" y="938" />
+        <di:waypoint x="2375" y="986" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Plane_Edge_M45" bpmnElement="M45">
         <di:waypoint x="3095" y="1350" />
@@ -1905,7 +1929,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
           <dc:Bounds x="1230" y="1766" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="Overview_Shape_ClosureMerge" bpmnElement="ClosureMerge">
+      <bpmndi:BPMNShape id="Overview_Shape_ClosureMerge" bpmnElement="ClosureMerge">
         <dc:Bounds x="3500" y="1325" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_NotifyReporter" bpmnElement="NotifyReporter" bioc:fill="#e8f1fb">
@@ -1969,6 +1993,30 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
           <dc:Bounds x="2018" y="1790" width="120" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TraceMerge_di" bpmnElement="TraceMerge">
+        <dc:Bounds x="745" y="1316" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="M50_di" bpmnElement="M50">
+        <di:waypoint x="795" y="1341" />
+        <di:waypoint x="820" y="1341" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="FollowUpMerge_di" bpmnElement="FollowUpMerge">
+        <dc:Bounds x="2350" y="986" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="M51_di" bpmnElement="M51">
+        <di:waypoint x="2400" y="1011" />
+        <di:waypoint x="2430" y="1011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ValidateMerge_di" bpmnElement="ValidateMerge">
+        <dc:Bounds x="2860" y="1325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="M52_di" bpmnElement="M52">
+        <di:waypoint x="2910" y="1350" />
+        <di:waypoint x="2930" y="1350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_LinkLegend_di" bpmnElement="Note_LinkLegend">
+        <dc:Bounds x="160" y="700" width="330" height="56" />
+      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
   <bpmndi:BPMNDiagram id="TraceabilityDetail">
