@@ -69,7 +69,7 @@ def install(directory):
     archive = Path(os.environ.get("BRFN_CAMUNDA_ARCHIVE", Path.home() / "Downloads" /
                                   f"camunda8-run-{VERSION}-darwin-{architecture}.zip")).expanduser()
     if not archive.is_file():
-        raise FileNotFoundError(f"Download the Camunda Run ZIP to {archive}, then reopen Start Demo.")
+        raise FileNotFoundError(f"Download the Camunda Run ZIP to {archive}, then reopen Start BRFN System.")
     # Extract beside the final path so an interrupted unzip can be retried.
     with tempfile.TemporaryDirectory(prefix="extract-", dir=directory) as scratch:
         subprocess.run(["/usr/bin/unzip", "-q", str(archive), "-d", scratch], check=True)

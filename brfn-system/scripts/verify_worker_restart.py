@@ -1,7 +1,7 @@
 """Exercise A and B across a B-worker restart on a dedicated local Camunda cluster.
 
-Start a fresh Camunda 8 Run with demo/runtime/camunda-local.yaml, then run
-python3 -B demo/scripts/verify_worker_restart.py --url http://127.0.0.1:18192/v2
+Start a fresh Camunda 8 Run with brfn-system/runtime/camunda-local.yaml, then run
+python3 -B brfn-system/scripts/verify_worker_restart.py --url http://127.0.0.1:18192/v2
 The script deploys the models, drives native tasks, checks SQLite and prints its evidence file.
 """
 import argparse
