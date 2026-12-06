@@ -6,12 +6,34 @@ Follow the [joint demo setup](../../README.md) to deploy the models and forms an
 
 ## Local checks
 
-Run these commands from the repository root. For a different Camunda installation, set `CAMUNDA_REST_ADDRESS` to its local API address, including `/v2`.
+### Run the independent checks
 
-- `python3 demo/run_demo.py test` checks the worker and database logic.
-- `python3 demo/b/workers/doctor.py` checks the local engine, authentication and audit API.
-- `python3 demo/b/workers/probe.py setup` runs a small native task and checks the completion audit.
-- `python3 demo/b/workers/probe.py communication`, `notifications`, `review` or `feedback` runs the named group of B checks. The probe writes its evidence under `demo/.local`.
+Run from the repository root with Python 3.11 or later. The unit tests run without Camunda. For the live checks, follow the engine install and start steps in the [joint demo's manual setup](../../README.md#manual-setup) for a fresh, dedicated Camunda 8 Run 8.10.9 instance. The checks start their own workers. Use the port printed by your installation if it differs from the example.
+
+```powershell
+py -3 demo/run_demo.py test
+
+$env:CAMUNDA_REST_ADDRESS = 'http://127.0.0.1:18084/v2'
+$env:CAMUNDA_AUTH_STRATEGY = 'BASIC'
+$env:CAMUNDA_BASIC_AUTH_USERNAME = 'demo'
+$env:CAMUNDA_BASIC_AUTH_PASSWORD = 'demo'
+
+py -3 demo/b/workers/doctor.py
+py -3 demo/b/workers/probe.py setup
+py -3 demo/b/workers/probe.py communication
+py -3 demo/b/workers/probe.py notifications
+py -3 demo/b/workers/probe.py review
+py -3 demo/b/workers/probe.py feedback
+py -3 demo/scripts/verify_worker_restart.py --url $env:CAMUNDA_REST_ADDRESS
+```
+
+On macOS, use `python3` for the commands and `export NAME=value` for the four environment variables. Pass `--url "$CAMUNDA_REST_ADDRESS"` to the restart script.
+
+- `doctor.py` checks the engine, authentication, job activation and audit API. The `setup` probe also completes a native task and checks its audit entry.
+- The four B probe groups cover 25 scenarios and write evidence under `demo/.local`. The revisit checks use a saved test record in place of a live A process.
+- The restart script deploys both workflows and starts its own workers. It stops B before the send job, verifies that no attempt is recorded while B is offline, and checks that the same child instance resumes with two terminal simulated sends, A's saved closure and the reporter outcome. The evidence is saved under `demo/.local/restart-check-*/evidence.json`. The optional `--supervised` mode requires POSIX signals.
+
+For the final independent run, use a fresh run directory and a new SQLite fixture per joint case. Record the commit, platform, Camunda version and evidence for each of the [eight verification paths](../../../docs/operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026). Report the isolated B probes and the joint A–B results separately.
 
 ## Standalone Tasklist check
 
