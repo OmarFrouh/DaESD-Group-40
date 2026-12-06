@@ -932,6 +932,7 @@
     "height": 966,
     "name": "BRFN · UC3 Strategic Dependency",
     "customProperties": {
+      "Status": "Superseded. models/strategic_sd-sr.txt is the main UC3 i* file; this file is kept as the earlier component view.",
       "Notation key": "iStar 2.0 in piStar. Circle = actor or role. Oval = goal. Hexagon = task. Rectangle = resource. Cloud = quality (softgoal). D-marked links read from depender to dependee through the dependum."
     }
   }
