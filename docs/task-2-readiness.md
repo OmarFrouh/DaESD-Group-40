@@ -30,7 +30,7 @@ The brief says the two automated functionalities "must be integrated into the fi
 | **Shared case store** | `incidents`, `case_changes`, `case_records`, `case_record_links` | — | Every change names an owner (A or B) and the expected revision. A records `report`, `investigation`, `containment`, `lookup` and `evidence`. B records `notificationResults`, `notificationAttempt`, `followUp`, `reviewDecision` and `furtherWork` (`schema.sql:78-79`). Records and links are append-only |
 | **Notification adapter** | Send with a terminal outcome per recipient | Provider (simulated) | `notification_operations` keeps one operation per send, so a retry refers to the original operation. Uncertain outcomes are reconciled before resending |
 | **Reporter and producer messages** | Reporter outcome, producer suspension notice, evidence request and reply | Delivery channel (simulated) | `a_outbound_messages` holds one row per purpose and subject (`reporterOutcome`, `producerSuspensionNotice`). `producer_outbox` and `producer_inbox` carry evidence requests |
-| **Identity and authority** | Who completed a task and whether they may decide | Camunda user-task audit | B reads the authenticated completer of `AuthorisedReview` and checks the runtime allowlist. A checks `staff.can_suspend` for containment decisions |
+| **Identity and authority** | Who completed a task and whether they may decide | Camunda user-task audit | B reads the authenticated completers of `PrepareCommunication`, `FollowUpContact` and `AuthorisedReview` from the Camunda user-task audit, and checks the runtime reviewer allowlist for `AuthorisedReview`. A resolves the authenticated completer of `ApproveRestriction` the same way before checking `staff.can_suspend` |
 
 ## 3. Simulated today, and what replaces it
 
@@ -74,6 +74,7 @@ The group agreed five Sprint 3 policies ([functional scope](functional-scope.md#
 5. **Model and Forms.** The new user task and its Form are added outside *Prepare targeted message*, so its fixed field set is kept. Fingerprints and counts are updated in the same PR.
 
 **Tests that prove it.**
+- Update `test_communication.py:141`, which asserts `eligibilityPolicyRequired` for non-fulfilled orders, in the same PR.
 - B unit tests: delivered and refunded is included; not delivered is excluded; unknown is routed to the decision task; a decision without a reason is rejected.
 - A unit tests: closure succeeds when excluded orders have a recorded decision, and fails without one; "all excluded" closes like zero recipients.
 - A new `probe.py` scenario with its own fixture. The existing scenarios expect the seeded orders `ORD-01` to `ORD-03`, so they must stay unchanged.
