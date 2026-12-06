@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_BRFN_ProducerReply" targetNamespace="https://brfn.example/uc3" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:collaboration id="Collaboration_ProducerReply">
+    <bpmn:participant id="BRFN_ProducerPortal" name="BRFN - Producer Evidence Reply (Supporting Process)" processRef="BRFN_ProducerReply" />
+  </bpmn:collaboration>
+  <bpmn:process id="BRFN_ProducerReply" name="BRFN Producer Evidence Reply" isExecutable="true">
+    <bpmn:documentation>Group 40 · Supporting producer-reply helper process for UC3 Functionality A (FR5 / SD D05). Starts from Camunda Tasklist, loads the latest waiting producer evidence request from SQLite, lets the producer (or operator simulating the producer in Task 1) submit a reply through BRFN_ProducerReply.form, saves it to producer_inbox and publishes BRFN.ProducerEvidence so Operational A resumes automatically. In Task 2 this stand-in is replaced by the Producer Portal API.</bpmn:documentation>
+    <bpmn:laneSet id="BRFN_ProducerReply_Lanes">
+      <bpmn:lane id="ProducerPortal_Automation" name="Marketplace automation">
+        <bpmn:flowNodeRef>StartProducerReply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LoadPendingRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PendingRequestFound</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NoPendingRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PublishProducerReply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ProducerReplyPublished</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="ProducerPortal_Producer" name="Local food producer">
+        <bpmn:flowNodeRef>SubmitProducerReply</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartProducerReply" name="Start producer&#10;reply">
+      <bpmn:outgoing>PR_StartLoad</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="LoadPendingRequest" name="Load waiting producer request">
+      <bpmn:documentation>Query evidence_requests for the latest sent request waiting for a producer reply so Tasklist pre-fills the request details.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="brfn-producer-reply-load" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>PR_StartLoad</bpmn:incoming>
+      <bpmn:outgoing>PR_LoadGate</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PendingRequestFound" name="Waiting request&#10;found?" default="PR_NoPending">
+      <bpmn:incoming>PR_LoadGate</bpmn:incoming>
+      <bpmn:outgoing>PR_NoPending</bpmn:outgoing>
+      <bpmn:outgoing>PR_HasPending</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="NoPendingRequest" name="No waiting&#10;request">
+      <bpmn:incoming>PR_NoPending</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="SubmitProducerReply" name="Submit producer evidence reply">
+      <bpmn:documentation>FR5; SD D05. Review the waiting producer evidence request and submit the producer reply to resume Functionality A.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:formDefinition formId="BRFN_ProducerReply" bindingType="deployment" />
+        <zeebe:userTask />
+        <zeebe:ioMapping>
+          <zeebe:input source="= if is defined(statusNote) then statusNote else null" target="statusNote" />
+          <zeebe:input source="= if is defined(pendingCount) then pendingCount else 0" target="pendingCount" />
+          <zeebe:input source="= if is defined(pendingRequestList) then pendingRequestList else null" target="pendingRequestList" />
+          <zeebe:input source="= if is defined(incidentId) then incidentId else null" target="incidentId" />
+          <zeebe:input source="= if is defined(reportId) then reportId else null" target="reportId" />
+          <zeebe:input source="= if is defined(producerId) then producerId else null" target="producerId" />
+          <zeebe:input source="= if is defined(requestedQuestions) then requestedQuestions else null" target="requestedQuestions" />
+          <zeebe:input source="= if is defined(requestId) then requestId else null" target="requestId" />
+          <zeebe:input source="= if is defined(producerEvidence) then producerEvidence else null" target="producerEvidence" />
+          <zeebe:input source="= if is defined(responseId) then responseId else null" target="responseId" />
+          <zeebe:output source="= if is defined(requestId) then requestId else null" target="requestId" />
+          <zeebe:output source="= if is defined(producerEvidence) then producerEvidence else null" target="producerEvidence" />
+          <zeebe:output source="= if is defined(responseId) then responseId else null" target="responseId" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>PR_HasPending</bpmn:incoming>
+      <bpmn:outgoing>PR_SubmitPublish</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="PublishProducerReply" name="Save reply and publish to A">
+      <bpmn:documentation>Store the producer reply in producer_inbox and publish BRFN.ProducerEvidence correlated by the request correlation key.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="brfn-producer-reply-publish" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>PR_SubmitPublish</bpmn:incoming>
+      <bpmn:outgoing>PR_PublishEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="ProducerReplyPublished" name="Producer reply&#10;published">
+      <bpmn:incoming>PR_PublishEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PR_StartLoad" sourceRef="StartProducerReply" targetRef="LoadPendingRequest" />
+    <bpmn:sequenceFlow id="PR_LoadGate" sourceRef="LoadPendingRequest" targetRef="PendingRequestFound" />
+    <bpmn:sequenceFlow id="PR_NoPending" name="None waiting" sourceRef="PendingRequestFound" targetRef="NoPendingRequest" />
+    <bpmn:sequenceFlow id="PR_HasPending" name="Waiting request" sourceRef="PendingRequestFound" targetRef="SubmitProducerReply">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= pendingFound = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PR_SubmitPublish" sourceRef="SubmitProducerReply" targetRef="PublishProducerReply" />
+    <bpmn:sequenceFlow id="PR_PublishEnd" sourceRef="PublishProducerReply" targetRef="ProducerReplyPublished" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_BRFN_ProducerReply">
+    <bpmndi:BPMNPlane id="Plane_BRFN_ProducerReply" bpmnElement="Collaboration_ProducerReply">
+      <bpmndi:BPMNShape id="BRFN_ProducerPortal_di" bpmnElement="BRFN_ProducerPortal" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="980" height="340" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ProducerPortal_Automation_di" bpmnElement="ProducerPortal_Automation" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ProducerPortal_Producer_di" bpmnElement="ProducerPortal_Producer" isHorizontal="true">
+        <dc:Bounds x="90" y="240" width="950" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartProducerReply_di" bpmnElement="StartProducerReply">
+        <dc:Bounds x="142" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="122" y="175" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LoadPendingRequest_di" bpmnElement="LoadPendingRequest" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="230" y="110" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PendingRequestFound_di" bpmnElement="PendingRequestFound" isMarkerVisible="true">
+        <dc:Bounds x="445" y="125" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="498" y="136" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NoPendingRequest_di" bpmnElement="NoPendingRequest">
+        <dc:Bounds x="572" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="562" y="125" width="56" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubmitProducerReply_di" bpmnElement="SubmitProducerReply" bioc:fill="#fff7e5" color:background-color="#fff7e5">
+        <dc:Bounds x="520" y="280" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PublishProducerReply_di" bpmnElement="PublishProducerReply" bioc:fill="#e8f1fb" color:background-color="#e8f1fb">
+        <dc:Bounds x="730" y="110" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ProducerReplyPublished_di" bpmnElement="ProducerReplyPublished">
+        <dc:Bounds x="952" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="934" y="175" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PR_StartLoad_di" bpmnElement="PR_StartLoad">
+        <di:waypoint x="178" y="150" />
+        <di:waypoint x="230" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PR_LoadGate_di" bpmnElement="PR_LoadGate">
+        <di:waypoint x="390" y="150" />
+        <di:waypoint x="445" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PR_NoPending_di" bpmnElement="PR_NoPending">
+        <di:waypoint x="470" y="125" />
+        <di:waypoint x="470" y="100" />
+        <di:waypoint x="572" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="480" y="80" width="66" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PR_HasPending_di" bpmnElement="PR_HasPending">
+        <di:waypoint x="470" y="175" />
+        <di:waypoint x="470" y="320" />
+        <di:waypoint x="520" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="384" y="255" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PR_SubmitPublish_di" bpmnElement="PR_SubmitPublish">
+        <di:waypoint x="690" y="320" />
+        <di:waypoint x="810" y="320" />
+        <di:waypoint x="810" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PR_PublishEnd_di" bpmnElement="PR_PublishEnd">
+        <di:waypoint x="890" y="150" />
+        <di:waypoint x="952" y="150" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

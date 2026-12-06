@@ -11,6 +11,7 @@ from threading import Event
 
 from functionality_a import AWorker, InvalidDecision
 from init_a_storage import APPLICATION_ID, DATABASE, SHARED_VERSION
+from publish_demo_reply import ProducerReplyWorker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from camunda import Camunda, CamundaError, DEFAULT_URL
@@ -119,9 +120,28 @@ def open_database(path):
     return db
 
 
+def complete_producer_reply_job(client, helper, job):
+    job_type = job["type"]
+    key = str(job["jobKey"])
+    process_key = str(job["processInstanceKey"])
+    route = f"/jobs/{key}"
+    try:
+        result = helper.handle(job_type, job["variables"])
+    except (ValueError, sqlite3.Error, CamundaError) as error:
+        retries = max(0, job["retries"] - 1) if isinstance(error, (sqlite3.Error, CamundaError)) else 0
+        client.request("POST", route + "/failure", {
+            "retries": retries, "retryBackOff": 1000, "errorMessage": str(error),
+        })
+        print(f"{process_key} {job_type}: {error}", flush=True)
+        return
+    client.request("POST", route + "/completion", {"variables": result})
+    print(f"{process_key} {job_type}: completed", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--definition-key", required=True, help="Functionality A deployment to process")
+    parser.add_argument("--producer-reply-definition-key", help="Supporting BRFN_ProducerReply deployment to process")
     parser.add_argument("--url", default=os.environ.get("CAMUNDA_REST_ADDRESS", DEFAULT_URL))
     parser.add_argument("--b-process-id", default="BRFN_FunctionalityB")
     parser.add_argument("--early-closure-policy", choices=("pending", "reviewInA", "reviewInB"), default="reviewInA")
@@ -134,7 +154,10 @@ def main():
     client = Camunda(args.url)
     db = open_database(Path(os.environ["BRFN_DB_PATH"]).resolve())
     worker = AWorker(db, args.b_process_id, args.early_closure_policy)
+    producer_reply = ProducerReplyWorker(db, client)
     print(f"A worker watching definition {args.definition_key}", flush=True)
+    if args.producer_reply_definition_key:
+        print(f"Producer reply helper watching definition {args.producer_reply_definition_key}", flush=True)
     stop = Event()
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, lambda *_: stop.set())
@@ -147,6 +170,17 @@ def main():
                     for job in client.activate(job_type):
                         if str(job["processDefinitionKey"]) == args.definition_key:
                             complete_job(client, worker, job)
+                except CamundaError as error:
+                    print(f"{job_type}: {error}", flush=True)
+                    stop.wait(1)
+            for job_type in producer_reply.handlers:
+                if stop.is_set():
+                    break
+                try:
+                    for job in client.activate(job_type):
+                        if (not args.producer_reply_definition_key
+                                or str(job["processDefinitionKey"]) == args.producer_reply_definition_key):
+                            complete_producer_reply_job(client, producer_reply, job)
                 except CamundaError as error:
                     print(f"{job_type}: {error}", flush=True)
                     stop.wait(1)

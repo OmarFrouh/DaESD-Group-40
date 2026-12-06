@@ -19,9 +19,9 @@ import run_demo
 
 
 def response():
-    entries = [{"processDefinition": {"processDefinitionId": "BRFN_Functionality" + side,
+    entries = [{"processDefinition": {"processDefinitionId": name,
                                       "processDefinitionKey": str(index)}, "form": None}
-               for index, side in enumerate(("A", "B"), start=100)]
+               for index, name in enumerate(("BRFN_FunctionalityA", "BRFN_FunctionalityB", "BRFN_ProducerReply"), start=100)]
     for path in sorted(DEMO.glob("*/forms/*.form")):
         entries.append({"processDefinition": None, "form": {"formId": json.loads(path.read_text(encoding="utf-8"))["id"]}})
     return {"deployments": entries}
@@ -56,9 +56,14 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual((method, path), ("POST", "/deployments"))
         self.assertIn(b'filename="operational-a.bpmn"', payload)
         self.assertIn(b'filename="operational-b.bpmn"', payload)
-        self.assertEqual(payload.count(b'name="resources";'), 26)
+        self.assertIn(b'filename="producer-reply.bpmn"', payload)
+        self.assertEqual(payload.count(b'name="resources";'), 28)
         self.assertIn("multipart/form-data; boundary=", content_type)
-        self.assertEqual(result, {"BRFN_FunctionalityA": "100", "BRFN_FunctionalityB": "101"})
+        self.assertEqual(result, {
+            "BRFN_FunctionalityA": "100",
+            "BRFN_FunctionalityB": "101",
+            "BRFN_ProducerReply": "102",
+        })
 
     def test_definition_validation_waits_for_deployment_index(self):
         client = Mock()
@@ -78,11 +83,16 @@ class LauncherTests(unittest.TestCase):
 
     def test_repeat_prepare_and_retry_preserve_database(self):
         topology = {"brokers": [{"version": "8.10.9"}]}
-        definitions = {"BRFN_FunctionalityA": "100", "BRFN_FunctionalityB": "101"}
+        definitions = {
+            "BRFN_FunctionalityA": "100",
+            "BRFN_FunctionalityB": "101",
+            "BRFN_ProducerReply": "102",
+        }
+        names_by_key = {key: name for name, key in definitions.items()}
         # Suppress child process output while running the real database commands.
         real_run = subprocess.run
         with (patch("camunda.Camunda.request", side_effect=lambda method, path: topology if path == "/topology" else
-                     {"processDefinitionId": "BRFN_Functionality" + ("A" if path.endswith("/100") else "B"),
+                     {"processDefinitionId": names_by_key[path.rsplit("/", 1)[-1]],
                       "processDefinitionKey": path.rsplit("/", 1)[-1]}),
               patch("run_demo.subprocess.run", side_effect=lambda *a, **kw: real_run(*a, capture_output=True, **kw)),
               patch("run_demo.deploy", side_effect=[RuntimeError("temporarily unavailable"), definitions]) as deploy,
@@ -112,7 +122,11 @@ class LauncherTests(unittest.TestCase):
     def test_supervisor_restarts_only_exited_child_and_stops_cleanly(self):
         (self.run / "brfn-demo.sqlite").touch()
         run_demo.write_json(self.run / "run.json", {"url": run_demo.DEFAULT_URL,
-                                                    "definitions": {"BRFN_FunctionalityA": "100", "BRFN_FunctionalityB": "101"}})
+                                                    "definitions": {
+                                                        "BRFN_FunctionalityA": "100",
+                                                        "BRFN_FunctionalityB": "101",
+                                                        "BRFN_ProducerReply": "102",
+                                                    }})
         script = self.run / "worker.py"
         script.write_text("import time\ntime.sleep(60)\n", encoding="utf-8")
         commands = {side: [sys.executable, script] for side in ("A", "B")}
