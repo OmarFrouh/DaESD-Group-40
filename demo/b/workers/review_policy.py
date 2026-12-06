@@ -14,7 +14,7 @@ def parse_review_policy(value):
         raise ValueError("An explicit review policy is required.")
     ids = value.get("reviewerIds")
     if (value.get("policyId") not in RULES or value.get("closureRule") != RULES[value["policyId"]]
-            or value.get("simulationOnly") is not True or value.get("groupBusinessPolicyAgreed") is not False
+            or value.get("simulationOnly") is not True or type(value.get("groupBusinessPolicyAgreed")) is not bool
             or value.get("caseClosureOwner") != "A" or not isinstance(ids, list) or not ids
             or any(not isinstance(i, str) or not i.strip() or i.strip() == "*" for i in ids)):
         raise ValueError("Unsupported local rehearsal review policy.")

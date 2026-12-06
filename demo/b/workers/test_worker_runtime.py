@@ -42,12 +42,21 @@ class WorkerRuntimeTests(unittest.TestCase):
         self.assertEqual(body["variables"]["bSend"]["route"], "recover")
 
     @patch("run_b_workers.read_operator_completion")
-    def test_gateway_outage_leaves_job_available_after_lease(self, read_evidence):
+    def test_transient_gateway_error_reports_failure_with_backoff(self, read_evidence):
         read_evidence.side_effect = CamundaError(503, "Unavailable")
+        process_job(self.client, self.handlers, self.job)
+        self.handler.assert_not_called()
+        self.client.request.assert_called_once_with("POST", "/jobs/12/failure", {
+            "retries": 2, "retryBackOff": 2000, "errorMessage": str(read_evidence.side_effect),
+        })
+
+    @patch("run_b_workers.read_operator_completion")
+    def test_gateway_outage_reraises_when_failure_report_also_fails(self, read_evidence):
+        read_evidence.side_effect = CamundaError(503, "Unavailable")
+        self.client.request.side_effect = CamundaError(503, "Gateway unreachable")
         with self.assertRaises(CamundaError):
             process_job(self.client, self.handlers, self.job)
         self.handler.assert_not_called()
-        self.client.request.assert_not_called()
 
     @patch("run_b_workers.read_operator_completion")
     def test_reactivated_job_with_saved_form_uses_native_completion(self, read_evidence):

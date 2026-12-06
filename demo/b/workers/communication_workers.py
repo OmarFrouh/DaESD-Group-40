@@ -438,6 +438,24 @@ class CommunicationWorkers:
     def load(self, value):
         try:
             caller = caller_input(value)
+            note = value.get("recoveryNote")
+            if value.get("bRecoveryAcknowledged") is True and isinstance(note, str) and note.strip():
+                saved_case = self.store.read_case(caller["incidentId"])
+                if not saved_case:
+                    raise CheckFailure(
+                        "incidentNotFound", "The incident does not exist in the shared store.", "missingIncident"
+                    )
+                incident = saved_case["incident"]
+                check(
+                    incident["incidentRevision"] >= caller["incidentRevision"],
+                    "staleRevision",
+                    "The saved incident revision is behind the caller revision.",
+                )
+                caller = {
+                    **caller,
+                    "incidentRevision": incident["incidentRevision"],
+                    "handover": incident["handover"],
+                }
             saved = current(self.store, caller)
             h = saved["incident"]["handover"]
             return {

@@ -5,5 +5,5 @@
   "messageApproval": "operatorPreparationForLocalSimulation",
   "contactCompletion": "acceptedSendingWithResolvedFollowUp",
   "unresolvedFollowUp": "reviewWithWorkOutstanding",
-  "groupBusinessPolicyAgreed": false
+  "groupBusinessPolicyAgreed": true
 }
