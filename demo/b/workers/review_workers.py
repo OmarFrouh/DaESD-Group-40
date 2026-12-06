@@ -177,7 +177,7 @@ class ReviewWorkers:
             result.update(route="communication", workRef=work_ref)
         else:
             result["result"] = dict(incidentId=incident, action=decision, furtherWorkRef=work_ref)
-        authority = dict(reviewerId=completion["actorId"], policyId=self.policy["policyId"], scope="fictionalLocalRehearsal", groupBusinessPolicyAgreed=False)
+        authority = dict(reviewerId=completion["actorId"], policyId=self.policy["policyId"], scope="fictionalLocalRehearsal", groupBusinessPolicyAgreed=self.policy["groupBusinessPolicyAgreed"])
         shared = dict(incidentId=incident, reviewedRevision=revision, savedRevision=saved_revision, authority=authority, reviewerAuthorised=True)
         references = [r["recordId"] for r in snapshot["records"]]
         data = dict(**shared, decision=decision, reason=submitted["reviewReason"], submission=submitted, reviewerId=completion["actorId"],

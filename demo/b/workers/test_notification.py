@@ -66,8 +66,11 @@ class NotificationTests(unittest.TestCase):
         return {**caller, "bPlan": plan, "bMessageDraft": draft}, self.proof("PrepareCommunication", draft)
 
     def count(self, table):
-        with sqlite3.connect(self.path) as db:
+        db = sqlite3.connect(self.path)
+        try:
             return db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        finally:
+            db.close()
 
     def test_journal_reopens_and_replays_immutable_request(self):
         first = self.adapter.invoke(self.request)
@@ -383,8 +386,11 @@ except NotificationError as error: sys.exit(23 if error.code == 'acceptanceUnkno
 
         with self.assertRaises(ValueError):
             read_demo_policy({})
+        self.assertTrue(parse_demo_policy({**self.policy, "groupBusinessPolicyAgreed": True})["groupBusinessPolicyAgreed"])
+        self.assertFalse(parse_demo_policy({**self.policy, "groupBusinessPolicyAgreed": False})["groupBusinessPolicyAgreed"])
         for changes in [
-            {"groupBusinessPolicyAgreed": True},
+            {"groupBusinessPolicyAgreed": "yes"},
+            {"groupBusinessPolicyAgreed": None},
             {"simulationOnly": False},
             {"operatorIds": ["*"]},
             {"operatorIds": []},

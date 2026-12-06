@@ -133,6 +133,8 @@ class CaseReviewTests(unittest.TestCase):
         self.case("review-only", accepted=True)
         request, proof = self.request()
         self.assertEqual(self.worker.review(request, proof)["bReview"]["result"]["action"], "closed")
+        saved = self.store.list_records(self.incident, "reviewDecision")[0]["data"]
+        self.assertTrue(saved["authority"]["groupBusinessPolicyAgreed"])
 
     def test_combined_work(self):
         self.case("review-only")
@@ -191,3 +193,35 @@ class CaseReviewTests(unittest.TestCase):
         self.assertEqual(self.store.get_incident(self.incident)["incidentRevision"], 4)
         self.assertEqual(self.store.db.execute("SELECT count(*) FROM notification_operations").fetchone()[0], 1)
         self.assertFalse(self.store.list_records(self.incident, "reviewDecision"))
+
+    def test_confirmed_without_suspension_allows_closure_only_with_authorised_decision(self):
+        self.case("review-only", accepted=True)
+        # Switch this isolated fixture to an available listing without a saved notSuspended decision.
+        self.store.db.execute("UPDATE products SET sale_status = 'available' WHERE product_id = 'PROD-01'")
+        caller = self.store.get_incident(self.incident)
+        available_handover = {**caller["handover"], "saleStatus": "available"}
+        self.store.save_change(dict(
+            incidentId=self.incident, expectedRevision=caller["incidentRevision"], owner="A",
+            operationId="set-available-no-decision", changeKind="testUpdate", handover=available_handover, records=[],
+        ))
+        # Without a recorded notSuspended decision, closure is still blocked.
+        blocked_req, blocked_proof = self.request()
+        blocked = self.worker.review(blocked_req, blocked_proof)["bReview"]
+        self.assertEqual(blocked["route"], "correct")
+        self.assertIn("no-suspension decision", blocked["feedback"])
+        # Record an authorised notSuspended containment decision matching the actual product and sale status.
+        caller = self.store.get_incident(self.incident)
+        self.store.save_change(dict(
+            incidentId=self.incident, expectedRevision=caller["incidentRevision"], owner="A",
+            operationId="record-no-suspension", changeKind="containmentDecision", handover=available_handover,
+            records=[dict(recordId="CONTAINMENT-NOSUSP", kind="containment", data=dict(
+                productId="PROD-01", producerId="SUP-01", action="notSuspended",
+                saleStatus="available", approvedBy="demo",
+                reason="Isolated transport damage; remaining stock verified safe.",
+            ))],
+        ))
+        ok_req, ok_proof = self.request()
+        closed = self.worker.review(ok_req, ok_proof)["bReview"]
+        self.assertEqual(closed["route"], "return", closed)
+        self.assertEqual(closed["result"]["action"], "closed")
+        self.assertTrue(closed["requiredActionsComplete"])

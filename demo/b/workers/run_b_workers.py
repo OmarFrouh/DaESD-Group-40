@@ -72,7 +72,14 @@ def process_job(client, handlers, job, canonical_type=None):
             if isinstance(error, CamundaError) and (
                 error.status is None or error.status in {408, 429} or error.status >= 500
             ):
-                raise
+                retries = max(0, job["retries"] - 1)
+                try:
+                    client.request("POST", route + "/failure", {
+                        "retries": retries, "retryBackOff": 2000, "errorMessage": str(error),
+                    })
+                    return
+                except CamundaError:
+                    raise error
             result = operator_recovery(result_key)
         else:
             result = handler(values, evidence)

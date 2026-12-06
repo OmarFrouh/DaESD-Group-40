@@ -2,7 +2,7 @@
   "policyId": "local-review-rehearsal-v1",
   "simulationOnly": true,
   "reviewerIds": ["demo"],
-  "closureRule": "confirmedSuspendedWithContactEvidenceOrSavedZero",
-  "groupBusinessPolicyAgreed": false,
+  "closureRule": "confirmedContainmentDecidedWithContactEvidenceOrSavedZero",
+  "groupBusinessPolicyAgreed": true,
   "caseClosureOwner": "A"
 }

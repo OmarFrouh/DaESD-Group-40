@@ -11,6 +11,7 @@
       "id": "Field_suspensionApproved",
       "key": "suspensionApproved",
       "label": "Approve temporary suspension",
+      "description": "Leave unchecked to record an authorised decision that suspension is unnecessary.",
       "type": "checkbox"
     },
     {
@@ -26,6 +27,7 @@
       "id": "Field_restrictionReason",
       "key": "restrictionReason",
       "label": "Reason for the decision",
+      "description": "Explain why suspension is approved or why suspension is unnecessary for this listing.",
       "type": "textarea",
       "validate": {
         "required": true
