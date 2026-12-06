@@ -88,7 +88,7 @@ def _json_number(value):
 
 
 def canonical_json(value):
-    """Canonical JSON shared with the TypeScript operation IDs and persisted requests."""
+    """Canonical JSON for stable operation IDs and persisted requests."""
     if value is None or type(value) is bool:
         return json.dumps(value)
     if type(value) is str:
