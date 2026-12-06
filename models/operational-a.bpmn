@@ -30,7 +30,7 @@
         <bpmn:flowNodeRef>FollowUpMerge</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Authoriser" name="Authorised decisions">
-        <bpmn:documentation>The A containment approver (SD/SR: A approver) decides temporary suspension. Early no-risk closure in A is available when the worker runs with the reviewInA policy and evidence supports no risk, all required work is complete and the case has not been escalated to B. Closing a confirmed case with a recorded non-suspension justification is agreed (DESD40-59) but not yet implemented.</bpmn:documentation>
+        <bpmn:documentation>The A containment approver (SD/SR D15) decides temporary suspension, or records an authorised decision not to suspend with the reason and actual sale status (DESD40-59). The authorised reviewer (SD/SR D13) may close a case early in A under the default reviewInA policy when evidence supports no risk, all required work is complete and the case has not been escalated to B.</bpmn:documentation>
         <bpmn:flowNodeRef>ApproveRestriction</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Suspend</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EarlyReview</bpmn:flowNodeRef>
@@ -526,7 +526,7 @@
         <bpmn:outgoing>E11</bpmn:outgoing>
       </bpmn:exclusiveGateway>
       <bpmn:userTask id="ReviewProducerWait" name="Review producer wait&#10;or release with gaps">
-        <bpmn:documentation>Wait for a correlated producer response or a staff decision to continue with gaps. Record the reason and outstanding work. The ingress adapter persists and deduplicates late replies. It can buffer a reply keyed by incident and request before the subscription opens. Response deadlines remain a policy decision.</bpmn:documentation>
+        <bpmn:documentation>Wait for a correlated producer response or a staff decision to continue with gaps. Record the reason and outstanding work. The ingress adapter persists and deduplicates late replies. It can buffer a reply keyed by incident and request before the subscription opens. When releasing the wait, staff can record a producer follow-up owner and deadline, and contactProducer stays open.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
           <zeebe:formDefinition formId="BRFN_A_ReviewProducerWait" bindingType="deployment" />

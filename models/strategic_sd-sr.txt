@@ -38,7 +38,7 @@
     },
     {
       "id": "Administrator",
-      "text": "BRFN admin",
+      "text": "Marketplace administrator",
       "type": "istar.Role",
       "x": 435,
       "y": 100,
@@ -212,7 +212,7 @@
           "x": 544,
           "y": 821,
           "customProperties": {
-            "Rationale": "Support D16 with risk assessment and an identified listing. The A approver owns the suspension decision through D15.",
+            "Rationale": "Support D16 with risk assessment and an identified listing. The A containment approver owns the suspension decision through D15.",
             "BPMN anchors": "Assess; ApproveRestriction",
             "Condition": "Confirmed concern; appropriate suspension; valid listing; approval before restriction."
           }
@@ -304,7 +304,7 @@
           "x": 1447,
           "y": 1505,
           "customProperties": {
-            "Rationale": "Provide the evidence and listing scope, coordinate the A approver decision under D15, and record the verified outcome of automation applying the restriction. The authorised person decides; the Restrict service applies it.",
+            "Rationale": "Provide the evidence and listing scope, coordinate the A containment approver decision under D15, and record the verified outcome of automation applying the restriction. The authorised person decides; the Restrict service applies it.",
             "BPMN anchors": "ApproveRestriction; Restrict; SaveAssessment_Operation",
             "Condition": "Confirmed concern; appropriate authorised decision; valid listing scope. Record actual effective status. Failed or pending application remains open through A-T9. The investigator does not approve or personally apply suspension."
           }
@@ -316,7 +316,7 @@
           "x": 1447,
           "y": 1671,
           "customProperties": {
-            "Rationale": "The authorised A approver decides whether suspension is appropriate. Marketplace automation applies the approved restriction. The investigator coordinates the decision and records the verified outcome, without acquiring approval or implementation authority.",
+            "Rationale": "The authorised A containment approver decides whether suspension is appropriate. Marketplace automation applies the approved restriction. The investigator coordinates the decision and records the verified outcome, without acquiring approval or implementation authority.",
             "BPMN anchors": "ApproveRestriction; Restrict"
           }
         },
@@ -844,14 +844,14 @@
     },
     {
       "id": "ContainmentApprover",
-      "text": "A approver",
+      "text": "A containment approver",
       "type": "istar.Role",
       "x": 280,
       "y": 605,
       "nodes": [],
       "customProperties": {
         "Role name": "A containment approver",
-        "Meaning": "The proposed authorised responsibility in Functionality A that decides whether the identified listing should be suspended. BRFN staff assignments, criteria and permissions remain open."
+        "Meaning": "The authorised responsibility in Functionality A that decides whether the identified listing should be suspended, or records an authorised decision not to suspend. Named staff assignments and role-based permissions are left for Task 2."
       }
     }
   ],
@@ -2432,7 +2432,7 @@
     "customProperties": {
       "How to view SD & SR": "Opens in Strategic Rationale (SR) view with 'A investigator' and 'B coordinator' expanded and the 6 contextual actors collapsed. Hold Alt+Click (or Ctrl+Click, or select an actor and click Collapse) on 'A investigator' and 'B coordinator' to switch to the Strategic Dependency (SD) view. Expand them again to return to the SR view.",
       "Scope": "UC3 Food Quality Incident and Customer Traceability; P06; Functionalities A and B. Eight actors and D01-D16 preserved from Hakim updated UC3 SD.",
-      "Status": "Review draft. Role allocation, approval criteria, early no-risk closure, eligible order statuses, contact evidence policy and reinstatement remain open.",
+      "Status": "Sprint 3 submission version and the main UC3 i* file. The agreed policies are recorded in docs/functional-scope.md: early no-risk closure in A, closure without suspension, producer follow-up owner and deadline, and the fictional demonstration data are implemented. Which orders count as affected and the B side of early closure are designed in docs/task-2-readiness.md for Task 2.",
       "Notation": "iStar 2.0 in piStar. Circle = actor/agent/role. Oval = goal. Hexagon = task. Rectangle = resource. Cloud = quality (softgoal). D-marked links read depender -> dependum -> dependee. Inside expanded actors: child-to-parent AND/OR refinements, resource-to-task NeededBy, and Help/Hurt contributions.",
       "Conditional intentions": "Follow-up and continuation clusters apply only when their stated conditions hold. OR means inclusive alternatives, not exclusive gateway routing.",
       "Review authority": "D15 is containment approval; D13 is final closure/further-work authority. Both stay at actor level as in the supplied SD.",

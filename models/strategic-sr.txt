@@ -2891,12 +2891,12 @@
     "name": "BRFN · UC3 Strategic Rationale · Corrected review draft",
     "customProperties": {
       "Scope": "UC3 Food Quality Incident and Customer Traceability; P06; Functionalities A and B. Eight actors and D01-D16 preserved from Hakim updated UC3 SD.",
-      "Status": "Review draft. Role allocation, approval criteria, early no-risk closure, eligible order statuses, contact evidence policy and reinstatement remain open.",
+      "Status": "Superseded. models/strategic_sd-sr.txt is the main UC3 i* file; this file is kept as the earlier component view.",
       "Notation": "iStar 2.0. Child-to-parent AND/OR refinements; resource-to-task NeededBy; Help/Hurt to qualities. No sequence-flow meaning.",
       "Conditional intentions": "Follow-up and continuation clusters apply only when their stated conditions hold. OR means inclusive alternatives, not exclusive gateway routing.",
       "Review authority": "D15 is containment approval; D13 is final closure/further-work authority. Both stay at actor level as in the supplied SD.",
       "Evidence": "Acceptance of a send is not successful contact. A valid zero-recipient result still goes to review. Preserve same incident and contact history on return.",
-      "Source": "strategic-sd.txt; proposal-uc3-strategic-rationale-isam.md; Task 1 - Use Cases.pdf p3; local operational A and B snapshots.",
+      "Source": "strategic-sd.txt; Task 1 - Use Cases.pdf p3; local operational A and B snapshots.",
       "Reading": "Open A investigator and B coordinator only. Six contextual actors remain collapsed. Conditions and BPMN anchors are available as custom properties.",
       "Latest targeted corrections": "Traceability and evidence decisions account for urgent/deferred routes; A coordinates authorised/automated outcomes; B includes follow-up-only work; all condition fields use Condition; source is strategic-sd.txt.",
       "Import validation": "User verified that all 104 links loaded in piStar and all 41 Condition values were readable before these two final note/condition corrections. This revision preserves the entire SR structure and all Condition keys; only the A-R4 explanation and A-T8 applicability wording were corrected, with this validation note and save timestamp updated."
