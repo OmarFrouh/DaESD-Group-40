@@ -136,7 +136,7 @@ B retries the job when Camunda is slow to show who completed the task. It checks
 
 For Monday 16 November, we plan to run one fictional confirmed complaint through A and B. We will use a fresh SQLite database and keep the same incident ID visible in Tasklist and Operate.
 
-1. **Hakim** shows the producer evidence dependency (D07) in the SD, then points to Manage quality incidents (P06) in the strategic BPMN. He explains how A records the report, finds the affected product and orders, checks the producer reply and decides on suspension.
+1. **Hakim** shows the producer evidence dependency in the SD (D07 in the enterprise SD then, now E07; D05 in the UC3 model), then points to Manage quality incidents (P06) in the strategic BPMN. He explains how A records the report, finds the affected product and orders, checks the producer reply and decides on suspension.
 2. **Omar** runs A in Tasklist. He shows the automated order lookup, records the findings and explains how the customer-impact answer affects the route. In Operate he shows A calling B.
 3. **Isam** shows the B model and links it to the SR. He explains how B groups affected orders by customer, records each send outcome and keeps failed contact open for follow-up.
 4. **Riyad** continues the same case in Tasklist, prepares the simulated notice and completes the authorised review. In Operate he shows B returning its saved decision and A verifying it before closing the incident. He finishes with the traceability table and PR history.
