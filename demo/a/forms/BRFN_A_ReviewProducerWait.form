@@ -15,6 +15,20 @@
       "validate": {
         "required": true
       }
+    },
+    {
+      "id": "Field_producerFollowUpOwner",
+      "key": "producerFollowUpOwner",
+      "label": "Producer follow-up owner",
+      "description": "Name or role responsible for chasing outstanding producer evidence.",
+      "type": "textfield"
+    },
+    {
+      "id": "Field_producerFollowUpDeadline",
+      "key": "producerFollowUpDeadline",
+      "label": "Producer follow-up deadline",
+      "description": "Target date or timeframe for the outstanding producer follow-up (for example, 2026-12-08).",
+      "type": "textfield"
     }
   ],
   "type": "default",
