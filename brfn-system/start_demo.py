@@ -127,19 +127,43 @@ def reachable(client):
         return False
 
 
+def windows_process_matches(pid, names=None):
+    result = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                            capture_output=True, text=True, check=False)
+    for line in result.stdout.splitlines():
+        fields = [field.strip('"') for field in line.split(",")]
+        if len(fields) >= 2 and fields[1] == str(pid):
+            image = fields[0].lower()
+            return True if names is None else any(name in image for name in names)
+    return False
+
+
+def launch_dir(runtime):
+    if not is_windows() or " " not in str(runtime):
+        return runtime
+    import ctypes
+    buf = ctypes.create_unicode_buffer(4096)
+    length = ctypes.windll.kernel32.GetShortPathNameW(str(runtime), buf, len(buf))
+    return Path(buf.value) if 0 < length < len(buf) else runtime
+
+
 def runtime_running(runtime):
     try:
-        pid = int((runtime / "camunda.process").read_text(encoding="utf-8").strip())
-        if pid <= 1:
+        pids = [int(line.strip()) for line in (runtime / "camunda.process").read_text(encoding="utf-8").splitlines()
+                if line.strip()]
+        pids = [pid for pid in pids if pid > 1]
+        if not pids:
             return False
         if is_windows():
-            result = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+            # c8run.exe launches Camunda via cmd.exe and writes one PID per line (cmd.exe,
+            # conhost.exe, and sometimes java.exe) to camunda.process.
+            return any(windows_process_matches(pid, ("java", "camunda", "cmd")) for pid in pids)
+        for pid in pids:
+            result = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
                                     capture_output=True, text=True, check=False)
-            output = result.stdout.lower()
-            return str(pid) in output and ("java" in output or "camunda" in output)
-        result = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
-                                capture_output=True, text=True, check=False)
-        return "camunda" in result.stdout.lower()
+            if "camunda" in result.stdout.lower():
+                return True
+        return False
     except (OSError, ValueError):
         return False
 
@@ -157,16 +181,17 @@ def start_camunda(directory, config):
         (runtime / "practice.yaml").write_bytes((DEMO / "runtime/camunda-local.yaml").read_bytes())
         for name in ("secrets", "log", "camunda-data"):
             (runtime / name).mkdir(exist_ok=True)
-        env = os.environ | {"C8RUN_SECRETS_DIR": str(runtime / "secrets"),
+        cwd = launch_dir(runtime)
+        env = os.environ | {"C8RUN_SECRETS_DIR": str(cwd / "secrets"),
                             "CAMUNDA_CLUSTER_NETWORK_PORTOFFSET": str(config["offset"]),
                             "MANAGEMENT_SERVER_PORT": str(config["management"])}
         log_path = directory / "camunda-start.log"
         print(f"Starting Camunda on port {config['port']}. Log: {log_path}", flush=True)
         with log_path.open("ab") as log:
             starter = subprocess.Popen(
-                [str(runtime / c8run_binary_name()), "start", "--detached", "--no-browser", "--disable-connectors",
+                [str(cwd / c8run_binary_name()), "start", "--detached", "--no-browser", "--disable-connectors",
                  "--port", str(config["port"]), "--config", "practice.yaml"],
-                cwd=runtime, env=env, stdout=log, stderr=subprocess.STDOUT,
+                cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
             )
         ready = False
         try:
@@ -206,6 +231,8 @@ def supervisor_running(directory):
         pid = state.get("supervisor")
         if not isinstance(pid, int) or pid <= 1 or not 0 <= time.time() - state["updated"] < 5:
             return False
+        if is_windows():
+            return windows_process_matches(pid)
         os.kill(pid, 0)
         return True
     except (OSError, KeyError, ValueError):
@@ -275,7 +302,13 @@ def main():
             return worker.wait()
         except KeyboardInterrupt:
             if worker.poll() is None:
-                worker.terminate()
+                if is_windows():
+                    try:
+                        return worker.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        worker.terminate()
+                else:
+                    worker.terminate()
             return worker.wait()
     return 0
 

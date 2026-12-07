@@ -10,7 +10,7 @@ From the repository root, run:
 
 ```sh
 python3 brfn-system/start_demo.py          # macOS / Linux
-py -3 brfn-system/start_demo.py            # Windows
+python brfn-system/start_demo.py           # Windows (or py -3)
 ```
 
 The first launch extracts Camunda, seeds SQLite, and deploys Operational A, Operational B, the supporting Producer Evidence Reply process, and all 25 forms. It starts both Python workers and opens Tasklist and Operate in your browser (pass `--no-browser` to skip opening browser tabs). Sign in as `demo` with password `demo`. Keep the worker terminal open while you work.
@@ -74,8 +74,8 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 
 ## Repeat a run or handle a problem
 
-- **Resume a paused case.** Run `python3 brfn-system/start_demo.py` again (`py -3` on Windows). For a manual setup, run `python3 brfn-system/run_demo.py workers` with the original run directory. Open the existing incident in Tasklist or Operate. When B restarts after **Prepare targeted message**, it can use its saved operation IDs to resume sending. Check `worker-B.log` and the notification history for that incident.
-- **Fresh run.** Run `python3 brfn-system/start_demo.py --fresh` (`py -3` on Windows). The previous rehearsal stays in its own folder. For a manual setup, use a separate Camunda installation and pass the same `--run-dir PATH` to each Python command.
+- **Resume a paused case.** Run `python3 brfn-system/start_demo.py` again (`python` or `py -3` on Windows). For a manual setup, run `python3 brfn-system/run_demo.py workers` with the original run directory. Open the existing incident in Tasklist or Operate. When B restarts after **Prepare targeted message**, it can use its saved operation IDs to resume sending. Check `worker-B.log` and the notification history for that incident.
+- **Fresh run.** Run `python3 brfn-system/start_demo.py --fresh` (`python` or `py -3` on Windows). The previous rehearsal stays in its own folder. For a manual setup, use a separate Camunda installation and pass the same `--run-dir PATH` to each Python command.
 - **Report already belongs to a saved case.** Find the original case in Operate, or start a new A case with a unique report reference. Use that exact reference when publishing the producer reply.
 - **Restore storage / retry request save.** If the producer question was missing, enter it under **Corrected questions for the producer**, record what you fixed, then retry. A request needs a question. If you did not request evidence, the question field is hidden.
 - **Record clarification needed.** A could not identify the product. For the straight-through run, use a fresh report reference and `PROD-01`.
@@ -84,7 +84,7 @@ See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking 
 
 ## Other test cases
 
-- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed python3 brfn-system/start_demo.py --fresh` (on Windows PowerShell: `$env:BRFN_NOTIFICATION_SCENARIO='mixed'; py -3 brfn-system/start_demo.py --fresh`). For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open. Reopening a rehearsal reuses the simulator scenario and policy settings recorded when its workers first started. For a rehearsal created before this fix, start its workers once with the original settings or use a fresh rehearsal.
+- To simulate a failed send for `CUS-02`, run `BRFN_NOTIFICATION_SCENARIO=mixed python3 brfn-system/start_demo.py --fresh` (on Windows PowerShell: `$env:BRFN_NOTIFICATION_SCENARIO='mixed'; python brfn-system/start_demo.py --fresh`). For a manual setup, set `BRFN_NOTIFICATION_SCENARIO=mixed` before starting the workers. Unresolved follow-up keeps the case open. Reopening a rehearsal reuses the simulator scenario and policy settings recorded when its workers first started. For a rehearsal created before this fix, start its workers once with the original settings or use a fresh rehearsal.
 - To test a targeted repeat after changed findings, choose **Investigation then communication** at the first B review. Put `Investigation: Recheck the batch evidence.`, `Communication: Send the updated advice.`, and `Recipients: CUS-02` on separate lines in **Requested work**. When A gets the case back, update the findings and mark the requested investigation complete. On the second B visit, only `CUS-02` should be due a repeat notice. Both original outcomes stay in the case history.
 
 Run the component checks from the repository root:

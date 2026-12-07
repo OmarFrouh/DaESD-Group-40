@@ -16,7 +16,7 @@ The brief says the two automated functionalities "must be integrated into the fi
 | Shared case store | [`brfn-system/database/schema.sql`](../brfn-system/database/schema.sql), [`a-schema.sql`](../brfn-system/database/a-schema.sql), [`migrations/`](../brfn-system/database/migrations/) | SQLite, STRICT tables, append-only triggers, revision counter | Schema and invariants move to the product database |
 | Notification journal | [`migrations/002-notification-journal.sql`](../brfn-system/database/migrations/002-notification-journal.sql), `notification_adapter.py`, `notification_reconcile.py` | One operation per send, terminal outcome, reconcile tool | Kept in front of the real provider |
 | Runtime policies | `brfn-system/runtime/*.json` | Reviewer allowlist, closure rules, simulation flags | Replaced by product configuration and roles |
-| Checks | `brfn-system/run_demo.py test`, `brfn-system/b/workers/probe.py`, `brfn-system/scripts/verify_worker_restart.py` | 105 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
+| Checks | `brfn-system/run_demo.py test`, `brfn-system/b/workers/probe.py`, `brfn-system/scripts/verify_worker_restart.py` | 108 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
 
 ## 2. Components and interfaces
 

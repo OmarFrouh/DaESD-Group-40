@@ -33,7 +33,21 @@ class StartDemoTests(unittest.TestCase):
             folder = Path(scratch)
             start_demo.write_json(folder / "workers.json",
                                   {"supervisor": 34567, "updated": start_demo.time.time()})
-            with patch.object(start_demo.os, "kill", side_effect=ProcessLookupError):
+            with (patch.object(start_demo, "is_windows", return_value=False),
+                  patch.object(start_demo.os, "kill", side_effect=ProcessLookupError)):
+                self.assertFalse(start_demo.supervisor_running(folder))
+
+    def test_supervisor_running_uses_tasklist_on_windows_instead_of_os_kill(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            folder = Path(scratch)
+            start_demo.write_json(folder / "workers.json",
+                                  {"supervisor": 34567, "updated": start_demo.time.time()})
+            alive = unittest.mock.Mock(stdout='"python.exe","34567","Console","1","30,000 K"\n')
+            missing = unittest.mock.Mock(stdout="INFO: No tasks are running which match the specified criteria.\n")
+            with (patch.object(start_demo, "is_windows", return_value=True),
+                  patch.object(start_demo.os, "kill", side_effect=AssertionError("os.kill(pid, 0) sends CTRL_C_EVENT on Windows")),
+                  patch.object(start_demo.subprocess, "run", side_effect=[alive, missing])):
+                self.assertTrue(start_demo.supervisor_running(folder))
                 self.assertFalse(start_demo.supervisor_running(folder))
 
     def test_default_archive_matches_macos_windows_and_linux(self):
@@ -65,6 +79,27 @@ class StartDemoTests(unittest.TestCase):
             with (patch.object(start_demo, "is_windows", return_value=True),
                   patch.object(start_demo.subprocess, "run", return_value=fake)):
                 self.assertTrue(start_demo.runtime_running(runtime))
+
+    def test_runtime_running_handles_multiline_windows_pidfile(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runtime = Path(scratch)
+            (runtime / "camunda.process").write_text("15100\n3776\n", encoding="utf-8")
+            outputs = [
+                unittest.mock.Mock(stdout='"cmd.exe","15100","Console","1","10,000 K"\n'),
+                unittest.mock.Mock(stdout='"conhost.exe","3776","Console","1","9,000 K"\n'),
+            ]
+            with (patch.object(start_demo, "is_windows", return_value=True),
+                  patch.object(start_demo.subprocess, "run", side_effect=outputs)):
+                self.assertTrue(start_demo.runtime_running(runtime))
+
+    def test_runtime_running_ignores_partial_pid_substring_on_windows(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runtime = Path(scratch)
+            (runtime / "camunda.process").write_text("432\n", encoding="utf-8")
+            fake = unittest.mock.Mock(stdout='"java.exe","4321","Console","1","200,000 K"\n')
+            with (patch.object(start_demo, "is_windows", return_value=True),
+                  patch.object(start_demo.subprocess, "run", return_value=fake)):
+                self.assertFalse(start_demo.runtime_running(runtime))
 
     def test_start_camunda_returns_when_topology_ready_even_if_c8run_healthcheck_waits(self):
         with tempfile.TemporaryDirectory() as scratch:
