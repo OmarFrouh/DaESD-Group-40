@@ -216,10 +216,14 @@ class AWorker:
         """Tell the original reporter that the case is still open while producer evidence is awaited.
 
         Triggered by A's non-interrupting timer. It never changes the incident, and a repeat for the
-        same report returns the first message, so a retried job cannot send twice."""
+        same report returns the first message, so a retried job cannot send twice. The timer runs on its
+        own token, so the case may already be closed when this job runs (for example after a worker
+        restart); the reporter then has the outcome, so no update is sent and the job still completes."""
         case = self.owned_case(values, process_key)
-        if not case or case["state"] != "open":
-            raise InvalidDecision("Send a progress update only while the incident is open")
+        if not case:
+            raise InvalidDecision("Send a progress update only for an incident this process owns")
+        if case["state"] != "open":
+            return {"reporterProgressRef": None}
         report = json.loads(self.db.execute("""
             SELECT data_json FROM reports WHERE incident_id = ? ORDER BY revision LIMIT 1
         """, (case["incident_id"],)).fetchone()["data_json"])

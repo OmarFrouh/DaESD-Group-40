@@ -29,8 +29,6 @@
         <bpmn:flowNodeRef>ResumeOpenInvestigation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FollowUpMerge</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ProgressTimer</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>NotifyProgress</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ProgressUpdated</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Authoriser" name="Authorised decisions">
         <bpmn:documentation>The A containment approver (SD/SR D15) decides temporary suspension, or records an authorised decision not to suspend with the reason and actual sale status (DESD40-59). The authorised reviewer (SD/SR D13) may close a case early in A under the default reviewInA policy when evidence supports no risk, all required work is complete and the case has not been escalated to B.</bpmn:documentation>
@@ -60,6 +58,8 @@
         <bpmn:flowNodeRef>RouteB</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>TraceMerge</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ValidateMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NotifyProgress</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ProgressUpdated</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="ExternalReport" name="Quality concern&#10;received">
@@ -1112,11 +1112,11 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>The incident is closed, either by an authorised early no-risk review in A or after A verified B's authorised review, and the reporter has been sent the outcome.</bpmn:documentation>
       <bpmn:incoming>M47</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:boundaryEvent id="ProgressTimer" name="After 24 hours" attachedToRef="Evidence" cancelActivity="false">
+    <bpmn:boundaryEvent id="ProgressTimer" name="After&#10;24 hours" attachedToRef="Evidence" cancelActivity="false">
       <bpmn:documentation>Tutor feedback: a reporter should not wait in silence while BRFN gathers evidence. If evidence work is still open after the configured time (reporterUpdateAfter, default 24 hours), A sends one progress update. The investigation carries on; this timer never closes or shortens the producer wait.</bpmn:documentation>
       <bpmn:outgoing>M53</bpmn:outgoing>
       <bpmn:timerEventDefinition id="ProgressTimer_Def">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">=if is defined(reporterUpdateAfter) and reporterUpdateAfter != null then reporterUpdateAfter else "PT24H"</bpmn:timeDuration>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">=if is defined(reporterUpdateAfter) and reporterUpdateAfter != null and reporterUpdateAfter != "" then reporterUpdateAfter else "PT24H"</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:sendTask id="NotifyProgress" name="Update reporter&#10;on progress">
@@ -2123,30 +2123,30 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="590" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Cust_ProgressSub_di" bpmnElement="Cust_ProgressSub" isExpanded="true">
-        <dc:Bounds x="1150" y="40" width="410" height="150" />
+        <dc:Bounds x="1100" y="40" width="460" height="150" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Cust_ProgressStart_di" bpmnElement="Cust_ProgressStart">
-        <dc:Bounds x="1240" y="107" width="36" height="36" />
+        <dc:Bounds x="1202" y="107" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1166" y="148" width="76" height="27" />
+          <dc:Bounds x="1118" y="148" width="80" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Cust_NoteDelay_di" bpmnElement="Cust_NoteDelay" bioc:fill="#fff7e5">
-        <dc:Bounds x="1320" y="85" width="140" height="80" />
+        <dc:Bounds x="1290" y="85" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Cust_ProgressEnd_di" bpmnElement="Cust_ProgressEnd">
-        <dc:Bounds x="1494" y="107" width="36" height="36" />
+        <dc:Bounds x="1470" y="107" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1474" y="148" width="76" height="14" />
+          <dc:Bounds x="1450" y="148" width="76" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Cust_F_ProgressNote_di" bpmnElement="Cust_F_ProgressNote">
-        <di:waypoint x="1276" y="125" />
-        <di:waypoint x="1320" y="125" />
+        <di:waypoint x="1238" y="125" />
+        <di:waypoint x="1290" y="125" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Cust_F_NoteEnd_di" bpmnElement="Cust_F_NoteEnd">
-        <di:waypoint x="1460" y="125" />
-        <di:waypoint x="1494" y="125" />
+        <di:waypoint x="1430" y="125" />
+        <di:waypoint x="1470" y="125" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Prod_FillConcernForm_di" bpmnElement="Prod_FillConcernForm" bioc:fill="#fff7e5">
         <dc:Bounds x="190" y="1905" width="140" height="80" />
@@ -2163,34 +2163,34 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="1460" y="1945" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="ProgressTimer_di" bpmnElement="ProgressTimer">
-        <dc:Bounds x="1082" y="782" width="36" height="36" />
+        <dc:Bounds x="1082" y="864" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1005" y="760" width="76" height="14" />
+          <dc:Bounds x="1044" y="904" width="52" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="NotifyProgress_di" bpmnElement="NotifyProgress" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1150" y="698" width="150" height="80" />
+        <dc:Bounds x="1200" y="1310" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ProgressUpdated_di" bpmnElement="ProgressUpdated">
-        <dc:Bounds x="1340" y="720" width="36" height="36" />
+        <dc:Bounds x="1390" y="1332" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1316" y="760" width="84" height="14" />
+          <dc:Bounds x="1366" y="1372" width="84" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="M53_di" bpmnElement="M53">
-        <di:waypoint x="1100" y="782" />
-        <di:waypoint x="1100" y="738" />
-        <di:waypoint x="1150" y="738" />
+        <di:waypoint x="1100" y="900" />
+        <di:waypoint x="1100" y="1350" />
+        <di:waypoint x="1200" y="1350" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="M54_di" bpmnElement="M54">
-        <di:waypoint x="1300" y="738" />
-        <di:waypoint x="1340" y="738" />
+        <di:waypoint x="1350" y="1350" />
+        <di:waypoint x="1390" y="1350" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ReporterProgress_di" bpmnElement="ReporterProgress">
-        <di:waypoint x="1258" y="698" />
-        <di:waypoint x="1258" y="143" />
+        <di:waypoint x="1220" y="1310" />
+        <di:waypoint x="1220" y="143" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1264" y="300" width="80" height="14" />
+          <dc:Bounds x="1226" y="300" width="80" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>

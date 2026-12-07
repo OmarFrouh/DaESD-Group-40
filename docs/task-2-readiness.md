@@ -16,7 +16,7 @@ The brief says the two automated functionalities "must be integrated into the fi
 | Shared case store | [`brfn-system/database/schema.sql`](../brfn-system/database/schema.sql), [`a-schema.sql`](../brfn-system/database/a-schema.sql), [`migrations/`](../brfn-system/database/migrations/) | SQLite, STRICT tables, append-only triggers, revision counter | Schema and invariants move to the product database |
 | Notification journal | [`migrations/002-notification-journal.sql`](../brfn-system/database/migrations/002-notification-journal.sql), `notification_adapter.py`, `notification_reconcile.py` | One operation per send, terminal outcome, reconcile tool | Kept in front of the real provider |
 | Runtime policies | `brfn-system/runtime/*.json` | Reviewer allowlist, closure rules, simulation flags | Replaced by product configuration and roles |
-| Checks | `brfn-system/run_demo.py test`, `brfn-system/b/workers/probe.py`, `brfn-system/scripts/verify_worker_restart.py` | 99 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
+| Checks | `brfn-system/run_demo.py test`, `brfn-system/b/workers/probe.py`, `brfn-system/scripts/verify_worker_restart.py` | 100 unit tests, 25 native B scenarios, joint A→B restart check; results in the [independent verification record](operational-traceability.md#sprint-3-independent-windows-verification-6-december-2026) | Regression suite for every Task 2 change to the workflow |
 
 ## 2. Components and interfaces
 
@@ -46,7 +46,7 @@ The [LESP evaluation](lesp-evaluation.md) sets the legal and professional constr
 
 ## 4. Extension points
 
-- **New reporter outcomes.** `send_reporter_outcome` maps the closing change to an outcome (`functionality_a.py:195`). Both current outcomes, `closedNoRiskInA` and `closedAfterCustomerCommunication`, use the same message purpose, `reporterOutcome`, with the outcome inside `body_json`. A new closure path adds one mapping there. The `purpose` check in `a-schema.sql:68` changes only for a new kind of message, as `producerSuspensionNotice` was.
+- **New reporter outcomes.** `send_reporter_outcome` maps the closing change to an outcome (`functionality_a.py:196`). Both current outcomes, `closedNoRiskInA` and `closedAfterCustomerCommunication`, use the same message purpose, `reporterOutcome`, with the outcome inside `body_json`. A new closure path adds one mapping there. The `purpose` check in `a-schema.sql:69` changes only for a new kind of message, as `producerSuspensionNotice` was.
 - **New closure rules.** B's closure rules are named in `review_policy.py` and selected in `brfn-system/runtime/*.json`. Policy 2 uses this to accept an authorised decision not to suspend. Change both files together, because the policy tests read the runtime files.
 - **New B record data.** Shared records are limited to five kinds per owner (`schema.sql:78-79`). New B data goes inside an existing kind, such as `notificationResults` with a new `assessmentType`, unless the schema and both workers change together.
 - **New channels.** Add a channel behind the adapter. The *Prepare targeted message* submission has a fixed field set (`notification_workers.py:213`, `operator_completion.py:10`), so a channel choice should not add a submitted field to that Form.
@@ -62,7 +62,7 @@ The group agreed five Sprint 3 policies ([functional scope](functional-scope.md#
 
 **Current behaviour.**
 - B stops with `eligibilityPolicyRequired` unless every linked order is `fulfilled` (`communication_workers.py:143-145`).
-- A's closure check expects contact evidence for every order containing the product (`communication_recorded`, `functionality_a.py:729`; the per-order loop starts at `:765`).
+- A's closure check expects contact evidence for every order containing the product (`communication_recorded`, `functionality_a.py:755`; the per-order loop starts at `:791`).
 - A accepts zero recipients only after a `noMatches` lookup, so "all orders excluded" cannot close.
 - The order data has one free-text `fulfilment_status` and no separate payment state (`schema.sql:30-34`).
 
@@ -89,7 +89,7 @@ The group agreed five Sprint 3 policies ([functional scope](functional-scope.md#
 - sending raises the same error (`notification_workers.py:248-252`);
 - review adds the blocker "Cleared-finding closure policy is not agreed." (`review_evidence.py:45-46`).
 
-`test_communication.py:142` asserts the block. On the A side, the concern key includes `riskFinding` (`functionality_a.py:752-754`), so a cleared finding produces a new key, and earlier warnings do not count towards closure.
+`test_communication.py:142` asserts the block. On the A side, the concern key includes `riskFinding` (`functionality_a.py:778-780`), so a cleared finding produces a new key, and earlier warnings do not count towards closure.
 
 **Design.**
 1. **B assessment.** For a `noRisk` handover, B sends no new warning. If customers were already warned about this incident, B routes to *Prepare targeted message* with an all-clear update for exactly those customers. If nobody was warned, B goes straight to review.

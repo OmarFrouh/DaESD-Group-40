@@ -125,15 +125,17 @@ def upgrade_outbound_messages(db):
     """Rebuild a_outbound_messages in older rehearsal databases so it accepts progress updates.
 
     SQLite cannot change a CHECK constraint in place, so the table is copied into the current
-    definition from a-schema.sql inside one transaction. Existing messages are kept."""
-    sql = db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'a_outbound_messages'").fetchone()[0]
-    if "reporterProgressUpdate" in sql:
-        return
+    definition from a-schema.sql inside one transaction. Existing messages are kept. The check runs
+    inside the write lock, so a second process opening the same database skips the rebuild."""
     schema = (DATABASE / "a-schema.sql").read_text(encoding="utf-8")
     start = schema.index("CREATE TABLE IF NOT EXISTS a_outbound_messages")
     create = schema[start:schema.index(") STRICT;", start) + len(") STRICT;")]
     db.execute("BEGIN IMMEDIATE")
     try:
+        sql = db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'a_outbound_messages'").fetchone()[0]
+        if "reporterProgressUpdate" in sql:
+            db.execute("COMMIT")
+            return
         db.execute("ALTER TABLE a_outbound_messages RENAME TO a_outbound_messages_old")
         db.execute(create)
         db.execute("INSERT INTO a_outbound_messages SELECT * FROM a_outbound_messages_old")

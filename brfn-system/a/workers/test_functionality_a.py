@@ -238,15 +238,28 @@ class FunctionalityATest(unittest.TestCase):
         self.assertNotIn("orderLinks", body)
         after = self.db.execute("SELECT revision FROM incidents WHERE incident_id = ?", (case["incidentId"],)).fetchone()[0]
         self.assertEqual(after, before)
-        with self.assertRaisesRegex(InvalidDecision, "while the incident is open"):
+        with self.assertRaisesRegex(InvalidDecision, "incident this process owns"):
             worker.handle("brfn-reporter-progress-send", case, "63", "other-process")
+
+    def test_progress_update_after_closure_is_skipped_without_failing(self):
+        worker, case = self.ready_for_b("reviewInA", "noRisk")
+        decision = case | {"earlyReviewDecision": "close", "earlyReviewReason": "Evidence clears the concern",
+                           "reviewedBy": "demo"}
+        case.update(worker.handle("brfn-incident-early-review-save", decision, "71", "a"))
+        self.assertEqual(worker.handle("brfn-reporter-progress-send", case, "72", "a"), {"reporterProgressRef": None})
+        self.assertEqual(self.db.execute(
+            "SELECT COUNT(*) FROM a_outbound_messages WHERE purpose = 'reporterProgressUpdate'").fetchone()[0], 0)
 
     def test_older_rehearsal_database_accepts_progress_updates(self):
         import sqlite3
         from run_a_worker import upgrade_outbound_messages
 
         db = sqlite3.connect(":memory:", isolation_level=None)  # as run_a_worker.open_database
-        db.execute("""CREATE TABLE a_outbound_messages (message_id TEXT PRIMARY KEY NOT NULL, incident_id TEXT NOT NULL,
+        db.execute("PRAGMA foreign_keys = ON")
+        db.execute("CREATE TABLE incidents (incident_id TEXT PRIMARY KEY NOT NULL) STRICT")
+        db.execute("INSERT INTO incidents VALUES ('INC-1')")
+        db.execute("""CREATE TABLE a_outbound_messages (message_id TEXT PRIMARY KEY NOT NULL,
+            incident_id TEXT NOT NULL REFERENCES incidents(incident_id),
             purpose TEXT NOT NULL CHECK (purpose IN ('reporterOutcome', 'producerSuspensionNotice')),
             subject_ref TEXT NOT NULL, recipient_role TEXT NOT NULL, recipient_ref TEXT NOT NULL, channel TEXT NOT NULL,
             body_json TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE (purpose, subject_ref)) STRICT""")
@@ -256,6 +269,13 @@ class FunctionalityATest(unittest.TestCase):
         self.assertEqual(db.execute("SELECT message_id FROM a_outbound_messages").fetchall(), [("MSG-1",)])
         self.assertIn("reporterProgressUpdate",
                       db.execute("SELECT sql FROM sqlite_master WHERE name = 'a_outbound_messages'").fetchone()[0])
+        self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        self.assertFalse(db.in_transaction)
+        db.execute("""INSERT INTO a_outbound_messages VALUES ('MSG-2', 'INC-1', 'reporterProgressUpdate', 'R-1',
+            'customer', 'R-1', 'simulated', '{}', 't')""")
+        with self.assertRaises(sqlite3.IntegrityError):
+            db.execute("""INSERT INTO a_outbound_messages VALUES ('MSG-3', 'INC-404', 'reporterProgressUpdate', 'R-2',
+                'customer', 'R-2', 'simulated', '{}', 't')""")
 
     def test_follow_up_report_links_the_earlier_incident(self):
         from functionality_a import AWorker
