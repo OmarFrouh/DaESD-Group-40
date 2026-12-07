@@ -59,13 +59,14 @@ CREATE TABLE IF NOT EXISTS investigation_decisions (
     recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Simulated messages A sends to people outside BRFN: the outcome reply to the
--- original reporter and the suspension notice to the affected producer.
+-- Simulated messages A sends to people outside BRFN: the outcome reply and any
+-- progress update to the original reporter, and the suspension notice to the
+-- affected producer.
 -- One message per purpose and subject, so a retried job cannot send twice.
 CREATE TABLE IF NOT EXISTS a_outbound_messages (
     message_id TEXT PRIMARY KEY NOT NULL,
     incident_id TEXT NOT NULL REFERENCES incidents(incident_id),
-    purpose TEXT NOT NULL CHECK (purpose IN ('reporterOutcome', 'producerSuspensionNotice')),
+    purpose TEXT NOT NULL CHECK (purpose IN ('reporterOutcome', 'reporterProgressUpdate', 'producerSuspensionNotice')),
     subject_ref TEXT NOT NULL CHECK (length(trim(subject_ref)) > 0),
     recipient_role TEXT NOT NULL CHECK (recipient_role IN ('administrator', 'customer', 'producer')),
     recipient_ref TEXT NOT NULL CHECK (length(trim(recipient_ref)) > 0),

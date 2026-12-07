@@ -42,6 +42,7 @@
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_ProducerReply" bindingType="deployment" />
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="local-producers" />
         <zeebe:ioMapping>
           <zeebe:input source="= if is defined(statusNote) then statusNote else null" target="statusNote" />
           <zeebe:input source="= if is defined(pendingCount) then pendingCount else 0" target="pendingCount" />

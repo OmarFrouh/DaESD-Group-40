@@ -140,6 +140,9 @@
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_PrepareCommunication" bindingType="deployment"/>
         <zeebe:userTask/>
+        <zeebe:assignmentDefinition candidateGroups="b-coordinators"/>
+        <zeebe:taskSchedule dueDate="= now() + duration(&quot;PT4H&quot;)"/>
+        <zeebe:priorityDefinition priority="80"/>
         <zeebe:ioMapping>
           <zeebe:input source="= incidentId" target="incidentId"/>
           <zeebe:input source="= incidentRevision" target="incidentRevision"/>
@@ -186,6 +189,8 @@
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_FollowUpContact" bindingType="deployment"/>
         <zeebe:userTask/>
+        <zeebe:assignmentDefinition candidateGroups="b-coordinators"/>
+        <zeebe:taskSchedule dueDate="= now() + duration(&quot;P1D&quot;)"/>
         <zeebe:ioMapping>
           <zeebe:input source="= incidentId" target="incidentId"/>
           <zeebe:input source="= incidentRevision" target="incidentRevision"/>
@@ -251,6 +256,8 @@
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_AuthorisedReview" bindingType="deployment"/>
         <zeebe:userTask/>
+        <zeebe:assignmentDefinition candidateGroups="authorised-reviewers"/>
+        <zeebe:taskSchedule dueDate="= now() + duration(&quot;P1D&quot;)"/>
         <zeebe:ioMapping>
           <zeebe:input source="= incidentId" target="incidentId"/>
           <zeebe:input source="= incidentRevision" target="incidentRevision"/>
@@ -329,6 +336,7 @@
       <bpmn:extensionElements>
         <zeebe:formDefinition formId="BRFN_B_RecoverOpenCase" bindingType="deployment"/>
         <zeebe:userTask/>
+        <zeebe:assignmentDefinition candidateGroups="b-coordinators"/>
         <zeebe:ioMapping>
           <zeebe:input source="= if is defined(incidentId) then incidentId else null" target="incidentId"/>
           <zeebe:input source="= if is defined(incidentRevision) then incidentRevision else null" target="incidentRevision"/>
@@ -473,13 +481,28 @@
       <bpmn:outgoing>CustB_N1</bpmn:outgoing>
       <bpmn:messageEventDefinition id="CustB_NoticeReceived_MsgDef"/>
     </bpmn:startEvent>
-    <bpmn:task id="CustB_ReviewAdvice" name="Review advice &amp;&#10;set product aside">
-      <bpmn:documentation>Customer reads the concern status and product guidance and avoids consuming or distributing affected items.</bpmn:documentation>
+    <bpmn:task id="CustB_ReadNotice" name="Read notice and&#10;check order">
+      <bpmn:documentation>The customer reads the notice and checks which order and product it covers.</bpmn:documentation>
       <bpmn:incoming>CustB_N1</bpmn:incoming>
+      <bpmn:outgoing>CustB_N3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="CustB_StillHave" name="Product still at home?">
+      <bpmn:incoming>CustB_N3</bpmn:incoming>
+      <bpmn:outgoing>CustB_N_Yes</bpmn:outgoing>
+      <bpmn:outgoing>CustB_N_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="CustB_ReviewAdvice" name="Set product aside&#10;as advised">
+      <bpmn:documentation>Customer reads the concern status and product guidance and avoids consuming or distributing affected items.</bpmn:documentation>
+      <bpmn:incoming>CustB_N_Yes</bpmn:incoming>
       <bpmn:outgoing>CustB_N2</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="CustB_NoticeDone" name="Advice received">
+    <bpmn:exclusiveGateway id="CustB_AdviceMerge">
       <bpmn:incoming>CustB_N2</bpmn:incoming>
+      <bpmn:incoming>CustB_N_No</bpmn:incoming>
+      <bpmn:outgoing>CustB_N5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="CustB_NoticeDone" name="Advice received">
+      <bpmn:incoming>CustB_N5</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:startEvent id="CustB_FollowUpReceived" name="Follow-up contact&#10;received">
       <bpmn:documentation>FR12; SD D11. Triggered when the B coordinator makes an alternative or manual follow-up contact.</bpmn:documentation>
@@ -494,10 +517,14 @@
     <bpmn:endEvent id="CustB_FollowUpDone" name="Follow-up&#10;handled">
       <bpmn:incoming>CustB_F2</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="CustB_N1" sourceRef="CustB_NoticeReceived" targetRef="CustB_ReviewAdvice"/>
-    <bpmn:sequenceFlow id="CustB_N2" sourceRef="CustB_ReviewAdvice" targetRef="CustB_NoticeDone"/>
+    <bpmn:sequenceFlow id="CustB_N1" sourceRef="CustB_NoticeReceived" targetRef="CustB_ReadNotice"/>
+    <bpmn:sequenceFlow id="CustB_N2" sourceRef="CustB_ReviewAdvice" targetRef="CustB_AdviceMerge"/>
     <bpmn:sequenceFlow id="CustB_F1" sourceRef="CustB_FollowUpReceived" targetRef="CustB_HandleFollowUp"/>
     <bpmn:sequenceFlow id="CustB_F2" sourceRef="CustB_HandleFollowUp" targetRef="CustB_FollowUpDone"/>
+    <bpmn:sequenceFlow id="CustB_N3" sourceRef="CustB_ReadNotice" targetRef="CustB_StillHave"/>
+    <bpmn:sequenceFlow id="CustB_N_Yes" sourceRef="CustB_StillHave" targetRef="CustB_ReviewAdvice" name="Yes"/>
+    <bpmn:sequenceFlow id="CustB_N_No" sourceRef="CustB_StillHave" targetRef="CustB_AdviceMerge" name="No"/>
+    <bpmn:sequenceFlow id="CustB_N5" sourceRef="CustB_AdviceMerge" targetRef="CustB_NoticeDone"/>
   </bpmn:process>
   <bpmn:collaboration id="Collaboration_FunctionalityB">
     <bpmn:participant id="AffectedCustomers" name="Affected customers" processRef="Process_AffectedCustomers"/>
@@ -508,21 +535,21 @@
   <bpmndi:BPMNDiagram id="Diagram_BRFN_FunctionalityB">
     <bpmndi:BPMNPlane id="Plane_BRFN_FunctionalityB" bpmnElement="Collaboration_FunctionalityB">
       <bpmndi:BPMNShape id="AffectedCustomers_di" bpmnElement="AffectedCustomers" isHorizontal="true">
-        <dc:Bounds x="1100" y="20" width="960" height="150"/>
+        <dc:Bounds x="640" y="20" width="1420" height="150"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="CustB_NoticeReceived_di" bpmnElement="CustB_NoticeReceived">
-        <dc:Bounds x="1222" y="77" width="36" height="36"/>
+        <dc:Bounds x="682" y="77" width="36" height="36"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1195" y="46" width="90" height="27"/>
+          <dc:Bounds x="672" y="46.0" width="90" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="CustB_ReviewAdvice_di" bpmnElement="CustB_ReviewAdvice">
-        <dc:Bounds x="1300" y="55" width="146" height="80"/>
+        <dc:Bounds x="1030" y="55" width="150" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="CustB_NoticeDone_di" bpmnElement="CustB_NoticeDone">
-        <dc:Bounds x="1500" y="77" width="36" height="36"/>
+        <dc:Bounds x="1320" y="77" width="36" height="36"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1473" y="46" width="90" height="14"/>
+          <dc:Bounds x="1293.0" y="46.0" width="90" height="14"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="CustB_FollowUpReceived_di" bpmnElement="CustB_FollowUpReceived">
@@ -742,12 +769,12 @@
         <dc:Bounds x="2280" y="1025" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="CustB_N1_di" bpmnElement="CustB_N1">
-        <di:waypoint x="1258" y="95"/>
-        <di:waypoint x="1300" y="95"/>
+        <di:waypoint x="718" y="95"/>
+        <di:waypoint x="762" y="95"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="CustB_N2_di" bpmnElement="CustB_N2">
-        <di:waypoint x="1446" y="95"/>
-        <di:waypoint x="1500" y="95"/>
+        <di:waypoint x="1180" y="95"/>
+        <di:waypoint x="1230" y="95"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="CustB_F1_di" bpmnElement="CustB_F1">
         <di:waypoint x="1658" y="95"/>
@@ -1013,9 +1040,11 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_NoticeToCustomer_di" bpmnElement="B_NoticeToCustomer">
         <di:waypoint x="1240" y="660"/>
-        <di:waypoint x="1240" y="113"/>
+        <di:waypoint x="1240" y="195"/>
+        <di:waypoint x="700" y="195"/>
+        <di:waypoint x="700" y="113"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1246" y="180" width="90" height="27"/>
+          <dc:Bounds x="1248" y="264" width="90" height="27"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="B_FollowUpToCustomer_di" bpmnElement="B_FollowUpToCustomer">
@@ -1024,6 +1053,42 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1646" y="172" width="110" height="40"/>
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="CustB_ReadNotice_di" bpmnElement="CustB_ReadNotice">
+        <dc:Bounds x="762" y="55" width="128" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_StillHave_di" bpmnElement="CustB_StillHave">
+        <dc:Bounds x="930" y="70" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="902" y="36" width="106" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustB_AdviceMerge_di" bpmnElement="CustB_AdviceMerge">
+        <dc:Bounds x="1230" y="70" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="CustB_N3_di" bpmnElement="CustB_N3">
+        <di:waypoint x="890" y="95"/>
+        <di:waypoint x="930" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N_Yes_di" bpmnElement="CustB_N_Yes">
+        <di:waypoint x="980" y="95"/>
+        <di:waypoint x="1030" y="95"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990" y="78" width="22" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N_No_di" bpmnElement="CustB_N_No">
+        <di:waypoint x="955" y="120"/>
+        <di:waypoint x="955" y="150"/>
+        <di:waypoint x="1255" y="150"/>
+        <di:waypoint x="1255" y="120"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="962" y="127" width="20" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="CustB_N5_di" bpmnElement="CustB_N5">
+        <di:waypoint x="1280" y="95"/>
+        <di:waypoint x="1320" y="95"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

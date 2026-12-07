@@ -223,6 +223,40 @@ class FunctionalityATest(unittest.TestCase):
                          ("R-A", "noRisk", case["earlyReviewId"]))
         self.assertIn(case["incidentId"], body["followUp"])
 
+    def test_reporter_gets_one_progress_update_while_the_case_is_open(self):
+        from functionality_a import InvalidDecision
+
+        worker, case = self.ready_for_b("reviewInA", "noRisk")
+        before = self.db.execute("SELECT revision FROM incidents WHERE incident_id = ?", (case["incidentId"],)).fetchone()[0]
+        sent = worker.handle("brfn-reporter-progress-send", case, "61", "a")
+        self.assertEqual(worker.handle("brfn-reporter-progress-send", case, "62", "a"), sent)
+        rows = self.db.execute("SELECT * FROM a_outbound_messages WHERE purpose = 'reporterProgressUpdate'").fetchall()
+        self.assertEqual(len(rows), 1)
+        body = json.loads(rows[0]["body_json"])
+        self.assertEqual((rows[0]["recipient_ref"], body["incidentId"], body["status"]),
+                         ("R-A", case["incidentId"], "investigating"))
+        self.assertNotIn("orderLinks", body)
+        after = self.db.execute("SELECT revision FROM incidents WHERE incident_id = ?", (case["incidentId"],)).fetchone()[0]
+        self.assertEqual(after, before)
+        with self.assertRaisesRegex(InvalidDecision, "while the incident is open"):
+            worker.handle("brfn-reporter-progress-send", case, "63", "other-process")
+
+    def test_older_rehearsal_database_accepts_progress_updates(self):
+        import sqlite3
+        from run_a_worker import upgrade_outbound_messages
+
+        db = sqlite3.connect(":memory:", isolation_level=None)  # as run_a_worker.open_database
+        db.execute("""CREATE TABLE a_outbound_messages (message_id TEXT PRIMARY KEY NOT NULL, incident_id TEXT NOT NULL,
+            purpose TEXT NOT NULL CHECK (purpose IN ('reporterOutcome', 'producerSuspensionNotice')),
+            subject_ref TEXT NOT NULL, recipient_role TEXT NOT NULL, recipient_ref TEXT NOT NULL, channel TEXT NOT NULL,
+            body_json TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE (purpose, subject_ref)) STRICT""")
+        db.execute("INSERT INTO a_outbound_messages VALUES ('MSG-1', 'INC-1', 'reporterOutcome', 'R-1', 'customer', 'R-1', 'simulated', '{}', 't')")
+        upgrade_outbound_messages(db)
+        upgrade_outbound_messages(db)
+        self.assertEqual(db.execute("SELECT message_id FROM a_outbound_messages").fetchall(), [("MSG-1",)])
+        self.assertIn("reporterProgressUpdate",
+                      db.execute("SELECT sql FROM sqlite_master WHERE name = 'a_outbound_messages'").fetchone()[0])
+
     def test_follow_up_report_links_the_earlier_incident(self):
         from functionality_a import AWorker
 

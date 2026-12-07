@@ -28,6 +28,9 @@
         <bpmn:flowNodeRef>ResumeAfterFollowUp</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ResumeOpenInvestigation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>FollowUpMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ProgressTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NotifyProgress</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ProgressUpdated</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Authoriser" name="Authorised decisions">
         <bpmn:documentation>The A containment approver (SD/SR D15) decides temporary suspension, or records an authorised decision not to suspend with the reason and actual sale status (DESD40-59). The authorised reviewer (SD/SR D13) may close a case early in A under the default reviewInA policy when evidence supports no risk, all required work is complete and the case has not been escalated to B.</bpmn:documentation>
@@ -71,6 +74,7 @@
       <bpmn:documentation>FR1; SD/SR D03; SR A-T1. Fields: concern, reporterRole=administrator, reportId, productReference if known, supportingEvidence. Missing product details do not reject the report.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="brfn-administrators" />
         <zeebe:formDefinition formId="BRFN_A_RegisterReport" bindingType="deployment" />
       </bpmn:extensionElements>
       <bpmn:incoming>M02</bpmn:incoming>
@@ -168,6 +172,7 @@
         <bpmn:documentation>Keep the unsaved payload, incidentId/reportId and operation id in the active process. Staff completes only after storage recovery. Retry exactly the failed idempotent operation, not the whole workflow. Never claim an uncommitted write was saved.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
           <zeebe:formDefinition formId="BRFN_A_RecoverOpen" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>M28</bpmn:incoming>
@@ -247,6 +252,7 @@
         <bpmn:documentation>Keep the report, raw product reference and clarification work. Do not guess the product or discard the concern. Return to urgency assessment even while identification remains unresolved.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_ClarifyProduct" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>T04</bpmn:incoming>
@@ -269,6 +275,7 @@
         <bpmn:documentation>Keep a producer-identification action open. Product-based order lookup can still proceed.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_MissingProducer" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>T08</bpmn:incoming>
@@ -304,6 +311,7 @@
         <bpmn:documentation>Retain the failed stage, error and any earlier successful results. Keep missing lookup work open. Continue to assessment; do not wait indefinitely before considering customer impact.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_LookupProblem" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>T14</bpmn:incoming>
@@ -427,6 +435,7 @@
         <bpmn:documentation>FR6–FR7; SR A-T2. Assess urgency before dispatch or waiting. For the first possible-impact escalation, record any deferred producer contact as outstanding and proceed. After B requests investigation, reuse an open request unless new questions justify another. Missing evidence alone cannot support a no-risk finding.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_EvidenceReview" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>E01</bpmn:incoming>
@@ -488,6 +497,7 @@
           <bpmn:documentation>Keep unsaved payload and operation key in the process; retry the failed idempotent write only after staff confirms recovery. Do not resend the producer request to recover a persistence failure.</bpmn:documentation>
           <bpmn:extensionElements>
             <zeebe:userTask />
+            <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
             <zeebe:formDefinition formId="BRFN_A_RecoverRequest" bindingType="deployment" />
           </bpmn:extensionElements>
           <bpmn:incoming>E16</bpmn:incoming>
@@ -510,6 +520,7 @@
         <bpmn:documentation>Keep producerRequestStatus=failed and required contact work open. Never wait as if the request was delivered. Continue to evidence assessment / B handover where needed.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_ProducerContactProblem" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>E07</bpmn:incoming>
@@ -529,6 +540,7 @@
         <bpmn:documentation>Wait for a correlated producer response or a staff decision to continue with gaps. Record the reason and outstanding work. The ingress adapter persists and deduplicates late replies. It can buffer a reply keyed by incident and request before the subscription opens. When releasing the wait, staff can record a producer follow-up owner and deadline, and contactProducer stays open.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_ReviewProducerWait" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>E10</bpmn:incoming>
@@ -587,6 +599,7 @@
           <bpmn:documentation>Keep unsaved payload and operation key in the process; retry the failed idempotent write only after staff confirms recovery. Do not resend the producer request to recover a persistence failure.</bpmn:documentation>
           <bpmn:extensionElements>
             <zeebe:userTask />
+            <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
             <zeebe:formDefinition formId="BRFN_A_RecoverResponse" bindingType="deployment" />
           </bpmn:extensionElements>
           <bpmn:incoming>E18</bpmn:incoming>
@@ -651,6 +664,7 @@
           <bpmn:documentation>Keep unsaved payload and operation key in the process; retry the failed idempotent write only after staff confirms recovery. Do not resend the producer request to recover a persistence failure.</bpmn:documentation>
           <bpmn:extensionElements>
             <zeebe:userTask />
+            <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
             <zeebe:formDefinition formId="BRFN_A_RecoverGaps" bindingType="deployment" />
           </bpmn:extensionElements>
           <bpmn:incoming>E20</bpmn:incoming>
@@ -701,7 +715,7 @@
       <bpmn:sequenceFlow id="E14" sourceRef="SaveProducerEvidence" targetRef="EvidenceReceived" />
       <bpmn:sequenceFlow id="E15" sourceRef="SaveEvidenceGaps" targetRef="EvidenceIncomplete" />
       <bpmn:textAnnotation id="EvidencePolicy">
-        <bpmn:text>No fixed response timer is assumed.
+        <bpmn:text>No deadline ends the producer wait; after 24 hours of evidence work the reporter gets a progress update.
 Possible impact is assessed before waiting.
 Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:text>
       </bpmn:textAnnotation>
@@ -711,6 +725,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>FR7; SD/SR D04, D08 and D16; SR A-T3 and A-T6. Fields: riskFinding=confirmed|noRisk|undetermined, customerImpactPossible boolean, findings, evidenceReferences, uncertainties, outstandingActions. Require evidence and reasoning for noRisk; an absent reply, failed lookup or zero orders is never sufficient by itself. Reassess after new evidence. Preserve all B-owned communication results and review obligations.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="a-investigators" />
         <zeebe:formDefinition formId="BRFN_A_Assess" bindingType="deployment" />
       </bpmn:extensionElements>
       <bpmn:incoming>M07</bpmn:incoming>
@@ -725,6 +740,9 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>FR8; SD/SR D07 and D15–D16. Record the decision, reason, approving identity and affected listing scope. The listing worker checks the recorded approval and target before changing sale status. If the target is unresolved, retain outstanding containment work. Exact approval roles and suspension criteria remain for agreement.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="a-containment-approvers" />
+        <zeebe:taskSchedule dueDate="= now() + duration(&quot;PT4H&quot;)" />
+        <zeebe:priorityDefinition priority="80" />
         <zeebe:formDefinition formId="BRFN_A_ApproveRestriction" bindingType="deployment" />
       </bpmn:extensionElements>
       <bpmn:incoming>M09</bpmn:incoming>
@@ -757,6 +775,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>Retain the failure/unknown sale status and a named outstanding containment action. Do not wait here for successful restriction before allowing necessary B handover. No automatic retry.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="a-investigators" />
         <zeebe:formDefinition formId="BRFN_A_RecordRestrictionFailure" bindingType="deployment" />
       </bpmn:extensionElements>
       <bpmn:incoming>M15</bpmn:incoming>
@@ -825,6 +844,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         <bpmn:documentation>Keep the unsaved payload, incidentId/reportId and operation id in the active process. Staff completes only after storage recovery. Retry exactly the failed idempotent operation, not the whole workflow. Never claim an uncommitted write was saved.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
           <zeebe:formDefinition formId="BRFN_A_RecoverSave" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>M30</bpmn:incoming>
@@ -883,6 +903,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         <bpmn:documentation>Wait here while no meaningful next step exists. Retain all unresolved actions. Complete with followUpAction=newInformation|serviceRecovered|urgencyChanged|newInvestigationStep, a trimmed non-empty followUpReason, and a fresh followUpDecisionRef referencing the actual staff decision. The decision record identifies the staff member, source/new work and responsible owner. Never reuse the previously consumed decision to repeat the same cycle. Exact follow-up timing/ownership policy remains for group agreement.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_ReviewFollowUp" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>F01</bpmn:incoming>
@@ -919,6 +940,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         <bpmn:documentation>Retain the pending decision and open work. Staff completes only after storage recovery or refresh of a stale/conflicting decision. Retry the same idempotent save operation; the worker revalidates the decision. No new case, automatic retry or automatic clearing of unresolved work.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="a-investigators" />
           <zeebe:formDefinition formId="BRFN_A_RecoverFollowUpDecision" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>F06</bpmn:incoming>
@@ -1047,6 +1069,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         <bpmn:documentation>Keep the unsaved payload, incidentId/reportId and operation id in the active process. Staff completes only after storage recovery. Retry exactly the failed idempotent operation, not the whole workflow. Never claim an uncommitted write was saved.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="brfn-case-support" />
           <zeebe:formDefinition formId="BRFN_A_RecoverReload" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>M32</bpmn:incoming>
@@ -1061,6 +1084,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
       <bpmn:documentation>Record the corrected B review or further-work reference for the same incident. The verification worker rechecks the persisted decision. Only the recorded authorised decision can support closure.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:assignmentDefinition candidateGroups="a-investigators" />
         <zeebe:formDefinition formId="BRFN_A_ResolveBContract" bindingType="deployment" />
       </bpmn:extensionElements>
       <bpmn:incoming>M25</bpmn:incoming>
@@ -1087,6 +1111,27 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:endEvent id="ClosedReported" name="Incident closed,&#10;reporter informed">
       <bpmn:documentation>The incident is closed, either by an authorised early no-risk review in A or after A verified B's authorised review, and the reporter has been sent the outcome.</bpmn:documentation>
       <bpmn:incoming>M47</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="ProgressTimer" name="After 24 hours" attachedToRef="Evidence" cancelActivity="false">
+      <bpmn:documentation>Tutor feedback: a reporter should not wait in silence while BRFN gathers evidence. If evidence work is still open after the configured time (reporterUpdateAfter, default 24 hours), A sends one progress update. The investigation carries on; this timer never closes or shortens the producer wait.</bpmn:documentation>
+      <bpmn:outgoing>M53</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="ProgressTimer_Def">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">=if is defined(reporterUpdateAfter) and reporterUpdateAfter != null then reporterUpdateAfter else "PT24H"</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:sendTask id="NotifyProgress" name="Update reporter&#10;on progress">
+      <bpmn:documentation>FR1 follow-through; SD D04 (reported concern investigated). Records one simulated progress message to the original reporter (a_outbound_messages, purpose reporterProgressUpdate): the case is open and BRFN is still gathering evidence, including any information it needs from the producer. It names only the reporter's own report and incident and never changes the case. The final outcome message still closes the loop.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="brfn-reporter-progress-send" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:output source="= reporterProgressRef" target="reporterProgressRef" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>M53</bpmn:incoming>
+      <bpmn:outgoing>M54</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="ProgressUpdated" name="Reporter updated">
+      <bpmn:incoming>M54</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="M46" sourceRef="ClosureMerge" targetRef="NotifyReporter" />
     <bpmn:sequenceFlow id="M47" sourceRef="NotifyReporter" targetRef="ClosedReported" />
@@ -1171,6 +1216,7 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
         <bpmn:documentation>Record the decision, evidence and reason. The worker checks the recorded reviewer identity and permissions. The form records the decision input.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:userTask />
+          <zeebe:assignmentDefinition candidateGroups="authorised-reviewers" />
           <zeebe:formDefinition formId="BRFN_A_DecideEarlyClosure" bindingType="deployment" />
         </bpmn:extensionElements>
         <bpmn:incoming>EA01</bpmn:incoming>
@@ -1248,6 +1294,8 @@ Late / duplicate replies must be retained and deduplicated by ingress.</bpmn:tex
     <bpmn:sequenceFlow id="M50" sourceRef="TraceMerge" targetRef="Trace" />
     <bpmn:sequenceFlow id="M51" sourceRef="FollowUpMerge" targetRef="FollowUp" />
     <bpmn:sequenceFlow id="M52" sourceRef="ValidateMerge" targetRef="ValidateBOutcome" />
+    <bpmn:sequenceFlow id="M53" sourceRef="ProgressTimer" targetRef="NotifyProgress" />
+    <bpmn:sequenceFlow id="M54" sourceRef="NotifyProgress" targetRef="ProgressUpdated" />
     <bpmn:textAnnotation id="Note_LinkLegend">
       <bpmn:text>Purple link events re-enter the investigation: each 'Open investigation' or 'Resume investigation' jump continues at the landing point with the same name.</bpmn:text>
     </bpmn:textAnnotation>
@@ -1277,9 +1325,19 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
     <bpmn:startEvent id="Cust_Start" name="Quality concern&#10;noticed">
       <bpmn:outgoing>Cust_F1</bpmn:outgoing>
     </bpmn:startEvent>
+    <bpmn:task id="Cust_FindOrder" name="Find order details">
+      <bpmn:documentation>The customer finds the affected order or receipt and the product details.</bpmn:documentation>
+      <bpmn:incoming>Cust_F1</bpmn:incoming>
+      <bpmn:outgoing>Cust_F_FindFill</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Cust_FillForm" name="Fill in concern form">
+      <bpmn:documentation>The customer completes the marketplace concern form: product, order, what happened and any photo or receipt.</bpmn:documentation>
+      <bpmn:incoming>Cust_F_FindFill</bpmn:incoming>
+      <bpmn:outgoing>Cust_F_FillSubmit</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:sendTask id="Cust_SubmitConcern" name="Submit quality&#10;concern">
       <bpmn:documentation>FR1; SD D01. Customer reports an allergen, best-before, contamination or quality concern to BRFN.</bpmn:documentation>
-      <bpmn:incoming>Cust_F1</bpmn:incoming>
+      <bpmn:incoming>Cust_F_FillSubmit</bpmn:incoming>
       <bpmn:outgoing>Cust_F2</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:exclusiveGateway id="Cust_WaitMerge">
@@ -1305,15 +1363,33 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmn:incoming>Cust_F5_No</bpmn:incoming>
       <bpmn:outgoing>Cust_F6</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:sequenceFlow id="Cust_F1" sourceRef="Cust_Start" targetRef="Cust_SubmitConcern" />
+    <bpmn:sequenceFlow id="Cust_F1" sourceRef="Cust_Start" targetRef="Cust_FindOrder" />
     <bpmn:sequenceFlow id="Cust_F2" sourceRef="Cust_SubmitConcern" targetRef="Cust_WaitMerge" />
     <bpmn:sequenceFlow id="Cust_F3" sourceRef="Cust_WaitMerge" targetRef="Cust_ReceiveOutcome" />
     <bpmn:sequenceFlow id="Cust_F4" sourceRef="Cust_ReceiveOutcome" targetRef="Cust_Satisfied" />
     <bpmn:sequenceFlow id="Cust_F5_Yes" name="Yes" sourceRef="Cust_Satisfied" targetRef="Cust_EndResolved" />
     <bpmn:sequenceFlow id="Cust_F5_No" name="No" sourceRef="Cust_Satisfied" targetRef="Cust_Escalate" />
     <bpmn:sequenceFlow id="Cust_F6" sourceRef="Cust_Escalate" targetRef="Cust_WaitMerge" />
+    <bpmn:sequenceFlow id="Cust_F_FindFill" sourceRef="Cust_FindOrder" targetRef="Cust_FillForm" />
+    <bpmn:sequenceFlow id="Cust_F_FillSubmit" sourceRef="Cust_FillForm" targetRef="Cust_SubmitConcern" />
+    <bpmn:subProcess id="Cust_ProgressSub" name="While waiting for the outcome" triggeredByEvent="true">
+      <bpmn:startEvent id="Cust_ProgressStart" name="Progress update received" isInterrupting="false">
+        <bpmn:outgoing>Cust_F_ProgressNote</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Cust_ProgressStart_Def" />
+      </bpmn:startEvent>
+      <bpmn:task id="Cust_NoteDelay" name="Note expected delay">
+        <bpmn:documentation>The customer learns that BRFN is still investigating; the case stays open and they keep waiting for the outcome.</bpmn:documentation>
+        <bpmn:incoming>Cust_F_ProgressNote</bpmn:incoming>
+        <bpmn:outgoing>Cust_F_NoteEnd</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="Cust_ProgressEnd" name="Update noted">
+        <bpmn:incoming>Cust_F_NoteEnd</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Cust_F_ProgressNote" sourceRef="Cust_ProgressStart" targetRef="Cust_NoteDelay" />
+      <bpmn:sequenceFlow id="Cust_F_NoteEnd" sourceRef="Cust_NoteDelay" targetRef="Cust_ProgressEnd" />
+    </bpmn:subProcess>
     <bpmn:textAnnotation id="Cust_WaitNote">
-      <bpmn:text>No timer: the customer waits until BRFN's outcome message arrives.</bpmn:text>
+      <bpmn:text>No deadline ends the wait: the customer waits for BRFN's outcome message. If evidence gathering takes more than 24 hours, BRFN sends a progress update first.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:association id="Cust_WaitNote_Link" associationDirection="None" sourceRef="Cust_F2" targetRef="Cust_WaitNote" />
   </bpmn:process>
@@ -1322,9 +1398,14 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
     <bpmn:startEvent id="Prod_IssueStart" name="Quality issue&#10;noticed">
       <bpmn:outgoing>Prod_R1</bpmn:outgoing>
     </bpmn:startEvent>
+    <bpmn:userTask id="Prod_FillConcernForm" name="Fill in concern form">
+      <bpmn:documentation>The producer describes the batch, the problem and any records before reporting.</bpmn:documentation>
+      <bpmn:incoming>Prod_R1</bpmn:incoming>
+      <bpmn:outgoing>Prod_F_FillSubmit</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:sendTask id="Prod_SubmitReport" name="Report quality&#10;concern">
       <bpmn:documentation>FR1; SD D02. Producer proactively notifies BRFN of a suspected food-quality or safety issue.</bpmn:documentation>
-      <bpmn:incoming>Prod_R1</bpmn:incoming>
+      <bpmn:incoming>Prod_F_FillSubmit</bpmn:incoming>
       <bpmn:outgoing>Prod_R2</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:endEvent id="Prod_ReportEnd" name="Concern submitted">
@@ -1340,18 +1421,23 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmn:incoming>Prod_E1</bpmn:incoming>
       <bpmn:outgoing>Prod_E2</bpmn:outgoing>
     </bpmn:task>
+    <bpmn:userTask id="Prod_FillReplyForm" name="Fill in producer reply form">
+      <bpmn:documentation>The producer answers BRFN's questions in the reply form (the BRFN_ProducerReply Tasklist process) and attaches records.</bpmn:documentation>
+      <bpmn:incoming>Prod_E2</bpmn:incoming>
+      <bpmn:outgoing>Prod_F_FillSend</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:sendTask id="Prod_SendEvidence" name="Send producer&#10;information">
       <bpmn:documentation>FR6; SD D05. Producer returns findings and supporting evidence to BRFN's Evidence subprocess.</bpmn:documentation>
-      <bpmn:incoming>Prod_E2</bpmn:incoming>
+      <bpmn:incoming>Prod_F_FillSend</bpmn:incoming>
       <bpmn:outgoing>Prod_E3</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:endEvent id="Prod_EvidenceEnd" name="Evidence supplied">
       <bpmn:incoming>Prod_E3</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Prod_R1" sourceRef="Prod_IssueStart" targetRef="Prod_SubmitReport" />
+    <bpmn:sequenceFlow id="Prod_R1" sourceRef="Prod_IssueStart" targetRef="Prod_FillConcernForm" />
     <bpmn:sequenceFlow id="Prod_R2" sourceRef="Prod_SubmitReport" targetRef="Prod_ReportEnd" />
     <bpmn:sequenceFlow id="Prod_E1" sourceRef="Prod_RequestReceived" targetRef="Prod_InvestigateBatch" />
-    <bpmn:sequenceFlow id="Prod_E2" sourceRef="Prod_InvestigateBatch" targetRef="Prod_SendEvidence" />
+    <bpmn:sequenceFlow id="Prod_E2" sourceRef="Prod_InvestigateBatch" targetRef="Prod_FillReplyForm" />
     <bpmn:sequenceFlow id="Prod_E3" sourceRef="Prod_SendEvidence" targetRef="Prod_EvidenceEnd" />
     <bpmn:startEvent id="Prod_SuspensionReceived" name="Suspension notice&#10;received">
       <bpmn:documentation>SD D07. Triggered when BRFN suspends the producer's listing after an authorised containment decision.</bpmn:documentation>
@@ -1368,11 +1454,14 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Prod_S1" sourceRef="Prod_SuspensionReceived" targetRef="Prod_HoldStock" />
     <bpmn:sequenceFlow id="Prod_S2" sourceRef="Prod_HoldStock" targetRef="Prod_SuspensionEnd" />
+    <bpmn:sequenceFlow id="Prod_F_FillSubmit" sourceRef="Prod_FillConcernForm" targetRef="Prod_SubmitReport" />
+    <bpmn:sequenceFlow id="Prod_F_FillSend" sourceRef="Prod_FillReplyForm" targetRef="Prod_SendEvidence" />
   </bpmn:process>
   <bpmn:collaboration id="Collaboration_FunctionalityA">
     <bpmn:participant id="Customer" name="Customer (reporter)" processRef="Process_CustomerReporter" />
     <bpmn:participant id="Producer" name="Local food producer" processRef="Process_LocalProducer" />
     <bpmn:participant id="BRFN" name="BRFN - UC3 Functionality A" processRef="BRFN_FunctionalityA" />
+    <bpmn:messageFlow id="ReporterProgress" name="Progress update" sourceRef="NotifyProgress" targetRef="Cust_ProgressStart" />
     <bpmn:messageFlow id="CustomerReport" sourceRef="Cust_SubmitConcern" targetRef="ExternalReport" name="Quality concern" />
     <bpmn:messageFlow id="CustomerEscalation" sourceRef="Cust_Escalate" targetRef="ExternalReport" name="Escalated concern" />
     <bpmn:messageFlow id="ReporterOutcome" sourceRef="NotifyReporter" targetRef="Cust_ReceiveOutcome" name="Incident outcome" />
@@ -1774,7 +1863,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Cust_SubmitConcern" bpmnElement="Cust_SubmitConcern" bioc:fill="#fff7e5">
-        <dc:Bounds x="250" y="200" width="150" height="80" />
+        <dc:Bounds x="590" y="200" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Cust_WaitMerge" bpmnElement="Cust_WaitMerge">
         <dc:Bounds x="3490" y="215" width="50" height="50" />
@@ -1802,7 +1891,7 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="250" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Cust_F2" bpmnElement="Cust_F2">
-        <di:waypoint x="400" y="240" />
+        <di:waypoint x="740" y="240" />
         <di:waypoint x="3490" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Cust_F3" bpmnElement="Cust_F3">
@@ -1839,12 +1928,12 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Prod_SubmitReport" bpmnElement="Prod_SubmitReport" bioc:fill="#fff7e5">
-        <dc:Bounds x="190" y="1905" width="150" height="80" />
+        <dc:Bounds x="360" y="1905" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Prod_ReportEnd" bpmnElement="Prod_ReportEnd">
-        <dc:Bounds x="400" y="1927" width="36" height="36" />
+        <dc:Bounds x="550" y="1927" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="372" y="1967" width="92" height="27" />
+          <dc:Bounds x="522.0" y="1967.0" width="92" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Prod_RequestReceived" bpmnElement="Prod_RequestReceived">
@@ -1857,12 +1946,12 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <dc:Bounds x="1110" y="1905" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Prod_SendEvidence" bpmnElement="Prod_SendEvidence" bioc:fill="#e8f1fb">
-        <dc:Bounds x="1320" y="1905" width="150" height="80" />
+        <dc:Bounds x="1460" y="1905" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Overview_Shape_Prod_EvidenceEnd" bpmnElement="Prod_EvidenceEnd">
-        <dc:Bounds x="1530" y="1927" width="36" height="36" />
+        <dc:Bounds x="1650" y="1927" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1502" y="1967" width="92" height="14" />
+          <dc:Bounds x="1622.0" y="1967.0" width="92" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Overview_Edge_Prod_R1" bpmnElement="Prod_R1">
@@ -1870,8 +1959,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         <di:waypoint x="190" y="1945" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Prod_R2" bpmnElement="Prod_R2">
-        <di:waypoint x="340" y="1945" />
-        <di:waypoint x="400" y="1945" />
+        <di:waypoint x="510" y="1945" />
+        <di:waypoint x="550" y="1945" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Prod_E1" bpmnElement="Prod_E1">
         <di:waypoint x="1058" y="1945" />
@@ -1879,15 +1968,15 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Prod_E2" bpmnElement="Prod_E2">
         <di:waypoint x="1260" y="1945" />
-        <di:waypoint x="1320" y="1945" />
+        <di:waypoint x="1290" y="1945" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_Prod_E3" bpmnElement="Prod_E3">
-        <di:waypoint x="1470" y="1945" />
-        <di:waypoint x="1530" y="1945" />
+        <di:waypoint x="1610" y="1945" />
+        <di:waypoint x="1650" y="1945" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_CustomerReport" bpmnElement="CustomerReport">
-        <di:waypoint x="325" y="280" />
-        <di:waypoint x="325" y="420" />
+        <di:waypoint x="665" y="280" />
+        <di:waypoint x="665" y="420" />
         <di:waypoint x="150" y="420" />
         <di:waypoint x="150" y="1348" />
         <di:waypoint x="181" y="1348" />
@@ -1907,8 +1996,10 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_ProducerReport" bpmnElement="ProducerReport">
-        <di:waypoint x="198" y="1905" />
-        <di:waypoint x="198" y="1359" />
+        <di:waypoint x="435" y="1905" />
+        <di:waypoint x="435" y="1790" />
+        <di:waypoint x="199" y="1790" />
+        <di:waypoint x="199" y="1359" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="206" y="1790" width="100" height="14" />
         </bpmndi:BPMNLabel>
@@ -1921,8 +2012,8 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Overview_Edge_EvidenceResponse" bpmnElement="EvidenceResponse">
-        <di:waypoint x="1395" y="1905" />
-        <di:waypoint x="1395" y="1800" />
+        <di:waypoint x="1535" y="1905" />
+        <di:waypoint x="1535" y="1800" />
         <di:waypoint x="1160" y="1800" />
         <di:waypoint x="1160" y="882" />
         <bpmndi:BPMNLabel>
@@ -2017,6 +2108,91 @@ Early no-risk closure follows the agreed policy. A case stays open while the pol
       <bpmndi:BPMNShape id="Note_LinkLegend_di" bpmnElement="Note_LinkLegend">
         <dc:Bounds x="160" y="700" width="330" height="56" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cust_FindOrder_di" bpmnElement="Cust_FindOrder" bioc:fill="#fff7e5">
+        <dc:Bounds x="250" y="200" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cust_FillForm_di" bpmnElement="Cust_FillForm" bioc:fill="#fff7e5">
+        <dc:Bounds x="420" y="200" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Cust_F_FindFill_di" bpmnElement="Cust_F_FindFill">
+        <di:waypoint x="390" y="240" />
+        <di:waypoint x="420" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Cust_F_FillSubmit_di" bpmnElement="Cust_F_FillSubmit">
+        <di:waypoint x="560" y="240" />
+        <di:waypoint x="590" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Cust_ProgressSub_di" bpmnElement="Cust_ProgressSub" isExpanded="true">
+        <dc:Bounds x="1150" y="40" width="410" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cust_ProgressStart_di" bpmnElement="Cust_ProgressStart">
+        <dc:Bounds x="1240" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1166" y="148" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cust_NoteDelay_di" bpmnElement="Cust_NoteDelay" bioc:fill="#fff7e5">
+        <dc:Bounds x="1320" y="85" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cust_ProgressEnd_di" bpmnElement="Cust_ProgressEnd">
+        <dc:Bounds x="1494" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1474" y="148" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Cust_F_ProgressNote_di" bpmnElement="Cust_F_ProgressNote">
+        <di:waypoint x="1276" y="125" />
+        <di:waypoint x="1320" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Cust_F_NoteEnd_di" bpmnElement="Cust_F_NoteEnd">
+        <di:waypoint x="1460" y="125" />
+        <di:waypoint x="1494" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Prod_FillConcernForm_di" bpmnElement="Prod_FillConcernForm" bioc:fill="#fff7e5">
+        <dc:Bounds x="190" y="1905" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Prod_F_FillSubmit_di" bpmnElement="Prod_F_FillSubmit">
+        <di:waypoint x="330" y="1945" />
+        <di:waypoint x="360" y="1945" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Prod_FillReplyForm_di" bpmnElement="Prod_FillReplyForm" bioc:fill="#fff7e5">
+        <dc:Bounds x="1290" y="1905" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Prod_F_FillSend_di" bpmnElement="Prod_F_FillSend">
+        <di:waypoint x="1430" y="1945" />
+        <di:waypoint x="1460" y="1945" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ProgressTimer_di" bpmnElement="ProgressTimer">
+        <dc:Bounds x="1082" y="782" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1005" y="760" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NotifyProgress_di" bpmnElement="NotifyProgress" bioc:fill="#e8f1fb">
+        <dc:Bounds x="1150" y="698" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ProgressUpdated_di" bpmnElement="ProgressUpdated">
+        <dc:Bounds x="1340" y="720" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1316" y="760" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="M53_di" bpmnElement="M53">
+        <di:waypoint x="1100" y="782" />
+        <di:waypoint x="1100" y="738" />
+        <di:waypoint x="1150" y="738" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M54_di" bpmnElement="M54">
+        <di:waypoint x="1300" y="738" />
+        <di:waypoint x="1340" y="738" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ReporterProgress_di" bpmnElement="ReporterProgress">
+        <di:waypoint x="1258" y="698" />
+        <di:waypoint x="1258" y="143" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1264" y="300" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
   <bpmndi:BPMNDiagram id="TraceabilityDetail">
