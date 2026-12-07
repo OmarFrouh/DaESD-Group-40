@@ -1,14 +1,17 @@
-"""Start or reopen a local UC3 rehearsal on macOS."""
+"""Start or reopen a local UC3 rehearsal on macOS, Windows or Linux."""
 
 import argparse
 import json
 import os
-import signal
+import platform
+import shutil
 import socket
 import subprocess
 import sys
 import tempfile
 import time
+import webbrowser
+import zipfile
 from pathlib import Path
 
 from camunda import Camunda, CamundaError
@@ -58,25 +61,62 @@ def current_run(fresh=False):
     return directory
 
 
-def install(directory):
-    runtime = directory / f"c8run-{VERSION}"
-    if (runtime / "c8run").is_file():
-        return runtime
-    machine = os.uname().machine
-    architecture = {"arm64": "aarch64", "x86_64": "x86_64"}.get(machine)
+def is_windows():
+    return sys.platform == "win32"
+
+
+def c8run_binary_name():
+    return "c8run.exe" if is_windows() else "c8run"
+
+
+def default_archive():
+    if sys.platform == "darwin":
+        system = "darwin"
+    elif sys.platform == "win32":
+        system = "windows"
+    elif sys.platform.startswith("linux"):
+        system = "linux"
+    else:
+        raise RuntimeError(f"Unsupported operating system: {sys.platform}.")
+    machine = platform.machine().lower()
+    architecture = {"arm64": "aarch64", "aarch64": "aarch64", "x86_64": "x86_64", "amd64": "x86_64"}.get(machine)
     if not architecture:
         raise RuntimeError(f"No Camunda Run package for {machine}.")
-    archive = Path(os.environ.get("BRFN_CAMUNDA_ARCHIVE", Path.home() / "Downloads" /
-                                  f"camunda8-run-{VERSION}-darwin-{architecture}.zip")).expanduser()
+    return Path.home() / "Downloads" / f"camunda8-run-{VERSION}-{system}-{architecture}.zip"
+
+
+def extract_archive(archive, destination):
+    unzip = None if is_windows() else shutil.which("unzip")
+    if unzip:
+        subprocess.run([unzip, "-q", str(archive), "-d", str(destination)], check=True)
+        return
+    with zipfile.ZipFile(archive) as bundle:
+        for info in bundle.infolist():
+            extracted = Path(bundle.extract(info, destination))
+            if not is_windows() and not info.is_dir():
+                mode = (info.external_attr >> 16) & 0o777
+                if mode:
+                    extracted.chmod(mode)
+
+
+def install(directory):
+    binary = c8run_binary_name()
+    runtime = directory / f"c8run-{VERSION}"
+    if (runtime / binary).is_file():
+        return runtime
+    archive_env = os.environ.get("BRFN_CAMUNDA_ARCHIVE")
+    archive = Path(archive_env).expanduser() if archive_env else default_archive()
     if not archive.is_file():
-        raise FileNotFoundError(f"Download the Camunda Run ZIP to {archive}, then reopen Start BRFN System.")
+        raise FileNotFoundError(
+            f"Download the Camunda Run {VERSION} ZIP to {archive} (or set BRFN_CAMUNDA_ARCHIVE), then run start_demo.py again."
+        )
     # Extract beside the final path so an interrupted unzip can be retried.
     with tempfile.TemporaryDirectory(prefix="extract-", dir=directory) as scratch:
-        subprocess.run(["/usr/bin/unzip", "-q", str(archive), "-d", scratch], check=True)
-        extracted = Path(scratch) / runtime.name
-        if not (extracted / "c8run").is_file():
-            raise ValueError(f"Expected {runtime.name}/c8run inside {archive.name}.")
-        extracted.rename(runtime)
+        extract_archive(archive, scratch)
+        matches = [path.parent for path in Path(scratch).rglob(binary) if path.is_file()]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {binary} binary inside {archive.name}.")
+        matches[0].rename(runtime)
     return runtime
 
 
@@ -92,7 +132,12 @@ def runtime_running(runtime):
         pid = int((runtime / "camunda.process").read_text(encoding="utf-8").strip())
         if pid <= 1:
             return False
-        result = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        if is_windows():
+            result = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                                    capture_output=True, text=True, check=False)
+            output = result.stdout.lower()
+            return str(pid) in output and ("java" in output or "camunda" in output)
+        result = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
                                 capture_output=True, text=True, check=False)
         return "camunda" in result.stdout.lower()
     except (OSError, ValueError):
@@ -118,9 +163,36 @@ def start_camunda(directory, config):
         log_path = directory / "camunda-start.log"
         print(f"Starting Camunda on port {config['port']}. Log: {log_path}", flush=True)
         with log_path.open("ab") as log:
-            subprocess.run([str(runtime / "c8run"), "start", "--no-browser", "--disable-connectors",
-                            "--port", str(config["port"]), "--config", "practice.yaml"],
-                           cwd=runtime, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+            starter = subprocess.Popen(
+                [str(runtime / c8run_binary_name()), "start", "--detached", "--no-browser", "--disable-connectors",
+                 "--port", str(config["port"]), "--config", "practice.yaml"],
+                cwd=runtime, env=env, stdout=log, stderr=subprocess.STDOUT,
+            )
+        ready = False
+        try:
+            for _ in range(180):
+                if reachable(client):
+                    ready = True
+                    return client.url
+                code = starter.poll()
+                if code is not None and code != 0 and not runtime_running(runtime):
+                    raise RuntimeError(f"Camunda exited during startup ({code}). See {log_path}.")
+                time.sleep(1)
+        finally:
+            if starter.poll() is None:
+                # c8run traps SIGTERM and stops the detached Camunda JVM, so stop only the
+                # waiting wrapper once Camunda is reachable; terminate cleanly on failure.
+                if ready:
+                    starter.kill()
+                    starter.wait()
+                else:
+                    starter.terminate()
+                    try:
+                        starter.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        starter.kill()
+                        starter.wait()
+        raise RuntimeError(f"Camunda did not become ready. See {log_path}.")
     for _ in range(60):
         if reachable(client):
             return client.url
@@ -142,7 +214,8 @@ def supervisor_running(directory):
 
 def open_apps(url):
     origin = url.removesuffix("/v2")
-    subprocess.run(["/usr/bin/open", origin + "/operate", origin + "/tasklist"], check=True)
+    webbrowser.open(origin + "/operate")
+    webbrowser.open(origin + "/tasklist")
 
 
 def main():
@@ -152,6 +225,7 @@ def main():
     select.add_argument("--reply", metavar="REPORT", help="Send the fictional producer reply to the current rehearsal.")
     select.add_argument("--status", action="store_true", help="Check the current rehearsal.")
     parser.add_argument("--request-id", help="Choose a pending request for --reply.")
+    parser.add_argument("--no-browser", action="store_true", help="Do not open Operate and Tasklist in a browser.")
     args = parser.parse_args()
     if args.request_id and not args.reply:
         parser.error("--request-id requires --reply.")
@@ -190,14 +264,18 @@ def main():
                 worker.terminate()
                 worker.wait()
                 raise
-    open_apps(url)
-    print("Start Functionality A in Tasklist. Keep the worker terminal open.", flush=True)
+    origin = url.removesuffix("/v2")
+    if not args.no_browser:
+        open_apps(url)
+    print(f"Operate:  {origin}/operate", flush=True)
+    print(f"Tasklist: {origin}/tasklist", flush=True)
+    print("Start Functionality A in Tasklist. Keep this terminal open while working.", flush=True)
     if worker:
         try:
             return worker.wait()
         except KeyboardInterrupt:
             if worker.poll() is None:
-                worker.send_signal(signal.SIGTERM)
+                worker.terminate()
             return worker.wait()
     return 0
 
