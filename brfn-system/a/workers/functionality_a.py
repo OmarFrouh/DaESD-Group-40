@@ -66,6 +66,7 @@ class AWorker:
             "brfn-incident-early-review-save": self.early_review,
             "brfn-incident-verify-b-outcome": self.verify_b_outcome,
             "brfn-reporter-outcome-send": self.send_reporter_outcome,
+            "brfn-reporter-progress-send": self.send_reporter_progress,
         }
         self.read_only = {"brfn-product-lookup", "brfn-producer-lookup", "brfn-order-lookup"}
 
@@ -90,7 +91,7 @@ class AWorker:
                 if job_type == "brfn-incident-open":
                     result = handler(values, process_key)
                 elif job_type in {"brfn-incident-verify-b-outcome", "brfn-incident-load-return",
-                                  "brfn-reporter-outcome-send"}:
+                                  "brfn-reporter-outcome-send", "brfn-reporter-progress-send"}:
                     result = handler(values, process_key)
                 else:
                     if job_type == "brfn-followup-decision-save" and type(values.get("reconciledRevision")) is int:
@@ -210,6 +211,31 @@ class AWorker:
             "followUp": f"If you are not satisfied, submit a follow-up concern quoting {case['incident_id']}.",
         })
         return {"reporterOutcomeRef": message, "reporterOutcome": outcome}
+
+    def send_reporter_progress(self, values, process_key):
+        """Tell the original reporter that the case is still open while producer evidence is awaited.
+
+        Triggered by A's non-interrupting timer. It never changes the incident, and a repeat for the
+        same report returns the first message, so a retried job cannot send twice. The timer runs on its
+        own token, so the case may already be closed when this job runs (for example after a worker
+        restart); the reporter then has the outcome, so no update is sent and the job still completes."""
+        case = self.owned_case(values, process_key)
+        if not case:
+            raise InvalidDecision("Send a progress update only for an incident this process owns")
+        if case["state"] != "open":
+            return {"reporterProgressRef": None}
+        report = json.loads(self.db.execute("""
+            SELECT data_json FROM reports WHERE incident_id = ? ORDER BY revision LIMIT 1
+        """, (case["incident_id"],)).fetchone()["data_json"])
+        message = self.send_message(case["incident_id"], "reporterProgressUpdate", report["reportId"],
+                                    report["reporterRole"], report["reportId"], {
+            "incidentId": case["incident_id"], "reportId": report["reportId"], "status": "investigating",
+            "waitingFor": "evidence",
+            "message": ("We are still investigating your concern and gathering evidence, including any information "
+                        "we need from the producer. We will send you the outcome when the case is decided; "
+                        "you do not need to report it again."),
+        })
+        return {"reporterProgressRef": message}
 
     def open_incident(self, values, process_key):
         report_id = required_text(values, "reportId")

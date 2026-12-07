@@ -113,3 +113,19 @@ A clean checkout of `5df8773` included the [A gateway changes in PR #50](https:/
 | 8. B worker restart | The send job for B `2251799813689015` was queued with zero attempts while B was offline. After restart, the same instance recorded exactly two terminal operations. A `2251799813688751` verified closure and saved the reporter outcome. |
 
 All eight live paths passed. The six joint case fixtures also passed SQLite integrity and foreign-key checks. The independent Windows verification gate is complete for `5df8773`.
+
+## Tutor feedback check, 7 December 2026
+
+These checks ran on `83dd8bf` with the tutor feedback changes applied: form steps in the customer and producer pools, the 24-hour progress update in A, and candidate groups, due dates and priorities on the user tasks. A now has 20 Forms and 16 job types; B is unchanged at 4 Forms and 7 job types, and the standalone `BRFN_ProducerReply` process adds 1 Form and 2 job types (25 Forms and 25 job types in total).
+
+| Check | Result |
+| --- | --- |
+| Windows unit suites | 100 passed (42 A, including 3 new, 37 B, 12 B review, 9 demo scripts). |
+| BPMN import | Operational A and B imported in bpmn-js 17.11.1 with 0 warnings and deployed to Camunda 8 Run 8.10.9. |
+| B diagnostic scenarios | 25 of 25 passed (7 communication, 7 notifications, 7 review, 4 feedback). |
+| Joint restart check | `verify_worker_restart.py` passed; A verified closure at revision 12. |
+| Early closure with linked follow-up | A closed under `reviewInA` without calling B, and a new report registered as a follow-up linked to the closed incident. |
+| Progress update | With `reporterUpdateAfter = "PT10S"`, *Update reporter on progress* completed after about 12 seconds while *Review urgency / seek producer evidence* stayed open. One `reporterProgressUpdate` message was saved and the incident revision did not change. |
+| Progress update after closure | If the case has already closed when the progress job runs, the job completes without sending a message, so a late timer cannot leave a Camunda incident (unit test). |
+| Blank `reporterUpdateAfter` | An instance started with `reporterUpdateAfter = ""` fell back to the 24-hour default: no incident was raised and no progress update was sent while *Review urgency* stayed open. |
+| Assignment in Tasklist | *Register concern* showed `brfn-administrators` and the evidence review showed `a-investigators`. *Decide whether to suspend sale* showed `a-containment-approvers`, a 4-hour due date and priority 80. Tasklist does not hide tasks by candidate group, so `demo` could still complete them. |

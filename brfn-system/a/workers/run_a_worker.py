@@ -117,7 +117,33 @@ def open_database(path):
     # A's tables are created with IF NOT EXISTS, so this adds tables introduced since a rehearsal
     # database was prepared (such as a_outbound_messages) and leaves existing data unchanged.
     db.executescript((DATABASE / "a-schema.sql").read_text(encoding="utf-8"))
+    upgrade_outbound_messages(db)
     return db
+
+
+def upgrade_outbound_messages(db):
+    """Rebuild a_outbound_messages in older rehearsal databases so it accepts progress updates.
+
+    SQLite cannot change a CHECK constraint in place, so the table is copied into the current
+    definition from a-schema.sql inside one transaction. Existing messages are kept. The check runs
+    inside the write lock, so a second process opening the same database skips the rebuild."""
+    schema = (DATABASE / "a-schema.sql").read_text(encoding="utf-8")
+    start = schema.index("CREATE TABLE IF NOT EXISTS a_outbound_messages")
+    create = schema[start:schema.index(") STRICT;", start) + len(") STRICT;")]
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        sql = db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'a_outbound_messages'").fetchone()[0]
+        if "reporterProgressUpdate" in sql:
+            db.execute("COMMIT")
+            return
+        db.execute("ALTER TABLE a_outbound_messages RENAME TO a_outbound_messages_old")
+        db.execute(create)
+        db.execute("INSERT INTO a_outbound_messages SELECT * FROM a_outbound_messages_old")
+        db.execute("DROP TABLE a_outbound_messages_old")
+        db.execute("COMMIT")
+    except BaseException:
+        db.execute("ROLLBACK")
+        raise
 
 
 def complete_producer_reply_job(client, helper, job):

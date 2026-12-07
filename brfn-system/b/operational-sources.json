@@ -10,7 +10,7 @@
           "path": "../../models/operational-b.bpmn",
           "archiveMember": "operational-b-part-1/BRFN_FunctionalityB.bpmn",
           "sha256": "e468233bb5e727ca49ec90ad9adcdef582b022b1070583337b29314a3c658d74",
-          "currentSha256": "1aa40a678e5cea373ac0fdf7bc55d0044dae8e2988ff190cb8d8754699825c12"
+          "currentSha256": "88162300c995c0fda0c54688db112e54637116c8fd16f83cae8a163a9be52005"
         },
         {
           "path": "forms/BRFN_B_PrepareCommunication.form",
