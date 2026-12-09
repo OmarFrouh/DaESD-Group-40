@@ -1,8 +1,8 @@
 # Task 2 readiness
 
-This document records which Task 1 components carry into the Task 2 product, the interfaces between them, what is simulated today and what replaces it, where the design is meant to be extended, and the two agreed policies that are deferred to the Task 2 backlog. It describes `main` at `829dff5`, after PRs #44–#51: the A reporter loop, B's recovery Form and clearer flow, the worker fixes (including B's recovery reload), Policies 1 (A side), 2, 4 and 5, and the explicit merges in A.
+This document records which Task 1 components carry into the Task 2 product, the interfaces between them, what is simulated today and what replaces it, where the design is meant to be extended, and the two agreed policies that are deferred to the Task 2 backlog. It describes `main` at `dd08512`, including the A reporter loop, B's redesigned flow and recovery Form, Policies 1 (A side), 2, 4 and 5, the standalone `BRFN_ProducerReply` process, the 24-hour reporter progress update, lane-aligned candidate groups and due dates, and the cross-platform launcher (`brfn-system/start_demo.py`).
 
-The brief says the two automated functionalities "must be integrated into the final product developed during Task 2". The Task 2 brief is not among the supplied materials yet, so the replacement choices in section 3 are the group's planned direction, not requirements from the brief.
+The two automated functionalities from Task 1 are designed to integrate into the final Task 2 enterprise product. Because the Task 2 specification has not yet been released, section 3 records the group's planned replacements for the simulated Task 1 components.
 
 ## 1. What carries forward
 
@@ -42,7 +42,7 @@ The brief says the two automated functionalities "must be integrated into the fi
 | One `demo` user and an allowlist | `brfn-system/runtime/review-*.json`, `staff` table | An identity provider with roles that match the lanes. Every user task already names its candidate group: `brfn-administrators`, `a-investigators`, `a-containment-approvers`, `authorised-reviewers`, `brfn-case-support`, `b-coordinators`, `local-producers` | Separation of duties: whoever records findings cannot approve closure |
 | Local Camunda 8 Run and a SQLite file | `brfn-system/start_demo.py` (macOS, Windows, Linux), `brfn-system/run_demo.py`, `brfn-system/scripts/camunda-local.ps1` (Windows manual setup), `BRFN_DB_PATH` | Containerised deployment of Camunda, workers and a server database | STRICT constraints, append-only rules and the revision check are preserved in the new schema |
 
-The [LESP evaluation](lesp-evaluation.md) sets the legal and professional constraints on these replacements: batch-level traceability, personal-data minimisation and retention, service messages without promotion, role-based access and WCAG 2.2 checks.
+The [LESP evaluation](LESP-Evaluation.pdf) sets the legal and professional constraints on these replacements: batch-level traceability, personal-data minimisation and retention, service messages without promotion, role-based access and WCAG 2.2 checks.
 
 ## 4. Extension points
 
@@ -54,7 +54,7 @@ The [LESP evaluation](lesp-evaluation.md) sets the legal and professional constr
 
 ## 5. Backlog: deferred policies
 
-The group agreed five Sprint 3 policies ([functional scope](functional-scope.md#sprint-3-policy-decisions-and-implementation-status)). Policies 1 (A side), 2, 4 and 5 are implemented. These two are deferred, because each needs A and B to change together.
+The group agreed five Sprint 3 policies ([Business Analysis and Scope](Business-Analysis-and-Scope.pdf), section 5). Policies 1 (A side), 2, 4 and 5 are implemented. These two are deferred, because each needs A and B to change together.
 
 ### 5.1 Policy 3: which orders count as affected
 

@@ -1,20 +1,20 @@
 # UC3 operational traceability
 
-The enterprise [business analysis](business-analysis.md) places UC3 under P06. The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`. The [combined UC3 SD/SR](../models/strategic_sd-sr.txt) records who depends on whom and why the work is needed, and the [agreed scope](functional-scope.md) sets the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn).
+The [Business Analysis and Scope](Business-Analysis-and-Scope.pdf) places UC3 under P06 and defines the boundary between [A](../models/operational-a.bpmn) and [B](../models/operational-b.bpmn). The [strategic BPMN](../models/strategic.bpmn) shows it as `Resolve`, and the [combined UC3 SD/SR](../models/strategic_sd-sr.txt) records the stakeholder dependencies (`D01–D16`) and rationale.
 
 | Requirement | Current SD | Current SR | Operational model |
 | --- | --- | --- | --- |
 | FR1–FR2. Report and record a concern | D01–D04 | A-T1 | In A, customer and producer messages enter through `ExternalReport`. The administrator uses `RegisterReport`. `OpenIncident` creates or loads the incident. |
 | FR3–FR5 and ER9. Trace product, producer and orders | D06, D08 | A-R1, A-T15 | A uses `FindProduct`, `FindProducer` and `FindOrders`. An empty result and a failed lookup are recorded separately. |
 | FR6. Request producer evidence | D05 | A-T2, A-R2, A-T13, A-T14 | A uses `EvidenceReview`, `SendProducer`, `ProducerReply` and `SaveProducerEvidence_Operation` to manage the request and retain evidence or outstanding work. |
-| FR7. Assess risk, escalate or review no-risk closure | D04, D08, D10 | A-T3, A-T4, A-T10–A-T12 | A routes through `Assess`, `SaveAssessment` and `CallB` when customers could be affected. `EarlyReview` is available under an agreed policy. The default leaves an eligible no-risk case open for review. |
+| FR7. Assess risk, escalate or review no-risk closure | D04, D08, D10 | A-T3, A-T4, A-T10–A-T12 | A routes through `Assess`, `SaveAssessment` and `CallB` when customers could be affected. `EarlyReview` defaults to `reviewInA`, closing eligible no-risk cases directly after authorised review. |
 | FR8. Restrict sales where appropriate | D07, D15, D16 | A-T6–A-T9 | A uses `ApproveRestriction`, `Restrict` and `RecordRestrictionFailure` to record the decision, listing scope and actual sale status. |
 | FR9. Identify affected recipients | D08, D09 | B-T2, B-T3, B-R1 | B uses `AssessCommunication` to group eligible order links by customer. `RecordNoRecipients` saves a valid zero result for review. |
 | FR10–FR11. Send notices and record outcomes | D09, D10, D12 | B-T4–B-T7, B-T11 | B uses `PrepareCommunication` and `SendAndRecord` to prepare targeted notices and save each outcome. Simulator acceptance records sending. B-T11 describes the separate check for successful contact evidence. |
 | FR12. Follow up failed notices | D11 | B-G6, B-T9, B-T10, B-T20 | B uses `FollowUpContact` and `RecordFollowUp` to track alternative or manual contact and keep unresolved work open. |
 | FR13–FR14. Review, close or request further action | D12–D14 | B-T1, B-T12, B-T16–B-T19, A-T5 | B uses `AssembleReview`, `AuthorisedReview` and `ValidateAndSaveReview`. Communication-only work stays in B. A uses `ValidateBOutcome` to check the saved result and `Reload` to carry further investigation back to the same incident. |
 
-The [A worker](../brfn-system/a/workers/run_a_worker.py) handles the automated A steps using [A’s workflow logic](../brfn-system/a/workers/functionality_a.py). The [B workers](../brfn-system/b/workers) handle recipient selection, notification, follow-up and review. The [demo setup](../brfn-system/README.md) covers the macOS launcher, forms and shared SQLite configuration.
+The [A worker](../brfn-system/a/workers/run_a_worker.py) handles the automated A and producer-reply steps using [A's workflow logic](../brfn-system/a/workers/functionality_a.py). The [B workers](../brfn-system/b/workers) handle recipient selection, notification, follow-up and review. The [system setup guide](../brfn-system/README.md) covers the cross-platform launcher (`start_demo.py`), forms and shared SQLite configuration.
 
 ## Handover
 
@@ -43,7 +43,7 @@ From a fresh Camunda 8 Run 8.10.9 setup, we deployed both workflows with all 23 
 
 ## Agreed policy and current demo
 
-The [Sprint 3 policy record](functional-scope.md#sprint-3-policy-decisions-and-implementation-status) lists the team’s decisions and the work still to implement. The current demo uses fulfilled orders, the existing suspension check and simulated notices. The assessment use of the fictional catalog and notification simulator remains subject to tutor confirmation.
+The [Business Analysis and Scope](Business-Analysis-and-Scope.pdf) (section 5) records the five agreed Sprint 3 policies. Policies 1 (A side), 2, 4 and 5 are implemented in `main`; Policy 3 (order eligibility beyond `fulfilled`) and Policy 1 (B side) are designed for Task 2 in [Task 2 readiness](task-2-readiness.md).
 
 See [traceability](https://omarfrouh.atlassian.net/browse/DESD40-25) and [demo review](https://omarfrouh.atlassian.net/browse/DESD40-33) in Jira for task status.
 
@@ -129,3 +129,15 @@ These checks ran on `83dd8bf` with the tutor feedback changes applied: form step
 | Progress update after closure | If the case has already closed when the progress job runs, the job completes without sending a message, so a late timer cannot leave a Camunda incident (unit test). |
 | Blank `reporterUpdateAfter` | An instance started with `reporterUpdateAfter = ""` fell back to the 24-hour default: no incident was raised and no progress update was sent while *Review urgency* stayed open. |
 | Assignment in Tasklist | *Register concern* showed `brfn-administrators` and the evidence review showed `a-investigators`. *Decide whether to suspend sale* showed `a-containment-approvers`, a 4-hour due date and priority 80. Tasklist does not hide tasks by candidate group, so `demo` could still complete them. |
+
+## Final cross-platform verification, 7–8 December 2026 (`dd08512`)
+
+After merging [PR #58](https://github.com/OmarFrouh/DaESD-Group-40/pull/58) (tutor feedback) and [PR #59](https://github.com/OmarFrouh/DaESD-Group-40/pull/59) (cross-platform `brfn-system/start_demo.py`), the final baseline (`dd08512`) was verified live against Camunda 8 Run 8.10.9 on both Windows and macOS:
+
+| Check | Platform | Result |
+| --- | --- | --- |
+| Unit suites (`run_demo.py test`) | Windows & macOS | **108/108 passed** on both platforms (42 A, 37 B, 12 B review, 17 scripts). |
+| Cross-platform launcher (`start_demo.py --fresh --no-browser`) | Windows & macOS | Extracted Camunda 8.10.9, deployed A, B, `BRFN_ProducerReply` and all 25 Forms, started Worker A and Worker B, verified `--status` and live reopen detection (`exit 0`), and stopped cleanly via `c8run stop`. |
+| B diagnostic scenarios (`doctor.py` + `probe.py`) | Windows & macOS | **25/25 passed** (7 communication, 7 notifications, 7 review, 4 feedback) plus native completion audit `setup` probe. |
+| Supervised worker restart (`verify_worker_restart.py --supervised --recover-blank-questions`) | macOS | Passed: blank producer question recovered, B killed mid-flight at `SendAndRecord` (0 offline attempts) and respawned by supervisor, verified closure at revision 12 with `reporterOutcome` and `producerSuspensionNotice`. |
+| Joint live paths + PR #58 features | macOS (`dd08512`) | Verified `A: 2251799813685360`, `BRFN_ProducerReply: 2251799813685593`, `B: 2251799813685796`: `candidateGroups` on every user task, `priority = 80` and `dueDate` on urgent tasks, non-interrupting `ProgressTimer` (`PT5S`) saving `reporterProgressUpdate` without changing revision, and verified closure with all 3 outbound messages and SQLite integrity `ok`. Also verified empty `BRFN_ProducerReply`, Policy 1-A early closure + linked follow-up, Policy 2 closure without suspension, Policy 4 owner/deadline + B closure block, zero recipients, and mixed failed-send + targeted `CUS-02` resend. |

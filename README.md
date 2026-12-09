@@ -1,49 +1,46 @@
-# DaESD Group 40
+# DaESD Group 40 — BRFN Use Case 3
 
-Distributed and Enterprise Software Development, UWE, 2026-27.
+UWE Bristol · UFCFTR-30-3 Distributed and Enterprise Software Development (2026–27) · Assessment Task 1.
 
-We chose **Use Case 3: Food Quality Incident and Customer Traceability**. Our strategic BPMN covers the whole Bristol Regional Food Network. The two functionalities for detailed implementation are **A: investigation and product containment** and **B: affected-customer communication and resolution**.
+We implemented **Use Case 3: Food Quality Incident and Customer Traceability** for the Bristol Regional Food Network (BRFN), decomposed into two executable Camunda 8 workflows sharing an append-only SQLite case store:
+- **Functionality A (`BRFN_FunctionalityA` + `BRFN_ProducerReply`):** incident intake, product/producer/order traceability, producer evidence requests, 24-hour non-interrupting reporter progress updates, authorised containment (suspension or recorded no-suspension decision), and verified closure with reporter outcome.
+- **Functionality B (`BRFN_FunctionalityB`):** affected-recipient grouping, targeted customer notifications via an idempotent journal, failed-contact follow-up, and authenticated authorised review with targeted rework loops.
 
-## Team
+## Quick start
 
-| Member | Sprint 1 work | Sprint 2 work |
-|---|---|---|
-| Omar | Stakeholders and process inventory, planning and records, BPMN overview/P01-P02, editing and publication | Strategic BPMN revision and operational A with Hakim, traceability lookup, review and planning |
-| Riyad (Allel) | Requirements and business rules, combined review, BPMN P03-P05 | Earlier strategic BPMN revision with Hakim, B workers, notification simulator and shared SQLite |
-| Isam | UC3 rationale, A scope and coordination, BPMN P06 | SR, operational B model and Forms |
-| Hakim | B scope and coordination, BPMN P07-P09 | SD, earlier strategic BPMN revision with Riyad, latest strategic BPMN and operational A with Omar |
+Requires **Python 3.11+** and the **Camunda 8 Run 8.10.9** ZIP for your OS in `Downloads` (or set `BRFN_CAMUNDA_ARCHIVE`). From the repository root:
 
-All four developed the Sprint 1 strategic BPMN together. Omar edited and published the shared file.
+```sh
+python3 brfn-system/start_demo.py          # macOS / Linux
+py -3 brfn-system/start_demo.py            # Windows (or: python brfn-system/start_demo.py)
+```
 
-## Sprint progress
+This unpacks Camunda 8.10.9, seeds SQLite, deploys all 3 BPMN models and 25 Forms, starts both Python workers, and opens Operate and Tasklist (sign in with `demo` / `demo`). Run the unit test suite with:
 
-Sprint 1 rehearsal, submission and assessed review are complete. All 14 foundation/Sprint 1 tasks are Done.
+```sh
+python3 brfn-system/run_demo.py test       # 108/108 passing (macOS & Windows)
+```
 
-Omar and Hakim revised the strategic BPMN together for [PR #39](https://github.com/OmarFrouh/DaESD-Group-40/pull/39), and Omar reviewed it. [Hakim’s SD revision](https://github.com/OmarFrouh/DaESD-Group-40/commit/479412f0d5e7c71feb4595690c51b5d57802b893) and [Isam’s SR revision](https://github.com/OmarFrouh/DaESD-Group-40/pull/38) cover UC3 and agree on eight actors and 16 dependencies.
+See [brfn-system/README.md](brfn-system/README.md) for the full walkthrough, `--fresh` / `--status` / `--no-browser` options, manual Windows PowerShell setup, and B diagnostic probes.
 
-A and B share a SQLite database and use Python workers. The forms and workers are in [brfn-system/a](brfn-system/a) and [brfn-system/b](brfn-system/b), with shared setup in [brfn-system](brfn-system). [PR #37](https://github.com/OmarFrouh/DaESD-Group-40/pull/37) records the joint Camunda 8 test on 15 November. Run `python3 brfn-system/start_demo.py` (or `python brfn-system/start_demo.py` / `py -3 brfn-system/start_demo.py` on Windows) from the repository root to start Camunda, deploy the models and forms, and run both workers; when A is waiting for a producer reply, start **BRFN Producer Evidence Reply** directly in Camunda Tasklist. [PR #42](https://github.com/OmarFrouh/DaESD-Group-40/pull/42) records the Python migration and the launcher setup. The [system setup guide](brfn-system/README.md) covers prerequisites and the manual setup. The [operational traceability notes](docs/operational-traceability.md) link the current models to the workflows and record the earlier test results.
+## Repository contents
 
-[Strategic BPMN follow-up](https://omarfrouh.atlassian.net/browse/DESD40-19) | [SD](https://omarfrouh.atlassian.net/browse/DESD40-20) | [SR](https://omarfrouh.atlassian.net/browse/DESD40-21) | [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog)
+| Path | Contents |
+| --- | --- |
+| [models/](models/) | Strategic BPMN (`strategic.bpmn`), combined UC3 i* SD/SR (`strategic_sd-sr.txt`, plus superseded `strategic-sd.txt` / `strategic-sr.txt`), executable Operational A (`operational-a.bpmn`), Operational B (`operational-b.bpmn`), and supporting `producer-reply.bpmn`. |
+| [brfn-system/](brfn-system/) | Cross-platform launcher (`start_demo.py`), runner (`run_demo.py`), Python workers for A (16 + 2 job types) and B (7 job types), 25 Camunda Forms, SQLite schema/migrations, runtime policies, and 108 unit tests. |
+| [docs/Business-Analysis-and-Scope.pdf](docs/Business-Analysis-and-Scope.pdf) | Consolidated business analysis (stakeholders, FR1–FR14, ER1–ER14, BR1–BR11), strategic BPMN & i* alignment, A/B scope, Sprint 3 policy status, and 15/15 verified acceptance criteria. |
+| [docs/LESP-Evaluation.pdf](docs/LESP-Evaluation.pdf) | Legal, ethical, social, and professional evaluation (MO2) with UWE Harvard references and system-design impact table. |
+| [docs/operational-traceability.md](docs/operational-traceability.md) | Technical traceability from FR/SD/SR to BPMN and workers, `CallB` handover contract, and live Camunda 8.10.9 verification results (Windows & macOS). |
+| [docs/task-2-readiness.md](docs/task-2-readiness.md) | Component interfaces, simulated-to-production replacement map, extension points, and Task 2 backlog designs. |
 
-## Project files
+## Team and project management
 
-- [Business analysis](docs/business-analysis.md): stakeholders, requirements, rules and process inventory.
-- [Strategic BPMN](models/strategic.bpmn) and [model notes](docs/strategic-model.md) describe the enterprise and its process links. Open the BPMN in Camunda Modeler or another BPMN viewer.
-- Open the [combined UC3 SD/SR](models/strategic_sd-sr.txt) in piStar. It opens in the rationale view. Collapse the A investigator and B coordinator to see the actor-level dependencies. [PR #41](https://github.com/OmarFrouh/DaESD-Group-40/pull/41) merged both views into one file. The [separate SD](models/strategic-sd.txt) and [SR](models/strategic-sr.txt) record the reviewed inputs to the combined model. The [earlier enterprise dependency table](docs/strategic-dependencies.md) is retained for reference.
-- [Operational A](models/operational-a.bpmn) and [operational B](models/operational-b.bpmn) are the deployable BPMN files.
-- [Functional scope](docs/functional-scope.md): agreed A/B boundaries, coordination and outstanding operational decisions.
-- [Jira backlog](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog): tasks, owners, priorities, completion checks and dependencies.
-- [Sprint 1 historical record](https://omarfrouh.atlassian.net/issues/?jql=project%20%3D%20DESD40%20AND%20sprint%20%3D%203%20ORDER%20BY%20key%20ASC): completed foundation/Sprint 1 tasks and their evidence.
-- [Team agreement](docs/team-agreement.md), [meeting notes](docs/meeting-notes.md) and [contributions](docs/contributions.md): working arrangements, decisions and work evidence.
+Work is tracked in [Jira (`DESD40`)](https://omarfrouh.atlassian.net/jira/software/projects/DESD40/boards/1/backlog) across Sprints 1–3, using feature branches and peer-reviewed pull requests on GitHub.
 
-## Sprint 1 submission record
-
-Sprint 1 rehearsal, submission and assessed review are complete, confirmed by Omar on 2 November. No further repository-access action is needed.
-
-The published Blackboard deadline was **14:00 UK, Thursday 29 October**, with in-class groups submitting before presenting. The original instructions are retained in the [meeting notes](docs/meeting-notes.md#sprint-1-submission-instructions).
-
-## Working together
-
-We coordinate through WhatsApp and track tasks and sprints in Jira. Each member updates their own tasks and links work and review evidence. GitHub holds project files, branches, commits and pull requests. We normally use task branches and teammate review, with one editor per shared file. Changes are published in batches, and decisions are recorded in the relevant project document.
-
-Task statuses are To Do, In Progress and Done. We mark tasks Done after their completion checks and review. Blockers include a reason, owner and next action. Priorities and estimates are agreed during sprint planning. The former GitHub project board is retained only as historical evidence.
+| Member | GitHub | Core contributions (Sprints 1–3) |
+| --- | --- | --- |
+| Omar Al Frouh | `OmarFrouh` | Repository & Jira coordination; strategic BPMN P01–P02; Operational A pairing; Python worker migration & restart recovery; Sprint 3 Policies 1 (A), 2, 4 & 5; `brfn-system/` restructure, `BRFN_ProducerReply`, and cross-platform launcher. |
+| Chouaib Hakim | `chouaibhakim76-ui` | Functionality B scope; strategic BPMN P07–P09 & revisions; i* SD model (`D01–D16`) & clean-up; Operational A reporter loop, white-box pools, explicit merges, tutor-feedback timer/groups & Windows launcher fixes; Task 2 readiness; Contribution Matrix. |
+| Isam Sameer Isam Abukhalil | `Isam-AK` | Functionality A scope & UC3 rationale; strategic BPMN P06; i* SR & combined `strategic_sd-sr.txt` model; Operational B BPMN & 4 Forms; Sprint 3 B redesign (20→11 link events, recovery Form, customer pool, fingerprints). |
+| Allel Riad (Riyad) Akhelal | `RiadUWE` | UC3 requirements (`FR1–FR14`, `ER1–ER14`) & business rules; strategic BPMN P03–P05 & revision; Sprint 2 B workers, shared SQLite schema & notification policy; Sprint 3 LESP evaluation, B check docs & independent Windows verification. |
