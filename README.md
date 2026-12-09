@@ -31,6 +31,7 @@ See [brfn-system/README.md](brfn-system/README.md) for the full walkthrough, `--
 | [brfn-system/](brfn-system/) | Cross-platform launcher (`start_demo.py`), runner (`run_demo.py`), Python workers for A (16 + 2 job types) and B (7 job types), 25 Camunda Forms, SQLite schema/migrations, runtime policies, and 108 unit tests. |
 | [docs/Business-Analysis-and-Scope.pdf](docs/Business-Analysis-and-Scope.pdf) | Consolidated business analysis (stakeholders, FR1–FR14, ER1–ER14, BR1–BR11), strategic BPMN & i* alignment, A/B scope, Sprint 3 policy status, and 15/15 verified acceptance criteria. |
 | [docs/LESP-Evaluation.pdf](docs/LESP-Evaluation.pdf) | Legal, ethical, social, and professional evaluation (MO2) with UWE Harvard references and system-design impact table. |
+| [docs/Contribution-Matrix.pdf](docs/Contribution-Matrix.pdf) | Signed Sprint 1–3 contribution matrix (25% equal split, scaling factor 1.00, area breakdown and individual evidence). |
 | [docs/operational-traceability.md](docs/operational-traceability.md) | Technical traceability from FR/SD/SR to BPMN and workers, `CallB` handover contract, and live Camunda 8.10.9 verification results (Windows & macOS). |
 | [docs/task-2-readiness.md](docs/task-2-readiness.md) | Component interfaces, simulated-to-production replacement map, extension points, and Task 2 backlog designs. |
 
