@@ -70,7 +70,7 @@ In Operate, open **Processes** and click A's **Process Instance Key**. Collapse 
 2. Open **Decide closure or further work**. Check the confirmed findings, sale status `suspended`, and the two accepted send outcomes. Select **Close incident** and enter “The affected listing is suspended and both simulated notices were accepted.” Complete the task.
 3. In Operate, return to the original A instance. Check **Verify B outcome and recorded review**, then **Closure authorised in B**. A should show **Completed**, with the same `incidentId` and `closureVerified = true`.
 
-See the [demo plan](../docs/meeting-notes.md#monday-demo-plan) for the speaking order and [test evidence](../docs/operational-traceability.md) for the checked paths.
+See [test evidence](../docs/operational-traceability.md) for the checked paths and [Business Analysis and Scope](../docs/Business-Analysis-and-Scope.pdf) for the UC3 scope and policies.
 
 ## Repeat a run or handle a problem
 
